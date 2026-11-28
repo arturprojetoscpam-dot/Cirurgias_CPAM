@@ -7478,7 +7478,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
         }
         async function salvarDadosOperacionaisAgendaEletiva(id){
             if(!['administrador','bloco'].includes(perfilAtual?.role)){
-                exibirToast('Somente o Bloco ou o administrador pode editar turno e local.','erro');
+                exibirToast('Somente o Bloco ou o administrador pode editar turno, horário, local e preparo.','erro');
                 return;
             }
             const turno=document.getElementById('agenda-turno-'+id)?.value||null;
@@ -7497,7 +7497,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
                     .eq('id',id).select('id').single();
                 if(error)throw error;
                 if(!data)throw new Error('Nenhuma alteração foi confirmada.');
-                exibirToast('Programação, OPME e observação atualizadas.','sucesso');
+                exibirToast('Programação, horário, preparo cirúrgico, OPME e observação atualizados.','sucesso');
                 await carregarDadosAgendaEletiva();
             }catch(error){
                 console.error('Erro ao salvar dados operacionais da agenda:',error);
