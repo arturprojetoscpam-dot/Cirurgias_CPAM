@@ -8344,7 +8344,7 @@ function regularAtualizarNavegacaoData(){
  const dias=[['SEG',1],['TER',2],['QUA',3],['QUI',4],['SEX',5],['SÁB',6],['DOM',7]],turnoCurto=turno==='INTEGRAL'?'M/T':turno==='MANHÃ'?'M':turno==='TARDE'?'T':'•';
  escala.innerHTML=dias.map(([nome,n])=>{const ativo=(config.dias_semana||[]).map(Number).includes(n);return '<span class="rounded-md '+(ativo?'bg-emerald-100 text-emerald-900':'bg-slate-100 text-slate-400')+'"><b>'+nome+'</b><small>'+(ativo?turnoCurto:'—')+'</small></span>';}).join('');
 }
-function regularImprimirAgendamento(dados){
+async function regularImprimirAgendamento(dados){
  const w=window.open('','_blank');
  if(!w){exibirToast('A visualização foi bloqueada pelo navegador. Permita pop-ups para este sistema e tente novamente.','aviso');return;}
  const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -8352,6 +8352,12 @@ function regularImprimirAgendamento(dados){
  const emitidoEm=new Date();
  const dois=n=>String(n).padStart(2,'0');
  const dataEmissao=dois(emitidoEm.getDate())+'/'+dois(emitidoEm.getMonth()+1)+'/'+emitidoEm.getFullYear()+' às '+dois(emitidoEm.getHours())+':'+dois(emitidoEm.getMinutes())+':'+dois(emitidoEm.getSeconds());
+ let instituicao={nome_instituicao:'Complexo Pediátrico Arlinda Marques',endereco:'Av. Alberto de Brito, s/n - Jaguaribe, João Pessoa - PB, 58015-320',telefone:'(83) 3218-5700'};
+ try{
+  const {data,error}=await supabaseClient.from('configuracoes_instituicao').select('nome_instituicao,endereco,telefone').eq('ativo',true).maybeSingle();
+  if(error)throw error;
+  if(data)instituicao={...instituicao,...data};
+ }catch(error){console.warn('Não foi possível carregar a configuração institucional do comprovante:',error);}
  const usuario=perfilAtual?.nickname||perfilAtual?.full_name||perfilAtual?.email||'Usuário autenticado';
  const lerData=v=>{
   if(!v)return null;
@@ -8391,13 +8397,13 @@ function regularImprimirAgendamento(dados){
  '<section class="doctor-line"><div class="doctor-item"><span class="field-label">Médico responsável</span><strong class="field-value">'+esc(medico||'Não informado')+'</strong></div>'+(especialidade?'<div class="doctor-item"><span class="field-label">Especialidade</span><strong class="field-value">'+esc(especialidade)+'</strong></div>':'')+'</section>'+
  (orientacoes?'<section class="preparation"><h2>Orientações / Preparo Cirúrgico</h2><p class="preparation-text">'+esc(orientacoes)+'</p></section>':'')+
  '<div class="notice"><strong>Documento interno de conferência.</strong> Este comprovante registra o agendamento informado pela Regulação e não substitui documentos oficiais ou autorizações assistenciais.</div>'+
- '<footer class="footer"><p class="footer-institution">COMPLEXO PEDIÁTRICO ARLINDA MARQUES · CPAM</p><div class="footer-meta"><span>Impresso por: '+esc(usuario)+'</span><span>Emitido em: '+esc(dataEmissao)+'</span></div></footer>'+
+ '<footer class="footer"><p class="footer-institution">'+esc(instituicao.nome_instituicao)+'</p><p class="footer-address">'+esc(instituicao.endereco||'Endereço não cadastrado')+'</p><p class="footer-phone">'+(instituicao.telefone?'Telefone: '+esc(instituicao.telefone):'Telefone não cadastrado')+'</p><div class="footer-meta"><span>Impresso por: '+esc(usuario)+'</span><span>Emitido em: '+esc(dataEmissao)+'</span></div></footer>'+
  '</main></body></html>';
  w.document.open();w.document.write(html);w.document.close();
  const botaoImprimir=w.document.getElementById("printButton");
  if(botaoImprimir)botaoImprimir.addEventListener("click",()=>{w.focus();w.print();});
 }
-function regularDataManualAlterada(){const input=document.getElementById('regularDataPrevista');if(!document.getElementById('regularGastroMedico')?.value){if(input)input.value='';regularAtualizarNavegacaoData();return;}regularAtualizarNavegacaoData();regularAtualizarResumoProcedimento();}
+        function regularDataManualAlterada(){const input=document.getElementById('regularDataPrevista');if(!document.getElementById('regularGastroMedico')?.value){if(input)input.value='';regularAtualizarNavegacaoData();return;}regularAtualizarNavegacaoData();regularAtualizarResumoProcedimento();}
 function regularNavegarData(dias){
  const input=document.getElementById('regularDataPrevista');if(!input)return;
  if(!document.getElementById('regularGastroMedico')?.value){regularMostrarAvisoMedicoObrigatorio();return;}
