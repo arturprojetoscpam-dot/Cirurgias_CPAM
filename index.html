@@ -7877,16 +7877,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
         async function gastroImprimirAgendamento(registroId){
             const w=window.open('','_blank','width=900,height=700');
             if(!w){exibirToast('Permita a abertura de janelas para imprimir o comprovante.','erro');return;}
-            w.document.open();w.document.write('<!doctype html><html><body style="font:14px Arial;padding:24px">Preparando comprovante...
-<style id="agenda-resumo-indicadores-solid">
-#appShell #agendaResumoIndicadores>span{border:1px solid transparent!important;color:#fff!important;font-weight:600!important;opacity:1!important}
-#appShell #agendaResumoIndicadores>span:nth-child(1){background:#1e3a8a!important;border-color:#1e40af!important}
-#appShell #agendaResumoIndicadores>span:nth-child(2){background:#b45309!important;border-color:#92400e!important}
-#appShell #agendaResumoIndicadores>span:nth-child(3){background:#059669!important;border-color:#047857!important}
-#appShell #agendaResumoIndicadores>span:nth-child(4){background:#b91c1c!important;border-color:#991b1b!important}
-#appShell #agendaResumoIndicadores>span>strong{color:#fff!important;font-weight:700!important}
-</style>
-</body></html>');w.document.close();
+            w.document.open();w.document.write('<!doctype html><html><body style="font:14px Arial;padding:24px">Preparando comprovante...</body></html>');w.document.close();
             try{
                 const {data:a,error:erroAg}=await supabaseClient.from('gastro_agendamentos').select('*').eq('id',registroId).single();
                 if(erroAg)throw erroAg;if(!a)throw new Error('Agendamento não encontrado.');
@@ -8728,6 +8719,14 @@ async function regulacaoAgendamentoComSenha(payload){
 #appShell #agendaSemanaCards.agenda-days-enter-next{animation:agendaDaysEnterNext .32s cubic-bezier(.2,.75,.25,1) both}
 #appShell #agendaSemanaCards.agenda-days-enter-prev{animation:agendaDaysEnterPrev .32s cubic-bezier(.2,.75,.25,1) both}
 @media(prefers-reduced-motion:reduce){#appShell #agendaSemanaCards.agenda-days-enter-next,#appShell #agendaSemanaCards.agenda-days-enter-prev{animation:none!important}}
+</style>
+<style id="agenda-resumo-indicadores-solid">
+#appShell #agendaResumoIndicadores>span{border:1px solid transparent!important;color:#fff!important;font-weight:600!important;opacity:1!important}
+#appShell #agendaResumoIndicadores>span:nth-child(1){background:#1e3a8a!important;border-color:#1e40af!important}
+#appShell #agendaResumoIndicadores>span:nth-child(2){background:#b45309!important;border-color:#92400e!important}
+#appShell #agendaResumoIndicadores>span:nth-child(3){background:#059669!important;border-color:#047857!important}
+#appShell #agendaResumoIndicadores>span:nth-child(4){background:#b91c1c!important;border-color:#991b1b!important}
+#appShell #agendaResumoIndicadores>span>strong{color:#fff!important;font-weight:700!important}
 </style>
 </body>
 </html>
