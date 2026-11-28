@@ -7450,7 +7450,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
                 }
                 if(regularPacienteAtual&&regularDadosSISREG){const upd={};for(const [col,id] of [['telefone','regularTelefone'],['endereco','regularEndereco'],['numero','regularNumeroEndereco'],['bairro','regularBairro'],['cep','regularCEP'],['municipio','regularMunicipio'],['numero_cadastro_ambulatorio','regularProntuarioAmb'],['nome_mae','regularNomeMae'],['cpf','regularCPF'],['cns','regularCNS']]){const v=document.getElementById(id).value.trim();if(v&&!regularPacienteAtual[col])upd[col]=v;}if(Object.keys(upd).length){const {error:eu}=await supabaseClient.from('pacientes').update(upd).eq('id',pacienteId);if(eu)throw eu;}}
                 const payload={paciente_id:pacienteId,profissional_responsavel_id:profissionalResponsavelId,procedimento_catalogo_codigo:codigo,procedimento_nome:procedimento,procedimento_codigo_origem:document.getElementById('regularCodigoOrigem').value.trim()||codigo,identificacao_origem:'REGULACAO',id_ss:null,prontuario_legado:amb||null,data_prevista:data,turno_atend:null,turno_cirurgico:null,local:null,dados_origem:{origem:regularDadosSISREG?'sisreg':'cadastro_manual_regulacao',observacao:document.getElementById('regularObservacao').value.trim()||null}};
-                const idAgendamento=await regulacaoAgendamentoComSenha(payload);if(!idAgendamento)return;exibirToast('Agendamento registrado com sucesso. Paciente vinculado · Prontuário interno do Bloco #'+String(codigoBlocoGerado||'').padStart(7,'0')+'.','sucesso');const imprimir=await confirmarDialogo({titulo:'AGENDAMENTO REGISTRADO',mensagem:'Agendamento realizado com sucesso! Deseja imprimir o comprovante agora?',detalhes:'Paciente: '+nome+'\nProcedimento: '+procedimento+'\nData prevista: '+dataConfirmacao+'\nMédico: '+medicoSelecionado,tipo:'confirmacao',textoConfirmar:'Sim, imprimir agendamento',textoCancelar:'Não, concluir'});if(imprimir)regularImprimirAgendamento({nome,procedimento,data:dataConfirmacao,medico:medicoSelecionado,codigoBloco:codigoBlocoGerado,id:idAgendamento});await limparFormularioRegular(false);
+                const idAgendamento=await regulacaoAgendamentoComSenha(payload);if(!idAgendamento)return;exibirToast('Agendamento registrado com sucesso. Paciente vinculado · Prontuário interno do Bloco #'+String(codigoBlocoGerado||'').padStart(7,'0')+'.','sucesso');const imprimir=await confirmarDialogo({titulo:'AGENDAMENTO REGISTRADO',mensagem:'Agendamento realizado com sucesso! Deseja imprimir o comprovante agora?',detalhes:'Paciente: '+nome+'\nProcedimento: '+procedimento+'\nData prevista: '+dataConfirmacao+'\nMédico: '+medicoSelecionado,tipo:'confirmacao',textoConfirmar:'Sim, imprimir agendamento',textoCancelar:'Não, concluir'});if(imprimir)regularImprimirAgendamento({nome,procedimento,data:dataConfirmacao,medico:medicoSelecionado,codigoBloco:codigoBlocoGerado,nomeMae:document.getElementById('regularNomeMae')?.value.trim()||regularPacienteAtual?.nome_mae||'',id:idAgendamento});await limparFormularioRegular(false);
             }catch(error){console.error('Erro ao salvar agendamento eletivo:',error);let mensagemErro='Ocorreu um erro inesperado ao salvar a regulação. Tente novamente. Se o problema persistir, informe a equipe responsável.';const codigoErro=error?.code||error?.cause?.code||'';const textoErro=String(error?.message||'').toLowerCase();if(textoErro.includes('agenda_bloqueada')){await mostrarErroAgendamento('LIMITE DA AGENDA ATINGIDO','A disponibilidade foi alterada durante a confirmação. Nenhum agendamento foi concluído. Escolha outra data e tente novamente.','regularDataPrevista');}else{if(codigoErro==='23505'||textoErro.includes('duplicate key')||textoErro.includes('já existe'))mensagemErro='Não foi possível concluir: já existe um registro com um dos identificadores informados. Pesquise o paciente e confira CPF, Cartão SUS e prontuário ambulatorial.';else if(codigoErro==='23503')mensagemErro='Não foi possível salvar porque um paciente, procedimento ou médico relacionado não foi encontrado ou deixou de estar disponível. Atualize os dados e tente novamente.';else if(codigoErro==='23502')mensagemErro='Há um campo obrigatório que não foi informado. Confira os dados do paciente, procedimento e data prevista.';else if(codigoErro==='42501'||textoErro.includes('row-level security')||textoErro.includes('permission denied'))mensagemErro='Seu perfil não tem permissão para concluir esta operação. Entre em contato com o Administrador se acreditar que isso está incorreto.';else if(textoErro.includes('failed to fetch')||textoErro.includes('network')||textoErro.includes('fetch'))mensagemErro='Não foi possível conectar ao sistema. Verifique sua internet e tente novamente. Os dados não foram confirmados como salvos.';else if(textoErro.includes('timeout')||textoErro.includes('timed out'))mensagemErro='O sistema demorou além do esperado para responder. Verifique a agenda antes de tentar novamente para evitar um registro duplicado.';exibirToast(mensagemErro,'erro');}}
             finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar agendamento';}
         }
@@ -7483,6 +7483,8 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
             }
             const turno=document.getElementById('agenda-turno-'+id)?.value||null;
             const local=(document.getElementById('agenda-local-'+id)?.value||'').trim()||null;
+            const horario=(document.getElementById('agenda-horario-'+id)?.value||'').trim()||null;
+            const orientacoes=(document.getElementById('agenda-preparo-'+id)?.value||'').trim()||null;
             const opmeValor=document.getElementById('agenda-opme-'+id)?.value;
             const opme=opmeValor===''?null:opmeValor==='true';
             const opmeDescricao=opme===true?((document.getElementById('agenda-opme-descricao-'+id)?.value||'').trim()||null):null;
@@ -7491,7 +7493,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
             if(botao){botao.disabled=true;botao.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>Salvando';}
             try{
                 const {data,error}=await supabaseClient.from('agendamentos_eletivos')
-                    .update({turno_cirurgico:turno,local:local,opme_necessaria:opme,opme_descricao:opmeDescricao,observacao_bloco:observacao,dados_origem:{...(agendaEletivaRegistros.find(x=>String(x.id)===String(id))?.dados_origem||{}),payload:{...(agendaEletivaRegistros.find(x=>String(x.id)===String(id))?.dados_origem?.payload||{}),observacao:observacao}}})
+                    .update({turno_cirurgico:turno,local:local,horario_atendimento:horario,orientacoes_preparo:orientacoes,opme_necessaria:opme,opme_descricao:opmeDescricao,observacao_bloco:observacao,dados_origem:{...(agendaEletivaRegistros.find(x=>String(x.id)===String(id))?.dados_origem||{}),payload:{...(agendaEletivaRegistros.find(x=>String(x.id)===String(id))?.dados_origem?.payload||{}),observacao:observacao}}})
                     .eq('id',id).select('id').single();
                 if(error)throw error;
                 if(!data)throw new Error('Nenhuma alteração foi confirmada.');
@@ -7510,7 +7512,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
             renderizarDadosAgendaEletiva();
             try{
                 const {data,error}=await supabaseClient.from('agendamentos_eletivos')
-                    .select('id,paciente_id,profissional_responsavel_id,procedimento_nome,procedimento_catalogo_codigo,procedimento_codigo_origem,data_prevista,turno_atend,turno_cirurgico,local,situacao,prontuario_legado,identificacao_origem,nova_data_sugerida,dados_origem,opme_necessaria,opme_descricao,observacao_bloco,classificacao_bloco,agendamento_anterior_id,cirurgia_id')
+                    .select('id,paciente_id,profissional_responsavel_id,procedimento_nome,procedimento_catalogo_codigo,procedimento_codigo_origem,data_prevista,turno_atend,turno_cirurgico,horario_atendimento,orientacoes_preparo,local,situacao,prontuario_legado,identificacao_origem,nova_data_sugerida,dados_origem,opme_necessaria,opme_descricao,observacao_bloco,classificacao_bloco,agendamento_anterior_id,cirurgia_id')
                     .order('data_prevista',{ascending:true}).limit(2000);
                 if(error)throw error;
                 if(token!==agendaEletivaRequestToken)return;
@@ -7591,11 +7593,15 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
                 const campoDescricaoOpme='<div id="agenda-opme-descricao-wrap-'+r.id+'" class="min-w-0 '+(!opmeAtual&&!orientacao?'hidden':'')+'"><label for="agenda-opme-descricao-'+r.id+'" class="mb-1 block text-xs font-semibold text-slate-600">Descrição (se necessário)</label>'+(podeEditarAgenda?'<input id="agenda-opme-descricao-'+r.id+'" value="'+escaparHtml(orientacao)+'" placeholder="Descreva a OPME" class="w-full min-w-0 rounded-md border border-slate-200 bg-white h-9 px-2 text-[13px]">':'<div class="rounded-md border border-slate-200 bg-white h-9 px-2 text-[13px] text-slate-600">'+escaparHtml(orientacao||'—')+'</div>')+'</div>';
                 const campoTurno=podeEditarAgenda?'<select id="agenda-turno-'+r.id+'" class="w-full min-w-0 rounded-md border border-slate-200 bg-white h-9 px-2 text-[13px]"><option value="">Definir turno</option>'+seletorTurno+'</select>':'<span class="text-[13px]">'+escaparHtml(turno||'—')+'</span>';
                 const campoLocal=podeEditarAgenda?'<select id="agenda-local-'+r.id+'" class="w-full min-w-0 rounded-md border border-slate-200 bg-white h-9 px-2 text-[13px]">'+seletorLocal+'</select>':'<span class="text-[13px]">'+escaparHtml(local||'A definir')+'</span>';
+                const horarioAtual=String(r.horario_atendimento||'').slice(0,5);
+                const campoHorario=podeEditarAgenda?'<input id="agenda-horario-'+r.id+'" type="time" value="'+escaparHtml(horarioAtual)+'" class="w-full min-w-0 rounded-md border border-slate-200 bg-white h-9 px-2 text-[13px]">':'<span class="text-[13px]">'+escaparHtml(horarioAtual||'Não definido')+'</span>';
+                const preparoAtual=String(r.orientacoes_preparo||'');
+                const campoPreparo=podeEditarAgenda?'<textarea id="agenda-preparo-'+r.id+'" rows="3" maxlength="3000" placeholder="Jejum, exames pré-operatórios, documentos necessários..." class="w-full min-w-0 rounded-md border border-slate-200 bg-white px-2 py-2 text-[13px]">'+escaparHtml(preparoAtual)+'</textarea>':'<div class="whitespace-pre-wrap break-words text-[13px]">'+escaparHtml(preparoAtual||'Não informado')+'</div>';
                 const observacaoRegulacao=String(r.dados_origem?.payload?.observacao||r.dados_origem?.observacao||r.observacao_bloco||'').trim();const campoObs=podeEditarAgenda?'<input id="agenda-observacao-'+r.id+'" value="'+escaparHtml(observacaoRegulacao)+'" maxlength="1000" placeholder="Observação do agendamento" class="w-full min-w-0 rounded-md border border-slate-200 bg-white h-9 px-2 text-[13px]">':'<div class="rounded-md border border-slate-200 bg-white h-9 px-2 text-[13px] text-slate-600" title="'+escaparHtml(observacaoRegulacao)+'">'+escaparHtml(observacaoRegulacao||'—')+'</div>';
                 const pendente=r.situacao==='aguardando_bloco';
                 const acao=podeEditarAgenda&&pendente&&!r.nova_data_sugerida?'<div class="flex w-full flex-col items-stretch gap-1.5"><button type="button" onclick="salvarDadosOperacionaisAgendaEletiva(&quot;'+r.id+'&quot;)" id="agenda-salvar-'+r.id+'" class="w-full rounded-md border border-slate-200 bg-white h-9 px-2 text-[13px] font-semibold text-slate-700"><i class="fa-solid fa-floppy-disk mr-1"></i>Salvar</button><button type="button" onclick="abrirRegistroCirurgiaDoAgendamento(&quot;'+r.id+'&quot;)" class="w-full rounded-md bg-emerald-700 px-2 py-2.5 text-[13px] font-bold text-white"><i class="fa-solid fa-clipboard-check mr-1"></i>Responder solicitação</button></div>':'<span class="block w-full rounded-md px-2 py-2 text-center text-[10px] font-bold '+(r.nova_data_sugerida?'bg-amber-50 text-amber-800':status[1])+'">'+(r.nova_data_sugerida?'Remarcação solicitada':status[0])+'</span>';
                 const aviso=r.nova_data_sugerida?'<span class="block text-[9px] text-amber-700">Nova data sugerida: '+gastroFormatarData(r.nova_data_sugerida)+'</span>':'';
-                return '<article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><div class="grid grid-cols-1 items-start gap-3"><section class="min-w-0"><div class="text-[15px] font-bold text-slate-900">'+escaparHtml(nome)+'</div><div class="mt-1 text-[13px] text-slate-600">'+(idade===null?'Idade não informada':idade+' anos')+'</div><div class="text-[13px] text-slate-600">Prontuário: '+(codigo?escaparHtml(codigo):'—')+'</div></section><section class="min-w-0"><div class="text-[13px] font-semibold text-slate-800">'+escaparHtml(r.procedimento_nome||'Procedimento não informado')+'</div><div class="mt-1 text-[13px] text-slate-600">'+escaparHtml(medico.nome_abreviado||medico.nome||'Médico não informado')+'</div></section><section class="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2"><div class="min-w-0"><div class="mb-1 text-xs font-semibold text-slate-600">TURNO</div>'+campoTurno+'</div><div class="min-w-0"><div class="mb-1 text-xs font-semibold text-slate-600">LOCAL</div>'+campoLocal+'</div></section><section class="min-w-0"><div class="mb-2 text-xs font-semibold text-slate-600">SITUAÇÃO E AÇÕES</div>'+acao+aviso+'<button type="button" onclick="agendaEletivaImprimirAgendamento(&quot;'+r.id+'&quot;)" class="mt-2 flex w-full items-center justify-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-[12px] font-bold text-emerald-800 transition hover:border-emerald-300 hover:bg-emerald-100"><i class="fa-solid fa-print"></i>Imprimir agendamento</button></section></div><div class="mt-3 grid grid-cols-1 items-start gap-3 rounded-lg border border-slate-200/80 bg-slate-50/80 p-3">'+opmeCampo+campoDescricaoOpme+'<div class="min-w-0"><label for="agenda-observacao-'+r.id+'" class="mb-1 block text-xs font-semibold text-slate-600">OBSERVAÇÃO</label>'+campoObs+'</div></div></article>'
+                return '<article class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"><div class="grid grid-cols-1 items-start gap-3"><section class="min-w-0"><div class="text-[15px] font-bold text-slate-900">'+escaparHtml(nome)+'</div><div class="mt-1 text-[13px] text-slate-600">'+(idade===null?'Idade não informada':idade+' anos')+'</div><div class="text-[13px] text-slate-600">Prontuário: '+(codigo?escaparHtml(codigo):'—')+'</div></section><section class="min-w-0"><div class="text-[13px] font-semibold text-slate-800">'+escaparHtml(r.procedimento_nome||'Procedimento não informado')+'</div><div class="mt-1 text-[13px] text-slate-600">'+escaparHtml(medico.nome_abreviado||medico.nome||'Médico não informado')+'</div></section><section class="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2"><div class="min-w-0"><div class="mb-1 text-xs font-semibold text-slate-600">TURNO</div>'+campoTurno+'</div><div class="min-w-0"><div class="mb-1 text-xs font-semibold text-slate-600">LOCAL</div>'+campoLocal+'</div></section><section class="min-w-0"><div class="mb-2 text-xs font-semibold text-slate-600">SITUAÇÃO E AÇÕES</div>'+acao+aviso+'<button type="button" onclick="agendaEletivaImprimirAgendamento(&quot;'+r.id+'&quot;)" class="mt-2 flex w-full items-center justify-center gap-2 rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2.5 text-[12px] font-bold text-emerald-800 transition hover:border-emerald-300 hover:bg-emerald-100"><i class="fa-solid fa-print"></i>Imprimir agendamento</button></section></div><div class="mt-3 grid grid-cols-1 items-start gap-3 rounded-lg border border-slate-200/80 bg-slate-50/80 p-3">'+opmeCampo+campoDescricaoOpme+'<div class="min-w-0"><label for="agenda-observacao-'+r.id+'" class="mb-1 block text-xs font-semibold text-slate-600">OBSERVAÇÃO</label>'+campoObs+'</div><div class="min-w-0"><label for="agenda-horario-'+r.id+'" class="mb-1 block text-xs font-semibold text-slate-600">HORÁRIO DO ATENDIMENTO</label>'+campoHorario+'</div><div class="min-w-0 sm:col-span-2"><label for="agenda-preparo-'+r.id+'" class="mb-1 block text-xs font-semibold text-slate-600">ORIENTAÇÕES / PREPARO CIRÚRGICO</label>'+campoPreparo+'</div></div></article>'
             }).join('')+'</div>':'<div class="rounded-lg border border-dashed border-slate-200 px-4 py-8 text-center"><i class="fa-solid fa-calendar-day text-xl text-slate-300"></i><p class="mt-2 text-xs font-semibold text-slate-600">Nenhum agendamento nesta data</p><p class="mt-1 text-[10px] text-slate-400">Escolha outra data ou consulte as pendências do Bloco.</p></div>';
         }
 
@@ -7611,7 +7617,11 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
                 procedimento:registro.procedimento_nome||'Procedimento não informado',
                 data:gastroFormatarData(registro.data_prevista),
                 medico:medico.nome_abreviado||medico.nome||'Médico não informado',
-                codigoBloco:paciente.codigo_paciente||''
+                codigoBloco:paciente.codigo_paciente||'',
+                nomeMae:paciente.nome_mae||'',
+                turno:registro.turno_cirurgico||registro.turno_atend||'',
+                horario:registro.horario_atendimento||'',
+                orientacoes:registro.orientacoes_preparo||''
             });
         }
 
@@ -8336,78 +8346,58 @@ function regularAtualizarNavegacaoData(){
  const dias=[['SEG',1],['TER',2],['QUA',3],['QUI',4],['SEX',5],['SÁB',6],['DOM',7]],turnoCurto=turno==='INTEGRAL'?'M/T':turno==='MANHÃ'?'M':turno==='TARDE'?'T':'•';
  escala.innerHTML=dias.map(([nome,n])=>{const ativo=(config.dias_semana||[]).map(Number).includes(n);return '<span class="rounded-md '+(ativo?'bg-emerald-100 text-emerald-900':'bg-slate-100 text-slate-400')+'"><b>'+nome+'</b><small>'+(ativo?turnoCurto:'—')+'</small></span>';}).join('');
 }
-function regularImprimirAgendamento(dados){
+async function regularImprimirAgendamento(dados){
  const w=window.open('','_blank');
  if(!w){exibirToast('A visualização foi bloqueada pelo navegador. Permita pop-ups para este sistema e tente novamente.','aviso');return;}
  const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const codigo=String(dados.codigoBloco||'').padStart(7,'0');
- const emitido=new Date().toLocaleString('pt-BR');
- const html=`<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agendamento Interno</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;color:#26332e;font-family:Arial,Helvetica,sans-serif}
-html{background:#edf1ef}
-body{font-size:12px;line-height:1.5;padding:18px 12px 32px}
-.actions{width:100%;max-width:210mm;margin:0 auto 14px;display:flex;justify-content:flex-end}
-.print-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 20px;border:0;border-radius:7px;background:#123c32;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
-.print-button:active{transform:translateY(1px)}
-.sheet{position:relative;overflow:hidden;width:100%;max-width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:17mm 19mm 18mm;box-shadow:0 3px 18px rgba(20,45,32,.10);border-top:5px solid #174b3b}
-.sheet:before{content:"";position:absolute;top:0;right:0;width:62mm;height:62mm;background:linear-gradient(135deg,rgba(220,237,227,.7),rgba(220,237,227,0));clip-path:polygon(100% 0,100% 100%,0 0);pointer-events:none}
-.heading{position:relative;display:flex;align-items:center;justify-content:space-between;gap:5mm;margin:0;padding:0 0 4mm;border-bottom:1px solid #dce8e0;text-align:left}
-.brand-identity{min-width:0;display:flex;align-items:center;gap:5mm;flex:1}
-.brand-logo{display:block;flex:0 0 auto;width:25mm;height:18mm;max-width:30%;object-fit:contain;object-position:left center}
-.brand-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.6mm}
-.institution{margin:0;color:#123c32;font-size:9px;font-weight:800;letter-spacing:.35px;text-transform:uppercase;line-height:1.2}
-.institution-unit{margin:0;color:#52685d;font-size:8px;font-weight:600;letter-spacing:.65px;line-height:1.2}
-.brand-sespb{display:block;flex:0 0 auto;width:23mm;height:18mm;max-width:25%;object-fit:contain;object-position:right center}
-.document-title{text-align:left;padding:3.5mm 0 4mm}
-.document-title h1{margin:0;color:#123c32;font-size:22px;line-height:1.12;font-weight:800;letter-spacing:.15px;text-align:left}
-.document-title .subtitle{margin:1mm 0 0;color:#718178;font-size:9px;font-weight:500;letter-spacing:.15px;text-align:left}
-.document-mark{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:4px 9px;border:1px solid #cbded1;border-radius:3px;background:#f1f7f3;color:#315d4b;font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
-.document-mark:before{content:"";width:6px;height:6px;border-radius:50%;background:#3b8061}
-.details{margin:0;padding:0}
-.item{padding:12px 0;border-bottom:1px solid #e8ede9;break-inside:avoid}
-.item dt{margin:0 0 4px;color:#7a867e;font-size:9px;font-weight:700;letter-spacing:.65px}
-.item dd{margin:0;color:#26332e;font-size:12px;font-weight:600;overflow-wrap:anywhere}
-.notice{margin-top:23px;padding:11px 13px;background:#f6f8f6;border-left:2px solid #91a99a;color:#59665e;font-size:10px;line-height:1.55}
-.footer{margin-top:30px;padding-top:10px;border-top:1px solid #e8ede9;color:#89938d;font-size:9px}
-@page{size:A4 portrait;margin:0}
-@media print{
- html,body{width:210mm;min-height:297mm;background:#fff!important;padding:0!important;margin:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .actions{display:none!important}
- .sheet{width:210mm;min-height:297mm;max-width:none;margin:0;padding:17mm 19mm 18mm;box-shadow:none;border-top:5px solid #174b3b}
-}
-@media screen and (max-width:600px){
- body{padding:9px 8px 20px}
- .actions{position:sticky;top:0;z-index:5;margin:0 0 9px}
- .print-button{width:100%;min-height:46px}
- .sheet{min-height:0;padding:25px 21px;box-shadow:0 2px 12px rgba(20,45,32,.08);border-top-width:4px}
- .heading{gap:2.5mm;padding-bottom:3mm}.brand-identity{gap:2.5mm}.brand-logo{width:19mm;height:14mm;max-width:32%}.brand-sespb{width:17mm;height:14mm;max-width:23%}.institution{font-size:7px;letter-spacing:.15px}.institution-unit{font-size:6.5px;letter-spacing:.45px}.document-title{padding:3mm 0 3.5mm}.document-title h1{font-size:19px}.document-title .subtitle{margin-top:1mm;font-size:8px}
- .item{padding:10px 0}
- .notice{margin-top:17px}
- .footer{margin-top:22px}
-}
-</style></head><body>
-<div class="actions"><button id="printButton" class="print-button" type="button"><span aria-hidden="true">▤</span> Imprimir comprovante</button></div>
-<main class="sheet">
-<header class="heading"><div class="brand-identity"><img class="brand-logo" src="https://raw.githubusercontent.com/arturprojetoscpam-dot/Cirurgias_CPAM/main/logo-cpam.png" alt="Logomarca do CPAM" onerror="this.style.display='none'"><div class="brand-copy"><p class="institution">COMPLEXO PEDIÁTRICO ARLINDA MARQUES</p><p class="institution-unit">CPAM · BLOCO CIRÚRGICO</p></div></div><img class="brand-sespb" src="https://raw.githubusercontent.com/arturprojetoscpam-dot/Cirurgias_CPAM/main/SESPB.png" alt="Secretaria de Estado da Saúde da Paraíba" onerror="this.style.display='none'"></header><section class="document-title"><h1>AGENDAMENTO INTERNO</h1><p class="subtitle">Comprovante de agendamento cirúrgico</p></section>
-<dl class="details">
-<div class="item"><dt>PACIENTE</dt><dd>${esc(dados.nome)}</dd></div>
-<div class="item"><dt>PRONTUÁRIO INTERNO DO BLOCO CIRÚRGICO</dt><dd>#${esc(codigo)}</dd></div>
-<div class="item"><dt>PROCEDIMENTO</dt><dd>${esc(dados.procedimento)}</dd></div>
-<div class="item"><dt>DATA PREVISTA</dt><dd>${esc(dados.data)}</dd></div>
-<div class="item"><dt>MÉDICO RESPONSÁVEL</dt><dd>${esc(dados.medico)}</dd></div>
-</dl>
-<div class="notice"><strong>Documento interno de conferência.</strong> Este comprovante registra o agendamento informado pela Regulação e não substitui documentos oficiais ou autorizações assistenciais.</div>
-<footer class="footer">Bloco Cirúrgico · CPAM<br>Emitido em ${esc(emitido)}</footer>
-</main>
-<script>
-document.getElementById('printButton').addEventListener('click',function(){window.focus();window.print();});
-<\/script>
-</body></html>`;
+ const emitidoEm=new Date();
+ const dois=n=>String(n).padStart(2,'0');
+ const dataEmissao=dois(emitidoEm.getDate())+'/'+dois(emitidoEm.getMonth()+1)+'/'+emitidoEm.getFullYear()+' às '+dois(emitidoEm.getHours())+':'+dois(emitidoEm.getMinutes())+':'+dois(emitidoEm.getSeconds());
+ let instituicao={nome_instituicao:'Complexo Pediátrico Arlinda Marques',endereco:'Av. Alberto de Brito, s/n - Jaguaribe, João Pessoa - PB, 58015-320',telefone:'(83) 3218-5700'};
+ try{
+  const {data,error}=await supabaseClient.from('configuracoes_instituicao').select('nome_instituicao,endereco,telefone').eq('ativo',true).maybeSingle();
+  if(error)throw error;
+  if(data)instituicao={...instituicao,...data};
+ }catch(error){console.warn('Não foi possível carregar a configuração institucional do comprovante:',error);}
+ const usuario=perfilAtual?.nickname||perfilAtual?.full_name||perfilAtual?.email||'Usuário autenticado';
+ const lerData=v=>{
+  if(!v)return null;
+  const s=String(v).slice(0,10);let m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if(m)return new Date(+m[1],+m[2]-1,+m[3],12);
+  m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  return m?new Date(+m[3],+m[2]-1,+m[1],12):null;
+ };
+ const dataCirurgia=lerData(dados.data);
+ const dataExtensa=dataCirurgia&&!Number.isNaN(dataCirurgia.getTime())
+  ?dataCirurgia.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).replace(/^./,c=>c.toLocaleUpperCase('pt-BR'))
+  :'Data não informada';
+ const turno=String(dados.turno||dados.turno_cirurgico||dados.turno_atend||'').trim();
+ const horario=String(dados.horario||dados.horario_atendimento||'').trim().slice(0,5);
+ const nomeMae=String(dados.nomeMae||'').trim();
+ const orientacoes=String(dados.orientacoes||dados.orientacoes_preparo||'').trim();
+ const medico=String(dados.medico||'').trim();
+ const html='<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agendamento Interno · CPAM</title><style>'+
+ '*{box-sizing:border-box}html,body{margin:0;padding:0;color:#26332e;font-family:Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:#edf1ef}body{font-size:11px;line-height:1.45;padding:18px 12px 28px}.actions{width:100%;max-width:186mm;margin:0 auto 12px;display:flex;justify-content:flex-end}.print-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;padding:0 18px;border:0;border-radius:9px;background:#123c32;color:#fff;font-size:12px;font-weight:700;cursor:pointer}.sheet{display:flex;flex-direction:column;width:100%;max-width:186mm;min-height:273mm;margin:0 auto;padding:0;background:#fff;box-shadow:0 3px 18px rgba(20,45,32,.10)}'+
+ '.heading{display:grid;grid-template-columns:27mm minmax(0,1fr) 25mm;align-items:center;gap:4mm;margin:0;padding:0 0 2.5mm;border-bottom:1px solid #dce8e0}.brand-logo,.brand-sespb{display:block;width:100%;height:17mm;object-fit:contain}.brand-copy{text-align:center;min-width:0}.institution{margin:0;color:#123c32;font-size:12px;font-weight:800;letter-spacing:.2px;line-height:1.2;text-transform:uppercase}.institution-unit{margin:1mm 0 0;color:#52685d;font-size:8.5px;font-weight:700;letter-spacing:.55px}.document-title{padding:2.2mm 0 3mm;text-align:left}.document-title h1{margin:0;color:#123c32;font-size:15px;line-height:1.2;font-weight:800;letter-spacing:.25px}.document-title .subtitle{margin:1mm 0 0;color:#718178;font-size:9px;font-weight:500}.schedule{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;align-items:center;gap:4mm;margin:0 0 4mm;padding:4mm 5mm;background:#edf7f0;border:1px solid #d1e6d7;border-left:4px solid #2e7655;border-radius:2mm;break-inside:avoid}.schedule-field{min-width:0}.schedule-label,.field-label{display:block;margin:0 0 1mm;color:#63736a;font-size:7.5px;font-weight:800;letter-spacing:.65px;text-transform:uppercase}.schedule-date{display:block;color:#123c32;font-size:15px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}.schedule-value{display:block;color:#174b3b;font-size:12px;font-weight:800;line-height:1.25}.patient{margin:0 0 3.5mm;padding:0 0 3mm;border-bottom:1px solid #e6ece8;break-inside:avoid}.patient-name{margin:0;color:#172b23;font-size:18px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}.patient-mother{margin:1.2mm 0 0;color:#5d6b63;font-size:9px;font-weight:500}.procedure{margin:0 0 3.5mm;padding:0 0 3mm;border-bottom:1px solid #e6ece8;break-inside:avoid}.procedure-name{margin:0;color:#243b30;font-size:13px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}.complementary{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:5mm;margin:0 0 4mm;break-inside:avoid}.field-value{display:block;color:#26332e;font-size:10px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}.record-number{font-family:Consolas,monospace;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}.preparation{margin:0 0 3mm;padding:3mm 3.5mm;border:1px solid #d9e4dc;border-radius:2mm;break-inside:auto}.preparation h2{margin:0 0 1.5mm;color:#174b3b;font-size:9px;font-weight:800;letter-spacing:.55px;text-transform:uppercase;break-after:avoid}.preparation-text{margin:0;color:#34443b;font-size:9px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.notice{margin:0 0 3mm;padding:2.5mm 3mm;background:#f6f8f6;border-left:2px solid #91a99a;color:#59665e;font-size:8px;line-height:1.45;break-inside:avoid}.footer{margin-top:auto;padding-top:2.5mm;border-top:1px solid #dce5df;color:#68766e;font-size:8px;line-height:1.4;break-inside:avoid}.footer-institution{margin:0;color:#244638;font-size:8.5px;font-weight:800}.footer-address,.footer-phone{margin:0}.footer-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2mm 6mm;margin-top:2mm;padding-top:1.5mm;border-top:1px solid #edf1ee;color:#6b7770;font-size:7.5px}.no-print{display:block}'+
+ '@page{size:A4 portrait;margin:12mm;@bottom-right{content:"Página " counter(page) " de " counter(pages);font:8pt Arial,sans-serif;color:#64748b}}@media print{html,body{width:auto;min-height:273mm;background:#fff!important;padding:0!important;margin:0!important}.actions,.no-print{display:none!important}.sheet{width:auto;max-width:none;min-height:273mm;margin:0;padding:0;box-shadow:none}.schedule,.patient,.procedure,.complementary,.notice,.footer{break-inside:avoid;page-break-inside:avoid}.preparation{orphans:3;widows:3}.preparation-text{orphans:3;widows:3}}'+
+ '@media screen and (max-width:600px){body{padding:9px 8px 20px}.actions{position:sticky;top:0;z-index:5;margin:0 0 9px}.print-button{width:100%;min-height:46px}.sheet{min-height:0;padding:22px 20px;box-shadow:0 2px 12px rgba(20,45,32,.08)}.heading{grid-template-columns:20mm minmax(0,1fr) 18mm;gap:2.5mm}.brand-logo,.brand-sespb{height:14mm}.institution{font-size:9px}.institution-unit{font-size:7px}.document-title{padding:3mm 0}.schedule{grid-template-columns:1fr 1fr;gap:3mm;padding:3.5mm}.schedule-date{font-size:13px}.schedule-value{font-size:11px}.patient-name{font-size:16px}.complementary{grid-template-columns:1fr 1fr}}'+
+ '</style></head><body><div class="actions no-print"><button id="printButton" class="print-button" type="button"><span aria-hidden="true">▤</span> Imprimir comprovante</button></div><main class="sheet">'+
+ '<header class="heading"><img class="brand-logo" src="/logo-cpam.png" alt="Logomarca do CPAM"><div class="brand-copy"><p class="institution">COMPLEXO PEDIÁTRICO ARLINDA MARQUES</p><p class="institution-unit">CPAM · BLOCO CIRÚRGICO</p></div><img class="brand-sespb" src="/SESPB.png" alt="Secretaria de Estado da Saúde da Paraíba"></header>'+
+ '<section class="document-title"><h1>AGENDAMENTO INTERNO</h1><p class="subtitle">Comprovante de agendamento cirúrgico</p></section>'+
+ '<section class="schedule"><div class="schedule-field"><span class="schedule-label">Data prevista</span><strong class="schedule-date">'+esc(dataExtensa)+'</strong></div>'+
+ (turno?'<div class="schedule-field"><span class="schedule-label">Turno</span><strong class="schedule-value">'+esc(turno)+'</strong></div>':'')+
+ (horario?'<div class="schedule-field"><span class="schedule-label">Horário</span><strong class="schedule-value">'+esc(horario)+'</strong></div>':'')+
+ '</section><section class="patient"><span class="field-label">Paciente</span><h2 class="patient-name">'+esc(dados.nome)+'</h2>'+(nomeMae?'<p class="patient-mother">Mãe: '+esc(nomeMae)+'</p>':'')+'</section>'+
+ '<section class="procedure"><span class="field-label">Procedimento</span><p class="procedure-name">'+esc(dados.procedimento)+'</p></section>'+
+ '<section class="complementary"><div><span class="field-label">Médico responsável</span><strong class="field-value">'+esc(medico||'Não informado')+'</strong></div><div><span class="field-label">Prontuário interno do Bloco Cirúrgico</span><strong class="field-value record-number">#'+esc(codigo)+'</strong></div></section>'+
+ '<section class="preparation"><h2>Orientações / Preparo Cirúrgico</h2><p class="preparation-text">'+esc(orientacoes||'Não foram registradas orientações específicas para este agendamento.')+'</p></section>'+
+ '<div class="notice"><strong>Documento interno de conferência.</strong> Este comprovante registra o agendamento informado pela Regulação e não substitui documentos oficiais ou autorizações assistenciais.</div>'+
+ '<footer class="footer"><p class="footer-institution">'+esc(instituicao.nome_instituicao)+'</p><p class="footer-address">'+esc(instituicao.endereco||'Endereço não cadastrado')+'</p><p class="footer-phone">'+(instituicao.telefone?'Telefone: '+esc(instituicao.telefone):'Telefone não cadastrado')+'</p><div class="footer-meta"><span>Impresso por: '+esc(usuario)+'</span><span>Emitido em: '+esc(dataEmissao)+'</span></div></footer>'+
+ '</main><script>document.getElementById("printButton").addEventListener("click",function(){window.focus();window.print();});<\\/script></body></html>';
  w.document.open();w.document.write(html);w.document.close();
 }
+
 function regularDataManualAlterada(){const input=document.getElementById('regularDataPrevista');if(!document.getElementById('regularGastroMedico')?.value){if(input)input.value='';regularAtualizarNavegacaoData();return;}regularAtualizarNavegacaoData();regularAtualizarResumoProcedimento();}
 function regularNavegarData(dias){
  const input=document.getElementById('regularDataPrevista');if(!input)return;
