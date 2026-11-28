@@ -39,6 +39,24 @@ A interface deve manter a identidade visual já adotada pelo Cirurgias_CPAM.
 - Em grades responsivas, respeite a quantidade de colunas e os pontos de quebra pedidos pelo solicitante; não altere a estrutura funcional dos cards.
 - Preserve acessibilidade básica: rótulos claros, foco visível, controles utilizáveis por teclado e contraste adequado.
 
+### 3.1 Cabeçalho de seção — padrão visual aprovado
+
+Use como referência visual o cabeçalho da seção **Ambulatório de Gastroenterologia** e replique esse padrão nas demais seções quando houver solicitação de padronização. O cabeçalho da **Programação cirúrgica** foi ajustado e aprovado seguindo exatamente esta linguagem visual.
+
+Estrutura e aparência:
+- Um contêiner próprio, branco, com bordas arredondadas, contorno cinza/verde muito suave e sombra discreta. Deve ficar visualmente separado da barra superior global do sistema.
+- Na área principal à esquerda, um ícone dentro de um quadrado arredondado verde-claro, com borda suave e ícone verde institucional.
+- Ao lado do ícone, organizar em coluna: primeiro uma identificação contextual curta, em caixa alta, fonte pequena, negrito e espaçamento entre letras (ex.: `CPAM · BLOCO CIRÚRGICO` ou `CPAM · ASSISTÊNCIA ESPECIALIZADA`); abaixo, o título da seção em destaque, negrito e cor escura; em seguida, um subtítulo menor em cinza, com descrição objetiva da finalidade da seção.
+- Na área direita, manter as ações existentes em uma linha compacta e alinhada à direita em telas maiores. A ação principal pode usar fundo escuro/institucional; ações secundárias, como **Atualizar**, devem usar fundo branco ou claro, borda discreta e ícone.
+- Em telas estreitas, permitir que o cabeçalho se reorganize em coluna e que os botões quebrem linha sem causar rolagem horizontal ou sobreposição.
+
+Regras de preservação:
+- O cabeçalho de seção não substitui nem altera a barra superior global, a identificação do usuário ou a navegação.
+- Preserve os textos funcionais, os eventos `onclick`, as permissões e o comportamento de todos os botões existentes. Não invente ações novas apenas para preencher o layout.
+- Aplique a mudança somente ao cabeçalho solicitado. Preserve integralmente os componentes abaixo dele — cards de resumo, indicadores, calendário, filtros, listas, pendências, programação do dia e demais conteúdos — salvo pedido explícito em contrário.
+- Use o padrão aprovado como referência de composição e identidade, adaptando apenas o texto contextual, o título, o subtítulo, o ícone e as ações que já pertencem à seção.
+- Mantenha espaçamentos, tipografia, cores e comportamento responsivo coerentes com os componentes já existentes no sistema. Evite criar um segundo padrão visual para cabeçalhos equivalentes.
+
 ## 4. Regras para documentos e impressão
 
 Estas regras se aplicam a todo relatório, ficha, comprovante, agendamento, formulário ou documento gerado pelo sistema para impressão ou exportação em formato de página.
