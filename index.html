@@ -8394,8 +8394,10 @@ async function regularImprimirAgendamento(dados){
  '<section class="preparation"><h2>Orientações / Preparo Cirúrgico</h2><p class="preparation-text">'+esc(orientacoes||'Não foram registradas orientações específicas para este agendamento.')+'</p></section>'+
  '<div class="notice"><strong>Documento interno de conferência.</strong> Este comprovante registra o agendamento informado pela Regulação e não substitui documentos oficiais ou autorizações assistenciais.</div>'+
  '<footer class="footer"><p class="footer-institution">'+esc(instituicao.nome_instituicao)+'</p><p class="footer-address">'+esc(instituicao.endereco||'Endereço não cadastrado')+'</p><p class="footer-phone">'+(instituicao.telefone?'Telefone: '+esc(instituicao.telefone):'Telefone não cadastrado')+'</p><div class="footer-meta"><span>Impresso por: '+esc(usuario)+'</span><span>Emitido em: '+esc(dataEmissao)+'</span></div></footer>'+
- '</main><script>document.getElementById("printButton").addEventListener("click",function(){window.focus();window.print();});<\\/script></body></html>';
+ '</main></body></html>';
  w.document.open();w.document.write(html);w.document.close();
+ const botaoImprimir=w.document.getElementById("printButton");
+ if(botaoImprimir)botaoImprimir.addEventListener("click",()=>{w.focus();w.print();});
 }
 
 function regularDataManualAlterada(){const input=document.getElementById('regularDataPrevista');if(!document.getElementById('regularGastroMedico')?.value){if(input)input.value='';regularAtualizarNavegacaoData();return;}regularAtualizarNavegacaoData();regularAtualizarResumoProcedimento();}
