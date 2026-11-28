@@ -8389,7 +8389,7 @@ function regularImprimirAgendamento(dados){
  '</div></section>'+
  '<section class="procedure"><span class="field-label">Procedimento</span><p class="procedure-name">'+esc(dados.procedimento)+'</p></section>'+
  '<section class="doctor-line"><div class="doctor-item"><span class="field-label">Médico responsável</span><strong class="field-value">'+esc(medico||'Não informado')+'</strong></div>'+(especialidade?'<div class="doctor-item"><span class="field-label">Especialidade</span><strong class="field-value">'+esc(especialidade)+'</strong></div>':'')+'</section>'+
- '<section class="preparation"><h2>Orientações / Preparo Cirúrgico</h2><p class="preparation-text">'+esc(orientacoes||'Não foram registradas orientações específicas para este agendamento.')+'</p></section>'+
+ (orientacoes?'<section class="preparation"><h2>Orientações / Preparo Cirúrgico</h2><p class="preparation-text">'+esc(orientacoes)+'</p></section>':'')+
  '<div class="notice"><strong>Documento interno de conferência.</strong> Este comprovante registra o agendamento informado pela Regulação e não substitui documentos oficiais ou autorizações assistenciais.</div>'+
  '<footer class="footer"><p class="footer-institution">COMPLEXO PEDIÁTRICO ARLINDA MARQUES · CPAM</p><div class="footer-meta"><span>Impresso por: '+esc(usuario)+'</span><span>Emitido em: '+esc(dataEmissao)+'</span></div></footer>'+
  '</main></body></html>';
