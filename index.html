@@ -8721,12 +8721,56 @@ async function regulacaoAgendamentoComSenha(payload){
 @media(prefers-reduced-motion:reduce){#appShell #agendaSemanaCards.agenda-days-enter-next,#appShell #agendaSemanaCards.agenda-days-enter-prev{animation:none!important}}
 </style>
 <style id="agenda-resumo-indicadores-solid">
-#appShell #agendaResumoIndicadores>span{border:1px solid transparent!important;color:#fff!important;font-weight:600!important;opacity:1!important}
-#appShell #agendaResumoIndicadores>span:nth-child(1){background:#1e3a8a!important;border-color:#1e40af!important}
+/* Indicadores compactos no mesmo padrão visual dos cards de data */
+#appShell #agendaResumoIndicadores{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  width:100%!important;
+  min-width:0!important;
+}
+#appShell #agendaResumoIndicadores>span{
+  display:flex!important;
+  min-width:0!important;
+  min-height:68px!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:4px!important;
+  padding:8px 5px!important;
+  border:1px solid transparent!important;
+  border-radius:16px!important;
+  color:#fff!important;
+  font-size:10px!important;
+  font-weight:750!important;
+  line-height:1.2!important;
+  letter-spacing:.045em!important;
+  text-align:center!important;
+  text-transform:uppercase!important;
+  white-space:normal!important;
+  opacity:1!important;
+  box-shadow:0 1px 3px rgba(15,23,42,.09)!important;
+}
+#appShell #agendaResumoIndicadores>span:nth-child(1){background:#1d4ed8!important;border-color:#1e40af!important}
 #appShell #agendaResumoIndicadores>span:nth-child(2){background:#b45309!important;border-color:#92400e!important}
-#appShell #agendaResumoIndicadores>span:nth-child(3){background:#059669!important;border-color:#047857!important}
+#appShell #agendaResumoIndicadores>span:nth-child(3){background:#047857!important;border-color:#065f46!important}
 #appShell #agendaResumoIndicadores>span:nth-child(4){background:#b91c1c!important;border-color:#991b1b!important}
-#appShell #agendaResumoIndicadores>span>strong{color:#fff!important;font-weight:700!important}
+#appShell #agendaResumoIndicadores>span>strong{
+  display:block!important;
+  margin:0!important;
+  color:#fff!important;
+  font-size:22px!important;
+  font-weight:850!important;
+  line-height:1!important;
+  letter-spacing:0!important;
+  font-variant-numeric:tabular-nums!important;
+}
+@media(max-width:480px){
+  #appShell #agendaResumoIndicadores{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  #appShell #agendaResumoIndicadores>span{min-height:64px!important;border-radius:14px!important}
+  #appShell #agendaResumoIndicadores>span>strong{font-size:21px!important}
+}
 </style>
 </body>
 </html>
