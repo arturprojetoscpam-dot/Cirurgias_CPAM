@@ -5215,7 +5215,7 @@
         <!-- LISTA INICIAL DE PACIENTES: apenas 50 por página -->
         <section id="secPacientes" class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
             <div class="space-y-4 border-b border-slate-200 bg-slate-50/60 p-4 sm:p-5">
-                <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-base font-extrabold tracking-tight text-slate-800"><i class="fa-solid fa-users mr-2 text-emerald-700"></i>Pesquisar pacientes</h2><p class="mt-1 text-xs text-slate-500">Consulte pacientes e abra o prontuário para visualizar o histórico cirúrgico.</p></div><button type="button" onclick="abrirCadastroPaciente()" id="btnNovoPacienteLista" class="rounded-lg bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-800"><i class="fa-solid fa-plus mr-1"></i>Novo paciente</button></div>
+                <div class="flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-base font-extrabold tracking-tight text-slate-800"><i class="fa-solid fa-users mr-2 text-emerald-700"></i>Pesquisar pacientes</h2><p class="mt-1 text-xs text-slate-500">Consulte pacientes e abra o prontuário para visualizar o histórico cirúrgico.</p></div><div class="flex flex-wrap items-center gap-2"><button type="button" id="btnPacientesReguladosPesquisa" onclick="navegarSistema('pacientesRegulados')" class="hidden min-h-10 rounded-lg border border-[#123C32] bg-[#123C32] px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-[#1b5948]"><i class="fa-solid fa-clipboard-check mr-2"></i>Pacientes Regulados</button><button type="button" onclick="abrirCadastroPaciente()" id="btnNovoPacienteLista" class="rounded-lg bg-emerald-700 px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-emerald-800"><i class="fa-solid fa-plus mr-1"></i>Novo paciente</button></div></div>
                 <div class="flex flex-col gap-2 sm:flex-row"><div class="relative min-w-0 flex-1"><i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400" aria-hidden="true"></i><input id="buscaListaPacientes" type="search" oninput="pesquisarListaPacientes()" placeholder="Buscar paciente, CPF, Cartão SUS, prontuário ou cadastro..." style="padding-left:2.75rem!important" class="min-h-11 w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-11 pr-4 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"></div><button type="button" onclick="carregarPacientes()" class="min-h-11 shrink-0 rounded-lg border border-slate-300 bg-white px-4 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate mr-2"></i>Atualizar</button></div>
                 <div class="flex flex-wrap items-end gap-3"><div class="w-full max-w-xs"><label for="buscaDataNascimentoLista" class="mb-1 block text-[11px] font-semibold text-slate-600">Data de nascimento</label><input id="buscaDataNascimentoLista" type="date" onchange="pesquisarListaPacientes()" class="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"></div><p class="pb-2 text-[10px] text-slate-500">A data pode ser usada sozinha ou junto com a pesquisa.</p></div>
             </div>
@@ -5735,7 +5735,7 @@
                 if(!perfil.nickname&&(usuario.app_metadata?.provider==='google'||usuario.identities?.some(function(identidade){return identidade.provider==='google';}))){mostrarConfiguracaoNicknameGoogle(usuario);return;}
                 if(!perfil.active){await supabaseClient.auth.signOut();mostrarLogin();mostrarMensagemAuth('Sua conta está aguardando autorização do administrador do sistema. Assim que o acesso for aprovado, você poderá entrar normalmente.',true);return;}
                 usuarioAtual=usuario;perfilAtual=perfil;await atualizarAcessoGastro();
-                if(caminhoAtual()==='/'||caminhoAtual()==='/login')definirRota('/inicio',true);
+                if(caminhoAtual()==='/'||caminhoAtual()==='/login')definirRota('/pesquisar-paciente',true);
                 document.getElementById('authScreen').classList.add('hidden');document.getElementById('appShell').classList.remove('hidden');
                 const nomeExibicao=perfil.full_name||usuario.user_metadata?.full_name||usuario.email||perfil.email||'Usuário';
                 document.getElementById('usuarioEmail').textContent=nomeExibicao;
@@ -7218,7 +7218,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             if(caminho==='/pacientes-regulados'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pacientesRegulados',false);return;}
             if(caminho==='/pesquisar-paciente'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pesquisa',false);return;}
             if(caminho==='/login'||caminho==='/'){
-                if(perfilAtual){definirRota('/inicio',true);navegarSistema('inicio',false);}
+                if(perfilAtual){definirRota('/pesquisar-paciente',true);navegarSistema('pesquisa',false);}
                 else mostrarLogin(false);
                 return;
             }
@@ -8291,6 +8291,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
             else if(destino==='dashboards'){document.getElementById('secDashboards').classList.remove('hidden');carregarDashboard();}
             else if(destino==='auditoria'){document.getElementById('secAuditoria').classList.remove('hidden');carregarAuditoria();}
             else if(destino==='usuarios'){document.getElementById('secAdmin').classList.remove('hidden');carregarUsuarios();}
+            const btnPacientesReguladosPesquisa=document.getElementById('btnPacientesReguladosPesquisa');if(btnPacientesReguladosPesquisa)btnPacientesReguladosPesquisa.classList.toggle('hidden',!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role));
             document.querySelectorAll('#menuLateral [data-nav]').forEach(function(btn){const ativo=btn.getAttribute('data-nav')===destino;btn.classList.toggle('nav-ativo',ativo);btn.setAttribute('aria-current',ativo?'page':'false');});
             fecharMenuLateral();window.scrollTo({top:0,behavior:'smooth'});
         }
