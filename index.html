@@ -5277,7 +5277,7 @@
             </div>
             <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-2">
               <div class="w-full min-w-0 sm:w-72 sm:flex-none"><label for="regularBuscaPaciente" class="mb-1 block text-[10px] font-semibold text-slate-600">CPF ou Cartão do SUS (CNS)</label><input id="regularBuscaPaciente" inputmode="numeric" class="w-full min-h-[48px] rounded-lg border border-emerald-300 bg-white px-3 py-3 text-base" autocomplete="off" maxlength="18" placeholder="Digite CPF ou Cartão do SUS" aria-describedby="regularBuscaAjuda"><p id="regularBuscaErro" class="mt-1 hidden text-xs font-semibold text-rose-700" role="alert" aria-live="assertive"></p></div>
-              <button id="btnConsultarSISREG" type="button" onclick="consultarPacienteSISREG()" class="w-full min-h-[48px] rounded-lg bg-emerald-800 px-4 py-3 text-[11px] font-bold text-white hover:bg-emerald-900 disabled:cursor-wait disabled:opacity-60 sm:w-auto"><i class="fa-solid fa-magnifying-glass mr-2"></i>Consultar SISREG</button>
+              <button id="btnConsultarSISREG" type="button" onclick="consultarPacienteSISREG()" class="w-full min-h-[48px] rounded-lg bg-emerald-800 px-4 py-3 text-[11px] font-bold text-white hover:bg-emerald-900 disabled:cursor-wait disabled:opacity-60 sm:w-auto"><i class="fa-solid fa-magnifying-glass mr-2"></i>Buscar paciente</button>
             </div>
             <p id="regularBuscaAjuda" class="mt-2 text-[10px] text-emerald-900/75">A identificação é automática: CPF com 11 dígitos ou CNS com 15 dígitos.</p>
             <div id="regularResultadosSISREG" class="mt-3 hidden space-y-2" aria-live="polite"></div>
@@ -6466,7 +6466,31 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 erro.textContent=mensagem;erro.classList.remove('hidden');campo.classList.add('border-rose-500','ring-1','ring-rose-300');campo.classList.remove('border-emerald-300');campo.setAttribute('aria-invalid','true');campo.focus();return;
             }
             erro.textContent='';erro.classList.add('hidden');campo.classList.remove('border-rose-500','ring-1','ring-rose-300');campo.classList.add('border-emerald-300');campo.setAttribute('aria-invalid','false');
-            const controller=new AbortController(),btn=document.getElementById('btnConsultarSISREG');
+            const btn=document.getElementById('btnConsultarSISREG');
+            btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Buscando no CPAM...';campo.disabled=true;
+            box.classList.add('hidden');localBox.classList.remove('hidden');
+            localBox.innerHTML='<p class="text-xs font-semibold text-emerald-900"><i class="fa-solid fa-database mr-2"></i>Pesquisando primeiro no banco de pacientes do CPAM...</p>';
+            try{
+                const colunaDocumento=tipo==='cpf'?'cpf':'cns';
+                const {data:pacienteLocal,error:erroLocal}=await supabaseClient.from('pacientes').select('id,codigo_paciente,nome_paciente,data_nascimento,cpf,cns,numero_cadastro_ambulatorio,nome_mae,telefone,endereco,numero,bairro,cep,municipio').eq(colunaDocumento,valor).limit(1).maybeSingle();
+                if(erroLocal)throw erroLocal;
+                if(pacienteLocal){
+                    limparPacienteRegular(false);
+                    selecionarPacienteRegular(pacienteLocal);
+                    localBox.innerHTML='<p class="text-xs font-semibold text-emerald-800"><i class="fa-solid fa-circle-check mr-2"></i>Paciente encontrado no banco do CPAM. Os dados foram preenchidos; nenhuma consulta ao SISREG foi realizada.</p>';
+                    localBox.classList.remove('hidden');
+                    return;
+                }
+            }catch(erroLocal){
+                console.error('Falha ao consultar paciente na base local do CPAM:',erroLocal);
+                localBox.innerHTML='<p class="text-xs font-semibold text-rose-700"><i class="fa-solid fa-circle-exclamation mr-2"></i>Não foi possível consultar o banco do CPAM. Por segurança, a consulta ao SISREG não será iniciada. Verifique a conexão e tente novamente.</p>';
+                exibirToast('Falha ao consultar o cadastro local do paciente.','erro');
+                return;
+            }finally{
+                btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-magnifying-glass mr-2"></i>Buscar paciente';campo.disabled=false;
+            }
+            btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando SISREG...';campo.disabled=true;
+            const controller=new AbortController();
             sisregConsultaController=controller;btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando...';campo.disabled=true;
             box.classList.add('hidden');localBox.classList.remove('hidden');
             localBox.innerHTML='<div class="flex flex-wrap items-center justify-between gap-2"><p class="text-xs font-semibold text-emerald-900"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Aguardando informações do SISREG...</p><button type="button" onclick="cancelarConsultaSISREG()" class="rounded-lg border border-rose-300 bg-white px-3 py-2 text-[11px] font-bold text-rose-700 hover:bg-rose-50">Cancelar / Reiniciar</button></div><div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-emerald-100" role="progressbar" aria-label="Progresso estimado da consulta SISREG" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="sisregLocalProgress" class="h-full rounded-full bg-emerald-600" style="width:0%;transition:width .35s ease"></div></div><p id="sisregLocalProgressLabel" class="mt-1 text-right text-[10px] text-emerald-800">Aguardando retorno do SISREG - 0%</p>';
@@ -7484,6 +7508,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
                 const idAgendamento=await regulacaoAgendamentoComSenha(payload);if(!idAgendamento)return;exibirToast('Agendamento registrado com sucesso. Paciente vinculado · Prontuário interno do Bloco #'+String(codigoBlocoGerado||'').padStart(7,'0')+'.','sucesso');
                 try{const {data:agendaGastro,error:erroAgendaGastro}=await supabaseClient.from('gastro_agenda_profissionais').select('profissional_id,turno,hora_inicio,consultorio,ativo').eq('profissional_id',profissionalResponsavelId).eq('ativo',true).maybeSingle();if(erroAgendaGastro)throw erroAgendaGastro;if(agendaGastro&&String(agendaGastro.turno||'').trim()){const imprimir=await confirmarDialogo({titulo:'AGENDAMENTO REGISTRADO',mensagem:'Agendamento da equipe Gastro realizado com sucesso. Deseja imprimir o comprovante?',detalhes:'Paciente: '+nome+'\nProcedimento: '+procedimento+'\nData prevista: '+dataConfirmacao+'\nMédico: '+medicoSelecionado+'\nTurno: '+agendaGastro.turno,tipo:'confirmacao',textoConfirmar:'Sim, imprimir agendamento',textoCancelar:'Não, concluir'});if(imprimir)await regularImprimirAgendamento({nome,procedimento,data,medico:medicoSelecionado,profissionalId:profissionalResponsavelId,codigoBloco:codigoBlocoGerado,id:idAgendamento,turno:agendaGastro.turno,horario:agendaGastro.hora_inicio||'',local:agendaGastro.consultorio||'',especialidade:'Gastroenterologia',nomeMae:document.getElementById('regularNomeMae').value.trim(),orientacoes:document.getElementById('regularObservacao').value.trim()});}}catch(erroImpressao){console.warn('Impressão Gastro não disponível:',erroImpressao);}
                 await limparFormularioRegular(false);
+                navegarSistema('pacientesRegulados');
             }catch(error){console.error('Erro ao salvar agendamento eletivo:',error);let mensagemErro='Ocorreu um erro inesperado ao salvar a regulação. Tente novamente. Se o problema persistir, informe a equipe responsável.';const codigoErro=error?.code||error?.cause?.code||'';const textoErro=String(error?.message||'').toLowerCase();if(textoErro.includes('agenda_bloqueada')){await mostrarErroAgendamento('LIMITE DA AGENDA ATINGIDO','A disponibilidade foi alterada durante a confirmação. Nenhum agendamento foi concluído. Escolha outra data e tente novamente.','regularDataPrevista');}else{if(codigoErro==='23505'||textoErro.includes('duplicate key')||textoErro.includes('já existe'))mensagemErro='Não foi possível concluir: já existe um registro com um dos identificadores informados. Pesquise o paciente e confira CPF, Cartão SUS e prontuário ambulatorial.';else if(codigoErro==='23503')mensagemErro='Não foi possível salvar porque um paciente, procedimento ou médico relacionado não foi encontrado ou deixou de estar disponível. Atualize os dados e tente novamente.';else if(codigoErro==='23502')mensagemErro='Há um campo obrigatório que não foi informado. Confira os dados do paciente, procedimento e data prevista.';else if(codigoErro==='42501'||textoErro.includes('row-level security')||textoErro.includes('permission denied'))mensagemErro='Seu perfil não tem permissão para concluir esta operação. Entre em contato com o Administrador se acreditar que isso está incorreto.';else if(textoErro.includes('failed to fetch')||textoErro.includes('network')||textoErro.includes('fetch'))mensagemErro='Não foi possível conectar ao sistema. Verifique sua internet e tente novamente. Os dados não foram confirmados como salvos.';else if(textoErro.includes('timeout')||textoErro.includes('timed out'))mensagemErro='O sistema demorou além do esperado para responder. Verifique a agenda antes de tentar novamente para evitar um registro duplicado.';exibirToast(mensagemErro,'erro');}}
             finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar agendamento';}
         }
