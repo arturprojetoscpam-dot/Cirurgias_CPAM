@@ -8841,5 +8841,86 @@ async function regulacaoAgendamentoComSenha(payload){
   #appShell #agendaResumoIndicadores>span>strong{font-size:22px!important}
 }
 </style>
+
+<script id="cpam-pacientes-regulados">
+let reguladosRegistros=[];
+let reguladosPacientes={};
+let reguladosProfissionais={};
+let reguladosFiltrados=[];
+let reguladosEdicaoAtual=null;
+function reguladosHojeISO(){return typeof regularAgendaHojeISO==='function'?regularAgendaHojeISO():new Date().toISOString().slice(0,10);}
+function reguladosDataBR(iso){if(!iso)return '—';const p=String(iso).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:'—';}
+function reguladosFoiRespondida(r){return r.situacao!=='aguardando_bloco'||!!r.respondido_em||!!r.respondido_por;}
+function reguladosPodeEditar(r){return r.situacao==='aguardando_bloco'&&!r.respondido_em&&!r.respondido_por&&!!r.data_prevista&&r.data_prevista>reguladosHojeISO();}
+function reguladosMotivoBloqueio(r){if(reguladosFoiRespondida(r))return 'Cirurgia já respondida pelo Bloco';if(!r.data_prevista||r.data_prevista<=reguladosHojeISO())return 'Prazo/data fora da regra de edição';return 'Edição não permitida';}
+function reguladosRotuloSituacao(r){if(!reguladosFoiRespondida(r))return 'Aguardando resposta do bloco';const map={realizada:'Realizada',cancelada:'Cancelada',remarcada:'Remarcada'};return map[r.situacao]||'Respondida pelo bloco';}
+function reguladosClasseSituacao(r){if(!reguladosFoiRespondida(r))return 'border-amber-200 bg-amber-50 text-amber-800';if(r.situacao==='realizada')return 'border-emerald-200 bg-emerald-50 text-emerald-800';if(r.situacao==='cancelada')return 'border-rose-200 bg-rose-50 text-rose-800';return 'border-slate-200 bg-slate-100 text-slate-700';}
+async function reguladosCarregar(){
+ const box=document.getElementById('reguladosLista');if(!box)return;
+ box.innerHTML='<div class="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando cirurgias reguladas...</div>';
+ try{
+  const r=await supabaseClient.from('agendamentos_eletivos').select('id,paciente_id,profissional_responsavel_id,procedimento_nome,procedimento_catalogo_codigo,procedimento_codigo_origem,data_prevista,turno_atend,turno_cirurgico,local,situacao,identificacao_origem,respondido_por,respondido_em,criado_em,atualizado_em,cirurgia_id,observacao_bloco,opme_necessaria,opme_descricao').eq('identificacao_origem','REGULACAO').order('data_prevista',{ascending:false}).limit(5000);
+  if(r.error)throw r.error;
+  reguladosRegistros=r.data||[];
+  const ids=[...new Set(reguladosRegistros.map(x=>x.paciente_id).filter(Boolean))],profIds=[...new Set(reguladosRegistros.map(x=>x.profissional_responsavel_id).filter(Boolean))];
+  reguladosPacientes={};reguladosProfissionais={};
+  if(ids.length){const p=await supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente,cpf,cns,data_nascimento,numero_cadastro_ambulatorio').in('id',ids);if(p.error)throw p.error;for(const x of p.data||[])reguladosPacientes[x.id]=x;}
+  if(profIds.length){const p=await supabaseClient.from('profissionais').select('id,nome,nome_abreviado,crm').in('id',profIds);if(p.error)throw p.error;for(const x of p.data||[])reguladosProfissionais[x.id]=x;}
+  reguladosAtualizarContadores();reguladosAplicarFiltros();
+ }catch(error){console.error('Pacientes Regulados:',error);box.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><strong>Não foi possível carregar as cirurgias reguladas.</strong><p class="mt-1 text-xs">'+escaparHtml(error.message||'Verifique sua conexão e tente novamente.')+'</p></div>';}
+}
+function reguladosAtualizarContadores(){
+ const total=document.getElementById('reguladosTotal'),pend=document.getElementById('reguladosPendentes'),resp=document.getElementById('reguladosRespondidas');
+ if(total)total.textContent=reguladosRegistros.length+' cirurgia(s) regulada(s)';
+ const p=reguladosRegistros.filter(x=>!reguladosFoiRespondida(x)).length;
+ if(pend)pend.textContent=p+' aguardando resposta';
+ if(resp)resp.textContent=(reguladosRegistros.length-p)+' respondida(s)';
+}
+function reguladosAplicarFiltros(){
+ const termo=(document.getElementById('reguladosBusca')?.value||'').trim().toLocaleLowerCase('pt-BR'),situacao=document.getElementById('reguladosSituacao')?.value||'todas';
+ reguladosFiltrados=reguladosRegistros.filter(r=>{
+  const p=reguladosPacientes[r.paciente_id]||{},prof=reguladosProfissionais[r.profissional_responsavel_id]||{};
+  const campos=[p.nome_paciente,p.codigo_paciente,p.cpf,p.cns,p.numero_cadastro_ambulatorio,r.procedimento_nome,r.procedimento_codigo_origem,prof.nome,prof.nome_abreviado,prof.crm];
+  const textoOk=!termo||campos.some(v=>String(v||'').toLocaleLowerCase('pt-BR').includes(termo)),resp=reguladosFoiRespondida(r);
+  return textoOk&&(situacao==='todas'||(situacao==='aguardando'&&!resp)||(situacao==='respondidas'&&resp));
+ });
+ reguladosRenderizar();
+}
+function reguladosRenderizar(){
+ const box=document.getElementById('reguladosLista');if(!box)return;
+ if(!reguladosFiltrados.length){box.innerHTML='<div class="rounded-2xl border border-slate-200 bg-white p-8 text-center"><i class="fa-solid fa-folder-open text-2xl text-slate-300"></i><p class="mt-3 text-sm font-bold text-slate-700">Nenhuma cirurgia encontrada</p><p class="mt-1 text-xs text-slate-500">Ajuste os filtros ou atualize a listagem.</p></div>';return;}
+ box.innerHTML=reguladosFiltrados.map(r=>{
+  const p=reguladosPacientes[r.paciente_id]||{},prof=reguladosProfissionais[r.profissional_responsavel_id]||{},elegivel=reguladosPodeEditar(r),motivo=reguladosMotivoBloqueio(r);
+  const nome=p.nome_paciente||'Paciente não identificado',codigo=p.codigo_paciente!=null?'#'+String(p.codigo_paciente).padStart(7,'0'):'—';
+  return '<article class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div class="flex flex-col gap-3 p-4 sm:p-5"><div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><h3 class="break-words text-sm font-extrabold text-slate-900">'+escaparHtml(nome)+'</h3><span class="rounded-md bg-slate-100 px-2 py-1 font-mono text-[10px] font-bold text-slate-600">Prontuário Bloco '+escaparHtml(codigo)+'</span></div><p class="mt-1 text-xs font-semibold text-slate-700">'+escaparHtml(r.procedimento_nome||'Procedimento não informado')+'</p><p class="mt-1 text-[10px] text-slate-500">'+escaparHtml(prof.nome||prof.nome_abreviado||'Médico não informado')+(prof.crm?' · CRM '+escaparHtml(prof.crm):'')+'</p></div><span class="inline-flex w-fit shrink-0 items-center rounded-full border px-3 py-1.5 text-[10px] font-extrabold '+reguladosClasseSituacao(r)+'">'+escaparHtml(reguladosRotuloSituacao(r))+'</span></div><div class="grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3 sm:grid-cols-4"><div><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-400">Data da cirurgia</span><strong class="block text-sm font-extrabold tabular-nums text-slate-900">'+escaparHtml(reguladosDataBR(r.data_prevista))+'</strong></div><div><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-400">Turno</span><strong class="block text-[11px] font-bold text-slate-700">'+escaparHtml(r.turno_cirurgico||r.turno_atend||'Não definido')+'</strong></div><div><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-400">Local</span><strong class="block text-[11px] font-bold text-slate-700">'+escaparHtml(r.local||'Não definido')+'</strong></div><div><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-400">Resposta do bloco</span><strong class="block text-[11px] font-bold text-slate-700">'+escaparHtml(r.respondido_em?new Date(r.respondido_em).toLocaleString('pt-BR'):'Ainda não respondida')+'</strong></div></div><div class="grid grid-cols-1 gap-3 border-t border-slate-100 pt-3 sm:grid-cols-3"><div><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-400">CPF</span><strong class="block break-words text-[11px] font-semibold text-slate-700">'+escaparHtml(p.cpf||'Não informado')+'</strong></div><div><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-400">Cartão SUS</span><strong class="block break-words text-[11px] font-semibold text-slate-700">'+escaparHtml(p.cns||'Não informado')+'</strong></div><div><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-400">Data de nascimento</span><strong class="block text-[11px] font-semibold text-slate-700">'+escaparHtml(reguladosDataBR(p.data_nascimento))+'</strong></div></div>'+(r.observacao_bloco?'<div class="rounded-lg border border-slate-200 bg-white p-3"><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-400">Observações do Bloco</span><p class="mt-1 whitespace-pre-wrap text-xs text-slate-700">'+escaparHtml(r.observacao_bloco)+'</p></div>':'')+'<div class="flex flex-col gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between"><p class="text-[10px] '+(elegivel?'text-emerald-700':'text-slate-500')+'">'+(elegivel?'<i class="fa-solid fa-lock-open mr-1"></i>Reagendamento disponível':'<i class="fa-solid fa-lock mr-1"></i>'+escaparHtml(motivo))+'</p><button type="button" data-regulados-editar="'+escaparHtml(r.id)+'" '+(elegivel?'':'disabled')+' class="inline-flex min-h-10 items-center justify-center rounded-xl px-4 py-2.5 text-xs font-bold '+(elegivel?'bg-[#123C32] text-white hover:bg-[#1b5948]':'cursor-not-allowed border border-slate-200 bg-slate-100 text-slate-400')+'"><i class="fa-solid fa-calendar-check mr-2"></i>Reagendar cirurgia</button></div></div></article>';
+ }).join('');
+ box.querySelectorAll('[data-regulados-editar]').forEach(btn=>btn.addEventListener('click',()=>reguladosAbrirEdicao(btn.dataset.reguladosEditar)));
+}
+function reguladosAbrirEdicao(id){
+ const r=reguladosRegistros.find(x=>String(x.id)===String(id));if(!r)return;
+ if(!reguladosPodeEditar(r)){exibirToast(reguladosMotivoBloqueio(r),'aviso');return;}
+ reguladosEdicaoAtual=r;const p=reguladosPacientes[r.paciente_id]||{};
+ document.getElementById('reguladosModalPaciente').textContent=(p.nome_paciente||'Paciente')+' · '+(r.procedimento_nome||'Procedimento')+' · Data atual: '+reguladosDataBR(r.data_prevista);
+ const data=document.getElementById('reguladosNovaData');data.min=regularAgendaDataAdd(reguladosHojeISO(),1);data.value='';document.getElementById('reguladosMotivo').value='';
+ document.getElementById('reguladosModalEdicao').classList.remove('hidden');setTimeout(()=>data.focus(),50);
+}
+function reguladosFecharEdicao(){document.getElementById('reguladosModalEdicao')?.classList.add('hidden');reguladosEdicaoAtual=null;}
+async function reguladosSalvarEdicao(evento){
+ evento.preventDefault();const r=reguladosEdicaoAtual;if(!r)return;
+ if(!reguladosPodeEditar(r)){reguladosFecharEdicao();exibirToast(reguladosMotivoBloqueio(r),'erro');await reguladosCarregar();return;}
+ const data=document.getElementById('reguladosNovaData').value,motivo=document.getElementById('reguladosMotivo').value.trim();
+ if(!data||data<=reguladosHojeISO()){exibirToast('A nova data da cirurgia deve ser posterior a hoje.','erro');return;}
+ if(data===r.data_prevista){exibirToast('Escolha uma data diferente da data atual.','aviso');return;}
+ if(motivo.length<3){exibirToast('Informe obrigatoriamente o motivo do reagendamento.','erro');document.getElementById('reguladosMotivo').focus();return;}
+ const btn=document.getElementById('reguladosSalvarBtn');btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Salvando...';
+ try{
+  const {data:resultado,error}=await supabaseClient.rpc('regulacao_agendamento_reagendar',{p_agendamento_id:r.id,p_nova_data:data,p_motivo:motivo});
+  if(error)throw error;
+  reguladosFecharEdicao();exibirToast('Reagendamento salvo. Data atualizada de '+reguladosDataBR(resultado?.data_anterior||r.data_prevista)+' para '+reguladosDataBR(resultado?.nova_data||data)+'. Motivo registrado no histórico.','sucesso');await reguladosCarregar();
+ }catch(error){console.error('Reagendamento de cirurgia:',error);exibirToast(mensagemErroAmigavel(error,'Não foi possível reagendar esta cirurgia. Atualize a listagem e tente novamente.'),'erro');}
+ finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-floppy-disk mr-1.5"></i>Salvar reagendamento';}
+}
+</script>
+
 </body>
 </html>
