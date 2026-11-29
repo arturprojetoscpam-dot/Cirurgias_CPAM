@@ -6448,7 +6448,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             if(sisregConsultaProgressTimer){clearInterval(sisregConsultaProgressTimer);sisregConsultaProgressTimer=null;}
             if(controller&&!controller.signal.aborted)controller.abort();
             const botao=document.getElementById('btnConsultarSISREG'),campo=document.getElementById('regularBuscaPaciente'),box=document.getElementById('sisregLocalResultado');
-            if(botao){botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-magnifying-glass mr-2"></i>Consultar SISREG';}
+            if(botao){botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-magnifying-glass mr-2"></i>Buscar paciente';}
             if(campo)campo.disabled=false;
             if(box){box.innerHTML='';box.classList.add('hidden');}
             exibirToast('Consulta SISREG cancelada. Você pode corrigir o número ou iniciar uma nova busca.','info');
