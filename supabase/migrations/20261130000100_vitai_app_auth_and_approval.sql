@@ -21,10 +21,10 @@ create index if not exists vitai_app_users_status_created_idx
   on public.vitai_app_users (status, created_at desc);
 
 alter table public.vitai_app_users enable row level security;
-revoke all on public.vitai_app_users from anon;
-grant select on public.vitai_app_users to authenticated;
-grant update (full_name, username) on public.vitai_app_users to authenticated;
-grant select, insert, update, delete on public.vitai_app_users to service_role;
+revoke all on table public.vitai_app_users from anon, authenticated;
+grant select on table public.vitai_app_users to authenticated;
+grant update (full_name, username) on table public.vitai_app_users to authenticated;
+grant select, insert, update, delete on table public.vitai_app_users to service_role;
 
 drop policy if exists "Vitai app users can read own profile" on public.vitai_app_users;
 create policy "Vitai app users can read own profile"
