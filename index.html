@@ -8966,8 +8966,15 @@ async function imprimirResumoAgendamentoRegulacao(id){
   const registro=[...(agendaEletivaRegistros||[]),...(reguladosRegistros||[])].find(x=>String(x.id)===String(id))||{};
   const {data,error}=await supabaseClient.rpc('regulacao_agendamento_historico',{p_agendamento_id:id});if(error)throw error;
   const a=data?.agendamento||{},historico=Array.isArray(data?.historico_reagendamentos)?data.historico_reagendamentos:[];
-  const paciente=(agendaEletivaPacientes&&agendaEletivaPacientes[a.paciente_id])||(reguladosPacientes&&reguladosPacientes[a.paciente_id])||{};
-  const profissional=(agendaEletivaProfissionais&&agendaEletivaProfissionais[registro.profissional_responsavel_id])||(reguladosProfissionais&&reguladosProfissionais[registro.profissional_responsavel_id])||{};
+  let paciente=(agendaEletivaPacientes&&agendaEletivaPacientes[a.paciente_id])||(reguladosPacientes&&reguladosPacientes[a.paciente_id])||{};
+  const profissionalCache=(agendaEletivaProfissionais&&agendaEletivaProfissionais[registro.profissional_responsavel_id])||(reguladosProfissionais&&reguladosProfissionais[registro.profissional_responsavel_id])||{};
+  const [pacienteDb,profissionalDb]=await Promise.all([
+   supabaseClient.from('pacientes').select('id,nome_paciente,nome_mae,codigo_paciente,data_nascimento').eq('id',a.paciente_id).maybeSingle(),
+   registro.profissional_responsavel_id?supabaseClient.from('profissionais').select('id,nome,nome_abreviado,crm,especialidade').eq('id',registro.profissional_responsavel_id).maybeSingle():Promise.resolve({data:null,error:null})
+  ]);
+  if(pacienteDb.error)throw pacienteDb.error;if(profissionalDb.error)throw profissionalDb.error;
+  paciente={...paciente,...(pacienteDb.data||{})};
+  const profissional={...profissionalCache,...(profissionalDb.data||{})};
   const esc=v=>escaparHtml(String(v??'').trim()||'Não informado');
   const dataOriginal=historico.length?historico[0].data_anterior:a.data_atual;
   const aguardando=a.situacao==='aguardando_bloco'&&!a.respondido_em&&!a.respondido_por;
@@ -8979,6 +8986,12 @@ async function imprimirResumoAgendamentoRegulacao(id){
   if(a.nova_data_sugerida||a.observacao_bloco)eventos.push('<article class="event"><span class="event-icon pending">↗</span><div class="event-body"><h3>Solicitação de remarcação enviada pelo Bloco</h3>'+(a.nova_data_sugerida?'<p><strong>Data sugerida:</strong> '+esc(resumoAgendamentoDataBR(a.nova_data_sugerida))+'</p>':'')+'<p><strong>Observação do Bloco:</strong> '+esc(a.observacao_bloco)+'</p><p class="muted">A nova programação depende de confirmação e criação de outro agendamento pela Regulação.</p></div></article>');
   if(aguardando)eventos.push('<article class="event"><span class="event-icon pending">!</span><div class="event-body"><h3>Resposta do Bloco pendente</h3><p>Até a emissão deste documento, o Bloco Cirúrgico ainda não registrou a resposta desta programação.</p><strong class="pending-text">AGUARDANDO RESPOSTA DO BLOCO CIRÚRGICO</strong></div></article>');
   else eventos.push('<article class="event"><span class="dot '+(a.situacao==='cancelada'?'cancelled':'done')+'"></span><div><h3>Resposta do Bloco Cirúrgico</h3><p><strong>Resultado:</strong> '+esc(situacao)+'</p><p><strong>Respondido em:</strong> '+esc(resumoAgendamentoDataHoraBR(a.respondido_em))+'</p><p><strong>Responsável:</strong> '+esc(a.respondido_por_nome||'Equipe do Bloco')+'</p>'+(a.situacao==='cancelada'?'<p><strong>Motivo do cancelamento:</strong> '+esc(a.motivo_cancelamento||a.observacao_cancelamento)+'</p><p><strong>Responsabilidade:</strong> '+esc(a.responsabilidade_cancelamento==='PACIENTE'?'Paciente':a.responsabilidade_cancelamento==='EXTRA-PACIENTE'?'Extra-paciente':'Não informada')+'</p>':'')+(a.observacao_cancelamento?'<p><strong>Observação do cancelamento:</strong> '+esc(a.observacao_cancelamento)+'</p>':'')+(a.cirurgia_id?'<p><strong>Registro cirúrgico vinculado:</strong> '+esc(String(a.cirurgia_id).slice(0,8).toUpperCase())+'</p>':'')+'</div></article>');
+  const codigoProcedimento=registro.procedimento_codigo_origem||registro.procedimento_catalogo_codigo||a.procedimento_codigo_origem||a.procedimento_catalogo_codigo||'Não informado';
+  const nascimentoData=String(paciente.data_nascimento||'').trim();
+  const parseDataRelatorio=v=>{const t=String(v||'').slice(0,10);let y,m,d;if(/^\d{4}-\d{2}-\d{2}$/.test(t)){[y,m,d]=t.split('-').map(Number);}else if(/^\d{2}\/\d{2}\/\d{4}$/.test(t)){[d,m,y]=t.split('/').map(Number);}else return null;const dt=new Date(Date.UTC(y,m-1,d));return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d?dt:null;};
+  const nascimentoDate=parseDataRelatorio(nascimentoData),dataVigenteDate=parseDataRelatorio(a.data_atual);
+  let idadeNaData='Não calculada';
+  if(nascimentoDate&&dataVigenteDate&&nascimentoDate<=dataVigenteDate){let idade=dataVigenteDate.getUTCFullYear()-nascimentoDate.getUTCFullYear();if(dataVigenteDate.getUTCMonth()<nascimentoDate.getUTCMonth()||(dataVigenteDate.getUTCMonth()===nascimentoDate.getUTCMonth()&&dataVigenteDate.getUTCDate()<nascimentoDate.getUTCDate()))idade--;idadeNaData=idade+' '+(idade===1?'ano':'anos');}
   const emitido=new Date().toLocaleString('pt-BR');
   const html=`<!doctype html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resumo completo do agendamento · CPAM</title>
@@ -9020,6 +9033,8 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
 .field{min-width:0;padding:12px 14px;border:1px solid #e7ede9;border-radius:11px;background:#fff}
 .field strong{display:block;margin-top:5px;color:#26362e;font-size:12px;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
 .field.wide{grid-column:1/-1}
+.surgery-hero{overflow:hidden;border:1px solid #d9e8de;border-radius:15px;background:linear-gradient(145deg,#f2f8f4 0%,#fff 72%);padding:22px 24px;margin-bottom:14px}.surgery-date-label{color:#567363;font-size:10px;font-weight:800;letter-spacing:1.15px}.surgery-date{margin:4px 0 18px;color:#174b3b;font-size:clamp(30px,4vw,42px);font-weight:850;letter-spacing:-1.2px;line-height:1.12}.surgery-procedure{padding-top:14px;border-top:1px solid #dce8e0}.procedure-code{margin-top:4px;color:#6b7d72;font-size:10px;font-weight:700;letter-spacing:.2px}.surgery-procedure h3{margin:3px 0 0;color:#263a30;font-size:17px;font-weight:800;line-height:1.35}.surgery-professional{margin-top:15px;padding-top:13px;border-top:1px solid #dce8e0}.surgery-professional>strong{display:block;margin-top:4px;color:#244b39;font-size:15px;font-weight:800}.professional-meta{margin-top:4px;color:#617168;font-size:11px}.professional-meta span{padding:0 4px;color:#a1ada5}.original-date{margin-top:17px;padding-top:11px;border-top:1px dashed #d4e0d7;color:#839087;font-size:10px}.original-date strong{color:#66756c;font-weight:700}.surgery-details{margin-top:12px}
+
 .timeline{display:grid;gap:0}
 .event{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:0 0 18px;break-inside:avoid;page-break-inside:avoid}
 .event:last-child{padding-bottom:0}
@@ -9081,13 +9096,18 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
 <section class="section-card">
 <header class="section-head"><span class="section-icon">01</span><div><h2>Dados do paciente</h2><p>Identificação e informações cadastrais</p></div></header>
 <div class="patient-main"><div><span class="label">Paciente</span><h3>${esc(paciente.nome_paciente||'Paciente não identificado')}</h3>${paciente.nome_mae?'<div style="margin-top:7px;color:#617168;font-size:11px"><b>Nome da mãe:</b> '+esc(paciente.nome_mae)+'</div>':''}</div><div class="record"><span class="label">Prontuário interno</span><strong>#${esc(String(paciente.codigo_paciente||'').padStart(7,'0'))}</strong></div></div>
-<div class="grid"><div class="field"><span class="label">Nome do paciente</span><strong>${esc(paciente.nome_paciente)}</strong></div><div class="field"><span class="label">Nome da mãe</span><strong>${esc(paciente.nome_mae)}</strong></div></div>
+<div class="grid"><div class="field"><span class="label">Data de nascimento</span><strong>${esc(resumoAgendamentoDataBR(paciente.data_nascimento))}</strong></div><div class="field"><span class="label">Idade na data provável da cirurgia</span><strong>${esc(idadeNaData)}</strong></div><div class="field wide"><span class="label">Nome da mãe</span><strong>${esc(paciente.nome_mae)}</strong></div></div>
 </section>
 <section class="section-card">
 <header class="section-head"><span class="section-icon">02</span><div><h2>Dados da cirurgia</h2><p>Informações da programação cirúrgica vigente</p></div></header>
-<div class="grid">
-<div class="field"><span class="label">Procedimento</span><strong>${esc(a.procedimento_nome)}</strong></div><div class="field"><span class="label">Profissional responsável</span><strong>${esc(profissional.nome_abreviado||profissional.nome)}</strong></div>
-<div class="field"><span class="label">Data originalmente prevista</span><strong>${esc(resumoAgendamentoDataBR(dataOriginal))}</strong></div><div class="field"><span class="label">Data provável vigente</span><strong>${esc(resumoAgendamentoDataBR(a.data_atual))}</strong></div>
+<div class="surgery-hero">
+<div class="surgery-date-label">DATA PROVÁVEL ATUAL DA CIRURGIA</div>
+<div class="surgery-date">${esc(resumoAgendamentoDataBR(a.data_atual))}</div>
+<div class="surgery-procedure"><span class="label">Procedimento</span><div class="procedure-code">Código: ${esc(codigoProcedimento)}</div><h3>${esc(a.procedimento_nome||registro.procedimento_nome||'Procedimento não informado')}</h3></div>
+<div class="surgery-professional"><span class="label">Profissional responsável</span><strong>${esc(profissional.nome_abreviado||profissional.nome)}</strong><div class="professional-meta">CRM: ${esc(profissional.crm)} <span>·</span> Especialidade: ${esc(profissional.especialidade)}</div></div>
+<div class="original-date">Data originalmente prevista: <strong>${esc(resumoAgendamentoDataBR(dataOriginal))}</strong></div>
+</div>
+<div class="grid surgery-details">
 <div class="field"><span class="label">Local</span><strong>${esc(a.local)}</strong></div><div class="field"><span class="label">Turno</span><strong>${esc(a.turno_cirurgico||a.turno_atend)}</strong></div>
 <div class="field"><span class="label">Horário</span><strong>${esc(a.horario_atendimento?String(a.horario_atendimento).slice(0,5):'Não informado')}</strong></div><div class="field"><span class="label">OPME necessária</span><strong>${esc(a.opme_necessaria===true?'Sim':a.opme_necessaria===false?'Não':'Não informado')}</strong></div>
 <div class="field wide"><span class="label">Descrição da OPME</span><strong>${esc(a.opme_descricao)}</strong></div>
@@ -9095,6 +9115,7 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
 <div class="field wide"><span class="label">Observação da Regulação</span><strong>${esc(a.observacao_regulacao)}</strong></div>
 <div class="field wide"><span class="label">Observação do Bloco</span><strong>${esc(a.observacao_bloco)}</strong></div>
 <div class="field"><span class="label">Agendado em</span><strong>${esc(resumoAgendamentoDataHoraBR(a.criado_em))}</strong></div><div class="field"><span class="label">Responsável pelo agendamento</span><strong>${esc(a.criado_por_nome)}</strong></div>
+</div>
 </div>
 </section>
 <section class="section-card">
