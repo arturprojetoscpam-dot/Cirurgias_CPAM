@@ -10,7 +10,9 @@ const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 function corsHeaders(req: Request) {
   const origin = req.headers.get("Origin") || "";
   const allowed = origin === "https://cirurgiascpam.vercel.app" ||
-    /^https:\/\/cirurgiascpam-[a-z0-9-]+-arturprojetoscpam-dot\.vercel\.app$/i.test(origin);
+    origin === "https://automacao-vitai-same.vercel.app" ||
+    /^https:\/\/cirurgiascpam-[a-z0-9-]+-arturprojetoscpam-dot\.vercel\.app$/i.test(origin) ||
+    /^https:\/\/automacao-vitai-same-[a-z0-9-]+-arturprojetoscpam-dot\.vercel\.app$/i.test(origin);
   return {
     "Access-Control-Allow-Origin": allowed ? origin : "https://cirurgiascpam.vercel.app",
     "Vary": "Origin",
@@ -52,9 +54,15 @@ async function authenticate(req: Request) {
   if (!response.ok) return null;
   const user = await response.json();
   if (!user?.id) return null;
-  const profiles = await dbRequest("user_profiles?user_id=eq." + encodeURIComponent(user.id) + "&select=active&limit=1");
-  if (!Array.isArray(profiles) || profiles[0]?.active !== true) return null;
-  return { userId: String(user.id) };
+  const userId = String(user.id);
+  const [profiles, appUsers] = await Promise.all([
+    dbRequest("user_profiles?user_id=eq." + encodeURIComponent(userId) + "&select=active&limit=1"),
+    dbRequest("vitai_app_users?user_id=eq." + encodeURIComponent(userId) + "&select=status&limit=1"),
+  ]);
+  const cpamActive = Array.isArray(profiles) && profiles[0]?.active === true;
+  const standaloneActive = Array.isArray(appUsers) && appUsers[0]?.status === "active";
+  if (!cpamActive && !standaloneActive) return null;
+  return { userId };
 }
 function keyBytes() {
   const hex = Deno.env.get("VITAI_ENCRYPTION_KEY") || "";
@@ -312,15 +320,18 @@ async function handle(req: Request) {
   if (origin && headers["Access-Control-Allow-Origin"] !== origin) return json(req, { error: "Origem não autorizada." }, 403);
   if (req.method !== "POST") return json(req, { error: "Método não permitido." }, 405);
   const auth = await authenticate(req);
-  if (!auth) return json(req, { error: "Sessão CPAM inválida ou usuário inativo." }, 401);
+  if (!auth) return json(req, { error: "Sessão inválida ou usuário sem acesso ativo à integração VITAI." }, 401);
   const userId = auth.userId;
   const action = new URL(req.url).pathname.split("/").filter(Boolean).at(-1) || "";
   try {
     if (action === "status") {
-      const rows = await dbRequest("vitai_credentials?user_id=eq." + encodeURIComponent(userId) + "&select=user_id&limit=1");
-      if (!Array.isArray(rows) || !rows[0]) return json(req, { configured: false, connected: false });
-      const session = await getSession(userId);
-      return json(req, { configured: true, connected: Boolean(session) });
+      const credentials = await readCredentials(userId);
+      if (!credentials) return json(req, { configured: false, connected: false });
+      // A verificação também renova a autenticação no VITAI, em vez de apenas
+      // consultar se ainda existe um cookie armazenado no Supabase.
+      const cookie = await loginVitai(credentials.usuario, credentials.senha);
+      await saveSession(userId, cookie);
+      return json(req, { configured: true, connected: true, automaticLogin: true });
     }
     if (action === "configure") {
       const body = await req.json();
