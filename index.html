@@ -9012,7 +9012,7 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
 .report{width:100%;max-width:1080px;margin:0 auto;padding:30px;background:#fff;border:1px solid #e5ece7;border-radius:22px;box-shadow:var(--shadow)}
 .brand{display:grid!important;grid-template-columns:110px minmax(0,1fr) 100px!important;align-items:center!important;gap:18px!important;padding:0 0 22px!important;border-bottom:1px solid var(--line)!important;min-width:0!important}.brand img:first-child{width:110px!important;height:54px!important}.brand img:last-child{width:100px!important;height:44px!important}
 .brand img{display:block!important;width:100%!important;max-width:110px!important;height:54px!important;max-height:54px!important;object-fit:contain!important;object-position:center!important;justify-self:center!important;overflow:hidden!important}
-.brand-center{text-align:center;color:var(--green);font-size:13px;font-weight:800;letter-spacing:.35px}
+.brand-center{text-align:left;color:var(--green);font-size:13px;font-weight:800;letter-spacing:.35px}
 .brand-center span{display:block;margin-top:4px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.2px}
 .report-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:24px 0 20px}
 .eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--green-2);font-size:10px;font-weight:800;letter-spacing:1.15px;text-transform:uppercase}
@@ -9226,5 +9226,22 @@ async function reguladosSalvarEdicao(evento){
 }
 </script>
 
+<script>
+/* Alternância acessível de visibilidade das senhas nos formulários de autenticação. */
+window.alternarVisibilidadeSenha = function (campoId, botao) {
+  const campo = document.getElementById(campoId);
+  if (!campo || !botao) return;
+  const mostrar = campo.type === 'password';
+  campo.type = mostrar ? 'text' : 'password';
+  const icone = botao.querySelector('i');
+  if (icone) {
+    icone.classList.toggle('fa-eye', !mostrar);
+    icone.classList.toggle('fa-eye-slash', mostrar);
+  }
+  botao.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
+  botao.setAttribute('aria-pressed', mostrar ? 'true' : 'false');
+  campo.focus({ preventScroll: true });
+};
+</script>
 </body>
 </html>
