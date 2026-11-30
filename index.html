@@ -3581,6 +3581,18 @@
 /* Cards da tela Pacientes Regulados */
 .regulados-card{border-radius:12px;border:1px solid #E2E8F0;border-left:4px solid #D97706}
 .regulados-card.regulados-card-respondido{border-left-color:#059669}
+.regulados-metric{display:flex;min-width:0;min-height:112px;align-items:center;gap:14px;padding:17px 18px;border:1px solid #dce7e0;border-radius:15px;background:#fff;text-align:left;box-shadow:0 2px 7px rgba(23,59,42,.045);transition:border-color .18s,box-shadow .18s,transform .18s}
+.regulados-metric:hover{transform:translateY(-1px);box-shadow:0 5px 13px rgba(23,59,42,.08)}
+.regulados-metric:focus-visible{outline:3px solid rgba(34,160,107,.35);outline-offset:2px}
+.regulados-metric.is-active{border-color:#315f43;box-shadow:0 0 0 2px rgba(49,95,67,.13),0 3px 9px rgba(23,59,42,.06)}
+.regulados-metric-icon{display:flex;width:43px;height:43px;flex:0 0 43px;align-items:center;justify-content:center;border-radius:12px;background:#edf6f1;color:#315f43;font-size:17px}
+.regulados-metric-pending .regulados-metric-icon{background:#fff5e6;color:#a16207}
+.regulados-metric-answered .regulados-metric-icon{background:#eaf7ef;color:#16804a}
+.regulados-metric-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:2px}
+.regulados-metric-label{color:#475569;font-size:11px;font-weight:800;line-height:1.35}
+.regulados-metric-value{color:#172b23;font-size:27px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums}
+.regulados-metric-caption{color:#84918a;font-size:10px;font-weight:600;line-height:1.3}
+@media(max-width:639px){.regulados-metric{min-height:86px;padding:13px 15px}.regulados-metric-value{font-size:24px}}
 @media(max-width:420px){.regulados-card .grid.grid-cols-3{column-gap:.5rem}.regulados-card .grid.grid-cols-3 strong{font-size:10px;line-height:1.35}.regulados-card .grid.grid-cols-2 button{min-width:0;padding-left:.45rem;padding-right:.45rem;white-space:normal;line-height:1.25}}
 </style>
 
@@ -5351,10 +5363,23 @@
 </header>
 <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
 <div class="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_260px]">
-<div><label for="reguladosBusca" class="mb-1.5 block text-[11px] font-bold text-slate-700">Pesquisar paciente, CPF, Cartão SUS, prontuário ou procedimento</label><div class="relative"><i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i><input id="reguladosBusca" type="search" oninput="reguladosAplicarFiltros()" class="w-full rounded-xl border border-slate-300 py-3 pl-9 pr-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" placeholder="Digite para pesquisar..."></div></div>
+<div><label for="reguladosBusca" class="mb-1.5 block text-[11px] font-bold text-slate-700">Pesquisar paciente, CPF, Cartão SUS, prontuário ou procedimento</label><div class="relative"><i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"></i><input id="reguladosBusca" type="search" oninput="reguladosAplicarFiltros()" class="w-full rounded-xl border border-slate-300 py-3 pl-11 pr-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" placeholder="Digite para pesquisar..."></div></div>
 <div><label for="reguladosSituacao" class="mb-1.5 block text-[11px] font-bold text-slate-700">Situação da cirurgia no Bloco</label><select id="reguladosSituacao" onchange="reguladosAplicarFiltros()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm outline-none focus:border-emerald-600"><option value="todas">Todas</option><option value="aguardando">Aguardando resposta do bloco</option><option value="respondidas">Respondidas / Já respondidas</option></select></div>
 </div>
-<div class="mt-4 flex flex-wrap items-center gap-2 text-[10px]"><button type="button" id="reguladosTotal" onclick="reguladosFiltroRapido('todas')" aria-pressed="true" class="rounded-full border border-slate-300 bg-slate-100 px-3 py-2 font-bold text-slate-700 transition hover:border-slate-400">Carregando...</button><button type="button" id="reguladosPendentes" onclick="reguladosFiltroRapido('aguardando')" aria-pressed="false" class="rounded-full border border-amber-200 bg-amber-50 px-3 py-2 font-bold text-amber-800 transition hover:bg-amber-100">— aguardando resposta</button><button type="button" id="reguladosRespondidas" onclick="reguladosFiltroRapido('respondidas')" aria-pressed="false" class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-2 font-bold text-emerald-800 transition hover:bg-emerald-100">— respondidas</button></div>
+<div class="regulados-metric-grid mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+<button type="button" id="reguladosTotal" onclick="reguladosFiltroRapido('todas')" aria-pressed="true" class="regulados-metric regulados-metric-total" aria-label="Filtrar todas as cirurgias reguladas">
+<span class="regulados-metric-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
+<span class="regulados-metric-copy"><span class="regulados-metric-label">Total de Cirurgias</span><strong id="reguladosTotalValor" class="regulados-metric-value">—</strong><span class="regulados-metric-caption">Reguladas</span></span>
+</button>
+<button type="button" id="reguladosPendentes" onclick="reguladosFiltroRapido('aguardando')" aria-pressed="false" class="regulados-metric regulados-metric-pending" aria-label="Filtrar cirurgias aguardando resposta">
+<span class="regulados-metric-icon"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></span>
+<span class="regulados-metric-copy"><span class="regulados-metric-label">Aguardando Resposta</span><strong id="reguladosPendentesValor" class="regulados-metric-value">—</strong><span class="regulados-metric-caption">Em análise</span></span>
+</button>
+<button type="button" id="reguladosRespondidas" onclick="reguladosFiltroRapido('respondidas')" aria-pressed="false" class="regulados-metric regulados-metric-answered" aria-label="Filtrar cirurgias respondidas">
+<span class="regulados-metric-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+<span class="regulados-metric-copy"><span class="regulados-metric-label">Respondidas</span><strong id="reguladosRespondidasValor" class="regulados-metric-value">—</strong><span class="regulados-metric-caption">Concluída</span></span>
+</button>
+</div>
 </section>
 <div id="reguladosLista" class="space-y-3" aria-live="polite"><div class="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando cirurgias reguladas...</div></div>
 <div id="reguladosModalEdicao" class="hidden fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/60 p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="reguladosModalTitulo">
@@ -8906,19 +8931,20 @@ async function reguladosCarregar(){
  }catch(error){console.error('Pacientes Regulados:',error);box.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><strong>Não foi possível carregar as cirurgias reguladas.</strong><p class="mt-1 text-xs">'+escaparHtml(error.message||'Verifique sua conexão e tente novamente.')+'</p></div>';}
 }
 function reguladosAtualizarContadores(){
- const total=document.getElementById('reguladosTotal'),pend=document.getElementById('reguladosPendentes'),resp=document.getElementById('reguladosRespondidas');
- if(total)total.textContent=reguladosRegistros.length+' cirurgias reguladas';
- const p=reguladosRegistros.filter(x=>!reguladosFoiRespondida(x)).length;
- if(pend)pend.textContent=p+' aguardando resposta';
- if(resp)resp.textContent=(reguladosRegistros.length-p)+' respondidas';
+ const total=document.getElementById('reguladosTotalValor'),pend=document.getElementById('reguladosPendentesValor'),resp=document.getElementById('reguladosRespondidasValor');
+ const aguardando=reguladosRegistros.filter(x=>!reguladosFoiRespondida(x)).length;
+ if(total)total.textContent=reguladosRegistros.length.toLocaleString('pt-BR');
+ if(pend)pend.textContent=aguardando.toLocaleString('pt-BR');
+ if(resp)resp.textContent=(reguladosRegistros.length-aguardando).toLocaleString('pt-BR');
  reguladosAtualizarEstadoChips();
 }
 function reguladosAtualizarEstadoChips(){
  const ativo=document.getElementById('reguladosSituacao')?.value||'todas';
  [['reguladosTotal','todas'],['reguladosPendentes','aguardando'],['reguladosRespondidas','respondidas']].forEach(([id,valor])=>{
   const el=document.getElementById(id);if(!el)return;
-  el.setAttribute('aria-pressed',String(ativo===valor));
-  el.classList.toggle('ring-2',ativo===valor);el.classList.toggle('ring-offset-1',ativo===valor);
+  const selecionado=ativo===valor;
+  el.setAttribute('aria-pressed',String(selecionado));
+  el.classList.toggle('is-active',selecionado);
  });
 }
 function reguladosFiltroRapido(situacao){
