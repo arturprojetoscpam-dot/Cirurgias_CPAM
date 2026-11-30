@@ -8983,7 +8983,7 @@ async function imprimirResumoAgendamentoRegulacao(id){
   const html=`<!doctype html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resumo completo do agendamento · CPAM</title>
 <style>
-:root{--green:#174b3b;--green-2:#237653;--mint:#eaf4ed;--bg:#f3f6f4;--ink:#202b26;--muted:#68776f;--line:#dce6df;--white:#fff;--amber:#a45b08;--amber-bg:#fff6e8;--red:#a72d2d;--red-bg:#fff0f0;--shadow:0 8px 24px rgba(25,55,40,.055}
+:root{--green:#174b3b;--green-2:#237653;--mint:#eaf4ed;--bg:#f3f6f4;--ink:#202b26;--muted:#68776f;--line:#dce6df;--white:#fff;--amber:#a45b08;--amber-bg:#fff6e8;--red:#a72d2d;--red-bg:#fff0f0;--shadow:0 8px 24px rgba(25,55,40,.055);}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:'Inter','Plus Jakarta Sans',Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html{background:var(--bg)}
@@ -8993,8 +8993,8 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
 .actions button.secondary{background:#fff;color:var(--green)}
 .actions button:hover{transform:translateY(-1px);filter:brightness(1.06)}
 .report{width:100%;max-width:1080px;margin:0 auto;padding:30px;background:#fff;border:1px solid #e5ece7;border-radius:22px;box-shadow:var(--shadow)}
-.brand{display:grid;grid-template-columns:110px minmax(0,1fr) 100px;align-items:center;gap:18px;padding:0 0 22px;border-bottom:1px solid var(--line)}
-.brand img{display:block;width:100%;height:54px;object-fit:contain}
+.brand{display:grid!important;grid-template-columns:110px minmax(0,1fr) 100px!important;align-items:center!important;gap:18px!important;padding:0 0 22px!important;border-bottom:1px solid var(--line)!important;min-width:0!important}.brand img:first-child{width:110px!important;height:54px!important}.brand img:last-child{width:100px!important;height:44px!important}
+.brand img{display:block!important;width:100%!important;max-width:110px!important;height:54px!important;max-height:54px!important;object-fit:contain!important;object-position:center!important;justify-self:center!important;overflow:hidden!important}
 .brand-center{text-align:center;color:var(--green);font-size:13px;font-weight:800;letter-spacing:.35px}
 .brand-center span{display:block;margin-top:4px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.2px}
 .report-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:24px 0 20px}
@@ -9056,7 +9056,7 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
  body{padding:12px 10px 24px}
  .report{padding:17px 14px;border-radius:16px}
  .brand{grid-template-columns:68px minmax(0,1fr) 62px;gap:8px;padding-bottom:15px}
- .brand img{height:40px}
+ .brand img{height:40px!important;max-height:40px!important}.brand img:first-child{width:68px!important;height:40px!important}.brand img:last-child{width:62px!important;height:34px!important}
  .brand-center{font-size:10px}
  .brand-center span{font-size:8px;letter-spacing:.6px}
  .report-heading{align-items:flex-start;flex-direction:column;padding:18px 0 13px}
