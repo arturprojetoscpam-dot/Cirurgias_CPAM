@@ -22,7 +22,7 @@ create index if not exists vitai_app_users_status_created_idx
 
 alter table public.vitai_app_users enable row level security;
 revoke all on table public.vitai_app_users from anon, authenticated;
-grant select on table public.vitai_app_users to authenticated;
+grant select, insert on table public.vitai_app_users to authenticated;
 grant update (full_name, username) on table public.vitai_app_users to authenticated;
 grant select, insert, update, delete on table public.vitai_app_users to service_role;
 
@@ -30,6 +30,18 @@ drop policy if exists "Vitai app users can read own profile" on public.vitai_app
 create policy "Vitai app users can read own profile"
   on public.vitai_app_users for select to authenticated
   using ((select auth.uid()) = user_id);
+
+drop policy if exists "Vitai app users can request own access" on public.vitai_app_users;
+create policy "Vitai app users can request own access"
+  on public.vitai_app_users for insert to authenticated
+  with check (
+    (select auth.uid()) = user_id
+    and status = 'pending'
+    and is_admin = false
+    and approved_at is null
+    and approved_by is null
+    and lower(email) = lower((select auth.jwt() ->> 'email'))
+  );
 
 drop policy if exists "Vitai app users can update own public fields" on public.vitai_app_users;
 create policy "Vitai app users can update own public fields"
