@@ -57,7 +57,6 @@ begin
   );
   v_username := lower(coalesce(
     nullif(btrim(new.raw_user_meta_data ->> 'username'), ''),
-    nullif(split_part(coalesce(new.email, ''), '@', 1), ''),
     'user_' || left(replace(new.id::text, '-', ''), 12)
   ));
 
