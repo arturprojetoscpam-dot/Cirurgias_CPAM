@@ -8980,7 +8980,129 @@ async function imprimirResumoAgendamentoRegulacao(id){
   if(aguardando)eventos.push('<article class="event"><span class="dot pending"></span><div><h3>Resposta do Bloco pendente</h3><p>Até a emissão deste documento, o Bloco Cirúrgico ainda não registrou a resposta desta programação.</p><strong class="pending-text">AGUARDANDO RESPOSTA DO BLOCO CIRÚRGICO</strong></div></article>');
   else eventos.push('<article class="event"><span class="dot '+(a.situacao==='cancelada'?'cancelled':'done')+'"></span><div><h3>Resposta do Bloco Cirúrgico</h3><p><strong>Resultado:</strong> '+esc(situacao)+'</p><p><strong>Respondido em:</strong> '+esc(resumoAgendamentoDataHoraBR(a.respondido_em))+'</p><p><strong>Responsável:</strong> '+esc(a.respondido_por_nome||'Equipe do Bloco')+'</p>'+(a.situacao==='cancelada'?'<p><strong>Motivo do cancelamento:</strong> '+esc(a.motivo_cancelamento||a.observacao_cancelamento)+'</p><p><strong>Responsabilidade:</strong> '+esc(a.responsabilidade_cancelamento==='PACIENTE'?'Paciente':a.responsabilidade_cancelamento==='EXTRA-PACIENTE'?'Extra-paciente':'Não informada')+'</p>':'')+(a.observacao_cancelamento?'<p><strong>Observação do cancelamento:</strong> '+esc(a.observacao_cancelamento)+'</p>':'')+(a.cirurgia_id?'<p><strong>Registro cirúrgico vinculado:</strong> '+esc(String(a.cirurgia_id).slice(0,8).toUpperCase())+'</p>':'')+'</div></article>');
   const emitido=new Date().toLocaleString('pt-BR');
-  const html='<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resumo completo do agendamento · CPAM</title><style>*{box-sizing:border-box}html,body{margin:0;padding:0;color:#26332e;font-family:Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:#edf1ef}body{font-size:10px;line-height:1.5;padding:18px 12px 28px}.actions{max-width:186mm;margin:0 auto 12px;display:flex;justify-content:flex-end;gap:8px}.actions button{border:0;border-radius:8px;background:#123c32;color:#fff;padding:10px 16px;font-size:11px;font-weight:700;cursor:pointer}.sheet{width:100%;max-width:186mm;min-height:273mm;margin:0 auto;padding:0;background:#fff;box-shadow:0 3px 18px rgba(20,45,32,.10)}.heading{display:grid;grid-template-columns:27mm minmax(0,1fr) 25mm;align-items:center;gap:4mm;padding:0 0 3mm;border-bottom:1px solid #dce8e0}.brand-logo,.brand-sespb{display:block;width:100%;height:17mm;object-fit:contain}.institution{text-align:center;color:#123c32;font-size:10px;font-weight:800;line-height:1.4;text-transform:uppercase}.unit{display:block;margin-top:1mm;color:#52685d;font-size:8px;letter-spacing:.5px}.doc-title{padding:4mm 0 3mm}.doc-title h1{margin:0;color:#123c32;font-size:15px;font-weight:800}.doc-title p{margin:1mm 0 0;color:#64748b;font-size:9px}.patient{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4mm;padding:3mm 4mm;margin-bottom:3mm;border:1px solid #dce8e0;border-radius:2mm;background:#f7faf8}.patient-name{margin:0;font-size:15px;font-weight:800;color:#172b23}.label{display:block;color:#64736a;font-size:7px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}.record{font-family:Consolas,monospace;font-size:11px;font-weight:800}.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm;margin:3mm 0}.summary-cell{padding:2.5mm;border:1px solid #e2ebe5;border-radius:2mm}.summary-cell strong{display:block;margin-top:1mm;font-size:10px;color:#26332e;overflow-wrap:anywhere}.status{display:inline-block;margin:2mm 0 3mm;padding:2.5mm 3mm;border:1px solid;border-radius:2mm;font-size:9px;font-weight:800}.status.pending{background:#fff7e8;border-color:#f1d29b;color:#8a5300}.status.done{background:#eaf7ef;border-color:#b9dfc7;color:#17613d}.status.cancelled{background:#fff0f0;border-color:#f1c4c4;color:#a12626}.timeline{margin-top:2mm;border-top:1px solid #dce8e0;padding-top:3mm}.timeline h2{margin:0 0 3mm;font-size:11px;color:#174b3b}.event{position:relative;display:grid;grid-template-columns:5mm minmax(0,1fr);gap:2mm;padding:0 0 3mm;break-inside:avoid;page-break-inside:avoid}.dot{display:block;width:3mm;height:3mm;margin-top:1mm;border-radius:50%;background:#64748b}.dot.created{background:#2563eb}.dot.changed{background:#d97706}.dot.request,.dot.pending{background:#b7791f}.dot.done{background:#16804a}.dot.cancelled{background:#c53030}.event h3{margin:0 0 1mm;font-size:10px;color:#26332e}.event p{margin:0 0 .7mm;font-size:9px;overflow-wrap:anywhere}.muted{color:#64748b}.pending-text{display:inline-block;margin-top:1mm;color:#9a5b00;font-size:9px}.footer{margin-top:3mm;padding-top:2mm;border-top:1px solid #dce5df;color:#68766e;font-size:8px;display:flex;justify-content:space-between;gap:3mm}@page{size:A4 portrait;margin:12mm}@media print{html,body{background:#fff!important;padding:0!important;margin:0!important}.actions{display:none!important}.sheet{max-width:none;min-height:273mm;box-shadow:none}.event{break-inside:avoid;page-break-inside:avoid}}@media(max-width:600px){body{padding:8px}.sheet{padding:16px}.heading{grid-template-columns:20mm minmax(0,1fr) 18mm;gap:2mm}.brand-logo,.brand-sespb{height:14mm}.institution{font-size:8px}.unit{font-size:7px}.patient-name{font-size:13px}.summary-grid{grid-template-columns:1fr}}</style></head><body><div class="actions"><button type="button" onclick="window.print()">Imprimir resumo</button><button type="button" onclick="window.close()">Fechar</button></div><main class="sheet"><header class="heading"><img class="brand-logo" src="/logo-cpam.png" alt="Logo CPAM"><div class="institution">COMPLEXO PEDIÁTRICO ARLINDA MARQUES<span class="unit">CPAM · BLOCO CIRÚRGICO</span></div><img class="brand-sespb" src="/SESPB.png" alt="Secretaria de Estado da Saúde da Paraíba"></header><section class="doc-title"><h1>RESUMO COMPLETO DO AGENDAMENTO</h1><p>Histórico de programação e resposta do Bloco Cirúrgico</p></section><section class="patient"><div><span class="label">Paciente</span><h2 class="patient-name">'+esc(paciente.nome_paciente||'Paciente não identificado')+'</h2>'+(paciente.nome_mae?'<p><strong>Mãe:</strong> '+esc(paciente.nome_mae)+'</p>':'')+'</div><div><span class="label">Prontuário interno</span><strong class="record">#'+esc(String(paciente.codigo_paciente||'').padStart(7,'0'))+'</strong></div></section><div class="summary-grid"><div class="summary-cell"><span class="label">Procedimento</span><strong>'+esc(a.procedimento_nome)+'</strong></div><div class="summary-cell"><span class="label">Profissional responsável</span><strong>'+esc(profissional.nome_abreviado||profissional.nome)+'</strong></div><div class="summary-cell"><span class="label">Data originalmente prevista</span><strong>'+esc(resumoAgendamentoDataBR(dataOriginal))+'</strong></div><div class="summary-cell"><span class="label">Data provável vigente</span><strong>'+esc(resumoAgendamentoDataBR(a.data_atual))+'</strong></div><div class="summary-cell"><span class="label">Local / turno</span><strong>'+esc([a.local,a.turno_cirurgico||a.turno_atend].filter(Boolean).join(' · '))+'</strong></div><div class="summary-cell"><span class="label">Horário</span><strong>'+esc(a.horario_atendimento?String(a.horario_atendimento).slice(0,5):'Não informado')+'</strong></div><div class="summary-cell"><span class="label">OPME necessária</span><strong>'+esc(a.opme_necessaria===true?'Sim':a.opme_necessaria===false?'Não':'Não informado')+'</strong></div><div class="summary-cell"><span class="label">Descrição da OPME</span><strong>'+esc(a.opme_descricao)+'</strong></div><div class="summary-cell"><span class="label">Orientações / preparo</span><strong>'+esc(a.orientacoes_preparo)+'</strong></div><div class="summary-cell"><span class="label">Observação da Regulação</span><strong>'+esc(a.observacao_regulacao)+'</strong></div><div class="summary-cell"><span class="label">Observação do Bloco</span><strong>'+esc(a.observacao_bloco)+'</strong></div><div class="summary-cell"><span class="label">Criado em</span><strong>'+esc(resumoAgendamentoDataHoraBR(a.criado_em))+'</strong></div></div><div class="status '+badgeClass+'">'+esc(situacao)+'</div><section class="timeline"><h2>Movimentações deste agendamento</h2>'+eventos.join('')+'</section><footer class="footer"><span>Documento institucional · CPAM · Bloco Cirúrgico</span><span>Emitido em '+esc(emitido)+'</span></footer></main></body></html>';
+  const html=\`<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resumo completo do agendamento · CPAM</title>
+<style>
+:root{--green:#174b3b;--green-2:#237653;--mint:#eaf4ed;--bg:#f3f6f4;--ink:#202b26;--muted:#68776f;--line:#dce6df;--white:#fff;--amber:#a45b08;--amber-bg:#fff6e8;--red:#a72d2d;--red-bg:#fff0f0;--shadow:0 8px 24px rgba(25,55,40,.055}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:'Inter','Plus Jakarta Sans',Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html{background:var(--bg)}
+body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
+.actions{width:100%;max-width:1080px;margin:0 auto 16px;display:flex;justify-content:flex-end;gap:10px}
+.actions button{border:1px solid var(--green);border-radius:12px;background:var(--green);color:#fff;padding:11px 18px;font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+.actions button.secondary{background:#fff;color:var(--green)}
+.actions button:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.report{width:100%;max-width:1080px;margin:0 auto;padding:30px;background:#fff;border:1px solid #e5ece7;border-radius:22px;box-shadow:var(--shadow)}
+.brand{display:grid;grid-template-columns:110px minmax(0,1fr) 100px;align-items:center;gap:18px;padding:0 0 22px;border-bottom:1px solid var(--line)}
+.brand img{display:block;width:100%;height:54px;object-fit:contain}
+.brand-center{text-align:center;color:var(--green);font-size:13px;font-weight:800;letter-spacing:.35px}
+.brand-center span{display:block;margin-top:4px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:1.2px}
+.report-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:24px 0 20px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--green-2);font-size:10px;font-weight:800;letter-spacing:1.15px;text-transform:uppercase}
+.report-heading h1{margin:5px 0 3px;color:var(--green);font-size:clamp(20px,2.6vw,27px);font-weight:800;letter-spacing:-.65px;line-height:1.2}
+.report-heading p{margin:0;color:var(--muted);font-size:12px}
+.generated{flex:0 0 auto;color:var(--muted);font-size:10px;text-align:right}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:4px;padding:9px 13px;border:1px solid #ecd4a8;border-radius:10px;background:var(--amber-bg);color:var(--amber);font-size:10px;font-weight:800;letter-spacing:.35px}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.status.done{border-color:#b8ddc7;background:#edf8f1;color:#17623d}
+.status.cancelled{border-color:#efc4c4;background:var(--red-bg);color:var(--red)}
+.section-card{margin-top:18px;padding:22px 24px;border:1px solid var(--line);border-radius:17px;background:var(--white);box-shadow:0 3px 12px rgba(25,55,40,.035);break-inside:avoid;page-break-inside:avoid}
+.section-head{display:flex;align-items:center;gap:12px;margin:0 0 18px;padding:0 0 13px;border-bottom:1px solid #edf1ee}
+.section-icon{display:flex;width:36px;height:36px;flex:0 0 36px;align-items:center;justify-content:center;border-radius:11px;background:var(--mint);color:var(--green);font-size:15px}
+.section-head h2{margin:0;color:var(--green);font-size:14px;font-weight:800;letter-spacing:.1px}
+.section-head p{margin:2px 0 0;color:var(--muted);font-size:10px}
+.patient-main{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:17px;padding:16px 18px;border:1px solid #dbe8df;border-radius:13px;background:#f7faf8}
+.patient-main h3{margin:4px 0 0;color:#1d3429;font-size:19px;font-weight:800;line-height:1.3}
+.record{flex:0 0 auto;text-align:right}
+.record strong{display:block;margin-top:5px;color:var(--green);font-family:ui-monospace,Consolas,monospace;font-size:17px;font-weight:800}
+.label{display:block;color:#78867e;font-size:9px;font-weight:800;letter-spacing:.7px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0;padding:12px 14px;border:1px solid #e7ede9;border-radius:11px;background:#fff}
+.field strong{display:block;margin-top:5px;color:#26362e;font-size:12px;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
+.field.wide{grid-column:1/-1}
+.timeline{display:grid;gap:0}
+.event{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:0 0 18px;break-inside:avoid;page-break-inside:avoid}
+.event:last-child{padding-bottom:0}
+.event:not(:last-child):before{position:absolute;top:29px;bottom:0;left:15px;width:2px;background:#e2ebe5;content:""}
+.event-icon{position:relative;z-index:1;display:flex;width:32px;height:32px;align-items:center;justify-content:center;border:1px solid #d9e8de;border-radius:50%;background:#f0f7f2;color:var(--green);font-size:12px;font-weight:800}
+.event-icon.created{background:#eef4ff;border-color:#d7e4fb;color:#315f9d}
+.event-icon.changed{background:#fff6e8;border-color:#f1dfbe;color:#a45b08}
+.event-icon.pending{background:var(--amber-bg);border-color:#ecd4a8;color:var(--amber)}
+.event-icon.done{background:#edf8f1;border-color:#b8ddc7;color:#17623d}
+.event-icon.cancelled{background:var(--red-bg);border-color:#efc4c4;color:var(--red)}
+.event-body{min-width:0;padding:2px 0 0}
+.event-body h3{margin:0 0 7px;color:#25372d;font-size:13px;font-weight:800}
+.event-meta{display:flex;flex-wrap:wrap;gap:7px 18px;margin-bottom:7px;color:var(--muted);font-size:10px}
+.event-meta b{color:#47564d;font-weight:700}
+.event-detail{padding:10px 12px;border:1px solid #e8eee9;border-radius:10px;background:#fafcfb;color:#4a5b51;font-size:11px;overflow-wrap:anywhere}
+.event-detail p{margin:0 0 5px}
+.event-detail p:last-child{margin-bottom:0}
+.pending-note{padding:12px 14px;border:1px solid #f0d9ae;border-radius:11px;background:#fffbf2;color:#87510c;font-size:11px}
+.empty-note{padding:13px 15px;border:1px dashed #d5e1d9;border-radius:11px;background:#fafcfb;color:var(--muted);font-size:11px}
+.footer{display:flex;justify-content:space-between;gap:15px;margin-top:24px;padding-top:15px;border-top:1px solid var(--line);color:#819087;font-size:9px}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ html,body{background:#fff!important;padding:0!important;margin:0!important}
+ .actions{display:none!important}
+ .report{max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none}
+ .section-card{box-shadow:none;margin-top:10px;padding:15px 17px}
+ .section-head{margin-bottom:12px}
+ .patient-main{padding:12px 14px}
+ .field{padding:9px 11px}
+ .event{padding-bottom:12px}
+ .report-heading{padding:17px 0 13px}
+}
+@media(max-width:700px){
+ body{padding:12px 10px 24px}
+ .report{padding:17px 14px;border-radius:16px}
+ .brand{grid-template-columns:68px minmax(0,1fr) 62px;gap:8px;padding-bottom:15px}
+ .brand img{height:40px}
+ .brand-center{font-size:10px}
+ .brand-center span{font-size:8px;letter-spacing:.6px}
+ .report-heading{align-items:flex-start;flex-direction:column;padding:18px 0 13px}
+ .generated{text-align:left}
+ .section-card{padding:16px 14px;margin-top:13px;border-radius:14px}
+ .section-head{margin-bottom:13px}
+ .patient-main{flex-direction:column;gap:12px;padding:13px}
+ .patient-main h3{font-size:16px}
+ .record{text-align:left}
+ .record strong{font-size:15px}
+ .grid{grid-template-columns:1fr;gap:9px}
+ .field.wide{grid-column:auto}
+ .footer{flex-direction:column;gap:5px}
+ .actions{justify-content:stretch}
+ .actions button{flex:1}
+}
+</style></head><body>
+<div class="actions"><button type="button" onclick="window.print()">Imprimir resumo</button><button type="button" class="secondary" onclick="window.close()">Fechar</button></div>
+<main class="report">
+<header class="brand"><img src="/logo-cpam.png" alt="Logo CPAM"><div class="brand-center">COMPLEXO PEDIÁTRICO ARLINDA MARQUES<span>CPAM · BLOCO CIRÚRGICO</span></div><img src="/SESPB.png" alt="Secretaria de Estado da Saúde da Paraíba"></header>
+<section class="report-heading"><div><span class="eyebrow">Relatório de acompanhamento</span><h1>Resumo completo do agendamento</h1><p>Histórico de programação e resposta do Bloco Cirúrgico</p><div class="status \${badgeClass}">\${esc(situacao)}</div></div><div class="generated">Documento emitido em<br><strong>\${esc(emitido)}</strong></div></section>
+<section class="section-card">
+<header class="section-head"><span class="section-icon">01</span><div><h2>Dados do paciente</h2><p>Identificação e informações cadastrais</p></div></header>
+<div class="patient-main"><div><span class="label">Paciente</span><h3>\${esc(paciente.nome_paciente||'Paciente não identificado')}</h3>\${paciente.nome_mae?'<div style="margin-top:7px;color:#617168;font-size:11px"><b>Nome da mãe:</b> '+esc(paciente.nome_mae)+'</div>':''}</div><div class="record"><span class="label">Prontuário interno</span><strong>#\${esc(String(paciente.codigo_paciente||'').padStart(7,'0'))}</strong></div></div>
+<div class="grid"><div class="field"><span class="label">Nome do paciente</span><strong>\${esc(paciente.nome_paciente)}</strong></div><div class="field"><span class="label">Nome da mãe</span><strong>\${esc(paciente.nome_mae)}</strong></div></div>
+</section>
+<section class="section-card">
+<header class="section-head"><span class="section-icon">02</span><div><h2>Dados da cirurgia</h2><p>Informações da programação cirúrgica vigente</p></div></header>
+<div class="grid">
+<div class="field"><span class="label">Procedimento</span><strong>\${esc(a.procedimento_nome)}</strong></div><div class="field"><span class="label">Profissional responsável</span><strong>\${esc(profissional.nome_abreviado||profissional.nome)}</strong></div>
+<div class="field"><span class="label">Data originalmente prevista</span><strong>\${esc(resumoAgendamentoDataBR(dataOriginal))}</strong></div><div class="field"><span class="label">Data provável vigente</span><strong>\${esc(resumoAgendamentoDataBR(a.data_atual))}</strong></div>
+<div class="field"><span class="label">Local</span><strong>\${esc(a.local)}</strong></div><div class="field"><span class="label">Turno</span><strong>\${esc(a.turno_cirurgico||a.turno_atend)}</strong></div>
+<div class="field"><span class="label">Horário</span><strong>\${esc(a.horario_atendimento?String(a.horario_atendimento).slice(0,5):'Não informado')}</strong></div><div class="field"><span class="label">OPME necessária</span><strong>\${esc(a.opme_necessaria===true?'Sim':a.opme_necessaria===false?'Não':'Não informado')}</strong></div>
+<div class="field wide"><span class="label">Descrição da OPME</span><strong>\${esc(a.opme_descricao)}</strong></div>
+<div class="field wide"><span class="label">Orientações / preparo</span><strong>\${esc(a.orientacoes_preparo)}</strong></div>
+<div class="field wide"><span class="label">Observação da Regulação</span><strong>\${esc(a.observacao_regulacao)}</strong></div>
+<div class="field wide"><span class="label">Observação do Bloco</span><strong>\${esc(a.observacao_bloco)}</strong></div>
+<div class="field"><span class="label">Agendado em</span><strong>\${esc(resumoAgendamentoDataHoraBR(a.criado_em))}</strong></div><div class="field"><span class="label">Responsável pelo agendamento</span><strong>\${esc(a.criado_por_nome)}</strong></div>
+</div>
+</section>
+<section class="section-card">
+<header class="section-head"><span class="section-icon">03</span><div><h2>Movimentações</h2><p>Linha do tempo de alterações e resposta do Bloco</p></div></header>
+<div class="timeline">\${eventos.length?eventos.join(''):'<div class="empty-note">Nenhuma movimentação adicional registrada.</div>'}</div>
+</section>
+<footer class="footer"><span>Documento institucional · CPAM · Bloco Cirúrgico</span><span>Resumo integral deste agendamento · \${esc(emitido)}</span></footer>
+</main></body></html>\`;
   janela.document.open();janela.document.write(html);janela.document.close();
  }catch(error){console.error('Resumo completo do agendamento:',error);try{janela.close();}catch(_){}exibirToast(mensagemErroAmigavel(error,'Não foi possível gerar o resumo deste agendamento.'),'erro');}
 }
