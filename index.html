@@ -8974,13 +8974,13 @@ async function imprimirResumoAgendamentoRegulacao(id){
   const situacao=aguardando?'AGUARDANDO RESPOSTA DO BLOCO CIRÚRGICO':a.situacao==='realizada'?'CIRURGIA REALIZADA':a.situacao==='cancelada'?'CIRURGIA CANCELADA':String(a.situacao||'RESPONDIDA PELO BLOCO').replaceAll('_',' ').toLocaleUpperCase('pt-BR');
   const badgeClass=aguardando?'pending':a.situacao==='cancelada'?'cancelled':'done';
   const eventos=[];
-  eventos.push('<article class="event"><span class="dot created"></span><div><h3>Agendamento eletivo criado</h3><p><strong>Data inicialmente prevista:</strong> '+esc(resumoAgendamentoDataBR(dataOriginal))+'</p><p><strong>Registrado em:</strong> '+esc(resumoAgendamentoDataHoraBR(a.criado_em))+'</p><p><strong>Responsável:</strong> '+esc(a.criado_por_nome||'Usuário da Regulação')+'</p></div></article>');
-  historico.forEach((h,i)=>eventos.push('<article class="event"><span class="dot changed"></span><div><h3>Reagendamento '+(i+1)+'</h3><p><strong>Data anterior:</strong> '+esc(resumoAgendamentoDataBR(h.data_anterior))+'</p><p><strong>Nova data:</strong> '+esc(resumoAgendamentoDataBR(h.nova_data))+'</p><p><strong>Motivo informado:</strong> '+esc(h.motivo)+'</p><p><strong>Alterado em:</strong> '+esc(resumoAgendamentoDataHoraBR(h.alterado_em))+'</p><p><strong>Responsável:</strong> '+esc(h.responsavel)+'</p></div></article>'));
-  if(a.nova_data_sugerida||a.observacao_bloco)eventos.push('<article class="event"><span class="dot request"></span><div><h3>Solicitação de remarcação enviada pelo Bloco</h3>'+(a.nova_data_sugerida?'<p><strong>Data sugerida:</strong> '+esc(resumoAgendamentoDataBR(a.nova_data_sugerida))+'</p>':'')+'<p><strong>Observação do Bloco:</strong> '+esc(a.observacao_bloco)+'</p><p class="muted">A nova programação depende de confirmação e criação de outro agendamento pela Regulação.</p></div></article>');
-  if(aguardando)eventos.push('<article class="event"><span class="dot pending"></span><div><h3>Resposta do Bloco pendente</h3><p>Até a emissão deste documento, o Bloco Cirúrgico ainda não registrou a resposta desta programação.</p><strong class="pending-text">AGUARDANDO RESPOSTA DO BLOCO CIRÚRGICO</strong></div></article>');
+  eventos.push('<article class="event"><span class="event-icon created">+</span><div class="event-body"><h3>Agendamento eletivo criado</h3><p><strong>Data inicialmente prevista:</strong> '+esc(resumoAgendamentoDataBR(dataOriginal))+'</p><p><strong>Registrado em:</strong> '+esc(resumoAgendamentoDataHoraBR(a.criado_em))+'</p><p><strong>Responsável:</strong> '+esc(a.criado_por_nome||'Usuário da Regulação')+'</p></div></article>');
+  historico.forEach((h,i)=>eventos.push('<article class="event"><span class="event-icon changed">↻</span><div class="event-body"><h3>Reagendamento '+(i+1)+'</h3><p><strong>Data anterior:</strong> '+esc(resumoAgendamentoDataBR(h.data_anterior))+'</p><p><strong>Nova data:</strong> '+esc(resumoAgendamentoDataBR(h.nova_data))+'</p><p><strong>Motivo informado:</strong> '+esc(h.motivo)+'</p><p><strong>Alterado em:</strong> '+esc(resumoAgendamentoDataHoraBR(h.alterado_em))+'</p><p><strong>Responsável:</strong> '+esc(h.responsavel)+'</p></div></article>'));
+  if(a.nova_data_sugerida||a.observacao_bloco)eventos.push('<article class="event"><span class="event-icon pending">↗</span><div class="event-body"><h3>Solicitação de remarcação enviada pelo Bloco</h3>'+(a.nova_data_sugerida?'<p><strong>Data sugerida:</strong> '+esc(resumoAgendamentoDataBR(a.nova_data_sugerida))+'</p>':'')+'<p><strong>Observação do Bloco:</strong> '+esc(a.observacao_bloco)+'</p><p class="muted">A nova programação depende de confirmação e criação de outro agendamento pela Regulação.</p></div></article>');
+  if(aguardando)eventos.push('<article class="event"><span class="event-icon pending">!</span><div class="event-body"><h3>Resposta do Bloco pendente</h3><p>Até a emissão deste documento, o Bloco Cirúrgico ainda não registrou a resposta desta programação.</p><strong class="pending-text">AGUARDANDO RESPOSTA DO BLOCO CIRÚRGICO</strong></div></article>');
   else eventos.push('<article class="event"><span class="dot '+(a.situacao==='cancelada'?'cancelled':'done')+'"></span><div><h3>Resposta do Bloco Cirúrgico</h3><p><strong>Resultado:</strong> '+esc(situacao)+'</p><p><strong>Respondido em:</strong> '+esc(resumoAgendamentoDataHoraBR(a.respondido_em))+'</p><p><strong>Responsável:</strong> '+esc(a.respondido_por_nome||'Equipe do Bloco')+'</p>'+(a.situacao==='cancelada'?'<p><strong>Motivo do cancelamento:</strong> '+esc(a.motivo_cancelamento||a.observacao_cancelamento)+'</p><p><strong>Responsabilidade:</strong> '+esc(a.responsabilidade_cancelamento==='PACIENTE'?'Paciente':a.responsabilidade_cancelamento==='EXTRA-PACIENTE'?'Extra-paciente':'Não informada')+'</p>':'')+(a.observacao_cancelamento?'<p><strong>Observação do cancelamento:</strong> '+esc(a.observacao_cancelamento)+'</p>':'')+(a.cirurgia_id?'<p><strong>Registro cirúrgico vinculado:</strong> '+esc(String(a.cirurgia_id).slice(0,8).toUpperCase())+'</p>':'')+'</div></article>');
   const emitido=new Date().toLocaleString('pt-BR');
-  const html=\`<!doctype html>
+  const html=`<!doctype html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Resumo completo do agendamento · CPAM</title>
 <style>
 :root{--green:#174b3b;--green-2:#237653;--mint:#eaf4ed;--bg:#f3f6f4;--ink:#202b26;--muted:#68776f;--line:#dce6df;--white:#fff;--amber:#a45b08;--amber-bg:#fff6e8;--red:#a72d2d;--red-bg:#fff0f0;--shadow:0 8px 24px rgba(25,55,40,.055}
@@ -9032,7 +9032,7 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
 .event-icon.cancelled{background:var(--red-bg);border-color:#efc4c4;color:var(--red)}
 .event-body{min-width:0;padding:2px 0 0}
 .event-body h3{margin:0 0 7px;color:#25372d;font-size:13px;font-weight:800}
-.event-meta{display:flex;flex-wrap:wrap;gap:7px 18px;margin-bottom:7px;color:var(--muted);font-size:10px}
+.event-body p{margin:0 0 5px;color:#526158;font-size:11px;overflow-wrap:anywhere}.event-body p:last-child{margin-bottom:0}.event-body p strong{color:#34483c;font-weight:700}.event-meta{display:flex;flex-wrap:wrap;gap:7px 18px;margin-bottom:7px;color:var(--muted);font-size:10px}
 .event-meta b{color:#47564d;font-weight:700}
 .event-detail{padding:10px 12px;border:1px solid #e8eee9;border-radius:10px;background:#fafcfb;color:#4a5b51;font-size:11px;overflow-wrap:anywhere}
 .event-detail p{margin:0 0 5px}
@@ -9077,32 +9077,32 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
 <div class="actions"><button type="button" onclick="window.print()">Imprimir resumo</button><button type="button" class="secondary" onclick="window.close()">Fechar</button></div>
 <main class="report">
 <header class="brand"><img src="/logo-cpam.png" alt="Logo CPAM"><div class="brand-center">COMPLEXO PEDIÁTRICO ARLINDA MARQUES<span>CPAM · BLOCO CIRÚRGICO</span></div><img src="/SESPB.png" alt="Secretaria de Estado da Saúde da Paraíba"></header>
-<section class="report-heading"><div><span class="eyebrow">Relatório de acompanhamento</span><h1>Resumo completo do agendamento</h1><p>Histórico de programação e resposta do Bloco Cirúrgico</p><div class="status \${badgeClass}">\${esc(situacao)}</div></div><div class="generated">Documento emitido em<br><strong>\${esc(emitido)}</strong></div></section>
+<section class="report-heading"><div><span class="eyebrow">Relatório de acompanhamento</span><h1>Resumo completo do agendamento</h1><p>Histórico de programação e resposta do Bloco Cirúrgico</p><div class="status ${badgeClass}">${esc(situacao)}</div></div><div class="generated">Documento emitido em<br><strong>${esc(emitido)}</strong></div></section>
 <section class="section-card">
 <header class="section-head"><span class="section-icon">01</span><div><h2>Dados do paciente</h2><p>Identificação e informações cadastrais</p></div></header>
-<div class="patient-main"><div><span class="label">Paciente</span><h3>\${esc(paciente.nome_paciente||'Paciente não identificado')}</h3>\${paciente.nome_mae?'<div style="margin-top:7px;color:#617168;font-size:11px"><b>Nome da mãe:</b> '+esc(paciente.nome_mae)+'</div>':''}</div><div class="record"><span class="label">Prontuário interno</span><strong>#\${esc(String(paciente.codigo_paciente||'').padStart(7,'0'))}</strong></div></div>
-<div class="grid"><div class="field"><span class="label">Nome do paciente</span><strong>\${esc(paciente.nome_paciente)}</strong></div><div class="field"><span class="label">Nome da mãe</span><strong>\${esc(paciente.nome_mae)}</strong></div></div>
+<div class="patient-main"><div><span class="label">Paciente</span><h3>${esc(paciente.nome_paciente||'Paciente não identificado')}</h3>${paciente.nome_mae?'<div style="margin-top:7px;color:#617168;font-size:11px"><b>Nome da mãe:</b> '+esc(paciente.nome_mae)+'</div>':''}</div><div class="record"><span class="label">Prontuário interno</span><strong>#${esc(String(paciente.codigo_paciente||'').padStart(7,'0'))}</strong></div></div>
+<div class="grid"><div class="field"><span class="label">Nome do paciente</span><strong>${esc(paciente.nome_paciente)}</strong></div><div class="field"><span class="label">Nome da mãe</span><strong>${esc(paciente.nome_mae)}</strong></div></div>
 </section>
 <section class="section-card">
 <header class="section-head"><span class="section-icon">02</span><div><h2>Dados da cirurgia</h2><p>Informações da programação cirúrgica vigente</p></div></header>
 <div class="grid">
-<div class="field"><span class="label">Procedimento</span><strong>\${esc(a.procedimento_nome)}</strong></div><div class="field"><span class="label">Profissional responsável</span><strong>\${esc(profissional.nome_abreviado||profissional.nome)}</strong></div>
-<div class="field"><span class="label">Data originalmente prevista</span><strong>\${esc(resumoAgendamentoDataBR(dataOriginal))}</strong></div><div class="field"><span class="label">Data provável vigente</span><strong>\${esc(resumoAgendamentoDataBR(a.data_atual))}</strong></div>
-<div class="field"><span class="label">Local</span><strong>\${esc(a.local)}</strong></div><div class="field"><span class="label">Turno</span><strong>\${esc(a.turno_cirurgico||a.turno_atend)}</strong></div>
-<div class="field"><span class="label">Horário</span><strong>\${esc(a.horario_atendimento?String(a.horario_atendimento).slice(0,5):'Não informado')}</strong></div><div class="field"><span class="label">OPME necessária</span><strong>\${esc(a.opme_necessaria===true?'Sim':a.opme_necessaria===false?'Não':'Não informado')}</strong></div>
-<div class="field wide"><span class="label">Descrição da OPME</span><strong>\${esc(a.opme_descricao)}</strong></div>
-<div class="field wide"><span class="label">Orientações / preparo</span><strong>\${esc(a.orientacoes_preparo)}</strong></div>
-<div class="field wide"><span class="label">Observação da Regulação</span><strong>\${esc(a.observacao_regulacao)}</strong></div>
-<div class="field wide"><span class="label">Observação do Bloco</span><strong>\${esc(a.observacao_bloco)}</strong></div>
-<div class="field"><span class="label">Agendado em</span><strong>\${esc(resumoAgendamentoDataHoraBR(a.criado_em))}</strong></div><div class="field"><span class="label">Responsável pelo agendamento</span><strong>\${esc(a.criado_por_nome)}</strong></div>
+<div class="field"><span class="label">Procedimento</span><strong>${esc(a.procedimento_nome)}</strong></div><div class="field"><span class="label">Profissional responsável</span><strong>${esc(profissional.nome_abreviado||profissional.nome)}</strong></div>
+<div class="field"><span class="label">Data originalmente prevista</span><strong>${esc(resumoAgendamentoDataBR(dataOriginal))}</strong></div><div class="field"><span class="label">Data provável vigente</span><strong>${esc(resumoAgendamentoDataBR(a.data_atual))}</strong></div>
+<div class="field"><span class="label">Local</span><strong>${esc(a.local)}</strong></div><div class="field"><span class="label">Turno</span><strong>${esc(a.turno_cirurgico||a.turno_atend)}</strong></div>
+<div class="field"><span class="label">Horário</span><strong>${esc(a.horario_atendimento?String(a.horario_atendimento).slice(0,5):'Não informado')}</strong></div><div class="field"><span class="label">OPME necessária</span><strong>${esc(a.opme_necessaria===true?'Sim':a.opme_necessaria===false?'Não':'Não informado')}</strong></div>
+<div class="field wide"><span class="label">Descrição da OPME</span><strong>${esc(a.opme_descricao)}</strong></div>
+<div class="field wide"><span class="label">Orientações / preparo</span><strong>${esc(a.orientacoes_preparo)}</strong></div>
+<div class="field wide"><span class="label">Observação da Regulação</span><strong>${esc(a.observacao_regulacao)}</strong></div>
+<div class="field wide"><span class="label">Observação do Bloco</span><strong>${esc(a.observacao_bloco)}</strong></div>
+<div class="field"><span class="label">Agendado em</span><strong>${esc(resumoAgendamentoDataHoraBR(a.criado_em))}</strong></div><div class="field"><span class="label">Responsável pelo agendamento</span><strong>${esc(a.criado_por_nome)}</strong></div>
 </div>
 </section>
 <section class="section-card">
 <header class="section-head"><span class="section-icon">03</span><div><h2>Movimentações</h2><p>Linha do tempo de alterações e resposta do Bloco</p></div></header>
-<div class="timeline">\${eventos.length?eventos.join(''):'<div class="empty-note">Nenhuma movimentação adicional registrada.</div>'}</div>
+<div class="timeline">${eventos.length?eventos.join(''):'<div class="empty-note">Nenhuma movimentação adicional registrada.</div>'}</div>
 </section>
-<footer class="footer"><span>Documento institucional · CPAM · Bloco Cirúrgico</span><span>Resumo integral deste agendamento · \${esc(emitido)}</span></footer>
-</main></body></html>\`;
+<footer class="footer"><span>Documento institucional · CPAM · Bloco Cirúrgico</span><span>Resumo integral deste agendamento · ${esc(emitido)}</span></footer>
+</main></body></html>`;
   janela.document.open();janela.document.write(html);janela.document.close();
  }catch(error){console.error('Resumo completo do agendamento:',error);try{janela.close();}catch(_){}exibirToast(mensagemErroAmigavel(error,'Não foi possível gerar o resumo deste agendamento.'),'erro');}
 }
