@@ -4691,6 +4691,22 @@
 #appShell #regularResumoAgendaConteudo .cpam-summary-limit-note{border-top:1px solid #e2e8f0;background:#f8fafc;padding:8px 11px;color:#64748b;font-size:10px;line-height:1.45}
 #appShell #regularResumoAgendaConteudo .cpam-summary-limits-wrap{margin-top:2px}
 </style>
+<style id="cpam-toast-overlay-priority">
+/* Notificações globais sempre acima do cabeçalho e dos contextos sticky */
+body #toastContainer{
+  position:fixed!important;
+  top:1.25rem!important;
+  right:1.25rem!important;
+  z-index:2147483000!important;
+  isolation:isolate!important;
+  pointer-events:none!important;
+}
+body #toastContainer>*{pointer-events:auto!important}
+@media(max-width:640px){
+  body #toastContainer{top:.75rem!important;right:.75rem!important;left:.75rem!important;width:auto!important}
+  body #toastContainer>*{max-width:100%!important}
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
