@@ -6,7 +6,9 @@ const SUPABASE_URL = (process.env.SUPABASE_URL || "https://uazilxyspnycvntxcxzu.
 const AGENT_TOKEN = process.env.VITAI_AGENT_TOKEN || "";
 const LOCAL_BASE = "http://127.0.0.1:4173";
 const CPAM_ORIGIN = "https://cirurgiascpam.vercel.app";
-const POLL_MS = 2000;
+// Quando a fila está vazia, consultar a cada 15 segundos em vez de a cada 2.
+// Após concluir uma tarefa, o loop volta a consultar imediatamente.
+const POLL_MS = 15000;
 
 if (!AGENT_TOKEN) {
   console.error("VITAI_AGENT_TOKEN não está definido nas variáveis de ambiente do Windows.");
