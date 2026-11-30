@@ -9,7 +9,7 @@ function corsHeaders(req: Request) {
   return {
     "Access-Control-Allow-Origin": allowed ? origin : "https://automacao-vitai-same.vercel.app",
     "Vary": "Origin",
-    "Access-Control-Allow-Headers": "authorization, apikey, content-type",
+    "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-supabase-api-version, traceparent, tracestate, baggage",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Content-Type": "application/json",
     "Cache-Control": "no-store",
