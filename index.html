@@ -8509,7 +8509,7 @@ async function regularImprimirAgendamento(dados){
  const codigo=String(dados.codigoBloco||'').padStart(7,'0');
  const ehAvisoCirurgia=String(dados.tipoDocumento||'').toLowerCase()==='aviso_cirurgia';
  const codigoProcedimento=String(dados.codigoProcedimento||'').trim();
- const codigoProcedimentoFormatado=/^\\d+$/.test(codigoProcedimento)?codigoProcedimento.padStart(10,'0'):codigoProcedimento;
+ const codigoProcedimentoFormatado=/^\d+$/.test(codigoProcedimento)?codigoProcedimento.padStart(10,'0'):codigoProcedimento;
  const emitidoEm=new Date();
  const dois=n=>String(n).padStart(2,'0');
  const dataEmissao=dois(emitidoEm.getDate())+'/'+dois(emitidoEm.getMonth()+1)+'/'+emitidoEm.getFullYear()+' às '+dois(emitidoEm.getHours())+':'+dois(emitidoEm.getMinutes())+':'+dois(emitidoEm.getSeconds());
