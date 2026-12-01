@@ -14,6 +14,7 @@
     function cpamEvoAviso(msg,tipo){if(typeof exibirToast==='function')exibirToast(msg,tipo||'erro');else alert(msg);}
     function cpamEvoStatus(status){return '<span class="cpam-evo-status '+(status==='finalizado'?'finalizado':'rascunho')+'">'+(status==='finalizado'?'Finalizado':'Rascunho')+'</span>';}
     window.cpamAbrirPainelEvolucao=async function(){
+        if(!perfilAtual||!['administrador','coordenacao','cadastro','consulta','bloco'].includes(perfilAtual.role)){cpamEvoAviso('Seu perfil não possui acesso às evoluções médicas.');return;}
         const paciente=cpamEvoPaciente();
         if(!paciente?.id){cpamEvoAviso('Abra primeiro o prontuário de um paciente.');return;}
         const painel=cpamEvoPainel();if(!painel)return;
