@@ -274,6 +274,7 @@
         const pacienteTitulo=document.getElementById('tituloPacienteHistorico');
         if(pacienteTitulo)pacienteTitulo.classList.add('cpam-prontuario-patient-context');
     }
+    window.cpamInicializarProntuario=cpamInicializarProntuario;
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cpamInicializarProntuario,{once:true});
     else cpamInicializarProntuario();
 })();
