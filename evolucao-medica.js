@@ -245,11 +245,16 @@
             cab.classList.add('cpam-prontuario-heading');
             const titulo=cab.querySelector('h2');if(titulo)titulo.innerHTML='<i class="fa-solid fa-folder-open mr-2 text-emerald-700"></i>Prontuário do paciente';
         }
-        const grid=h.querySelector('#cpamProntuarioPages')?null:h.querySelector('#secHistoricoCirurgias > .grid.grid-cols-1.items-start, #secHistoricoCirurgias .grid.grid-cols-1.items-start');
-        if(!grid){console.error('CPAM: estrutura de dados e cirurgias não encontrada para inicializar o prontuário.');return;}
-        const paineis=Array.from(grid.children).filter(el=>el.tagName==='SECTION');
-        const pacientePane=paineis[0],cirurgiasPane=paineis[1];
-        if(!pacientePane||!cirurgiasPane){console.error('CPAM: painéis do prontuário incompletos.');return;}
+        if(document.getElementById('cpamProntuarioPages'))return;
+        const pacientePane=document.getElementById('histPacienteNome')?.closest('section');
+        const cirurgiasPane=document.getElementById('gridCirurgias')?.closest('section');
+        const grid=(pacientePane&&cirurgiasPane&&pacientePane.parentElement===cirurgiasPane.parentElement)
+            ?pacientePane.parentElement
+            :h.querySelector('div.grid');
+        if(!grid||!pacientePane||!cirurgiasPane){
+            console.error('CPAM: não foi possível localizar os painéis do prontuário.',{grid:!!grid,pacientePane:!!pacientePane,cirurgiasPane:!!cirurgiasPane});
+            return;
+        }
         const painel=document.createElement('section');painel.id='cpamEvolucaoPainel';painel.className='hidden cpam-evo-card p-4 sm:p-6';
         painel.innerHTML='<div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4"><div><p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">CPAM · Bloco Cirúrgico</p><h3 class="mt-1 text-lg font-extrabold text-slate-900">Evolução médica e prescrição</h3><p class="mt-1 text-sm text-slate-500"><strong id="cpamEvolucaoNomePaciente"></strong><span class="mx-1 text-slate-300">·</span>Prontuário <strong id="cpamEvolucaoCodigoPaciente"></strong></p></div><div class="flex flex-wrap gap-2"><button type="button" id="cpamEvolucaoNova" onclick="cpamEvoNovoDocumento()" class="hidden rounded-lg bg-[#123C32] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#1b5948]"><i class="fa-solid fa-plus mr-1"></i>Nova evolução</button></div></div><div id="cpamEvolucaoConteudo"></div>';
         const layout=document.createElement('div');layout.id='cpamProntuarioPages';layout.className='space-y-4';
@@ -273,7 +278,8 @@
         criarPane('cirurgias',cirurgiasPane);
         criarPane('descricao');
         layout.appendChild(nav);layout.appendChild(paginas);
-        grid.replaceWith(layout);
+        if(grid.parentElement)grid.replaceWith(layout);
+        else {h.appendChild(layout);}
         window.cpamProntuarioAbrirTela('dados');
         const pacienteTitulo=document.getElementById('tituloPacienteHistorico');
         if(pacienteTitulo)pacienteTitulo.classList.add('cpam-prontuario-patient-context');
