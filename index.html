@@ -6957,7 +6957,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
         async function abrirHistoricoPaciente(id,atualizarHistorico=true){
             const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select(CAMPOS_PACIENTE_MODAL).eq('id',id).single();if(erroPaciente)throw erroPaciente;
             if(atualizarHistorico)definirRota('/prontuariopacientes/'+encodeURIComponent(paciente.codigo_paciente),false);
-            pacienteHistoricoAtual=paciente;atualizarResumoPacienteHistorico(paciente);document.getElementById('btnNovaCirurgiaHistorico').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfilAtual.role));document.getElementById('btnEditarPacienteHistorico').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfilAtual.role));document.getElementById('secPacientes').classList.add('hidden');document.getElementById('secHistoricoCirurgias').classList.remove('hidden');
+            pacienteHistoricoAtual=paciente;atualizarResumoPacienteHistorico(paciente);document.getElementById('btnNovaCirurgiaHistorico').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfilAtual.role));document.getElementById('btnEditarPacienteHistorico').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfilAtual.role));document.getElementById('secPacientes').classList.add('hidden');document.getElementById('secHistoricoCirurgias').classList.remove('hidden');if(typeof window.cpamInicializarProntuario==='function')window.cpamInicializarProntuario();
             atualizarCabecalhoProntuarioPaciente(paciente);
             document.getElementById('gridCirurgias').innerHTML='<tr><td colspan="6" class="p-8 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2 text-teal-600"></i>Carregando histórico...</td></tr>';
             document.getElementById('txtBusca').value='';document.getElementById('filtroEspecialidade').value='';document.getElementById('filtroCarater').value='';document.getElementById('filtroSituacao').value='';
@@ -9680,6 +9680,6 @@ window.alternarVisibilidadeSenha = function (campoId, botao) {
   campo.focus({ preventScroll: true });
 };
 </script>
-<script src="evolucao-medica.js?v=20261201-5" defer></script>
+<script src="evolucao-medica.js?v=20261201-6" defer></script>
 </body>
 </html>
