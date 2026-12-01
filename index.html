@@ -5758,6 +5758,40 @@ body #toastContainer>*{pointer-events:auto!important}
         const SUPABASE_URL='https://uazilxyspnycvntxcxzu.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY='sb_publishable_gfCUsl8E1eDT4eJSG6qghg_Q0juc4uP';
         const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+        const CPAM_SESSION_CONTROL_KEY='cpam_session_control_v1';
+        const CPAM_IDLE_TIMEOUT_MS=30*60*1000;
+        const CPAM_MAX_SESSION_MS=8*60*60*1000;
+        let cpamSessionTimer=null,cpamLastActivityWrite=0;
+        function cpamReadSessionControl(){try{return JSON.parse(sessionStorage.getItem(CPAM_SESSION_CONTROL_KEY)||'null');}catch(_){return null;}}
+        function cpamWriteSessionControl(value){try{sessionStorage.setItem(CPAM_SESSION_CONTROL_KEY,JSON.stringify(value));}catch(_){ }}
+        function cpamClearSessionControl(){if(cpamSessionTimer)clearTimeout(cpamSessionTimer);cpamSessionTimer=null;try{sessionStorage.removeItem(CPAM_SESSION_CONTROL_KEY);}catch(_){}}
+        function cpamSessionExpired(control){const now=Date.now();return !control||!Number.isFinite(control.startedAt)||!Number.isFinite(control.lastActivityAt)||now-control.startedAt>=CPAM_MAX_SESSION_MS||now-control.lastActivityAt>=CPAM_IDLE_TIMEOUT_MS;}
+        function cpamScheduleSessionExpiry(){
+            if(cpamSessionTimer)clearTimeout(cpamSessionTimer);
+            const control=cpamReadSessionControl();if(!control)return;
+            const deadline=Math.min(control.startedAt+CPAM_MAX_SESSION_MS,control.lastActivityAt+CPAM_IDLE_TIMEOUT_MS);
+            cpamSessionTimer=setTimeout(()=>{const latest=cpamReadSessionControl();if(cpamSessionExpired(latest))void cpamExpireSession();else cpamScheduleSessionExpiry();},Math.max(1000,deadline-Date.now()+50));
+        }
+        function cpamStartSessionControl(userId,newSession=false){
+            const now=Date.now();let control=cpamReadSessionControl();
+            if(newSession||!control||control.userId!==userId)control={userId,startedAt:now,lastActivityAt:now};
+            if(cpamSessionExpired(control)){cpamWriteSessionControl(control);void cpamExpireSession();return false;}
+            cpamWriteSessionControl(control);cpamScheduleSessionExpiry();return true;
+        }
+        async function cpamExpireSession(){
+            cpamClearSessionControl();
+            try{await supabaseClient.auth.signOut({scope:'local'});}catch(_){}
+            mostrarLogin();
+            mostrarMensagemAuth('Sua sessão expirou por inatividade ou pelo limite de duração. Entre novamente para continuar.');
+        }
+        function cpamRegisterActivity(){
+            const control=cpamReadSessionControl();if(!control)return;
+            const now=Date.now();
+            if(cpamSessionExpired(control)){void cpamExpireSession();return;}
+            if(now-cpamLastActivityWrite<15000)return;
+            cpamLastActivityWrite=now;control.lastActivityAt=now;cpamWriteSessionControl(control);cpamScheduleSessionExpiry();
+        }
+        ['pointerdown','keydown','touchstart','scroll'].forEach(eventName=>document.addEventListener(eventName,cpamRegisterActivity,{passive:true}));
         let timedLocalResultado=null,vitaiConfigurado=false,vitaiEstado='desconhecido',vitaiVerificacaoEmAndamento=false;
         let pacienteModalAtual=null,cirurgiaModalAtual=null,telaAnteriorCirurgia='historico',telaAnteriorDetalhes='historico',cirurgiasPacienteModal=[],usuarioAtual=null,perfilAtual=null,todosRegistros=[],registrosFiltrados=[],paginaAtual=1,carregandoPerfil=false,loginEnviadoPorClique=false,pacienteSelecionado=null,pacientesEncontrados=[],timerBuscaPaciente=null,pacientesPagina=[],paginaPacientes=1,totalPacientes=0,timerListaPacientes=null,pacienteHistoricoAtual=null,termoListaPacientes='',telaAnteriorCadastroPaciente='pesquisa',modoEdicaoPaciente=false,edicaoPacienteSemCirurgia=false,timerDuplicidadeNomePaciente=null,sequenciaDuplicidadeNomePaciente=0;
         const itensPorPagina=15;
@@ -5768,9 +5802,11 @@ body #toastContainer>*{pointer-events:auto!important}
             document.getElementById('Data_da_Cirurgia').valueAsDate=new Date();
             // A sessão é restaurada uma única vez por getSession().
             // O listener fica responsável apenas por recuperação de senha e logout.
-            supabaseClient.auth.onAuthStateChange(function(evento){
+            supabaseClient.auth.onAuthStateChange(function(evento,sessao){
+                if(evento==='SIGNED_IN'&&sessao?.user?.id)cpamStartSessionControl(sessao.user.id,true);
                 if(evento==='PASSWORD_RECOVERY'){mostrarNovaSenha();return;}
                 if(evento==='SIGNED_OUT'){
+                    cpamClearSessionControl();
                     const telaAuth=document.getElementById('authScreen');
                     if(telaAuth&&telaAuth.classList.contains('hidden'))mostrarLogin();
                 }
@@ -5806,6 +5842,7 @@ body #toastContainer>*{pointer-events:auto!important}
             }
         }
         function mostrarLogin(atualizarHistorico=true){
+            cpamClearSessionControl();
             usuarioAtual=null;perfilAtual=null;todosRegistros=[];registrosFiltrados=[];
             if(atualizarHistorico)definirRota('/login',true);
             document.getElementById('appShell').classList.add('hidden');document.getElementById('authScreen').classList.remove('hidden');
@@ -5813,6 +5850,12 @@ body #toastContainer>*{pointer-events:auto!important}
         }
         async function ativarSessao(usuario){
             if(carregandoPerfil||(usuarioAtual&&usuarioAtual.id===usuario.id&&perfilAtual))return;
+            if(!cpamStartSessionControl(usuario.id,false)){
+                await supabaseClient.auth.signOut({scope:'local'});
+                mostrarLogin();
+                mostrarMensagemAuth('Sua sessão expirou ou foi encerrada ao fechar o navegador. Entre novamente para continuar.');
+                return;
+            }
             carregandoPerfil=true;
             try{
                 const {data:perfil,error}=await supabaseClient.from('user_profiles').select('user_id,email,full_name,nickname,role,active').eq('user_id',usuario.id).single();
@@ -5843,7 +5886,7 @@ body #toastContainer>*{pointer-events:auto!important}
                 document.getElementById('navDashboards')?.classList.remove('hidden');
                 document.getElementById('secPacientes').classList.add('hidden');document.getElementById('secHistoricoCirurgias').classList.add('hidden');
                 document.getElementById('secCadastroPaciente').classList.add('hidden');document.getElementById('secFormulario').classList.add('hidden');
-                atualizarBadgeConexao(true,'Sessão autenticada');void verificarStatusVITAI(true);resolverRotaAtual();
+                atualizarBadgeConexao(true,'Sessão autenticada');atualizarBadgeVITAI('desconhecido','VERIFICAÇÃO NÃO SOLICITADA');resolverRotaAtual();
             }catch(error){console.error(error);await supabaseClient.auth.signOut();mostrarLogin();mostrarMensagemAuth('Não foi possível validar seu perfil: '+error.message);}
             finally{carregandoPerfil=false;}
         }
@@ -6099,7 +6142,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 }catch(error){exibirToast(mensagemErroAmigavel(error,'Não foi possível carregar os dados do paciente. Tente novamente.'),'erro');return;}
             }else{if(atualizarRota)atualizarRotaPaciente(null);pacienteHistoricoAtual=null;document.getElementById('tituloModalPaciente').textContent='Novo Cadastro';document.getElementById('subtituloModalPaciente').textContent='(Cadastro de paciente)';document.getElementById('pacienteDadosContexto').textContent=' (Paciente: Novo paciente - Nº Gerado ao Salvar)';await carregarHistoricoPacienteModal(null);}
             window.scrollTo({top:0,behavior:'auto'});
-            if(!id){void verificarStatusVITAI(true);const campoBe=document.getElementById('timedPacienteBe');if(campoBe)campoBe.focus({preventScroll:true});}
+            if(!id){const campoBe=document.getElementById('timedPacienteBe');if(campoBe)campoBe.focus({preventScroll:true});}
             else{const campoNome=document.getElementById('paciente_nome');if(campoNome)campoNome.focus({preventScroll:true});}
         }
         function confirmarDialogo(opcoes){
