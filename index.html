@@ -7941,7 +7941,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
             if(!valor)return '—';const p=String(valor).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:valor;
         }
         function gastroStatusInfo(status){
-            const mapa={aguardando_bloco:['Aguardando atendimento','bg-amber-50 text-amber-800 border-amber-200'],agendado:['Agendado','bg-blue-50 text-blue-800 border-blue-200'],confirmado:['Confirmado','bg-blue-50 text-blue-800 border-blue-200'],realizado:['Realizado','bg-emerald-50 text-emerald-800 border-emerald-200'],cancelado:['Cancelado','bg-rose-50 text-rose-800 border-rose-200'],remarcacao_solicitada:['Remarcação solicitada','bg-violet-50 text-violet-800 border-violet-200'],nao_compareceu:['Não compareceu','bg-slate-100 text-slate-700 border-slate-200']};
+            const mapa={aguardando_bloco:['Aguardando atendimento','bg-amber-50 text-amber-800 border-amber-200'],agendado:['Agendado','bg-blue-50 text-blue-800 border-blue-200'],confirmado:['Confirmado','bg-blue-50 text-blue-800 border-blue-200'],realizado:['Realizado','bg-emerald-50 text-emerald-800 border-emerald-200'],realizada:['Realizado','bg-emerald-50 text-emerald-800 border-emerald-200'],cancelado:['Cancelado','bg-rose-50 text-rose-800 border-rose-200'],cancelada:['Cancelado','bg-rose-50 text-rose-800 border-rose-200'],remarcada:['Remarcada','bg-violet-50 text-violet-800 border-violet-200'],remarcacao_solicitada:['Remarcação solicitada','bg-violet-50 text-violet-800 border-violet-200'],nao_compareceu:['Não compareceu','bg-rose-50 text-rose-800 border-rose-200']};
             return mapa[status]||[String(status||'Não informado').replaceAll('_',' '),'bg-slate-100 text-slate-700 border-slate-200'];
         }
         function gastroAbrirPesquisaPacientes(){navegarSistema('gastroPacientes');}
@@ -8066,7 +8066,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
                 const correspondeStatus=!status||(status==='pendente'&&!laudoFinalizado&&!ausencia&&a.situacao!=='cancelado')||(status==='laudado'&&laudoFinalizado)||(status==='ausencia'&&ausencia);
                 return(!busca||texto.includes(busca))&&correspondeStatus;
             });
-            const pendentes=baseHoje.filter(a=>gastroLaudosAgendaCache[a.id]!=='finalizado'&&!['cancelado','nao_compareceu'].includes(a.situacao)).length;
+            const pendentes=baseHoje.filter(a=>gastroLaudosAgendaCache[a.id]!=='finalizado'&&!['cancelado','cancelada','nao_compareceu'].includes(a.situacao)).length;
             const realizados=baseHoje.filter(a=>gastroLaudosAgendaCache[a.id]==='finalizado').length;
             const ausentes=baseHoje.filter(a=>a.situacao==='nao_compareceu').length;
             document.getElementById('gastroTotalAgendados').textContent=String(baseHoje.length);
@@ -8081,8 +8081,8 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
             }
             lista.innerHTML='<div class="grid grid-cols-2 gap-3 p-3">'+registros.map(a=>{
                 const finalizado=gastroLaudosAgendaCache[a.id]==='finalizado',ausente=a.situacao==='nao_compareceu';
-                const st=gastroStatusInfo(a.situacao),podeAusencia=!['realizado','cancelado','nao_compareceu'].includes(a.situacao);
-                const podeLaudar=!['cancelado','nao_compareceu'].includes(a.situacao);
+                const st=gastroStatusInfo(a.situacao),podeAusencia=!['realizado','realizada','cancelado','cancelada','remarcado','remarcada','nao_compareceu'].includes(a.situacao);
+                const podeLaudar=!['cancelado','cancelada','remarcado','remarcada','nao_compareceu'].includes(a.situacao);
                 const classeCard=ausente?'border border-rose-100 border-l-4 border-l-rose-700 bg-rose-50/70':finalizado?'border border-emerald-100 border-l-4 border-l-emerald-800 bg-emerald-50/70':'border border-slate-200 border-l-4 border-l-amber-500 bg-white';
                 const rotuloCard=ausente?'Ausência':finalizado?'Laudo feito':'Aguardando atendimento';
                 const classeBadge=ausente?'border-rose-200 bg-rose-100 text-rose-800':finalizado?'border-emerald-200 bg-emerald-100 text-emerald-800':'border-amber-200 bg-amber-50 text-amber-800';
