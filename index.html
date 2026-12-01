@@ -6316,13 +6316,23 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             if(!p)return;
             const nome=document.getElementById('tituloPacienteHistorico');
             const meta=document.getElementById('subtituloPacienteHistorico');
-            if(nome)nome.textContent=formatarCodigoPaciente(p.codigo_paciente)+' · '+(p.nome_paciente||'Paciente');
+            if(nome){
+                nome.textContent=formatarCodigoPaciente(p.codigo_paciente)+' · '+(p.nome_paciente||'Paciente');
+                nome.classList.remove('hidden');
+            }
             if(meta){
                 const dados=[];
                 if(p.data_nascimento)dados.push('Nascimento: '+formatarData(p.data_nascimento));
                 const idade=calcularIdade(p.data_nascimento);
-                if(idade&&idade!=='-')dados.push(idade);
-                if(!p.cns&&p.cpf){const cpf=String(p.cpf).replace(/\D/g,'');const cpfFmt=cpf.length===11?cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):p.cpf;dados.push('CPF: '+cpfFmt);}
+                if(idade!==null&&idade!==undefined&&idade!==''&&idade!=='-')dados.push('Idade atual: '+idade+' anos');
+                const cns=String(p.cns||'').trim();
+                const cpf=String(p.cpf||'').trim();
+                if(cns)dados.push('Cartão SUS (CNS): '+cns);
+                else if(cpf){
+                    const numeros=cpf.replace(/\D/g,'');
+                    const cpfFormatado=numeros.length===11?numeros.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):cpf;
+                    dados.push('CPF: '+cpfFormatado);
+                }
                 meta.textContent=dados.join('  ·  ');
                 meta.classList.toggle('hidden',dados.length===0);
             }
