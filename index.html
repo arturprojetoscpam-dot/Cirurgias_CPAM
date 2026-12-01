@@ -6335,7 +6335,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 const dados=[];
                 if(p.data_nascimento)dados.push('Nascimento: '+formatarData(p.data_nascimento));
                 const idade=calcularIdade(p.data_nascimento);
-                if(idade!==null&&idade!==undefined&&idade!==''&&idade!=='-'){const idadeLimpa=String(idade).replace(/\\s*anos?$/i,'').trim();dados.push('Idade atual: '+idadeLimpa+' anos');}
+                if(idade!==null&&idade!==undefined&&idade!==''&&idade!=='-'){const idadeLimpa=String(idade).replace(/\s*anos?$/i,'').trim();dados.push('Idade atual: '+idadeLimpa+' anos');}
                 const cns=String(p.cns||'').trim();
                 const cpf=String(p.cpf||'').trim();
                 if(cns)dados.push('Cartão SUS (CNS): '+cns);
