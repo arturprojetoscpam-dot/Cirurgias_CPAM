@@ -18,13 +18,14 @@
         const paciente=cpamEvoPaciente();
         if(!paciente?.id){cpamEvoAviso('Abra primeiro o prontuário de um paciente.');return;}
         const painel=cpamEvoPainel();if(!painel)return;
-        painel.classList.remove('hidden');painel.scrollIntoView({behavior:'smooth',block:'start'});
         document.getElementById('cpamEvolucaoNomePaciente').textContent=paciente.nome_paciente||'Paciente';
         document.getElementById('cpamEvolucaoCodigoPaciente').textContent=typeof formatarCodigoPaciente==='function'?formatarCodigoPaciente(paciente.codigo_paciente):String(paciente.codigo_paciente||'—');
         document.getElementById('cpamEvolucaoNova').classList.toggle('hidden',!cpamEvoPodeEditar());
+        if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('evolucao');
+        painel.scrollIntoView({behavior:'smooth',block:'start'});
         await cpamEvoCarregarLista();
     };
-    window.cpamFecharPainelEvolucao=function(){const p=cpamEvoPainel();if(p)p.classList.add('hidden');cpamEvoDocumentoAtual=null;};
+    window.cpamFecharPainelEvolucao=function(){cpamEvoDocumentoAtual=null;if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('dados');};
     async function cpamEvoCarregarLista(){
         const alvo=document.getElementById('cpamEvolucaoConteudo'),paciente=cpamEvoPaciente();
         if(!alvo||!paciente)return;
@@ -92,14 +93,76 @@
     window.cpamEvoImprimirPorId=async function(id){try{const r=await supabaseClient.from('cpam_evolucoes_medicas').select('*').eq('id',id).eq('paciente_id',cpamEvoPaciente()?.id).single();if(r.error)throw r.error;cpamEvoAbrirJanelaImpressao(r.data);}catch(e){cpamEvoAviso('Não foi possível preparar a impressão: '+(e.message||''));}};
     window.cpamEvoImprimirAtual=function(){try{const d=cpamEvoLerFormulario();d.status=cpamEvoDocumentoAtual?.status||'rascunho';cpamEvoAbrirJanelaImpressao(d);}catch(e){cpamEvoAviso('Não foi possível preparar a impressão.');}};
     function cpamEvoAbrirJanelaImpressao(d){const w=window.open('','_blank');if(!w){cpamEvoAviso('Permita a abertura de janelas para imprimir o documento.');return;}w.addEventListener('load',()=>setTimeout(()=>w.print(),500));w.document.open();w.document.write(cpamEvoHtmlImpressao(d,cpamEvoPaciente()));w.document.close();}
-    document.addEventListener('DOMContentLoaded',function(){
-        const h=document.getElementById('secHistoricoCirurgias');
-        if(h){
-            const b=document.createElement('button');b.type='button';b.id='btnEvolucaoPacienteHistorico';b.className='rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100';b.innerHTML='<i class="fa-solid fa-file-medical mr-1"></i>Evolução Médica';b.onclick=window.cpamAbrirPainelEvolucao;
-            const grupo=h.querySelector('.flex.flex-wrap.gap-2');if(grupo)grupo.insertBefore(b,grupo.firstChild);
-            const painel=document.createElement('section');painel.id='cpamEvolucaoPainel';painel.className='hidden cpam-evo-card p-4 sm:p-5';
-            painel.innerHTML='<div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3"><div><p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">CPAM · Bloco Cirúrgico</p><h3 class="mt-1 text-base font-extrabold text-slate-900">Evolução médica e prescrição</h3><p class="mt-1 text-xs text-slate-500"><strong id="cpamEvolucaoNomePaciente"></strong> · Prontuário <strong id="cpamEvolucaoCodigoPaciente"></strong></p></div><div class="flex flex-wrap gap-2"><button type="button" id="cpamEvolucaoNova" onclick="cpamEvoNovoDocumento()" class="hidden rounded-lg bg-[#123C32] px-3 py-2 text-xs font-bold text-white"><i class="fa-solid fa-plus mr-1"></i>Nova evolução</button><button type="button" onclick="cpamFecharPainelEvolucao()" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600">Fechar</button></div></div><div id="cpamEvolucaoConteudo"></div>';
-            const grid=h.querySelector('.grid.grid-cols-1.items-start');if(grid)h.insertBefore(painel,grid);
+    const cpamProntuarioMenu=[
+        ['dados','Dados pessoais','fa-user'],
+        ['apac','Laudo APAC','fa-file-medical'],
+        ['evolucao','Evolução','fa-notes-medical'],
+        ['atestado','Atestado','fa-file-signature'],
+        ['receituario','Receituário','fa-prescription'],
+        ['biopsias','Biópsias','fa-microscope'],
+        ['cirurgias','Cirurgias','fa-list-check'],
+        ['descricao','Descrição Cirúrgica','fa-file-lines']
+    ];
+    function cpamProntuarioRenderizarBiopsias(){
+        const alvo=document.getElementById('cpamProntuarioPaneBiopsias');if(!alvo)return;
+        const itens=(Array.isArray(todosRegistros)?todosRegistros:[]).filter(r=>r.biopsia_encaminhada===true||r.NEC_BIOPSIA===true||['SIM','TRUE','1','S'].includes(String(r.biopsia_encaminhada??r.NEC_BIOPSIA??'').trim().toUpperCase()));
+        alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · EXAMES E PROCEDIMENTOS</span><h3>Biópsias</h3><p>Registros de procedimentos com encaminhamento de biópsia identificado no histórico cirúrgico.</p></div>'+(itens.length?'<div class="grid grid-cols-1 gap-3 lg:grid-cols-2">'+itens.map(r=>'<article class="cpam-prontuario-document-card"><div class="flex flex-wrap items-center justify-between gap-2"><strong>'+cpamEvoEsc(r.Procedimento1||'Procedimento cirúrgico')+'</strong><span class="cpam-prontuario-tag">Encaminhada</span></div><p class="mt-2 text-xs text-slate-500">'+cpamEvoEsc(cpamEvoDataBR(r.Data_da_Cirurgia))+' · '+cpamEvoEsc(r.Medico||'Médico não informado')+'</p><p class="mt-3 text-sm text-slate-700">'+cpamEvoEsc(r.ESP_PEÇA_BIOP||'Descrição da peça não informada no registro.')+'</p><button type="button" class="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50" onclick="abrirDetalhesIndex(\''+r.id+'\')"><i class="fa-solid fa-folder-open mr-1"></i>Ver cirurgia</button></article>').join('')+'</div>':'<div class="cpam-prontuario-empty"><i class="fa-solid fa-microscope"></i><strong>Nenhuma biópsia identificada</strong><p>Quando houver cirurgia com encaminhamento de biópsia registrado, ela aparecerá nesta tela.</p></div>');
+    }
+    function cpamProntuarioRenderizarDescricoes(){
+        const alvo=document.getElementById('cpamProntuarioPaneDescricao');if(!alvo)return;
+        const itens=(Array.isArray(todosRegistros)?todosRegistros:[]).filter(r=>String(r.descricao_cirurgica||'').trim());
+        alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · REGISTRO OPERATÓRIO</span><h3>Descrição Cirúrgica</h3><p>Descrições registradas em cada ocorrência cirúrgica deste paciente.</p></div>'+(itens.length?'<div class="space-y-3">'+itens.map(r=>'<article class="cpam-prontuario-document-card"><div class="flex flex-wrap items-center justify-between gap-2"><strong>'+cpamEvoEsc(r.Procedimento1||'Procedimento cirúrgico')+'</strong><span class="text-xs font-bold text-slate-500">'+cpamEvoEsc(cpamEvoDataBR(r.Data_da_Cirurgia))+'</span></div><p class="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">'+cpamEvoEsc(r.descricao_cirurgica)+'</p><button type="button" class="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50" onclick="abrirDetalhesIndex(\''+r.id+'\')"><i class="fa-solid fa-file-lines mr-1"></i>Ver registro completo</button></article>').join('')+'</div>':'<div class="cpam-prontuario-empty"><i class="fa-regular fa-file-lines"></i><strong>Nenhuma descrição cirúrgica registrada</strong><p>As descrições preenchidas nos registros de cirurgia deste paciente serão reunidas aqui.</p></div>');
+    }
+    window.cpamProntuarioAbrirTela=function(tipo){
+        const raiz=document.getElementById('cpamProntuarioPages');if(!raiz)return;
+        const valido=cpamProntuarioMenu.some(x=>x[0]===tipo)?tipo:'dados';
+        raiz.querySelectorAll('[data-cpam-prontuario-pane]').forEach(p=>p.classList.toggle('hidden',p.dataset.cpamProntuarioPane!==valido));
+        raiz.querySelectorAll('[data-cpam-prontuario-tab]').forEach(b=>{
+            const ativo=b.dataset.cpamProntuarioTab===valido;
+            b.classList.toggle('cpam-prontuario-tab-active',ativo);
+            b.setAttribute('aria-selected',ativo?'true':'false');
+        });
+        if(valido==='biopsias')cpamProntuarioRenderizarBiopsias();
+        if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
+        if(['apac','atestado','receituario'].includes(valido)){
+            const nomes={apac:'Laudo APAC',atestado:'Atestado',receituario:'Receituário'};
+            const textos={apac:'A área do Laudo APAC está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',atestado:'A área de Atestado está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',receituario:'A área de Receituário está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.'};
+            const alvo=document.getElementById('cpamProntuarioPane'+valido.charAt(0).toUpperCase()+valido.slice(1));
+            if(alvo&&!alvo.dataset.ready){alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · DOCUMENTOS CLÍNICOS</span><h3>'+nomes[valido]+'</h3><p>'+textos[valido]+'</p></div><div class="cpam-prontuario-empty"><i class="fa-regular fa-folder-open"></i><strong>Tela específica preparada</strong><p>Esta seção já possui navegação própria. A elaboração e o armazenamento do documento serão adicionados sem misturar com as demais áreas.</p></div>';alvo.dataset.ready='1';}
         }
+    };
+    document.addEventListener('DOMContentLoaded',function(){
+        const h=document.getElementById('secHistoricoCirurgias');if(!h)return;
+        const cab=h.firstElementChild;
+        if(cab){
+            cab.classList.add('cpam-prontuario-heading');
+            const titulo=cab.querySelector('h2');if(titulo)titulo.innerHTML='<i class="fa-solid fa-folder-open mr-2 text-emerald-700"></i>Prontuário do paciente';
+        }
+        const grid=h.querySelector('.grid.grid-cols-1.items-start');
+        if(!grid)return;
+        const pacientePane=grid.children[0],cirurgiasPane=grid.children[1];
+        if(!pacientePane||!cirurgiasPane)return;
+        const painel=document.createElement('section');painel.id='cpamEvolucaoPainel';painel.className='hidden cpam-evo-card p-4 sm:p-6';
+        painel.innerHTML='<div class="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4"><div><p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800">CPAM · Bloco Cirúrgico</p><h3 class="mt-1 text-lg font-extrabold text-slate-900">Evolução médica e prescrição</h3><p class="mt-1 text-sm text-slate-500"><strong id="cpamEvolucaoNomePaciente"></strong><span class="mx-1 text-slate-300">·</span>Prontuário <strong id="cpamEvolucaoCodigoPaciente"></strong></p></div><div class="flex flex-wrap gap-2"><button type="button" id="cpamEvolucaoNova" onclick="cpamEvoNovoDocumento()" class="hidden rounded-lg bg-[#123C32] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#1b5948]"><i class="fa-solid fa-plus mr-1"></i>Nova evolução</button></div></div><div id="cpamEvolucaoConteudo"></div>';
+        const layout=document.createElement('div');layout.id='cpamProntuarioPages';layout.className='space-y-4';
+        const nav=document.createElement('nav');nav.className='cpam-prontuario-nav';nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Seções do prontuário');
+        cpamProntuarioMenu.forEach(([id,nome,icone],i)=>{
+            const b=document.createElement('button');b.type='button';b.className='cpam-prontuario-tab';b.dataset.cpamProntuarioTab=id;b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.innerHTML='<i class="fa-solid '+icone+'" aria-hidden="true"></i><span>'+nome+'</span>';b.addEventListener('click',()=>window.cpamProntuarioAbrirTela(id));nav.appendChild(b);
+        });
+        const paginas=document.createElement('div');paginas.className='min-w-0';
+        const criarPane=(id,conteudo)=>{const p=document.createElement('section');p.className='hidden cpam-prontuario-pane';p.dataset.cpamProntuarioPane=id;p.id='cpamProntuarioPane'+id.charAt(0).toUpperCase()+id.slice(1);if(conteudo)p.appendChild(conteudo);paginas.appendChild(p);return p;};
+        criarPane('dados',pacientePane);
+        criarPane('apac');
+        criarPane('evolucao',painel);
+        criarPane('atestado');
+        criarPane('receituario');
+        criarPane('biopsias');
+        criarPane('cirurgias',cirurgiasPane);
+        criarPane('descricao');
+        layout.appendChild(nav);layout.appendChild(paginas);
+        grid.replaceWith(layout);
+        window.cpamProntuarioAbrirTela('dados');
+        const pacienteTitulo=document.getElementById('tituloPacienteHistorico');
+        if(pacienteTitulo)pacienteTitulo.classList.add('cpam-prontuario-patient-context');
     });
 })();
