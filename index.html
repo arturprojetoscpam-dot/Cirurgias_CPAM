@@ -7459,6 +7459,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
         }
         function resolverRotaAtual(){
             const caminho=caminhoAtual();
+            if(caminho==='/pendencias-bloco'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pendenciasBloco',false);return;}
             if(caminho==='/mapa-cirurgico'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('mapaCirurgico',false);return;}
              if(caminho==='/pacientes-regulados'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pacientesRegulados',false);return;}
             if(caminho==='/pesquisar-paciente'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pesquisa',false);return;}
@@ -7817,6 +7818,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
                 agendaEletivaCarregando=false;
                 atualizarSemanaAgendaEletiva();
                 renderizarPacientesAgendadosHoje();
+                renderizarPendenciasBloco();
             }catch(error){
                 if(token!==agendaEletivaRequestToken)return;
                 console.error('Agenda Cirúrgica Eletiva:',error);
