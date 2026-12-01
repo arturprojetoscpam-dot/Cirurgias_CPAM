@@ -14,3 +14,60 @@
 .cpam-evo-status.rascunho{background:#fff7e6;color:#946200;border:1px solid #f1d99c}
 .cpam-evo-status.finalizado{background:#e8f5ec;color:#23613b;border:1px solid #b9dec4}
 @media(max-width:640px){.cpam-evo-prescricao{min-width:520px}.cpam-evo-mobile-scroll{overflow-x:auto}}
+
+/* Navegação por telas independentes do prontuário do paciente */
+.cpam-prontuario-heading{align-items:center!important;padding:16px 18px!important;border:1px solid rgba(20,84,71,.14)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 2px 8px rgba(15,45,39,.06)!important}
+.cpam-prontuario-heading h2{font-size:19px!important;font-weight:850!important;color:#172b27!important}
+.cpam-prontuario-patient-context{font-size:12px!important;font-weight:700!important;color:#456653!important}
+.cpam-prontuario-nav{position:sticky;top:8px;z-index:25;display:flex;gap:8px;overflow-x:auto;padding:10px;border:1px solid #dce8df;border-radius:14px;background:rgba(248,251,249,.97);box-shadow:0 3px 12px rgba(24,60,43,.05);scrollbar-width:thin}
+.cpam-prontuario-tab{display:inline-flex;flex:0 0 auto;min-height:42px;align-items:center;justify-content:center;gap:8px;border:1px solid #d8e3db;border-radius:10px;background:#fff;padding:9px 13px;color:#52665a;font-size:12px;font-weight:800;transition:background .15s,border-color .15s,color .15s}
+.cpam-prontuario-tab:hover{border-color:#9fc4aa;background:#f0f7f2;color:#24563a}
+.cpam-prontuario-tab:focus-visible{outline:3px solid rgba(75,124,97,.28);outline-offset:2px}
+.cpam-prontuario-tab-active{border-color:#123c32!important;background:#123c32!important;color:#fff!important;box-shadow:0 2px 6px rgba(18,60,50,.16)}
+.cpam-prontuario-pane{min-width:0;scroll-margin-top:76px}
+.cpam-prontuario-page-intro{margin-bottom:16px;border-bottom:1px solid #e5eee7;padding:5px 2px 14px}
+.cpam-prontuario-page-intro>span{font-size:10px;font-weight:850;letter-spacing:.13em;color:#28704e}
+.cpam-prontuario-page-intro h3{margin-top:5px;font-size:21px;font-weight:850;letter-spacing:-.02em;color:#172b27}
+.cpam-prontuario-page-intro p{margin-top:5px;font-size:12px;line-height:1.55;color:#64756a}
+.cpam-prontuario-document-card{min-width:0;border:1px solid #dce8df;border-radius:13px;background:#fff;padding:15px;box-shadow:0 2px 8px rgba(24,60,43,.04)}
+.cpam-prontuario-document-card>div>strong{font-size:13px;color:#203c2e}
+.cpam-prontuario-tag{display:inline-flex;border:1px solid #b9dec4;border-radius:999px;background:#e8f5ec;padding:4px 9px;font-size:9px;font-weight:850;color:#23613b}
+.cpam-prontuario-empty{display:flex;min-height:210px;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px dashed #d2e1d6;border-radius:14px;background:#f8fbf9;padding:28px 18px;text-align:center}
+.cpam-prontuario-empty>i{font-size:25px;color:#8aa995}
+.cpam-prontuario-empty>strong{font-size:14px;color:#334b3b}
+.cpam-prontuario-empty>p{max-width:520px;font-size:12px;line-height:1.6;color:#718076}
+#cpamEvolucaoPainel{min-width:0}
+.cpam-evo-form-layout{min-width:0}
+.cpam-evo-data-grid>div{min-width:0;border:1px solid #e0e9e2;border-radius:11px;background:#fbfdfb;padding:10px}
+.cpam-evo-data-grid .cpam-evo-input{min-height:43px}
+.cpam-evo-field-block{border:1px solid #dce8df;border-radius:13px;background:#fff;padding:13px}
+.cpam-evo-field-block .cpam-evo-label{font-size:11px;letter-spacing:.07em}
+.cpam-evo-field-block .cpam-evo-textarea{min-height:230px;border-color:#cbdccf;background:#fcfefc;font-size:14px;line-height:1.7;padding:13px}
+.cpam-evo-prescription-section{border-color:#cfe1d3!important;box-shadow:0 3px 12px rgba(24,60,43,.04)}
+.cpam-evo-prescription-section>div:first-child{padding:13px 15px}
+.cpam-evo-prescricao{table-layout:fixed;min-width:0}
+.cpam-evo-prescricao th:first-child{width:70%}
+.cpam-evo-prescricao th:last-child{width:30%}
+.cpam-evo-prescricao td{padding:7px}
+.cpam-evo-prescricao input{min-height:40px;border-color:#d4e1d7;border-radius:8px;background:#fff;font:inherit;font-size:13px;padding:9px}
+.cpam-evo-form-layout>div:last-child{align-items:stretch}
+.cpam-evo-form-layout>div:last-child button{min-height:42px}
+@media(max-width:640px){
+ .cpam-prontuario-heading{align-items:flex-start!important;padding:13px!important}
+ .cpam-prontuario-heading>div:last-child{width:100%;display:flex;flex-wrap:wrap}
+ .cpam-prontuario-heading>div:last-child button{flex:1 1 auto}
+ .cpam-prontuario-nav{top:4px;gap:6px;padding:7px;border-radius:12px}
+ .cpam-prontuario-tab{min-height:40px;padding:8px 10px;font-size:11px}
+ .cpam-prontuario-tab i{font-size:12px}
+ .cpam-prontuario-page-intro h3{font-size:19px}
+ .cpam-evo-data-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .cpam-evo-field-block{padding:10px}
+ .cpam-evo-field-block .cpam-evo-textarea{min-height:210px;font-size:14px}
+ .cpam-evo-mobile-scroll{overflow-x:visible}
+ .cpam-evo-prescricao{width:100%;min-width:0;table-layout:fixed}
+ .cpam-evo-prescricao th{font-size:9px;padding:8px 6px}
+ .cpam-evo-prescricao td{padding:5px 4px}
+ .cpam-evo-prescricao input{min-width:0;min-height:42px;padding:7px 6px;font-size:12px}
+ .cpam-evo-form-layout>div:last-child{display:grid;grid-template-columns:1fr 1fr}
+ .cpam-evo-form-layout>div:last-child button{width:100%;justify-content:center;padding-left:9px;padding-right:9px}
+}
