@@ -9307,6 +9307,65 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
 #appShell #gastroPainelPrincipal #gastroListaAtendimentos article{min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;}
 @media(max-width:360px){#appShell #gastroPainelPrincipal .gastro-filter-row:last-child{grid-template-columns:minmax(0,1fr) 112px!important;}}
 
+/* Agenda Gastro — hierarquia fixa dos filtros em duas linhas */
+#appShell #gastroPainelPrincipal .gastro-filters-grid{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ gap:12px!important;padding:12px!important;background:#fff!important;
+ border:1px solid #d8e7df!important;border-radius:16px!important;
+}
+#appShell #gastroPainelPrincipal .gastro-filter-row{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;min-width:0!important;
+}
+#appShell #gastroPainelPrincipal .gastro-filter-row:first-child>label{
+ display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+ min-width:0!important;padding:12px!important;border:2px solid #79b99a!important;
+ border-radius:12px!important;background:#eaf7ef!important;
+ box-shadow:0 2px 5px rgba(18,60,50,.06)!important;
+}
+#appShell #gastroPainelPrincipal .gastro-filter-row:first-child>label>span{
+ display:block!important;margin-bottom:7px!important;color:#174b36!important;
+ font-size:11px!important;font-weight:800!important;letter-spacing:.08em!important;
+}
+#appShell #gastroPainelPrincipal .gastro-filter-row:first-child input,
+#appShell #gastroPainelPrincipal .gastro-filter-row:first-child select{
+ width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;
+ border:1px solid #6aa987!important;border-radius:9px!important;background:#fff!important;
+ padding:0 10px!important;color:#123c32!important;font-size:14px!important;font-weight:800!important;
+ box-shadow:none!important;
+}
+#appShell #gastroPainelPrincipal .gastro-filter-row:nth-child(2){
+ grid-template-columns:minmax(0,1fr) minmax(150px,.38fr)!important;
+ align-items:end!important;
+}
+#appShell #gastroPainelPrincipal .gastro-filter-row:nth-child(2)>label{
+ display:block!important;min-width:0!important;padding:0 2px!important;
+}
+#appShell #gastroPainelPrincipal .gastro-filter-row:nth-child(2)>label>span{
+ display:block!important;margin-bottom:7px!important;color:#334b40!important;
+ font-size:11px!important;font-weight:800!important;letter-spacing:.07em!important;
+}
+#appShell #gastroPainelPrincipal .gastro-filter-row:nth-child(2) input,
+#appShell #gastroPainelPrincipal .gastro-filter-row:nth-child(2) select{
+ width:100%!important;min-width:0!important;height:46px!important;min-height:46px!important;
+ border:1px solid #cbd8d0!important;border-radius:9px!important;background:#fff!important;
+ padding:0 12px!important;color:#1f2937!important;font-size:13px!important;
+}
+#appShell #gastroPainelPrincipal .gastro-filter-row:nth-child(2) input:focus,
+#appShell #gastroPainelPrincipal .gastro-filter-row:nth-child(2) select:focus{
+ border-color:#27845b!important;box-shadow:0 0 0 3px rgba(39,132,91,.12)!important;outline:none!important;
+}
+@media(max-width:480px){
+ #appShell #gastroPainelPrincipal .gastro-filters-grid{padding:9px!important;gap:10px!important;}
+ #appShell #gastroPainelPrincipal .gastro-filter-row{gap:8px!important;}
+ #appShell #gastroPainelPrincipal .gastro-filter-row:first-child>label{padding:9px!important;}
+ #appShell #gastroPainelPrincipal .gastro-filter-row:first-child input,
+ #appShell #gastroPainelPrincipal .gastro-filter-row:first-child select{height:44px!important;min-height:44px!important;font-size:12px!important;padding:0 7px!important;}
+ #appShell #gastroPainelPrincipal .gastro-filter-row:nth-child(2){grid-template-columns:minmax(0,1fr) minmax(112px,.42fr)!important;}
+ #appShell #gastroPainelPrincipal .gastro-filter-row:nth-child(2) input,
+ #appShell #gastroPainelPrincipal .gastro-filter-row:nth-child(2) select{padding:0 8px!important;font-size:11px!important;}
+}
+
 /* Refinos da agenda Gastro: filtros destacados e ordem de leitura dos cards */
 #appShell #gastroPainelPrincipal .gastro-filter-row:first-child>label{background:#ecfdf5!important;border-color:#a7d9c6!important;}
 #appShell #gastroPainelPrincipal .gastro-filter-row:first-child select,#appShell #gastroPainelPrincipal .gastro-filter-row:first-child input{min-height:44px!important;}
