@@ -3,7 +3,7 @@
     'use strict';
     let cpamEvoDocumentoAtual=null;
     let cpamEvoDocumentosCache=[];
-    const cpamEvoPodeEditar=()=>!!perfilAtual&&['administrador','coordenacao','bloco'].includes(perfilAtual.role);
+    const cpamEvoPodeEditar=()=>!!perfilAtual&&['administrador','coordenacao','bloco'].includes(String(perfilAtual.role||'').trim().toLowerCase());
     const cpamEvoEsc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const cpamEvoHoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
     const cpamEvoDataBR=v=>{if(!v)return '—';const p=String(v).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:String(v);};
@@ -28,7 +28,8 @@
     window.cpamFecharPainelEvolucao=function(){cpamEvoDocumentoAtual=null;if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('dados');};
     async function cpamEvoCarregarLista(){
         const alvo=document.getElementById('cpamEvolucaoConteudo'),paciente=cpamEvoPaciente();
-        if(!alvo||!paciente?.id)return;
+        if(!alvo)return;
+        if(!paciente?.id){alvo.innerHTML='<div class="cpam-evo-list-error"><strong>Não foi possível identificar o paciente.</strong><p>Feche o prontuário e abra novamente o cadastro do paciente para carregar as evoluções.</p></div>';return;}
         alvo.innerHTML='<div class="cpam-evo-list-loading"><i class="fa-solid fa-spinner fa-spin"></i><span>Carregando evoluções registradas...</span></div>';
         try{
             const r=await supabaseClient.from('cpam_evolucoes_medicas')
@@ -46,7 +47,7 @@
                 ?'<button type="button" onclick="cpamEvoNovoDocumento()" class="cpam-evo-new-button"><i class="fa-solid fa-plus"></i><span>Nova evolução</span></button>'
                 :'';
             if(!cpamEvoDocumentosCache.length){
-                alvo.innerHTML='<div class="cpam-evo-list-toolbar"><div><h4>Histórico de evoluções</h4><p>Registros clínicos deste paciente</p></div>'+botaoNova+'</div><div class="cpam-evo-list-empty"><span class="cpam-evo-empty-icon"><i class="fa-regular fa-file-lines"></i></span><strong>Não há evoluções registradas no sistema.</strong><p>Quando uma evolução for criada, ela aparecerá nesta lista com a data e o nome do médico responsável.</p>'+botaoNova+'</div>';
+                alvo.innerHTML='<div class="cpam-evo-list-toolbar"><div><h4>Histórico de evoluções</h4><p>Registros clínicos deste paciente</p></div>'+botaoNova+'</div><div class="cpam-evo-list-empty"><span class="cpam-evo-empty-icon"><i class="fa-regular fa-file-lines"></i></span><strong>Não há evoluções registradas no sistema.</strong><p>Quando uma evolução for criada, ela aparecerá nesta lista com a data e o nome do médico responsável.</p></div>';
                 return;
             }
             const linhas=cpamEvoDocumentosCache.map(d=>{
@@ -119,12 +120,13 @@
     function cpamEvoAbrirJanelaImpressao(d){const w=window.open('','_blank');if(!w){cpamEvoAviso('Permita a abertura de janelas para imprimir o documento.');return;}w.addEventListener('load',()=>setTimeout(()=>w.print(),500));w.document.open();w.document.write(cpamEvoHtmlImpressao(d,cpamEvoPaciente()));w.document.close();}
     const cpamProntuarioMenu=[
         ['dados','Dados pessoais','fa-user'],
+        ['cirurgias','Cirurgias','fa-list-check'],
         ['apac','Laudo APAC','fa-file-medical'],
+        ['gastro','Laudos Gastro','fa-file-waveform'],
         ['evolucao','Evolução','fa-notes-medical'],
         ['atestado','Atestado','fa-file-signature'],
         ['receituario','Receituário','fa-prescription'],
         ['biopsias','Biópsias','fa-microscope'],
-        ['cirurgias','Cirurgias','fa-list-check'],
         ['descricao','Descrição Cirúrgica','fa-file-lines']
     ];
     function cpamProntuarioRenderizarBiopsias(){
@@ -155,6 +157,10 @@
             if(codigo)codigo.textContent=typeof formatarCodigoPaciente==='function'?formatarCodigoPaciente(paciente.codigo_paciente):String(paciente.codigo_paciente||'—');
             if(nova)nova.classList.toggle('hidden',!cpamEvoPodeEditar());
             cpamEvoCarregarLista();
+        }
+        if(valido==='gastro'){
+            const alvo=document.getElementById('cpamProntuarioPaneGastro');
+            if(alvo&&!alvo.dataset.ready){alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · GASTROENTEROLOGIA</span><h3>Laudos Gastro</h3><p>Área reservada para consultar os laudos gastroenterológicos vinculados a este paciente.</p></div><div class="cpam-prontuario-empty"><i class="fa-regular fa-file-lines"></i><strong>Nenhum laudo gastro vinculado nesta tela</strong><p>Os laudos serão exibidos aqui quando a integração com os registros da Gastroenterologia estiver vinculada ao prontuário.</p></div>';alvo.dataset.ready='1';}
         }
         if(valido==='biopsias')cpamProntuarioRenderizarBiopsias();
         if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
@@ -190,6 +196,7 @@
         const criarPane=(id,conteudo)=>{const p=document.createElement('section');p.className='hidden cpam-prontuario-pane';p.dataset.cpamProntuarioPane=id;p.id='cpamProntuarioPane'+id.charAt(0).toUpperCase()+id.slice(1);if(conteudo)p.appendChild(conteudo);paginas.appendChild(p);return p;};
         criarPane('dados',pacientePane);
         criarPane('apac');
+        criarPane('gastro');
         criarPane('evolucao',painel);
         criarPane('atestado');
         criarPane('receituario');
