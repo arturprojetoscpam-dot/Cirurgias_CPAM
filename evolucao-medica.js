@@ -23,7 +23,7 @@
         document.getElementById('cpamEvolucaoNova').classList.toggle('hidden',!cpamEvoPodeEditar());
         if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('evolucao');
         painel.scrollIntoView({behavior:'smooth',block:'start'});
-        await cpamEvoCarregarLista();
+        
     };
     window.cpamFecharPainelEvolucao=function(){cpamEvoDocumentoAtual=null;if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('dados');};
     async function cpamEvoCarregarLista(){
@@ -122,6 +122,7 @@
             b.classList.toggle('cpam-prontuario-tab-active',ativo);
             b.setAttribute('aria-selected',ativo?'true':'false');
         });
+        if(valido==='evolucao')cpamEvoCarregarLista();
         if(valido==='biopsias')cpamProntuarioRenderizarBiopsias();
         if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
         if(['apac','atestado','receituario'].includes(valido)){
