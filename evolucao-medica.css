@@ -15,6 +15,8 @@
 .cpam-evo-status.finalizado{background:#e8f5ec;color:#23613b;border:1px solid #b9dec4}
 @media(max-width:640px){.cpam-evo-prescricao{min-width:520px}.cpam-evo-mobile-scroll{overflow-x:auto}}
 
+/* Garante conteúdo interno do prontuário sem largura excedente em mobile. */
+@media(max-width:640px){#secHistoricoCirurgias #cpamProntuarioPages,#secHistoricoCirurgias [data-cpam-prontuario-pane]{min-width:0;width:100%}}
 /* Navegação por telas independentes do prontuário do paciente */
 .cpam-prontuario-heading{align-items:center!important;padding:16px 18px!important;border:1px solid rgba(20,84,71,.14)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 2px 8px rgba(15,45,39,.06)!important}
 .cpam-prontuario-heading h2{font-size:19px!important;font-weight:850!important;color:#172b27!important}
