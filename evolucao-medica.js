@@ -122,7 +122,16 @@
             b.classList.toggle('cpam-prontuario-tab-active',ativo);
             b.setAttribute('aria-selected',ativo?'true':'false');
         });
-        if(valido==='evolucao')cpamEvoCarregarLista();
+        if(valido==='evolucao'){
+            if(!perfilAtual||!['administrador','coordenacao','cadastro','consulta','bloco'].includes(perfilAtual.role)){cpamEvoAviso('Seu perfil não possui acesso às evoluções médicas.');window.cpamProntuarioAbrirTela('dados');return;}
+            const paciente=cpamEvoPaciente();
+            if(!paciente?.id){cpamEvoAviso('Abra primeiro o prontuário de um paciente.');window.cpamProntuarioAbrirTela('dados');return;}
+            const nome=document.getElementById('cpamEvolucaoNomePaciente'),codigo=document.getElementById('cpamEvolucaoCodigoPaciente'),nova=document.getElementById('cpamEvolucaoNova');
+            if(nome)nome.textContent=paciente.nome_paciente||'Paciente';
+            if(codigo)codigo.textContent=typeof formatarCodigoPaciente==='function'?formatarCodigoPaciente(paciente.codigo_paciente):String(paciente.codigo_paciente||'—');
+            if(nova)nova.classList.toggle('hidden',!cpamEvoPodeEditar());
+            cpamEvoCarregarLista();
+        }
         if(valido==='biopsias')cpamProntuarioRenderizarBiopsias();
         if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
         if(['apac','atestado','receituario'].includes(valido)){
