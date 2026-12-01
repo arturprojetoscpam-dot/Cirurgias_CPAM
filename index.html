@@ -5701,13 +5701,13 @@ body #toastContainer>*{pointer-events:auto!important}
           </div>
           <section class="overflow-hidden rounded-2xl border border-emerald-900/10 bg-white shadow-sm"><div class="border-b border-emerald-900/10 p-4 sm:p-5"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-sm font-extrabold text-slate-900">Exames encaminhados pela Regulação</h3><p class="mt-1 text-xs text-slate-500">A Gastroenterologia consulta os encaminhamentos; inclusão, médico responsável e data permanecem sob responsabilidade da Regulação.</p></div><span class="gastro-badge rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[10px] font-bold text-emerald-800 shadow-none">Consulta assistencial</span></div><div class="gastro-filters-grid mt-4 grid min-w-0 grid-cols-1 gap-2 rounded-xl border border-emerald-900/10 bg-slate-50/70 p-2">
 <div class="gastro-filter-row grid min-w-0 grid-cols-2 gap-2">
-<label class="block min-w-0"><span class="mb-1 block text-[10px] font-extrabold uppercase tracking-wider text-emerald-900">Data</span><input id="gastroFiltroData" type="date" aria-label="Filtrar por data do exame" title="Data do exame" onchange="carregarGastro()" class="gastro-date-input block h-11 w-full min-w-0 rounded-lg border-2 border-emerald-700 bg-emerald-50 px-2 text-sm font-extrabold text-emerald-950 outline-none shadow-sm transition focus:border-emerald-800 focus:ring-2 focus:ring-emerald-600/15"></label>
-<label class="block min-w-0"><span class="mb-1 block text-[10px] font-extrabold uppercase tracking-wider text-slate-600">Médico</span><select id="gastroFiltroMedico" onchange="gastroRenderizarLista()" class="h-11 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-2 text-xs outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"><option value="">Todos os médicos</option></select></label>
+<label class="block min-w-0 rounded-lg border border-emerald-200 bg-emerald-50/80 p-2"><span class="mb-1 block text-[10px] font-extrabold uppercase tracking-wider text-emerald-900"><i class="fa-solid fa-calendar-day mr-1"></i>Data</span><input id="gastroFiltroData" type="date" aria-label="Filtrar por data do exame" title="Data do exame" onchange="carregarGastro()" class="gastro-date-input block h-11 w-full min-w-0 rounded-lg border-2 border-emerald-700 bg-white px-2 text-sm font-extrabold text-emerald-950 outline-none shadow-sm transition focus:border-emerald-800 focus:ring-2 focus:ring-emerald-600/15"></label>
+<label class="block min-w-0 rounded-lg border border-emerald-200 bg-emerald-50/80 p-2"><span class="mb-1 block text-[10px] font-extrabold uppercase tracking-wider text-emerald-900"><i class="fa-solid fa-user-doctor mr-1"></i>Médico</span><select id="gastroFiltroMedico" onchange="gastroRenderizarLista()" class="h-11 w-full min-w-0 rounded-lg border-2 border-emerald-700 bg-white px-2 text-xs font-semibold text-emerald-950 outline-none transition focus:border-emerald-800 focus:ring-2 focus:ring-emerald-600/20"><option value="">Todos os médicos</option></select></label>
 </div>
 <div class="gastro-filter-row grid min-w-0 grid-cols-[minmax(0,1fr)_minmax(112px,0.42fr)] gap-2">
-<input id="gastroBusca" oninput="gastroRenderizarLista()" placeholder="Paciente, CPF, exame, médico ou situação..." aria-label="Buscar paciente, CPF, exame, médico ou situação" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-xs outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20">
-<select id="gastroFiltroStatus" onchange="gastroRenderizarLista()" aria-label="Filtrar situação do laudo" class="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-2 text-xs outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"><option value="">Todas</option><option value="pendente">Aguardando</option><option value="laudado">Laudado</option><option value="ausencia">Ausência</option></select>
-</div></div><div class="flex flex-wrap items-center justify-between gap-2 px-1 pt-2"><span id="gastroHojeResumo" class="text-[10px] font-semibold text-emerald-800">Agenda de hoje</span><span class="text-[10px] text-slate-500">A Regulação continua responsável pelo agendamento e pela escolha do médico.</span></div></div><div id="gastroListaAtendimentos"><div class="p-8 text-center text-sm text-slate-500">Abra o módulo para carregar os encaminhamentos da Regulação.</div></div></section>
+<label class="block min-w-0"><span class="mb-1 block text-[10px] font-extrabold uppercase tracking-wider text-slate-600">Pesquisa</span><input id="gastroBusca" oninput="gastroRenderizarLista()" placeholder="Paciente, CPF, exame ou médico..." aria-label="Buscar paciente, CPF, exame ou médico" class="h-11 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 text-xs outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"></label>
+<label class="block min-w-0"><span class="mb-1 block text-[10px] font-extrabold uppercase tracking-wider text-slate-600">Situação</span><select id="gastroFiltroStatus" onchange="gastroRenderizarLista()" aria-label="Filtrar situação do laudo" class="h-11 w-full min-w-0 rounded-lg border border-slate-200 bg-white px-2 text-xs outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20"><option value="">Todas</option><option value="pendente">Aguardando atendimento</option><option value="laudado">Laudado</option><option value="ausencia">Ausência</option></select></label>
+</div><div class="flex flex-wrap items-center justify-between gap-2 px-1 pt-2"><span id="gastroHojeResumo" class="text-[10px] font-semibold text-emerald-800">Agenda de hoje</span><span class="text-[10px] text-slate-500">A Regulação continua responsável pelo agendamento e pela escolha do médico.</span></div></div><div id="gastroListaAtendimentos"><div class="p-8 text-center text-sm text-slate-500">Abra o módulo para carregar os encaminhamentos da Regulação.</div></div></section>
           </div>
 <section id="gastroPesquisaPacientes" class="hidden space-y-4">
             <header class="flex flex-wrap items-center justify-between gap-3"><div><p class="text-[10px] font-extrabold uppercase tracking-[.16em] text-emerald-800">Gastroenterologia · Cadastro assistencial</p><h3 class="mt-1 text-xl font-extrabold text-slate-900">Pesquisar pacientes</h3><p class="mt-1 text-xs text-slate-500">Pacientes com exames regulados, documentos gastroenterológicos ou laudos históricos vinculados.</p></div><button type="button" onclick="navegarSistema('gastro')" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-arrow-left mr-2"></i>Voltar à Gastroenterologia</button></header>
@@ -8026,7 +8026,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
                 }
                 const [atendimentos,profissionais]=await Promise.all([
                     consulta,
-                    supabaseClient.from('profissionais').select('id,nome,crm,especialidade').eq('ativo',true).eq('grupo','Cirurgiao').order('nome')
+                    supabaseClient.from('profissionais').select('id,nome,crm,especialidade').eq('ativo',true).eq('grupo','Cirurgiao').ilike('especialidade','%gastro%').order('nome')
                 ]);
                 if(atendimentos.error)throw atendimentos.error;if(profissionais.error)throw profissionais.error;
                 gastroAtendimentosCache=atendimentos.data||[];gastroProfissionaisCache=profissionais.data||[];
@@ -8088,7 +8088,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
                 const classeBadge=ausente?'border-rose-200 bg-rose-100 text-rose-800':finalizado?'border-emerald-200 bg-emerald-100 text-emerald-800':'border-amber-200 bg-amber-50 text-amber-800';
                 const botaoLaudo=podeLaudar?'<button type="button" onclick="gastroAbrirEditorLaudo(\''+a.id+'\')" class="col-span-2 w-full rounded-lg bg-[#123C32] px-3 py-2.5 text-xs font-bold text-white hover:bg-[#1b5948]"><i class="fa-solid fa-file-pen mr-1.5"></i>Fazer laudo</button>':'<button type="button" disabled class="col-span-2 w-full cursor-not-allowed rounded-lg bg-slate-200 px-3 py-2.5 text-xs font-bold text-slate-500" title="Laudo indisponível para este estado"><i class="fa-solid fa-file-pen mr-1.5"></i>Fazer laudo</button>';
                 const botaoAusencia=podeAusencia?'<button type="button" onclick="gastroRegistrarAusencia(\''+a.id+'\')" class="min-w-0 rounded-lg border border-rose-200 bg-white px-2 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50"><i class="fa-solid fa-user-xmark mr-1"></i>Ausência</button>':'<span></span>';
-                return '<article class="min-w-0 rounded-xl p-3 shadow-sm '+classeCard+'"><div class="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"><span class="shrink-0 text-[10px] font-extrabold text-emerald-800">'+escaparHtml(a.horario_atendimento||'Horário não informado')+(a.turno_atend?' · '+escaparHtml(a.turno_atend):'')+'</span><button type="button" onclick="gastroAbrirProntuario(\''+a.paciente_id+'\')" class="min-w-0 flex-1 text-left text-xs font-extrabold text-slate-900 hover:text-emerald-800">'+escaparHtml(a.nome_paciente||'Paciente sem nome')+'</button><span class="inline-flex shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-bold '+classeBadge+'">'+escaparHtml(rotuloCard)+'</span></div><p class="mt-1 text-[10px] leading-relaxed text-slate-500">CPF: '+escaparHtml(a.cpf||'—')+' <span class="text-slate-300">·</span> Médica: '+escaparHtml(a.medico_nome||'Não informado')+(a.medico_crm?' (CRM '+escaparHtml(a.medico_crm)+')':'')+'</p><p class="mt-0.5 text-[10px] leading-relaxed text-slate-600"><span class="font-semibold text-slate-500">Exame:</span> '+escaparHtml(a.procedimento_nome||'Exame gastroenterológico')+'</p><div class="mt-3 grid grid-cols-2 gap-2">'+botaoLaudo+'<button type="button" onclick="gastroAbrirProntuario(\''+a.paciente_id+'\')" class="min-w-0 rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-folder-open mr-1"></i>Prontuário</button>'+botaoAusencia+'</div></article>';
+                return '<article class="min-w-0 rounded-xl p-3 shadow-sm '+classeCard+'"><div class="flex min-w-0 items-center justify-between gap-2"><span class="min-w-0 text-[10px] font-extrabold text-emerald-800">'+escaparHtml(a.horario_atendimento||'Horário não informado')+(a.turno_atend?' · '+escaparHtml(a.turno_atend):'')+'</span><span class="inline-flex shrink-0 rounded-full border px-2 py-0.5 text-[9px] font-bold '+classeBadge+'">'+escaparHtml(rotuloCard)+'</span></div><button type="button" onclick="gastroAbrirProntuario(\\''+a.paciente_id+'\\')" class="mt-2 block w-full min-w-0 text-left text-sm font-extrabold text-slate-900 hover:text-emerald-800">'+escaparHtml(a.nome_paciente||'Paciente sem nome')+'</button><p class="mt-1 text-[10px] leading-relaxed text-slate-500">CPF: '+escaparHtml(a.cpf||'—')+' <span class="text-slate-300">·</span> Médica: '+escaparHtml(a.medico_nome||'Não informado')+(a.medico_crm?' (CRM '+escaparHtml(a.medico_crm)+')':'')+'</p><p class="mt-0.5 text-[10px] leading-relaxed text-slate-600"><span class="font-semibold text-slate-500">Exame:</span> '+escaparHtml(a.procedimento_nome||'Exame gastroenterológico')+'</p><div class="mt-3 grid grid-cols-2 gap-2">'+botaoLaudo+'<button type="button" onclick="gastroAbrirProntuario(\\''+a.paciente_id+'\\')" class="min-w-0 rounded-lg border border-slate-200 bg-white px-2 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-folder-open mr-1"></i>Prontuário</button>'+botaoAusencia+'</div></article>'
             }).join('')+'</div><div class="border-t border-slate-100 bg-slate-50/60 px-4 py-3 text-[10px] text-slate-500">Exibindo '+registros.length+' de '+baseHoje.length+' exame(s) previstos para '+gastroFormatarData(hojeISO)+'.</div>';
         }
         async function gastroVoltarAgendaGastro(){
@@ -8097,20 +8097,62 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
             document.getElementById('gastroEditorLaudo')?.classList.add('hidden');document.getElementById('gastroPainelPrincipal')?.classList.remove('hidden');document.getElementById('gastroAdminVinculos')?.classList.remove('hidden');document.getElementById('gastroFluxoTrabalho')?.classList.remove('hidden');
             await carregarGastro();
         }
+        function gastroAtualizarMotivosAusencia(){
+            const tipo=document.getElementById('gastroAusenciaResponsabilidade')?.value||'';
+            const select=document.getElementById('gastroAusenciaMotivo');if(!select)return;
+            const atual=select.value;
+            const itens=cancelamentosCache.filter(x=>x.tipo===tipo||x.tipo==='AMBOS');
+            select.innerHTML='<option value="">Selecione o motivo</option>'+itens.map(x=>'<option value="'+x.id_cancelamento+'">'+escaparHtml(x.motivo)+'</option>').join('');
+            if(itens.some(x=>String(x.id_cancelamento)===atual))select.value=atual;
+            gastroAlternarDetalheAusencia();
+        }
+        function gastroAlternarDetalheAusencia(){
+            const motivo=document.getElementById('gastroAusenciaMotivo')?.value||'';
+            const wrap=document.getElementById('gastroAusenciaOutroWrap'),detalhe=document.getElementById('gastroAusenciaOutro');
+            if(!detalhe||!wrap)return;
+            const outro=motivo==='16';wrap.classList.toggle('hidden',!outro);detalhe.required=outro;
+            if(!outro)detalhe.value='';
+        }
         async function gastroRegistrarAusencia(atendimentoId){
             const a=gastroAtendimentosCache.find(x=>x.id===atendimentoId);
             if(!a||a.data_prevista!==dataLocalISOAgenda(new Date())){exibirToast('A ausência só pode ser registrada para exames previstos para hoje.','erro');return;}
             if(perfilAtual?.role!=='administrador'&&a.profissional_responsavel_id!==profissionalGastroAtual){exibirToast('Você só pode registrar ausência nos exames vinculados ao seu CRM.','erro');return;}
             if(!['aguardando_bloco','agendado','confirmado'].includes(a.situacao)){exibirToast('Este exame não está em uma situação que permita registrar ausência.','erro');return;}
-            const confirmou=await confirmarDialogo({titulo:'Registrar ausência do paciente?',mensagem:'Confirma que o paciente não compareceu ao exame de hoje?',detalhes:'A situação do encaminhamento será atualizada para “Não compareceu”. O registro continuará no histórico do paciente.',tipo:'atencao',textoConfirmar:'Registrar ausência',textoCancelar:'Voltar'});
-            if(!confirmou)return;
             try{
-                const {data,error}=await supabaseClient.rpc('gastro_registrar_ausencia',{p_agendamento_id:atendimentoId});
+                await carregarCatalogoCancelamentos();
+                if(!cancelamentosCache.length)throw new Error('Não foi possível carregar o catálogo de motivos.');
+                document.getElementById('gastroAusenciaModal')?.remove();
+                const modal=document.createElement('div');modal.id='gastroAusenciaModal';modal.className='fixed inset-0 z-[250] flex items-center justify-center overflow-y-auto bg-slate-950/55 p-3';
+                modal.innerHTML='<div class="my-auto w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="gastroAusenciaTitulo"><header class="flex items-start justify-between gap-3 border-b border-rose-100 bg-rose-50/70 p-4"><div><p class="text-[10px] font-extrabold uppercase tracking-wider text-rose-800">Gastroenterologia · Registro assistencial</p><h3 id="gastroAusenciaTitulo" class="mt-1 text-lg font-extrabold text-slate-900">Registrar ausência</h3><p class="mt-1 text-xs text-slate-600">'+escaparHtml(a.nome_paciente||'Paciente')+' · '+gastroFormatarData(a.data_prevista)+'</p></div><button type="button" onclick="document.getElementById(\\'gastroAusenciaModal\\')?.remove()" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-600">Fechar</button></header><form class="space-y-4 p-4" onsubmit="gastroConfirmarAusencia(event,\\''+atendimentoId+'\\')"><div><label for="gastroAusenciaResponsabilidade" class="mb-1 block text-xs font-bold text-slate-700">Origem / Tipo *</label><select id="gastroAusenciaResponsabilidade" required onchange="gastroAtualizarMotivosAusencia()" class="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"><option value="">Selecione a classificação</option><option value="PACIENTE">Paciente</option><option value="EXTRA-PACIENTE">Extra-paciente</option></select></div><div><label for="gastroAusenciaMotivo" class="mb-1 block text-xs font-bold text-slate-700">Qual o motivo? *</label><select id="gastroAusenciaMotivo" required onchange="gastroAlternarDetalheAusencia()" class="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm"><option value="">Selecione primeiro a origem/tipo</option></select></div><div id="gastroAusenciaOutroWrap" class="hidden"><label for="gastroAusenciaOutro" class="mb-1 block text-xs font-bold text-slate-700">Descreva o motivo *</label><textarea id="gastroAusenciaOutro" rows="3" class="w-full rounded-lg border border-slate-300 bg-white p-3 text-sm" placeholder="Descreva o motivo da ausência"></textarea></div><div class="flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-3"><button type="button" onclick="document.getElementById(\\'gastroAusenciaModal\\')?.remove()" class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-600">Cancelar</button><button id="gastroAusenciaSalvar" type="submit" class="rounded-lg bg-[#123C32] px-4 py-2.5 text-xs font-extrabold text-white hover:bg-[#1b5948]"><i class="fa-solid fa-check mr-1.5"></i>Salvar ausência</button></div></form></div>';
+                document.body.appendChild(modal);
+                modal.addEventListener('click',e=>{if(e.target===modal)modal.remove();});
+            }catch(error){console.error('Falha ao abrir registro de ausência:',error);exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o registro de ausência.'),'erro');}
+        }
+        async function gastroConfirmarAusencia(event,atendimentoId){
+            event.preventDefault();
+            const tipo=document.getElementById('gastroAusenciaResponsabilidade')?.value||'';
+            const motivo=Number(document.getElementById('gastroAusenciaMotivo')?.value||0);
+            const detalhe=document.getElementById('gastroAusenciaOutro')?.value.trim()||'';
+            if(!tipo||!motivo){exibirToast('Informe a origem e o motivo da ausência.','erro');return;}
+            if(motivo===16&&!detalhe){exibirToast('Descreva o motivo quando selecionar Outro.','erro');return;}
+            const botao=document.getElementById('gastroAusenciaSalvar');if(botao){botao.disabled=true;botao.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-1.5"></i>Salvando...';}
+            try{
+                const {data,error}=await supabaseClient.rpc('gastro_registrar_ausencia',{
+                    p_agendamento_id:atendimentoId,
+                    p_id_cancelamento:motivo,
+                    p_responsabilidade:tipo,
+                    p_observacao:detalhe||null
+                });
                 if(error)throw error;
                 if(!data?.sucesso)throw new Error(data?.mensagem||'Não foi possível registrar a ausência.');
-                exibirToast('Ausência registrada.','sucesso');
+                document.getElementById('gastroAusenciaModal')?.remove();
+                exibirToast('Ausência registrada com motivo.','sucesso');
                 await carregarGastro();
-            }catch(error){console.error('Falha ao registrar ausência Gastro:',error);exibirToast(mensagemErroAmigavel(error,'Não foi possível registrar a ausência.'),'erro');}
+            }catch(error){
+                console.error('Falha ao registrar ausência Gastro:',error);
+                exibirToast(mensagemErroAmigavel(error,'Não foi possível registrar a ausência.'),'erro');
+                if(botao){botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-check mr-1.5"></i>Salvar ausência';}
+            }
         }
         async function gastroImprimirAgendamento(registroId){
             const w=window.open('','_blank','width=900,height=700');
@@ -9264,6 +9306,11 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
 #appShell #gastroPainelPrincipal .gastro-date-input{height:44px!important;font-size:14px!important;}
 #appShell #gastroPainelPrincipal #gastroListaAtendimentos article{min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;}
 @media(max-width:360px){#appShell #gastroPainelPrincipal .gastro-filter-row:last-child{grid-template-columns:minmax(0,1fr) 112px!important;}}
+
+/* Refinos da agenda Gastro: filtros destacados e ordem de leitura dos cards */
+#appShell #gastroPainelPrincipal .gastro-filter-row:first-child>label{background:#ecfdf5!important;border-color:#a7d9c6!important;}
+#appShell #gastroPainelPrincipal .gastro-filter-row:first-child select,#appShell #gastroPainelPrincipal .gastro-filter-row:first-child input{min-height:44px!important;}
+#appShell #gastroPainelPrincipal #gastroListaAtendimentos article>button.mt-2{line-height:1.3!important;overflow-wrap:anywhere;}
 </style></head><body>
 <div class="actions"><button type="button" onclick="window.print()">Imprimir resumo</button><button type="button" class="secondary" onclick="window.close()">Fechar</button></div>
 <main class="report">
