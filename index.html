@@ -5774,7 +5774,8 @@ body #toastContainer>*{pointer-events:auto!important}
         }
         function cpamStartSessionControl(userId,newSession=false){
             const now=Date.now();let control=cpamReadSessionControl();
-            if(newSession||!control||control.userId!==userId)control={userId,startedAt:now,lastActivityAt:now};
+            if(newSession)control={userId,startedAt:now,lastActivityAt:now};
+            else if(!control||control.userId!==userId)return false;
             if(cpamSessionExpired(control)){cpamWriteSessionControl(control);void cpamExpireSession();return false;}
             cpamWriteSessionControl(control);cpamScheduleSessionExpiry();return true;
         }
@@ -6017,7 +6018,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                     }
                     return;
                 }
-                if(data.user)await ativarSessao(data.user);
+                if(data.user){cpamStartSessionControl(data.user.id,true);await ativarSessao(data.user);}
             }catch(error){
                 console.error('Erro inesperado no login:',error);
                 mostrarMensagemAuth('Ocorreu um erro ao tentar entrar. Tente novamente.');
