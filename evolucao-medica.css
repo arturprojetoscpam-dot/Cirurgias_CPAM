@@ -79,3 +79,50 @@
 .cpam-patient-record-name{max-width:100%;overflow-wrap:anywhere;color:#173b2b;font-size:clamp(20px,2.1vw,28px);font-weight:900;line-height:1.16;letter-spacing:-.035em}
 .cpam-patient-record-meta{display:flex;flex-wrap:wrap;gap:5px 12px;color:#65756a;font-size:11px;font-weight:600;line-height:1.5}
 @media(max-width:640px){.cpam-patient-record-header{padding:13px 14px}.cpam-patient-record-name{font-size:20px;line-height:1.22}.cpam-patient-record-meta{font-size:10px;gap:4px 9px}}
+
+/* Histórico de evoluções médicas em tabela */
+#cpamEvolucaoNova{display:none!important}
+.cpam-evo-list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:2px 0 14px;padding:14px 16px;border:1px solid #dce8df;border-radius:13px;background:#f8fbf9}
+.cpam-evo-list-toolbar h4{margin:0;color:#1e3c2d;font-size:15px;font-weight:850}
+.cpam-evo-list-toolbar p{margin:4px 0 0;color:#718076;font-size:11px}
+.cpam-evo-new-button{display:inline-flex;min-height:42px;flex:0 0 auto;align-items:center;justify-content:center;gap:8px;border:1px solid #123c32;border-radius:10px;background:#123c32;padding:10px 15px;color:#fff;font-size:12px;font-weight:800;box-shadow:0 2px 5px rgba(18,60,50,.13);transition:background .15s,transform .15s}
+.cpam-evo-new-button:hover{background:#1b5948;transform:translateY(-1px)}
+.cpam-evo-table-wrap{overflow-x:auto;border:1px solid #dce8df;border-radius:13px;background:#fff;box-shadow:0 2px 8px rgba(24,60,43,.035)}
+.cpam-evo-history-table{width:100%;border-collapse:separate;border-spacing:0;text-align:left}
+.cpam-evo-history-table thead th{padding:13px 15px;background:#f1f7f2;color:#52685a;font-size:10px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.cpam-evo-history-table thead th:first-child{border-top-left-radius:12px}
+.cpam-evo-history-table thead th:last-child{border-top-right-radius:12px}
+.cpam-evo-history-table tbody td{padding:13px 15px;border-top:1px solid #edf2ee;color:#405348;font-size:12px;vertical-align:middle}
+.cpam-evo-history-table tbody tr:hover{background:#fbfdfb}
+.cpam-evo-history-table tbody td:first-child strong{color:#234b34;font-size:13px;font-weight:850;white-space:nowrap}
+.cpam-evo-doctor-name{display:block;max-width:310px;color:#33483b;font-size:12px;font-weight:700;line-height:1.45}
+.cpam-evo-table-actions{display:flex;flex-wrap:wrap;gap:6px}
+.cpam-evo-action-view,.cpam-evo-action-edit,.cpam-evo-action-print{display:inline-flex;min-height:34px;align-items:center;justify-content:center;gap:6px;border:1px solid #dbe6dd;border-radius:8px;background:#fff;padding:7px 9px;color:#52665a;font-size:10px;font-weight:800;white-space:nowrap}
+.cpam-evo-action-view{border-color:#c7e2ce;background:#f0f8f2;color:#24613b}
+.cpam-evo-action-view:hover{background:#e3f2e7}
+.cpam-evo-action-edit:hover,.cpam-evo-action-print:hover{background:#f5f8f5}
+.cpam-evo-list-empty{display:flex;min-height:220px;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px dashed #cfded2;border-radius:14px;background:#fbfdfb;padding:25px 18px;text-align:center}
+.cpam-evo-empty-icon{display:grid;width:48px;height:48px;place-items:center;border-radius:14px;background:#edf5ef;color:#72917a;font-size:21px}
+.cpam-evo-list-empty>strong{color:#334b3b;font-size:14px;font-weight:850}
+.cpam-evo-list-empty>p{max-width:470px;color:#718076;font-size:12px;line-height:1.6}
+.cpam-evo-list-loading{display:flex;min-height:150px;align-items:center;justify-content:center;gap:10px;color:#64776b;font-size:13px}
+.cpam-evo-list-loading i{color:#28704e}
+.cpam-evo-list-error{border:1px solid #f1c8c8;border-radius:12px;background:#fff7f7;padding:16px;color:#9b3434}
+.cpam-evo-list-error strong{font-size:13px;font-weight:850}
+.cpam-evo-list-error p{margin:5px 0 12px;font-size:12px;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .cpam-evo-list-toolbar{align-items:flex-start;padding:12px}
+ .cpam-evo-new-button{min-height:40px;padding:9px 11px;font-size:11px}
+ .cpam-evo-table-wrap{overflow:visible;border:0;background:transparent;box-shadow:none}
+ .cpam-evo-history-table,.cpam-evo-history-table tbody{display:block;width:100%}
+ .cpam-evo-history-table thead{display:none}
+ .cpam-evo-history-table tbody{display:grid;gap:10px}
+ .cpam-evo-history-table tbody tr{display:grid;gap:8px;border:1px solid #dce8df;border-radius:12px;background:#fff;padding:12px;box-shadow:0 2px 7px rgba(24,60,43,.035)}
+ .cpam-evo-history-table tbody td{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px;padding:0;border:0;font-size:11px}
+ .cpam-evo-history-table tbody td:before{content:attr(data-label);color:#718076;font-size:9px;font-weight:850;letter-spacing:.05em;text-transform:uppercase}
+ .cpam-evo-history-table tbody td:first-child strong{font-size:12px}
+ .cpam-evo-doctor-name{max-width:none}
+ .cpam-evo-table-actions{grid-column:2;gap:5px}
+ .cpam-evo-action-view,.cpam-evo-action-edit,.cpam-evo-action-print{min-height:32px;padding:6px 8px;font-size:9px}
+}
+@media(max-width:390px){.cpam-evo-list-toolbar{flex-direction:column}.cpam-evo-new-button{width:100%}.cpam-evo-history-table tbody td{grid-template-columns:75px minmax(0,1fr)}}
