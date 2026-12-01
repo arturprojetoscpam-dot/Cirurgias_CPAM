@@ -7801,6 +7801,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
                 const mensagem=escaparHtml(error.message||'Não foi possível consultar a agenda.');
                 if(lista)lista.innerHTML='<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700">Falha ao carregar as pendências: '+mensagem+'</p>';
                 if(dia)dia.innerHTML='<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700">Falha ao carregar a programação: '+mensagem+'</p>';
+                const pacientesHoje=document.getElementById('pacientesHojeTabela');if(pacientesHoje)pacientesHoje.innerHTML='<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700">Não foi possível carregar os procedimentos: '+mensagem+'</p>';
                 const total=document.getElementById('agendaPendenciasTotal');if(total)total.textContent='—';
             }
         }
