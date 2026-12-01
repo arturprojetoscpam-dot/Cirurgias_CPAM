@@ -13,6 +13,11 @@
             if(no.nodeType===Node.TEXT_NODE)return doc.createTextNode(no.nodeValue||'');
             if(no.nodeType!==Node.ELEMENT_NODE)return doc.createDocumentFragment();
             const tag=no.tagName.toUpperCase();
+            if(tag==='SPAN'||tag==='FONT'){
+                const cor=String(no.getAttribute('style')||'').match(/background-color\s*:\s*(#[0-9a-f]{6}|rgb\(255\s*,\s*242\s*,\s*168\))/i);
+                if(cor){const marca=doc.createElement('mark');Array.from(no.childNodes).forEach(ch=>marca.appendChild(copiar(ch)));return marca;}
+                const frag=doc.createDocumentFragment();Array.from(no.childNodes).forEach(ch=>frag.appendChild(copiar(ch)));return frag;
+            }
             if(!cpamEvoTagsPermitidas.has(tag)){
                 const frag=doc.createDocumentFragment();
                 if(!['SCRIPT','STYLE','IFRAME','OBJECT','SVG','MATH'].includes(tag))Array.from(no.childNodes).forEach(ch=>frag.appendChild(copiar(ch)));
