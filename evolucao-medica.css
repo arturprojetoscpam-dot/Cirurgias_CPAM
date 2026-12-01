@@ -126,3 +126,11 @@
  .cpam-evo-action-view,.cpam-evo-action-edit,.cpam-evo-action-print{min-height:32px;padding:6px 8px;font-size:9px}
 }
 @media(max-width:390px){.cpam-evo-list-toolbar{flex-direction:column}.cpam-evo-new-button{width:100%}.cpam-evo-history-table tbody td{grid-template-columns:75px minmax(0,1fr)}}
+
+
+/* Reforço de hierarquia do cabeçalho do prontuário: prevalece sobre estilos globais */
+#appShell #secHistoricoCirurgias .cpam-patient-record-header{display:flex!important;align-items:center!important;gap:14px!important;padding:18px 20px!important;border:1px solid #cbdccf!important;border-radius:16px!important;background:#f3f8f4!important;box-shadow:0 3px 12px rgba(24,60,43,.07)!important}
+#appShell #secHistoricoCirurgias .cpam-patient-record-kicker{display:block!important;margin:0!important;padding:0!important;background:transparent!important;color:#61766a!important;font-size:11px!important;font-weight:800!important;letter-spacing:.09em!important;line-height:1.4!important;text-transform:uppercase!important}
+#appShell #secHistoricoCirurgias .cpam-patient-record-name{display:block!important;margin-top:5px!important;padding:0!important;background:transparent!important;color:#173b2b!important;font-size:clamp(22px,2.4vw,30px)!important;font-weight:900!important;line-height:1.18!important;letter-spacing:-.035em!important;overflow-wrap:anywhere!important}
+#appShell #secHistoricoCirurgias .cpam-patient-record-meta{display:flex!important;flex-wrap:wrap!important;gap:4px 12px!important;margin-top:8px!important;padding:0!important;background:transparent!important;color:#52665a!important;font-size:11px!important;font-weight:650!important;line-height:1.55!important}
+@media(max-width:640px){#appShell #secHistoricoCirurgias .cpam-patient-record-header{align-items:flex-start!important;padding:14px!important}#appShell #secHistoricoCirurgias .cpam-patient-record-name{font-size:21px!important}#appShell #secHistoricoCirurgias .cpam-patient-record-meta{font-size:10px!important}}
