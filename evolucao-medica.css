@@ -139,3 +139,14 @@
 #cpamProntuarioNav{display:flex!important;visibility:visible!important;opacity:1!important;min-height:62px!important;align-items:center!important;flex-wrap:nowrap!important}
 #cpamProntuarioNav .cpam-prontuario-tab{min-height:44px!important}
 @media(max-width:640px){#secHistoricoCirurgias>.cpam-patient-record-header{padding:17px 15px!important}#secHistoricoCirurgias>.cpam-patient-record-header:after{right:12px!important;top:9px!important;font-size:7px!important}#secHistoricoCirurgias .cpam-patient-record-name{font-size:22px!important}}
+
+
+/* Ajuste fino solicitado: cabeçalho mais discreto e tipografia compacta */
+#secHistoricoCirurgias>.cpam-patient-record-header{padding:13px 16px!important;border-radius:14px!important;box-shadow:0 2px 8px rgba(18,60,50,.055)!important}
+#secHistoricoCirurgias .cpam-patient-record-kicker{font-size:10px!important;font-weight:700!important;letter-spacing:.07em!important}
+#secHistoricoCirurgias .cpam-patient-record-name{font-size:16px!important;font-weight:650!important;line-height:1.3!important;letter-spacing:-.01em!important}
+#secHistoricoCirurgias .cpam-patient-record-meta{font-size:10px!important;font-weight:500!important;line-height:1.55!important}
+#secHistoricoCirurgias>.cpam-patient-record-header:after{display:none!important}
+#cpamProntuarioNav{min-height:0!important;padding:8px!important;gap:6px!important}
+#cpamProntuarioNav .cpam-prontuario-tab{min-height:38px!important;padding:7px 10px!important;font-size:11px!important;font-weight:700!important}
+@media(max-width:640px){#secHistoricoCirurgias>.cpam-patient-record-header{padding:11px 13px!important}#secHistoricoCirurgias .cpam-patient-record-name{font-size:15px!important}#secHistoricoCirurgias .cpam-patient-record-meta{font-size:9px!important}}
