@@ -239,7 +239,7 @@
     };
     function cpamInicializarProntuario(){
         const h=document.getElementById('secHistoricoCirurgias');if(!h)return false;
-        if(document.getElementById('cpamProntuarioPages'))return true;
+        if(document.getElementById('cpamProntuarioPages')){if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('dados');return true;}
         const cab=h.firstElementChild;
         if(cab){
             cab.classList.add('cpam-prontuario-heading');
@@ -276,6 +276,7 @@
         nav.querySelectorAll('[data-cpam-prontuario-tab]').forEach(b=>{b.classList.remove('cpam-prontuario-tab-active');b.setAttribute('aria-selected','false');});
         const pacienteTitulo=document.getElementById('tituloPacienteHistorico');
         if(pacienteTitulo)pacienteTitulo.classList.add('cpam-prontuario-patient-context');
+        if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('dados');
         return true;
     }
     window.cpamInicializarProntuario=cpamInicializarProntuario;
