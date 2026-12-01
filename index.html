@@ -4846,8 +4846,11 @@ body #toastContainer>*{pointer-events:auto!important}
         <div class="header-inner w-full px-4 sm:px-6 lg:px-8 flex min-h-16 items-center justify-between gap-4">
             <div class="header-brand-group flex min-w-0 items-center gap-3">
                 <button type="button" class="header-menu-trigger" onclick="alternarSidebarPeloLogo()" title="Abrir menu principal" aria-label="Abrir menu principal"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
-                <img class="header-brand-logo" src="/logo-cpam.png" alt="Complexo Pediátrico Arlinda Marques">
-                <div class="header-system-title min-w-0"><h1 class="text-sm font-bold tracking-tight leading-tight">Bloco Cirúrgico</h1><p class="text-[11px] font-medium">Registro de Cirurgias CPAM</p></div>
+                <div class="header-institution-logos" aria-label="Logotipos institucionais">
+                    <img class="header-brand-logo header-cpam-logo" src="/logo-cpam.png" alt="Logotipo do Complexo Pediátrico Arlinda Marques">
+                    <img class="header-brand-logo header-sespb-logo" src="/SESPB.png" alt="Logotipo da Secretaria de Estado da Saúde da Paraíba">
+                </div>
+                <div class="header-system-title min-w-0"><h1>COMPLEXO PEDIÁTRICO ARLINDA MARQUES</h1><p>CPAM · BLOCO CIRÚRGICO</p></div>
                 <div class="header-quick-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="buscaRapidaGlobal" type="search" placeholder="Buscar paciente ou prontuário..." aria-label="Busca rápida de pacientes"><kbd>Ctrl K</kbd></div>
             </div>
             <div class="header-actions ml-auto flex items-center justify-end">
@@ -9512,6 +9515,24 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
 #appShell #gastroPainelPrincipal .gastro-filter-row:first-child>label{background:#ecfdf5!important;border-color:#a7d9c6!important;}
 #appShell #gastroPainelPrincipal .gastro-filter-row:first-child select,#appShell #gastroPainelPrincipal .gastro-filter-row:first-child input{min-height:44px!important;}
 #appShell #gastroPainelPrincipal #gastroListaAtendimentos article>button.mt-2{line-height:1.3!important;overflow-wrap:anywhere;}
+
+        /* Identidade institucional do cabeçalho CPAM */
+        #appShell .header-brand-group{gap:14px!important}
+        #appShell .header-institution-logos{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex:0 0 auto}
+        #appShell .header-institution-logos img{display:block;width:auto;height:44px;max-width:118px;object-fit:contain;object-position:left center}
+        #appShell .header-institution-logos .header-sespb-logo{height:40px;max-width:112px}
+        #appShell .header-system-title{border-left:1px solid rgba(49,95,67,.22);padding-left:14px;gap:3px!important}
+        #appShell .header-system-title h1{margin:0;color:#173B2A!important;font-size:clamp(12px,1.15vw,16px)!important;font-weight:850!important;letter-spacing:.015em;line-height:1.2!important}
+        #appShell .header-system-title p{margin:0;color:#526B59!important;font-size:10px!important;font-weight:650!important;letter-spacing:.08em;line-height:1.25!important}
+        @media(max-width:640px){
+          #appShell .header-brand-group{gap:8px!important}
+          #appShell .header-institution-logos{gap:6px}
+          #appShell .header-institution-logos img{height:32px;max-width:76px}
+          #appShell .header-institution-logos .header-sespb-logo{height:29px;max-width:68px}
+          #appShell .header-system-title{padding-left:8px}
+          #appShell .header-system-title h1{font-size:10px!important;max-width:165px}
+          #appShell .header-system-title p{font-size:8px!important;letter-spacing:.04em}
+        }
 </style></head><body>
 <div class="actions"><button type="button" onclick="window.print()">Imprimir resumo</button><button type="button" class="secondary" onclick="window.close()">Fechar</button></div>
 <main class="report">
