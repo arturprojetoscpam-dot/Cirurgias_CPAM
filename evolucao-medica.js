@@ -17,7 +17,7 @@
         if(!perfilAtual||!['administrador','coordenacao','cadastro','consulta','bloco'].includes(perfilAtual.role)){cpamEvoAviso('Seu perfil não possui acesso às evoluções médicas.');return;}
         const paciente=cpamEvoPaciente();
         if(!paciente?.id){cpamEvoAviso('Abra primeiro o prontuário de um paciente.');return;}
-        const painel=cpamEvoPainel();if(!painel)return;
+        const painel=cpamEvoPainel();if(!painel){console.error('Painel de evolução não encontrado no prontuário.');cpamEvoAviso('A tela de evolução não foi inicializada. Atualize a página e tente novamente.');return;}painel.classList.remove('hidden');
         document.getElementById('cpamEvolucaoNomePaciente').textContent=paciente.nome_paciente||'Paciente';
         document.getElementById('cpamEvolucaoCodigoPaciente').textContent=typeof formatarCodigoPaciente==='function'?formatarCodigoPaciente(paciente.codigo_paciente):String(paciente.codigo_paciente||'—');
         document.getElementById('cpamEvolucaoNova').classList.toggle('hidden',!cpamEvoPodeEditar());
@@ -176,6 +176,7 @@
             b.setAttribute('aria-selected',ativo?'true':'false');
         });
         if(valido==='evolucao'){
+            const painelEvolucao=cpamEvoPainel();if(painelEvolucao)painelEvolucao.classList.remove('hidden');
             if(!perfilAtual||!['administrador','coordenacao','cadastro','consulta','bloco'].includes(perfilAtual.role)){cpamEvoAviso('Seu perfil não possui acesso às evoluções médicas.');window.cpamProntuarioAbrirTela('dados');return;}
             const paciente=cpamEvoPaciente();
             if(!paciente?.id){cpamEvoAviso('Abra primeiro o prontuário de um paciente.');window.cpamProntuarioAbrirTela('dados');return;}
