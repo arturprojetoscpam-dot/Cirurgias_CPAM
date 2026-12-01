@@ -139,6 +139,33 @@
         const itens=(Array.isArray(todosRegistros)?todosRegistros:[]).filter(r=>String(r.descricao_cirurgica||'').trim());
         alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · REGISTRO OPERATÓRIO</span><h3>Descrição Cirúrgica</h3><p>Descrições registradas em cada ocorrência cirúrgica deste paciente.</p></div>'+(itens.length?'<div class="space-y-3">'+itens.map(r=>'<article class="cpam-prontuario-document-card"><div class="flex flex-wrap items-center justify-between gap-2"><strong>'+cpamEvoEsc(r.Procedimento1||'Procedimento cirúrgico')+'</strong><span class="text-xs font-bold text-slate-500">'+cpamEvoEsc(cpamEvoDataBR(r.Data_da_Cirurgia))+'</span></div><p class="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-slate-700">'+cpamEvoEsc(r.descricao_cirurgica)+'</p><button type="button" class="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50" onclick="abrirDetalhesIndex(\''+r.id+'\')"><i class="fa-solid fa-file-lines mr-1"></i>Ver registro completo</button></article>').join('')+'</div>':'<div class="cpam-prontuario-empty"><i class="fa-regular fa-file-lines"></i><strong>Nenhuma descrição cirúrgica registrada</strong><p>As descrições preenchidas nos registros de cirurgia deste paciente serão reunidas aqui.</p></div>');
     }
+    async function cpamProntuarioRenderizarGastro(){
+        const alvo=document.getElementById('cpamProntuarioPaneGastro'),paciente=cpamEvoPaciente();
+        if(!alvo||!paciente?.id)return;
+        alvo.innerHTML='<div class="cpam-evo-list-loading"><i class="fa-solid fa-spinner fa-spin"></i><span>Carregando laudos gastroenterológicos...</span></div>';
+        try{
+            const [docs,historico]=await Promise.all([
+                supabaseClient.from('gastro_documentos').select('id,atendimento_id,tipo,titulo,status,versao,criado_em,assinado_em').eq('paciente_id',paciente.id).order('criado_em',{ascending:false}).limit(200),
+                supabaseClient.from('gastro_historico').select('id,tipo_exame,data_laudo,medico_nome,medico_crm').eq('paciente_id',paciente.id).order('data_laudo',{ascending:false}).limit(200)
+            ]);
+            if(docs.error)throw docs.error;
+            if(historico.error)throw historico.error;
+            const documentos=docs.data||[], exames=historico.data||[];
+            const listaDocs=documentos.map(d=>'<tr><td data-label="Documento"><strong>'+cpamEvoEsc(d.titulo||d.tipo||'Documento Gastro')+'</strong></td><td data-label="Data">'+cpamEvoEsc(cpamEvoDataBR(d.assinado_em||d.criado_em))+'</td><td data-label="Situação">'+cpamEvoEsc(d.status||'—')+'</td><td data-label="Versão">'+cpamEvoEsc(d.versao??'—')+'</td></tr>').join('');
+            const listaExames=exames.map(e=>'<tr><td data-label="Exame"><strong>'+cpamEvoEsc(e.tipo_exame||'Exame Gastro')+'</strong></td><td data-label="Data">'+cpamEvoEsc(cpamEvoDataBR(e.data_laudo))+'</td><td data-label="Médico">'+cpamEvoEsc(e.medico_nome||'Não informado')+(e.medico_crm?' · CRM '+cpamEvoEsc(e.medico_crm):'')+'</td></tr>').join('');
+            if(!documentos.length&&!exames.length){
+                alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · GASTROENTEROLOGIA</span><h3>Laudos Gastro</h3><p>Documentos e exames gastroenterológicos vinculados a este paciente.</p></div><div class="cpam-evo-list-empty"><span class="cpam-evo-empty-icon"><i class="fa-regular fa-file-lines"></i></span><strong>Não há laudos gastro registrados para este paciente.</strong><p>Quando um laudo ou exame for registrado e vinculado ao paciente, aparecerá nesta área.</p></div>';
+                return;
+            }
+            alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · GASTROENTEROLOGIA</span><h3>Laudos Gastro</h3><p>Documentos e exames gastroenterológicos vinculados a este paciente.</p></div>'+
+                (documentos.length?'<section class="cpam-prontuario-document-card"><h4 class="mb-3 text-sm font-bold text-slate-800">Documentos gastroenterológicos</h4><div class="cpam-evo-table-wrap"><table class="cpam-evo-history-table"><thead><tr><th>Documento</th><th>Data</th><th>Situação</th><th>Versão</th></tr></thead><tbody>'+listaDocs+'</tbody></table></div></section>':'')+
+                (exames.length?'<section class="cpam-prontuario-document-card mt-4"><h4 class="mb-3 text-sm font-bold text-slate-800">Laudos e exames realizados</h4><div class="cpam-evo-table-wrap"><table class="cpam-evo-history-table"><thead><tr><th>Exame</th><th>Data</th><th>Médico responsável</th></tr></thead><tbody>'+listaExames+'</tbody></table></div></section>':'');
+        }catch(error){
+            console.error('Falha ao carregar laudos Gastro do prontuário:',error);
+            alvo.innerHTML='<div class="cpam-evo-list-error"><strong>Não foi possível carregar os laudos Gastro.</strong><p>'+cpamEvoEsc(error.message||'Verifique as permissões de acesso e tente novamente.')+'</p><button type="button" onclick="cpamProntuarioRenderizarGastroPublico()" class="cpam-evo-action-view"><i class="fa-solid fa-rotate"></i><span>Tentar novamente</span></button></div>';
+        }
+    }
+    window.cpamProntuarioRenderizarGastroPublico=cpamProntuarioRenderizarGastro;
     window.cpamProntuarioAbrirTela=function(tipo){
         const raiz=document.getElementById('cpamProntuarioPages');if(!raiz)return;
         const valido=cpamProntuarioMenu.some(x=>x[0]===tipo)?tipo:'dados';
@@ -158,10 +185,7 @@
             if(nova)nova.classList.toggle('hidden',!cpamEvoPodeEditar());
             cpamEvoCarregarLista();
         }
-        if(valido==='gastro'){
-            const alvo=document.getElementById('cpamProntuarioPaneGastro');
-            if(alvo&&!alvo.dataset.ready){alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · GASTROENTEROLOGIA</span><h3>Laudos Gastro</h3><p>Área reservada para consultar os laudos gastroenterológicos vinculados a este paciente.</p></div><div class="cpam-prontuario-empty"><i class="fa-regular fa-file-lines"></i><strong>Nenhum laudo gastro vinculado nesta tela</strong><p>Os laudos serão exibidos aqui quando a integração com os registros da Gastroenterologia estiver vinculada ao prontuário.</p></div>';alvo.dataset.ready='1';}
-        }
+        if(valido==='gastro')cpamProntuarioRenderizarGastro();
         if(valido==='biopsias')cpamProntuarioRenderizarBiopsias();
         if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
         if(['apac','atestado','receituario'].includes(valido)){
