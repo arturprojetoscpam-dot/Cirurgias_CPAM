@@ -7374,7 +7374,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 })();
                 return;
             }
-            const rotaProntuarioGastro=caminho.match(/^\\/gastroenterologia\\/prontuario\\/([^/]+)$/);
+            const rotaProntuarioGastro=caminho.match(/^\/gastroenterologia\/prontuario\/([^/]+)$/);
             if(rotaProntuarioGastro){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
                 if(!acessoGastroAtual){definirRota('/inicio',true);navegarSistema('inicio',false);return;}
