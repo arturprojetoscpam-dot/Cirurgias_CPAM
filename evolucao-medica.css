@@ -150,3 +150,17 @@
 #cpamProntuarioNav{min-height:0!important;padding:8px!important;gap:6px!important}
 #cpamProntuarioNav .cpam-prontuario-tab{min-height:38px!important;padding:7px 10px!important;font-size:11px!important;font-weight:700!important}
 @media(max-width:640px){#secHistoricoCirurgias>.cpam-patient-record-header{padding:11px 13px!important}#secHistoricoCirurgias .cpam-patient-record-name{font-size:15px!important}#secHistoricoCirurgias .cpam-patient-record-meta{font-size:9px!important}}
+
+/* Editor de texto rico da evolução médica */
+.cpam-evo-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;padding:7px;border:1px solid #dce8df;border-radius:10px;background:#f5f9f6}
+.cpam-evo-toolbar button{display:inline-flex;width:36px;height:34px;align-items:center;justify-content:center;border:1px solid #d5e2d8;border-radius:7px;background:#fff;color:#315b40;font-size:14px;cursor:pointer}
+.cpam-evo-toolbar button:hover{border-color:#8eb69a;background:#eaf4ed}
+.cpam-evo-toolbar button:focus-visible{outline:2px solid #4b7c61;outline-offset:2px}
+.cpam-evo-toolbar>span{width:1px;height:23px;margin:0 3px;background:#cbd8cf}
+.cpam-evo-rich-editor{min-height:230px;max-height:none;overflow-y:visible;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;cursor:text}
+.cpam-evo-rich-editor:empty:before{content:attr(data-placeholder);color:#94a39a;pointer-events:none}
+.cpam-evo-rich-editor mark,.cpam-evo-richtext mark{background:#fff2a8;color:inherit;padding:0 .08em;border-radius:2px}
+.cpam-evo-rich-editor p,.cpam-evo-rich-editor div{margin:0 0 .35em}
+.cpam-evo-richtext{overflow-wrap:anywhere}
+.cpam-evo-richtext p,.cpam-evo-richtext div{margin:0 0 .35em}
+@media(max-width:640px){.cpam-evo-toolbar{gap:5px;padding:6px}.cpam-evo-toolbar button{width:34px;height:34px}.cpam-evo-rich-editor{min-height:210px}}
