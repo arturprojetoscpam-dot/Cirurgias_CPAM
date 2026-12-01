@@ -28,14 +28,38 @@
     window.cpamFecharPainelEvolucao=function(){cpamEvoDocumentoAtual=null;if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('dados');};
     async function cpamEvoCarregarLista(){
         const alvo=document.getElementById('cpamEvolucaoConteudo'),paciente=cpamEvoPaciente();
-        if(!alvo||!paciente)return;
-        alvo.innerHTML='<div class="p-8 text-center text-sm text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando evoluções...</div>';
+        if(!alvo||!paciente?.id)return;
+        alvo.innerHTML='<div class="cpam-evo-list-loading"><i class="fa-solid fa-spinner fa-spin"></i><span>Carregando evoluções registradas...</span></div>';
         try{
-            const r=await supabaseClient.from('cpam_evolucoes_medicas').select('id,paciente_id,cirurgia_id,data_documento,enfermaria,leito,idade,peso_kg,evolucao,prescricao_itens,medico_nome,medico_crm,status,criado_em,atualizado_em,finalizado_em').eq('paciente_id',paciente.id).order('data_documento',{ascending:false}).order('criado_em',{ascending:false});
-            if(r.error)throw r.error;cpamEvoDocumentosCache=r.data||[];
-            if(!cpamEvoDocumentosCache.length){alvo.innerHTML='<div class="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-7 text-center"><i class="fa-regular fa-file-lines text-2xl text-slate-300"></i><p class="mt-2 text-sm font-semibold text-slate-700">Nenhuma evolução médica registrada.</p><p class="mt-1 text-xs text-slate-500">As evoluções e prescrições deste paciente aparecerão aqui.</p></div>';return;}
-            alvo.innerHTML='<div class="space-y-3">'+cpamEvoDocumentosCache.map(d=>'<article class="rounded-xl border border-slate-200 bg-white p-4"><div class="flex flex-wrap items-start justify-between gap-3"><div><div class="flex flex-wrap items-center gap-2"><strong class="text-sm text-slate-800">Evolução médica · '+cpamEvoDataBR(d.data_documento)+'</strong>'+cpamEvoStatus(d.status)+'</div><p class="mt-1 text-xs text-slate-500">'+cpamEvoEsc(d.medico_nome||'Profissional não informado')+(d.medico_crm?' · CRM '+cpamEvoEsc(d.medico_crm):'')+' · '+(d.prescricao_itens||[]).length+' item(ns) na prescrição</p></div><div class="flex gap-2"><button type="button" onclick="cpamEvoAbrirDocumento(\''+d.id+'\')" class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100"><i class="fa-solid fa-eye mr-1"></i>Visualizar</button>'+(d.status==='rascunho'&&cpamEvoPodeEditar()?'<button type="button" onclick="cpamEvoEditarDocumento(\''+d.id+'\')" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-pen mr-1"></i>Editar</button>':'')+'<button type="button" onclick="cpamEvoImprimirPorId(\''+d.id+'\')" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-print mr-1"></i>Imprimir</button></div></div><p class="mt-3 line-clamp-2 whitespace-pre-line text-xs text-slate-600">'+cpamEvoEsc((d.evolucao||'').slice(0,260)||'Sem texto de evolução.')+'</p></article>').join('')+'</div>';
-        }catch(e){console.error('Falha ao carregar evoluções médicas:',e);alvo.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">Não foi possível carregar as evoluções. '+cpamEvoEsc(e.message||'')+'</div>';}
+            const r=await supabaseClient.from('cpam_evolucoes_medicas')
+                .select('id,paciente_id,cirurgia_id,data_documento,enfermaria,leito,idade,peso_kg,evolucao,prescricao_itens,medico_nome,medico_crm,status,criado_em,atualizado_em,finalizado_em')
+                .eq('paciente_id',paciente.id)
+                .order('data_documento',{ascending:false})
+                .order('criado_em',{ascending:false});
+            if(r.error)throw r.error;
+            cpamEvoDocumentosCache=(r.data||[]).sort((a,b)=>{
+                const da=String(a.data_documento||a.criado_em||'');
+                const db=String(b.data_documento||b.criado_em||'');
+                return db.localeCompare(da);
+            });
+            const botaoNova=cpamEvoPodeEditar()
+                ?'<button type="button" onclick="cpamEvoNovoDocumento()" class="cpam-evo-new-button"><i class="fa-solid fa-plus"></i><span>Nova evolução</span></button>'
+                :'';
+            if(!cpamEvoDocumentosCache.length){
+                alvo.innerHTML='<div class="cpam-evo-list-toolbar"><div><h4>Histórico de evoluções</h4><p>Registros clínicos deste paciente</p></div>'+botaoNova+'</div><div class="cpam-evo-list-empty"><span class="cpam-evo-empty-icon"><i class="fa-regular fa-file-lines"></i></span><strong>Não há evoluções registradas no sistema.</strong><p>Quando uma evolução for criada, ela aparecerá nesta lista com a data e o nome do médico responsável.</p>'+botaoNova+'</div>';
+                return;
+            }
+            const linhas=cpamEvoDocumentosCache.map(d=>{
+                const medico=cpamEvoEsc(d.medico_nome||'Profissional não informado')+(d.medico_crm?' · CRM '+cpamEvoEsc(d.medico_crm):'');
+                const status=cpamEvoStatus(d.status);
+                const acoes='<div class="cpam-evo-table-actions"><button type="button" onclick="cpamEvoAbrirDocumento(\\''+d.id+'\\')" class="cpam-evo-action-view"><i class="fa-solid fa-eye"></i><span>Visualizar</span></button>'+(d.status==='rascunho'&&cpamEvoPodeEditar()?'<button type="button" onclick="cpamEvoEditarDocumento(\\''+d.id+'\\')" class="cpam-evo-action-edit"><i class="fa-solid fa-pen"></i><span>Editar</span></button>':'')+'<button type="button" onclick="cpamEvoImprimirPorId(\\''+d.id+'\\')" class="cpam-evo-action-print"><i class="fa-solid fa-print"></i><span>Imprimir</span></button></div>';
+                return '<tr><td data-label="Data"><strong>'+cpamEvoEsc(cpamEvoDataBR(d.data_documento))+'</strong></td><td data-label="Médico"><span class="cpam-evo-doctor-name">'+medico+'</span></td><td data-label="Situação">'+status+'</td><td data-label="Ações">'+acoes+'</td></tr>';
+            }).join('');
+            alvo.innerHTML='<div class="cpam-evo-list-toolbar"><div><h4>Histórico de evoluções</h4><p>'+cpamEvoDocumentosCache.length+' registro(s), da mais recente para a mais antiga</p></div>'+botaoNova+'</div><div class="cpam-evo-table-wrap"><table class="cpam-evo-history-table"><thead><tr><th>Data</th><th>Médico responsável</th><th>Situação</th><th>Ações</th></tr></thead><tbody>'+linhas+'</tbody></table></div>';
+        }catch(e){
+            console.error('Falha ao carregar evoluções médicas:',e);
+            alvo.innerHTML='<div class="cpam-evo-list-error"><strong>Não foi possível carregar as evoluções.</strong><p>'+cpamEvoEsc(e.message||'Verifique sua conexão e as permissões de acesso.')+'</p><button type="button" onclick="cpamEvoCarregarListaPublico()" class="cpam-evo-action-view"><i class="fa-solid fa-rotate"></i><span>Tentar novamente</span></button></div>';
+        }
     }
     window.cpamEvoNovoDocumento=function(){if(!cpamEvoPodeEditar()){cpamEvoAviso('Seu perfil não possui permissão para elaborar evolução médica.');return;}cpamEvoAbrirFormulario(null);};
     window.cpamEvoAbrirDocumento=async function(id){try{const r=await supabaseClient.from('cpam_evolucoes_medicas').select('*').eq('id',id).eq('paciente_id',cpamEvoPaciente()?.id).single();if(r.error)throw r.error;cpamEvoDocumentoAtual=r.data;cpamEvoRenderizarLeitura(r.data);}catch(e){cpamEvoAviso('Não foi possível abrir o documento: '+(e.message||''));}};
