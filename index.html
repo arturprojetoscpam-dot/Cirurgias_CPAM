@@ -7798,7 +7798,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             const rotaFinal=rota||'/inicio';
             if(caminhoAtual()!==rotaFinal){history.pushState({rota:rotaFinal},'',rotaFinal);}
             const inicio=document.getElementById('secInicio');
-            if(inicio)inicio.classList.add('hidden');
+            if(inicio){inicio.classList.add('hidden');inicio.style.setProperty('display','none','important');}
         }
         function definirRota(caminho,substituir){
             const destino=caminho==='/'?'/login':caminho;
@@ -9248,6 +9248,18 @@ async function renderizarPacientesAgendadosHoje(){
         function navegarSistema(destino,atualizarHistorico=true){
             const podeEditar=perfilAtual&&['administrador','coordenacao','cadastro'].includes(perfilAtual.role);
             const podeAdministrar=perfilAtual&&perfilAtual.role==='administrador';
+            // A tela inicial deve ser exclusiva da rota /inicio. Oculte-a diretamente
+            // também por estilo inline para evitar que regras de layout a mantenham visível.
+            const secaoInicio=document.getElementById('secInicio');
+            if(secaoInicio){
+                if(destino==='inicio'){
+                    secaoInicio.classList.remove('hidden');
+                    secaoInicio.style.removeProperty('display');
+                }else{
+                    secaoInicio.classList.add('hidden');
+                    secaoInicio.style.setProperty('display','none','important');
+                }
+            }
             if(['auditoria','usuarios'].includes(destino)&&!podeAdministrar){exibirToast('Acesso restrito ao perfil Administrador.','erro');return;}
             if(destino==='agendaProcedimentos'&&(!perfilAtual||!['administrador','coordenacao'].includes(perfilAtual.role))){exibirToast('A Agenda de procedimentos é exclusiva da Coordenação e Administração.','erro');return;}
             if(destino==='regularCirurgia'&&(!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role))){exibirToast('A tela Regular Cirurgia é exclusiva da Regulação, com acesso excepcional do Coordenador e Administrador.','erro');return;}
