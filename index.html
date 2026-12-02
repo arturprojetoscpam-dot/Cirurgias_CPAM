@@ -6239,7 +6239,12 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 }catch(error){exibirToast(mensagemErroAmigavel(error,'Não foi possível carregar os dados do paciente. Tente novamente.'),'erro');return;}
             }else{if(atualizarRota)atualizarRotaPaciente(null);pacienteHistoricoAtual=null;document.getElementById('tituloModalPaciente').textContent='Novo Cadastro';document.getElementById('subtituloModalPaciente').textContent='(Cadastro de paciente)';document.getElementById('pacienteDadosContexto').textContent=' (Paciente: Novo paciente - Nº Gerado ao Salvar)';await carregarHistoricoPacienteModal(null);}
             window.scrollTo({top:0,behavior:'auto'});
-            if(!id){const campoBe=document.getElementById('timedPacienteBe');if(campoBe)campoBe.focus({preventScroll:true});}
+            if(!id){
+                const campoBe=document.getElementById('timedPacienteBe');if(campoBe)campoBe.focus({preventScroll:true});
+                // Uma única verificação sob demanda ao entrar no cadastro de novo paciente.
+                // Não há polling: a próxima tentativa ocorre apenas em nova entrada ou busca explícita.
+                if(usuarioAtual&&!vitaiVerificacaoEmAndamento)verificarStatusVITAI(true);
+            }
             else{const campoNome=document.getElementById('paciente_nome');if(campoNome)campoNome.focus({preventScroll:true});}
         }
         function confirmarDialogo(opcoes){
