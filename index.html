@@ -3299,6 +3299,25 @@
           #secInicio .cpam-home-title{font-size:13px!important}
           #secInicio .cpam-home-description{font-size:10px!important}
         }
+        /* Grupos do Acesso rápido: Bloco, Regulação e Gastro. */
+        #secInicio .cpam-home-group{display:flex!important;flex-direction:column!important;gap:10px!important;padding:14px!important;border:1px solid var(--home-group-border)!important;border-radius:18px!important;background:var(--home-group-bg)!important}
+        #secInicio .cpam-home-group-heading{display:flex!important;align-items:center!important;gap:9px!important;padding:1px 2px 3px!important;color:var(--home-group-text)!important}
+        #secInicio .cpam-home-group-heading>i{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:28px!important;height:28px!important;border-radius:9px!important;background:var(--home-group-icon-bg)!important;color:var(--home-group-text)!important}
+        #secInicio .cpam-home-group-heading h3{margin:0!important;font-size:13px!important;font-weight:800!important;letter-spacing:.04em!important;text-transform:uppercase!important}
+        #secInicio .cpam-home-group-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+        #secInicio .cpam-home-group-green{--home-group-bg:#f3faf5;--home-group-border:#cfe6d5;--home-group-text:#24613d;--home-group-icon-bg:#dcefe1}
+        #secInicio .cpam-home-group-blue{--home-group-bg:#f2f7fd;--home-group-border:#cbdcf2;--home-group-text:#28558a;--home-group-icon-bg:#dce9f8}
+        #secInicio .cpam-home-group-orange{--home-group-bg:#fff8f1;--home-group-border:#f2ddc7;--home-group-text:#9a5725;--home-group-icon-bg:#fbe9d7}
+        #secInicio .cpam-home-group-green .cpam-home-card{border-color:#d7e9dc!important}
+        #secInicio .cpam-home-group-blue .cpam-home-card{border-color:#d6e3f2!important}
+        #secInicio .cpam-home-group-orange .cpam-home-card{border-color:#f1dfcd!important}
+        #secInicio .cpam-home-group-green .cpam-home-icon{background:#e5f3e9!important;border-color:#cfe6d5!important;color:#24613d!important}
+        #secInicio .cpam-home-group-blue .cpam-home-icon{background:#e5effb!important;border-color:#cbdcf2!important;color:#28558a!important}
+        #secInicio .cpam-home-group-orange .cpam-home-icon{background:#fff0df!important;border-color:#f2ddc7!important;color:#9a5725!important}
+        #secInicio .cpam-home-group-green .cpam-home-action{color:#24613d!important}
+        #secInicio .cpam-home-group-blue .cpam-home-action{color:#28558a!important}
+        #secInicio .cpam-home-group-orange .cpam-home-action{color:#9a5725!important}
+        @media(min-width:700px){#secInicio .cpam-home-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
         /* Acabamento visual institucional do acesso rápido */
         #appShell{background:linear-gradient(180deg,#f5f9f7 0%,#eff5f2 100%)!important}
         #appShell>header.cpam-main-header{
@@ -4978,56 +4997,48 @@ body #toastContainer>*{pointer-events:auto!important}
   <div class="flex flex-wrap items-end justify-between gap-3">
     <div><p class="text-[11px] font-bold uppercase tracking-[.18em] text-emerald-700">Bloco Cirúrgico · CPAM</p><h2 class="cpam-home-heading mt-1 text-2xl font-semibold tracking-tight text-slate-800 sm:text-3xl"><i class="fa-solid fa-bolt cpam-home-heading-icon" aria-hidden="true"></i><span>Acesso rápido</span></h2><p class="mt-2 text-sm text-slate-500">Selecione o módulo desejado para iniciar sua atividade no sistema.</p></div>
   </div>
-  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-    <a href="/pesquisar-paciente" onclick="event.preventDefault();navegarSistema('pesquisa')" class="cpam-home-card group">
-      <span class="cpam-home-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
-      <span class="cpam-home-title">Pesquisar Pacientes</span>
-      <span class="cpam-home-description">Localize pacientes, consulte seus dados e acesse o histórico de cirurgias.</span>
-      <span class="cpam-home-action">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-    </a>
-    <a href="/pacientes/novo" onclick="event.preventDefault();navegarSistema('novoPaciente')" class="cpam-home-card group">
-      <span class="cpam-home-icon"><i class="fa-solid fa-user-plus"></i></span>
-      <span class="cpam-home-title">Novo Paciente</span>
-      <span class="cpam-home-description">Inicie um cadastro e consulte os dados do paciente no VITAI.</span>
-      <span class="cpam-home-action">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-    </a>
-    <a href="/agendamentos-eletivos" onclick="event.preventDefault();navegarSistema('agendamentos')" class="cpam-home-card group">
-      <span class="cpam-home-icon"><i class="fa-solid fa-calendar-check"></i></span>
-      <span class="cpam-home-title">Cirurgias Eletivas</span>
-      <span class="cpam-home-description">Acompanhe a programação cirúrgica e as respostas do Bloco.</span>
-      <span class="cpam-home-action">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-    </a>
-    <a href="/pacientes-regulados" onclick="event.preventDefault();navegarSistema('pacientesRegulados')" class="cpam-home-card group">
-      <span class="cpam-home-icon"><i class="fa-solid fa-clipboard-list"></i></span>
-      <span class="cpam-home-title">Regulação de Cirurgias</span>
-      <span class="cpam-home-description">Pesquise pacientes regulados e acompanhe os agendamentos encaminhados ao Bloco Cirúrgico.</span>
-      <span class="cpam-home-action">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-    </a>
-    <a id="homeCardGastro" href="/gastroenterologia" onclick="event.preventDefault();navegarSistema('gastro')" class="cpam-home-card group hidden">
-      <span class="cpam-home-icon"><i class="fa-solid fa-stethoscope"></i></span>
-      <span class="cpam-home-title">Gastroenterologia</span>
-      <span class="cpam-home-description">Acesse a agenda, a fila de exames e os atendimentos gastroenterológicos.</span>
-      <span class="cpam-home-action">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-    </a>
-    <a href="/pacientes-agendados-hoje" onclick="event.preventDefault();navegarSistema('pacientesAgendadosHoje')" class="cpam-home-card group">
-      <span class="cpam-home-icon"><i class="fa-solid fa-calendar-day"></i></span>
-      <span class="cpam-home-title">Pacientes agendados pra hoje</span>
-      <span class="cpam-home-description">Consulte os procedimentos programados por data e responda às solicitações do Bloco Cirúrgico.</span>
-      <span class="cpam-home-action">Abrir agenda do dia <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-    </a>
-    <a href="/mapa-cirurgico" onclick="event.preventDefault();navegarSistema('mapaCirurgico')" class="cpam-home-card group"><span class="cpam-home-icon"><i class="fa-solid fa-clipboard-list"></i></span><span class="cpam-home-title">Preparar mapa cirúrgico</span><span class="cpam-home-description">Organize turno, OPME e observações dos procedimentos e imprima o mapa.</span><span class="cpam-home-action">Abrir mapa cirúrgico <i class="fa-solid fa-arrow-up-right-from-square"></i></span></a>
-    <a href="/pendencias-bloco" onclick="event.preventDefault();navegarSistema('pendenciasBloco')" class="cpam-home-card group">
-      <span class="cpam-home-icon"><i class="fa-solid fa-hourglass-half"></i></span>
-      <span class="cpam-home-title">Pendências do Bloco</span>
-      <span class="cpam-home-description">Consulte todas as cirurgias que ainda aguardam resposta do Bloco Cirúrgico.</span>
-      <span class="cpam-home-action">Consultar pendências <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-    </a>
-  </div>
 
+  <section class="cpam-home-group cpam-home-group-green" aria-labelledby="homeBlocoTitle">
+    <div class="cpam-home-group-heading"><i class="fa-solid fa-hospital"></i><h3 id="homeBlocoTitle">Bloco Cirúrgico</h3></div>
+    <div class="cpam-home-group-grid">
+      <a href="/pesquisar-paciente" onclick="event.preventDefault();navegarSistema('pesquisa')" class="cpam-home-card group">
+        <span class="cpam-home-icon"><i class="fa-solid fa-magnifying-glass"></i></span><span class="cpam-home-title">Pesquisar Pacientes</span><span class="cpam-home-description">Localize pacientes, consulte seus dados e acesse o histórico de cirurgias.</span><span class="cpam-home-action">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      </a>
+      <a href="/pacientes-agendados-hoje" onclick="event.preventDefault();navegarSistema('pacientesAgendadosHoje')" class="cpam-home-card group">
+        <span class="cpam-home-icon"><i class="fa-solid fa-calendar-day"></i></span><span class="cpam-home-title">Pacientes agendados pra hoje</span><span class="cpam-home-description">Consulte os procedimentos programados por data e responda às solicitações do Bloco Cirúrgico.</span><span class="cpam-home-action">Abrir agenda do dia <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      </a>
+      <a href="/mapa-cirurgico" onclick="event.preventDefault();navegarSistema('mapaCirurgico')" class="cpam-home-card group">
+        <span class="cpam-home-icon"><i class="fa-solid fa-clipboard-list"></i></span><span class="cpam-home-title">Preparar mapa cirúrgico</span><span class="cpam-home-description">Organize turno, OPME e observações dos procedimentos e imprima o mapa.</span><span class="cpam-home-action">Abrir mapa cirúrgico <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      </a>
+      <a href="/pendencias-bloco" onclick="event.preventDefault();navegarSistema('pendenciasBloco')" class="cpam-home-card group">
+        <span class="cpam-home-icon"><i class="fa-solid fa-hourglass-half"></i></span><span class="cpam-home-title">Pendências do Bloco</span><span class="cpam-home-description">Consulte todas as cirurgias que ainda aguardam resposta do Bloco Cirúrgico.</span><span class="cpam-home-action">Consultar pendências <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="cpam-home-group cpam-home-group-blue" aria-labelledby="homeRegulacaoTitle">
+    <div class="cpam-home-group-heading"><i class="fa-solid fa-clipboard-check"></i><h3 id="homeRegulacaoTitle">Regulação</h3></div>
+    <div class="cpam-home-group-grid">
+      <a href="/agendamentos-eletivos" onclick="event.preventDefault();navegarSistema('agendamentos')" class="cpam-home-card group">
+        <span class="cpam-home-icon"><i class="fa-solid fa-calendar-check"></i></span><span class="cpam-home-title">Cirurgias Eletivas</span><span class="cpam-home-description">Acompanhe a programação cirúrgica e as respostas do Bloco.</span><span class="cpam-home-action">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      </a>
+      <a href="/pacientes-regulados" onclick="event.preventDefault();navegarSistema('pacientesRegulados')" class="cpam-home-card group">
+        <span class="cpam-home-icon"><i class="fa-solid fa-clipboard-list"></i></span><span class="cpam-home-title">Regulação de Cirurgias</span><span class="cpam-home-description">Pesquise pacientes regulados e acompanhe os agendamentos encaminhados ao Bloco Cirúrgico.</span><span class="cpam-home-action">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="cpam-home-group cpam-home-group-orange" aria-labelledby="homeGastroTitle">
+    <div class="cpam-home-group-heading"><i class="fa-solid fa-stethoscope"></i><h3 id="homeGastroTitle">Gastroenterologia</h3></div>
+    <div class="cpam-home-group-grid">
+      <a id="homeCardGastro" href="/gastroenterologia" onclick="event.preventDefault();navegarSistema('gastro')" class="cpam-home-card group hidden">
+        <span class="cpam-home-icon"><i class="fa-solid fa-stethoscope"></i></span><span class="cpam-home-title">Gastroenterologia</span><span class="cpam-home-description">Acesse a agenda, a fila de exames e os atendimentos gastroenterológicos.</span><span class="cpam-home-action">Abrir módulo <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+      </a>
+    </div>
+  </section>
 </section>
 
-
-        <!-- RESUMO DE PACIENTES -->
+<!-- RESUMO DE PACIENTES -->
         <section id="homePatientSummary" class="mb-2"><div class="inline-flex items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-xl text-teal-700"><i class="fa-solid fa-users"></i></div>
             <div><p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pacientes cadastrados</p><h3 id="dashTotal" class="mt-1 text-2xl font-bold text-slate-800">0</h3></div>
