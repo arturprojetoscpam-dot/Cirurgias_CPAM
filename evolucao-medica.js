@@ -289,6 +289,8 @@
         return true;
     }
     window.cpamInicializarProntuario=cpamInicializarProntuario;
-    document.addEventListener('DOMContentLoaded',cpamInicializarProntuario);
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cpamInicializarProntuario,{once:true});
+    else cpamInicializarProntuario();
+    window.addEventListener('pageshow',function(){if(document.getElementById('secHistoricoCirurgias')&&!document.getElementById('cpamProntuarioPages'))cpamInicializarProntuario();});
 
 })();
