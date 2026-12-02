@@ -3335,10 +3335,18 @@
         #secInicio .cpam-home-title{grid-area:title!important;font-size:11px!important;line-height:1.2!important;font-weight:700!important}
         #secInicio .cpam-home-description{grid-area:description!important;font-size:9px!important;line-height:1.3!important}
         #secInicio .cpam-home-action{grid-area:action!important;margin-top:3px!important;padding-top:4px!important;font-size:9px!important;line-height:1.15!important}
-        @media(min-width:1100px){
-          #secInicio .cpam-home-group-green .cpam-home-group-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-          #secInicio .cpam-home-group-blue .cpam-home-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-          #secInicio .cpam-home-group-orange .cpam-home-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+        /* Em telas grandes: dois grupos lado a lado; cada grupo comporta no máximo dois cards por linha. */
+        @media(min-width:900px){
+          #secInicio{
+            display:grid!important;
+            grid-template-columns:repeat(2,minmax(0,1fr))!important;
+            column-gap:12px!important;
+            row-gap:12px!important;
+            align-items:stretch!important;
+          }
+          #secInicio>div:first-child{grid-column:1/-1!important}
+          #secInicio>.cpam-home-group{min-width:0!important;width:100%!important}
+          #secInicio .cpam-home-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
         }
         @media(max-width:520px){
           #secInicio .cpam-home-group-grid{grid-template-columns:minmax(0,1fr)!important}
