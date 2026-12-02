@@ -7799,6 +7799,11 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
         }
         function resolverRotaAtual(){
             const caminho=caminhoAtual();
+            // Em qualquer rota interna diferente da página inicial, o Acesso Rápido deve ficar oculto.
+            if(perfilAtual && caminho!=='/' && caminho!=='/login' && caminho!=='/inicio'){
+                const inicio=document.getElementById('secInicio');
+                if(inicio)inicio.classList.add('hidden');
+            }
             if(caminho==='/pacientes-agendados-hoje'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pacientesAgendadosHoje',false);return;}
             if(caminho==='/pendencias-bloco'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pendenciasBloco',false);return;}
             if(caminho==='/mapa-cirurgico'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('mapaCirurgico',false);return;}
