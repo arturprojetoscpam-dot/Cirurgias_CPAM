@@ -7372,7 +7372,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 '<h2>Descrição do procedimento, achados operatórios e intercorrências</h2><div class="descricao">'+(r.descricao_cirurgica?escape(r.descricao_cirurgica):'')+'</div>'+
                 '<h2>Observações do Bloco</h2><div class="observacao">'+escape(r.observacao_bloco||'Não informado')+'</div>'+
                 '<div class="assinatura"><div class="linha"></div><strong>'+escape(texto('detalheMedico'))+'</strong><span>Cirurgião principal · CRM '+escape(texto('detalheCrmCir'))+'</span></div>'+
-                '<script>window.addEventListener("load",()=>setTimeout(()=>window.print(),350));<\\/script></body></html>';
+                '</body></html>';
             const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para imprimir a descrição cirúrgica.','erro');return;}
             w.document.open();w.document.write(html);w.document.close();
         }
