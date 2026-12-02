@@ -6495,10 +6495,12 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
         async function imprimirDescricaoCirurgicaPaciente(indice){
             const d=descricoesCirurgicasPaciente[indice];if(!d)return;const escape=v=>escaparHtml(v==null?'':String(v)).replace(/\r?\n/g,'<br>');const paciente=pacienteHistoricoAtual||{};const cirurgia=d.cirurgia_id?(todosRegistros||[]).find(c=>String(c.id)===String(d.cirurgia_id)):null;const impressor=perfilAtual?.full_name||perfilAtual?.nickname||usuarioAtual?.user_metadata?.full_name||usuarioAtual?.email||'Usuário autenticado';const dataImpressao=new Date().toLocaleString('pt-BR');const bloco=(titulo,conteudo)=>conteudo?'<section class="campo-card"><h2>'+escape(titulo)+'</h2><div class="texto">'+escape(conteudo)+'</div></section>':'';
             const dataProcedimento=cirurgia?formatarData(cirurgia.Data_da_Cirurgia):'';
-            const procedimentoIdentificacao=d.procedimento||cirurgia?.Procedimento1||'Não informado';
-            const correspondenciaCodigo=String(procedimentoIdentificacao).match(/^\s*(\d{6,})\s*[-–:]?\s*(.*)$/);
-            const procedimentoCodigo=correspondenciaCodigo?correspondenciaCodigo[1]:'Não informado';
-            const procedimentoNome=correspondenciaCodigo?(correspondenciaCodigo[2]||'Nome não informado'):procedimentoIdentificacao;
+            const procedimentoVinculado=String(cirurgia?.Procedimento1||'').trim();
+            const codigoVinculado=String(cirurgia?.procedimento_catalogo_codigo||cirurgia?.codigo_tuss_sus||'').trim();
+            const correspondenciaVinculo=procedimentoVinculado.match(/^\s*(\d{6,})\s*[-–:]?\s*(.*)$/);
+            const procedimentoCodigo=codigoVinculado||(correspondenciaVinculo?correspondenciaVinculo[1]:'');
+            const procedimentoNome=correspondenciaVinculo?(correspondenciaVinculo[2]||procedimentoVinculado):procedimentoVinculado;
+            const procedimentoLivre=String(d.procedimento||'').trim();
             const dataDescricao=formatarData(d.data_documento);
             const dataProcedimentoExibicao=dataProcedimento||'Não informada';
             const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Descrição Cirúrgica - ${escape(paciente.nome_paciente)}</title><style>
@@ -6520,12 +6522,12 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 .nome{font-size:16px;font-weight:700;overflow-wrap:anywhere}
                 .meta{font-size:12px;color:#45564c;margin-top:5px;overflow-wrap:anywhere}
                 h2{font-size:12px;text-transform:uppercase;color:#155b43;border-bottom:1px solid #d9e4dc;padding-bottom:7px;margin:22px 0 10px;letter-spacing:.25px}
-                .identificacao-grid{display:grid;grid-template-columns:.8fr 1.35fr 1.25fr;gap:8px;margin:0 0 16px}
-                .info-card,.campo-card{min-width:0;border:1px solid #dbe5de;border-radius:7px;background:#fff;padding:9px 11px;break-inside:avoid;page-break-inside:avoid}
-                .info-label{display:block;margin:0 0 4px;color:#527263;font-size:7pt;font-weight:700;letter-spacing:.3px;text-transform:uppercase}
-                .info-value{color:#173f32;font-size:9.5pt;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-                .info-detail{display:block;margin-top:3px;color:#29483b;font-size:8pt;line-height:1.35;overflow-wrap:anywhere}
-                .info-vinculo{display:block;margin-top:2px;color:#64756b;font-size:6.8pt;line-height:1.3;overflow-wrap:anywhere}
+                .identificacao-grid{display:grid;grid-template-columns:.72fr 1.8fr;gap:7px;margin:0 0 12px}
+                .info-card,.campo-card{min-width:0;border:1px solid #dbe5de;border-radius:6px;background:#fff;padding:7px 9px;break-inside:avoid;page-break-inside:avoid}
+                .info-label{display:block;margin:0 0 3px;color:#527263;font-size:6.5pt;font-weight:700;letter-spacing:.25px;text-transform:uppercase}
+                .info-value{color:#173f32;font-size:8.5pt;font-weight:700;line-height:1.22;overflow-wrap:anywhere}
+                .info-detail{display:block;margin-top:2px;color:#29483b;font-size:7.2pt;line-height:1.25;overflow-wrap:anywhere}
+                .info-vinculo{display:block;margin-top:2px;color:#29483b;font-size:7pt;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
                 .campo-card{margin:0 0 13px}
                 .campo-card h2{margin:0 0 9px;padding:0 0 7px;border-bottom:1px solid #d9e4dc;font-size:12px;text-transform:uppercase;color:#155b43;letter-spacing:.25px}
                 .texto{white-space:pre-wrap;overflow-wrap:anywhere;min-height:8mm;font-size:10.5pt;line-height:1.65}
@@ -6543,11 +6545,11 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                   h1{font-size:18px}
                   .nome{font-size:15px}
                   .meta{font-size:11px;line-height:1.45}
-                  .identificacao-grid{grid-template-columns:1fr;gap:7px;margin-bottom:14px}
-                  .info-card,.campo-card{padding:9px 10px;border-radius:7px}
-                  .info-value{font-size:9.5pt}
-                  .info-detail{font-size:8pt}
-                  .info-vinculo{font-size:6.8pt}
+                  .identificacao-grid{grid-template-columns:.8fr 1.6fr;gap:6px;margin-bottom:11px}
+                  .info-card,.campo-card{padding:7px 8px;border-radius:6px}
+                  .info-value{font-size:8.5pt}
+                  .info-detail{font-size:7.2pt}
+                  .info-vinculo{font-size:7pt}
                   .campo-card h2{font-size:11px}
                   .assinatura{width:90%;margin-top:16mm}
                   .acoes{top:5px;margin-bottom:8px}
@@ -6582,9 +6584,8 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                   </section>
                   <h2>IDENTIFICAÇÃO DA CIRURGIA</h2>
                   <section class="identificacao-grid">
-                    <div class="info-card"><span class="info-label">Data do documento</span><div class="info-value">${escape(dataDescricao)}</div></div>
-                    <div class="info-card"><span class="info-label">Procedimento · Código</span><div class="info-value">${escape(procedimentoCodigo)}</div><span class="info-detail">${escape(procedimentoNome)}</span></div>
-                    <div class="info-card"><span class="info-label">Vínculo cirúrgico</span>${cirurgia?'<div class="info-value">'+escape(cirurgia.Procedimento1||'Cirurgia vinculada')+'</div><span class="info-vinculo">Cirurgia de '+escape(dataProcedimentoExibicao)+' · Dr(a). '+escape(cirurgia.Medico||'Não informado')+' · registrada pelo Bloco em '+escape(formatarData(String(cirurgia.DIGITADO_EM||'').slice(0,10))||'data não informada')+'</span>':'<div class="info-detail">Documento sem vínculo com cirurgia programada.</div>'}</div>
+                    <div class="info-card"><span class="info-label">Data da descrição</span><div class="info-value">${escape(dataDescricao)}</div></div>
+                    <div class="info-card"><span class="info-label">${cirurgia?'Cirurgia vinculada':'Procedimento informado'}</span>${cirurgia?'<div class="info-value">'+escape(procedimentoCodigo||'Código não informado')+'</div><span class="info-vinculo">'+escape(procedimentoNome||'Procedimento não informado')+'</span><span class="info-detail">Data do procedimento: '+escape(dataProcedimentoExibicao)+'</span>':'<div class="info-vinculo">'+escape(procedimentoLivre||'Não informado')+'</div>'}</div>
                   </section>
                   ${bloco('Descrição do procedimento',d.descricao)}
                   ${bloco('Achados operatórios',d.achados_operatorios)}
