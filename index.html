@@ -6494,7 +6494,87 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
         }
         async function imprimirDescricaoCirurgicaPaciente(indice){
             const d=descricoesCirurgicasPaciente[indice];if(!d)return;const escape=v=>escaparHtml(v==null?'':String(v)).replace(/\r?\n/g,'<br>');const paciente=pacienteHistoricoAtual||{};const cirurgia=d.cirurgia_id?(todosRegistros||[]).find(c=>String(c.id)===String(d.cirurgia_id)):null;const impressor=perfilAtual?.full_name||perfilAtual?.nickname||usuarioAtual?.user_metadata?.full_name||usuarioAtual?.email||'Usuário autenticado';const dataImpressao=new Date().toLocaleString('pt-BR');const bloco=(titulo,conteudo)=>conteudo?'<h2>'+escape(titulo)+'</h2><div class="texto">'+escape(conteudo)+'</div>':'';
-            const html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Descrição Cirúrgica - '+escape(paciente.nome_paciente)+'</title><style>*{box-sizing:border-box}html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#172b24;font-size:10pt;line-height:1.5}@page{size:A4 portrait;margin:37mm 14mm 22mm 14mm;@bottom-left{content:"Impresso por: '+escape(impressor)+' · '+escape(dataImpressao)+'";font:7pt Arial;color:#52645a}@bottom-right{content:"Página " counter(page) " de " counter(pages);font:8pt Arial;color:#33483c}}.cabecalho{position:fixed;top:-32mm;left:0;right:0;height:27mm;display:grid;grid-template-columns:30mm 1fr 29mm;align-items:center;gap:5mm;border-bottom:1px solid #aebdb3;padding-bottom:3mm;background:#fff}.logo{width:29mm;height:22mm;object-fit:contain}.logo-sespb{width:28mm;height:21mm;object-fit:contain;justify-self:end}.instituicao{text-align:center;color:#123c32}.instituicao strong{display:block;font-size:11pt}.instituicao span{display:block;margin-top:2mm;font-size:8.5pt;font-weight:700}h1{font-size:17pt;color:#123c32;margin:0 0 1mm;text-align:left}.sub{font-size:9pt;color:#5d6b63;margin:0 0 5mm}.paciente{padding:3mm 4mm;background:#f4f8f5;border:1px solid #dbe7df;border-left:3px solid #28664b;margin-bottom:4mm}.nome{font-size:13pt;font-weight:700}.meta{font-size:9pt;color:#45564c;margin-top:1mm}h2{font-size:10pt;text-transform:uppercase;color:#155b43;border-bottom:1px solid #d9e4dc;padding-bottom:1.5mm;margin:5mm 0 2.5mm}.texto{white-space:pre-wrap;overflow-wrap:anywhere;min-height:8mm}.grade{display:grid;grid-template-columns:1fr 1fr;gap:3mm 5mm}.campo span{display:block;font-size:7pt;color:#65766b;text-transform:uppercase;font-weight:700}.campo strong{display:block;font-size:9pt;overflow-wrap:anywhere}.assinatura{margin:20mm auto 5mm;width:75%;text-align:center;break-inside:avoid}.linha{border-top:1px solid #26372d;margin-bottom:2mm}.assinatura strong{display:block}.assinatura span{font-size:8pt;color:#52645a}.acoes{position:fixed;right:16px;top:16px}.acoes button{background:#123c32;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:700;cursor:pointer}@media print{.acoes{display:none}.cabecalho{position:fixed}}</style></head><body><div class="acoes"><button onclick="window.print()">Imprimir documento</button></div><header class="cabecalho"><img class="logo" src="/logo-cpam.png" alt="Logo CPAM"><div class="instituicao"><strong>COMPLEXO PEDIÁTRICO ARLINDA MARQUES</strong><span>CPAM · BLOCO CIRÚRGICO</span></div><img class="logo-sespb" src="/SESPB.png" alt="Logo SESPB"></header><h1>DESCRIÇÃO CIRÚRGICA</h1><p class="sub">Documento assistencial do prontuário do paciente</p><section class="paciente"><div class="nome">'+escape(paciente.nome_paciente||'Não informado')+'</div><div class="meta">Prontuário Bloco: '+escape(paciente.codigo_paciente||'Não informado')+' · Nascimento: '+escape(formatarData(paciente.data_nascimento))+' · Nome da mãe: '+escape(paciente.nome_mae||'Não informado')+'</div><div class="meta">CNS: '+escape(paciente.cns||'Não informado')+'</div></section><h2>Identificação do documento</h2><div class="grade"><div class="campo"><span>Data</span><strong>'+escape(formatarData(d.data_documento))+'</strong></div><div class="campo"><span>Procedimento</span><strong>'+escape(d.procedimento||'Não informado')+'</strong></div><div class="campo"><span>Vínculo com cirurgia</span><strong>'+escape(cirurgia?formatarData(cirurgia.Data_da_Cirurgia)+' · '+(cirurgia.Procedimento1||'Cirurgia'):'Documento independente')+'</strong></div></div>'+bloco('Descrição do procedimento',d.descricao)+bloco('Achados operatórios',d.achados_operatorios)+bloco('Intercorrências',d.intercorrencias)+bloco('Conduta / plano pós-operatório',d.conduta)+'<div class="assinatura"><div class="linha"></div><strong>'+escape(d.cirurgiao_nome)+'</strong><span>Cirurgião · CRM '+escape(d.cirurgiao_crm||'Não informado')+'</span></div></body></html>';
+            const dataProcedimento=cirurgia?formatarData(cirurgia.Data_da_Cirurgia):'';
+            const procedimentoIdentificacao=d.procedimento||cirurgia?.Procedimento1||'Não informado';
+            const vinculoTexto=cirurgia?' (Data do procedimento: '+dataProcedimento+')':'';
+            const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Descrição Cirúrgica - ${escape(paciente.nome_paciente)}</title><style>
+                *{box-sizing:border-box}
+                html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#eef2f0}
+                body{margin:0;padding:24px 16px 40px;font-family:Arial,Helvetica,sans-serif;color:#172b24;font-size:10.5pt;line-height:1.55}
+                .documento{width:100%;max-width:980px;min-height:260mm;margin:0 auto;padding:34px 42px;background:#fff;box-shadow:0 4px 24px rgba(15,45,32,.12);border:1px solid #e1e8e3}
+                .acoes{position:sticky;top:10px;z-index:5;display:flex;justify-content:flex-end;max-width:980px;margin:0 auto 12px}
+                .acoes button{background:#123c32;color:#fff;border:0;border-radius:9px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #0002}
+                .cabecalho{display:grid;grid-template-columns:92px minmax(0,1fr) 92px;align-items:center;gap:16px;padding:0 0 16px;border-bottom:1px solid #aebdb3;margin-bottom:22px;background:#fff}
+                .logo{display:block;width:88px;height:68px;object-fit:contain}
+                .logo-sespb{display:block;width:88px;height:68px;object-fit:contain;justify-self:end}
+                .instituicao{text-align:center;color:#123c32;min-width:0}
+                .instituicao strong{display:block;font-size:15px;line-height:1.3}
+                .instituicao span{display:block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.4px}
+                h1{font-size:21px;line-height:1.25;color:#123c32;margin:0 0 5px;text-align:left}
+                .sub{font-size:13px;color:#5d6b63;margin:0 0 18px}
+                .paciente{padding:13px 15px;background:#f4f8f5;border:1px solid #dbe7df;border-left:4px solid #28664b;margin-bottom:18px;border-radius:4px}
+                .nome{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+                .meta{font-size:12px;color:#45564c;margin-top:5px;overflow-wrap:anywhere}
+                h2{font-size:12px;text-transform:uppercase;color:#155b43;border-bottom:1px solid #d9e4dc;padding-bottom:7px;margin:22px 0 10px;letter-spacing:.25px}
+                .identificacao{display:block;padding:11px 13px;border:1px solid #dbe7df;border-radius:5px;background:#f8faf8;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+                .identificacao strong{font-weight:700;color:#183d30}
+                .texto{white-space:pre-wrap;overflow-wrap:anywhere;min-height:8mm;font-size:10.5pt;line-height:1.65}
+                .assinatura{margin:20mm auto 5mm;width:75%;text-align:center;break-inside:avoid}
+                .linha{border-top:1px solid #26372d;margin-bottom:7px}
+                .assinatura strong{display:block}
+                .assinatura span{font-size:9pt;color:#52645a}
+                @media(max-width:600px){
+                  body{padding:10px 8px 24px;font-size:10pt}
+                  .documento{min-height:0;padding:20px 16px;margin:0;border-radius:8px}
+                  .cabecalho{grid-template-columns:58px minmax(0,1fr) 58px;gap:8px;padding-bottom:12px;margin-bottom:18px}
+                  .logo,.logo-sespb{width:56px;height:48px}
+                  .instituicao strong{font-size:11px;line-height:1.25}
+                  .instituicao span{font-size:9px;margin-top:4px}
+                  h1{font-size:18px}
+                  .nome{font-size:15px}
+                  .meta{font-size:11px;line-height:1.45}
+                  .identificacao{font-size:11px;padding:10px}
+                  h2{font-size:11px;margin-top:18px}
+                  .assinatura{width:90%;margin-top:16mm}
+                  .acoes{top:5px;margin-bottom:8px}
+                  .acoes button{padding:10px 14px;font-size:13px}
+                }
+                @page{size:A4 portrait;margin:12mm 14mm 18mm}
+                @media print{
+                  html,body{background:#fff!important;margin:0!important;padding:0!important;width:auto!important}
+                  body{font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+                  .acoes{display:none!important}
+                  .documento{width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;box-shadow:none}
+                  .cabecalho{position:static;break-inside:avoid;page-break-inside:avoid}
+                  .paciente,.identificacao{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+                  h2{break-after:avoid;page-break-after:avoid}
+                  .texto{orphans:3;widows:3}
+                  .assinatura{break-inside:avoid;page-break-inside:avoid}
+                }
+              </style></head><body>
+                <div class="acoes"><button type="button" onclick="window.print()">Imprimir documento</button></div>
+                <main class="documento">
+                  <header class="cabecalho">
+                    <img class="logo" src="${window.location.origin}/logo-cpam.png" alt="Logo CPAM">
+                    <div class="instituicao"><strong>COMPLEXO PEDIÁTRICO ARLINDA MARQUES</strong><span>CPAM · BLOCO CIRÚRGICO</span></div>
+                    <img class="logo-sespb" src="${window.location.origin}/SESPB.png" alt="Logo Secretaria de Estado da Saúde da Paraíba">
+                  </header>
+                  <h1>DESCRIÇÃO CIRÚRGICA</h1>
+                  <p class="sub">Documento assistencial do prontuário do paciente</p>
+                  <section class="paciente">
+                    <div class="nome">${escape(paciente.nome_paciente||'Não informado')}</div>
+                    <div class="meta">Prontuário Bloco: ${escape(paciente.codigo_paciente||'Não informado')} · Nascimento: ${escape(formatarData(paciente.data_nascimento))} · Nome da mãe: ${escape(paciente.nome_mae||'Não informado')}</div>
+                    <div class="meta">CNS: ${escape(paciente.cns||'Não informado')}</div>
+                  </section>
+                  <h2>Identificação do documento</h2>
+                  <div class="identificacao"><strong>Data do documento:</strong> ${escape(formatarData(d.data_documento))} &nbsp;|&nbsp; <strong>Procedimento:</strong> ${escape(procedimentoIdentificacao)}${escape(vinculoTexto)}${!cirurgia?' · Documento independente':''}</div>
+                  ${bloco('Descrição do procedimento',d.descricao)}
+                  ${bloco('Achados operatórios',d.achados_operatorios)}
+                  ${bloco('Intercorrências',d.intercorrencias)}
+                  ${bloco('Conduta / plano pós-operatório',d.conduta)}
+                  <div class="assinatura"><div class="linha"></div><strong>${escape(d.cirurgiao_nome)}</strong><span>Cirurgião · CRM ${escape(d.cirurgiao_crm||'Não informado')}</span></div>
+                </main>
+              </body></html>`;
             const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para imprimir a descrição cirúrgica.','erro');return;}w.document.open();w.document.write(html);w.document.close();
         }
         function abrirModalCirurgiaNova(){
