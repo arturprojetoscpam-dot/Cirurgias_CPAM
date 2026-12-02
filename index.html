@@ -6731,7 +6731,31 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                   ${bloco('Conduta / plano pós-operatório',d.conduta)}
                   <div class="assinatura"><div class="linha"></div><strong>${escape(d.cirurgiao_nome)}</strong><span>Cirurgião · CRM ${escape(d.cirurgiao_crm||'Não informado')}</span></div>
                 </main>
-              </body></html>`;
+              <style>
+/* Ajuste exclusivo da tipografia da data do mapa cirúrgico, seguindo o padrão da programação */
+#mapaCirurgicoData,
+#mapaCirurgicoData::-webkit-datetime-edit,
+#mapaCirurgicoData::-webkit-datetime-edit-fields-wrapper,
+#mapaCirurgicoData::-webkit-datetime-edit-text,
+#mapaCirurgicoData::-webkit-datetime-edit-month-field,
+#mapaCirurgicoData::-webkit-datetime-edit-day-field,
+#mapaCirurgicoData::-webkit-datetime-edit-year-field{
+  font-size:1.875rem!important;
+  font-weight:800!important;
+}
+@media (min-width:640px){
+  #mapaCirurgicoData,
+  #mapaCirurgicoData::-webkit-datetime-edit,
+  #mapaCirurgicoData::-webkit-datetime-edit-fields-wrapper,
+  #mapaCirurgicoData::-webkit-datetime-edit-text,
+  #mapaCirurgicoData::-webkit-datetime-edit-month-field,
+  #mapaCirurgicoData::-webkit-datetime-edit-day-field,
+  #mapaCirurgicoData::-webkit-datetime-edit-year-field{
+    font-size:2.25rem!important;
+  }
+}
+</style>
+</body></html>`;
             const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para imprimir a descrição cirúrgica.','erro');return;}w.document.open();w.document.write(html);w.document.close();
         }
         function abrirModalCirurgiaNova(){
