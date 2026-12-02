@@ -6483,14 +6483,14 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             }catch(error){console.error('Falha ao salvar descrição cirúrgica:',error);exibirToast(mensagemErroAmigavel(error,'Não foi possível salvar a descrição cirúrgica.'),'erro');}
             finally{botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk mr-1"></i>Salvar descrição';}
         }
-        async function carregarDescricoesCirurgicas(pacienteId){
+        async function carregarDescricoesCirurgicas(pacienteId,requisicaoProntuario=sequenciaAberturaProntuario){
             const tbody=document.getElementById('gridDescricoesCirurgicas');if(!tbody)return;tbody.innerHTML='<tr><td colspan="5" class="p-5 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando documentos...</td></tr>';
             try{
                 const {data,error}=await supabaseClient.from('cpam_descricoes_cirurgicas').select('id,paciente_id,cirurgia_id,data_documento,procedimento,descricao,achados_operatorios,intercorrencias,conduta,cirurgiao_nome,cirurgiao_crm,criado_por,criado_em').eq('paciente_id',pacienteId).order('data_documento',{ascending:false}).order('criado_em',{ascending:false});
-                if(error)throw error;descricoesCirurgicasPaciente=data||[];
+                if(error)throw error;if(requisicaoProntuario!==sequenciaAberturaProntuario)return;descricoesCirurgicasPaciente=data||[];
                 if(!descricoesCirurgicasPaciente.length){tbody.innerHTML='<tr><td colspan="5" class="p-6 text-center text-slate-400">Nenhuma descrição cirúrgica registrada para este paciente.</td></tr>';return;}
                 tbody.innerHTML=descricoesCirurgicasPaciente.map(function(d,i){const cirurgia=d.cirurgia_id?(todosRegistros||[]).find(c=>String(c.id)===String(d.cirurgia_id)):null;const vinculo=cirurgia?((formatarData(cirurgia.Data_da_Cirurgia)||'')+' · '+(cirurgia.Procedimento1||'Cirurgia')):'Sem vínculo';return '<tr class="hover:bg-slate-50"><td class="whitespace-nowrap p-3 font-mono">'+escaparHtml(formatarData(d.data_documento))+'</td><td class="p-3 font-semibold text-slate-800">'+escaparHtml(d.procedimento||'Não informado')+'</td><td class="p-3 text-slate-600">'+escaparHtml(vinculo)+'</td><td class="p-3">'+escaparHtml(d.cirurgiao_nome)+(d.cirurgiao_crm?' · CRM '+escaparHtml(d.cirurgiao_crm):'')+'</td><td class="p-3 text-center"><button type="button" onclick="imprimirDescricaoCirurgicaPaciente('+i+')" class="rounded-lg p-2 text-emerald-800 hover:bg-emerald-50" title="Abrir e imprimir documento"><i class="fa-solid fa-print"></i></button></td></tr>';}).join('');
-            }catch(error){console.error(error);tbody.innerHTML='<tr><td colspan="5" class="p-5 text-center text-rose-700">Não foi possível carregar as descrições: '+escaparHtml(error.message)+'</td></tr>';}
+            }catch(error){if(requisicaoProntuario!==sequenciaAberturaProntuario)return;console.error(error);tbody.innerHTML='<tr><td colspan="5" class="p-5 text-center text-rose-700">Não foi possível carregar as descrições: '+escaparHtml(error.message)+'</td></tr>';}
         }
         async function imprimirDescricaoCirurgicaPaciente(indice){
             const d=descricoesCirurgicasPaciente[indice];if(!d)return;const escape=v=>escaparHtml(v==null?'':String(v)).replace(/\r?\n/g,'<br>');const paciente=pacienteHistoricoAtual||{};const cirurgia=d.cirurgia_id?(todosRegistros||[]).find(c=>String(c.id)===String(d.cirurgia_id)):null;const impressor=perfilAtual?.full_name||perfilAtual?.nickname||usuarioAtual?.user_metadata?.full_name||usuarioAtual?.email||'Usuário autenticado';const dataImpressao=new Date().toLocaleString('pt-BR');const bloco=(titulo,conteudo)=>conteudo?'<section class="campo-card"><h2>'+escape(titulo)+'</h2><div class="texto">'+escape(conteudo)+'</div></section>':'';
@@ -7192,8 +7192,12 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
         function editarPacienteDaLista(id){abrirCadastroPaciente(id);}
         function paginaPacientesAnterior(){if(paginaPacientes>1){paginaPacientes--;carregarPacientes();}}
         function proximaPaginaPacientes(){if(paginaPacientes<Math.ceil(totalPacientes/50)){paginaPacientes++;carregarPacientes();}}
+        let sequenciaAberturaProntuario=0;
         async function abrirHistoricoPaciente(id,atualizarHistorico=true){
+            const requisicaoProntuario=++sequenciaAberturaProntuario;
             const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select(CAMPOS_PACIENTE_MODAL).eq('id',id).single();if(erroPaciente)throw erroPaciente;
+            if(requisicaoProntuario!==sequenciaAberturaProntuario)return;
+            if(!atualizarHistorico){const rotaAtual=obterRotaPaciente();if(!rotaAtual||rotaAtual.tipo!=='historico'||String(rotaAtual.id)!==String(paciente.codigo_paciente))return;}
             if(atualizarHistorico)definirRota('/prontuariopacientes/'+encodeURIComponent(paciente.codigo_paciente),false);
             pacienteHistoricoAtual=paciente;atualizarResumoPacienteHistorico(paciente);document.getElementById('btnNovaCirurgiaHistorico').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfilAtual.role));document.getElementById('btnEditarPacienteHistorico').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfilAtual.role));document.getElementById('secPacientes').classList.add('hidden');document.getElementById('secHistoricoCirurgias').classList.remove('hidden');if(typeof window.cpamInicializarProntuario==='function')window.cpamInicializarProntuario();
             atualizarCabecalhoProntuarioPaciente(paciente);
@@ -7201,10 +7205,10 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             document.getElementById('txtBusca').value='';document.getElementById('filtroEspecialidade').value='';document.getElementById('filtroCarater').value='';document.getElementById('filtroSituacao').value='';
             try{let todos=[];const lote=500;for(let inicio=0;;inicio+=lote){
                 const {data,error}=await supabaseClient.from('cirurgias').select('id,paciente_id,Identificação,Data_da_Cirurgia,prontuario,NBE,Nome_Paciente,TELEFONE,Telefone2,CNS,Data_Nascimento,NOME_MAE,MUNICIPIO,ENDERECO,BAIRRO,CEP,NUMERO,Especialidade,Especialidade_Medico,Sistema,Procedimento1,Procedimento2,Procedimento3,Carater_Atendimento,Situaçao,Medico,CRM_CIR,Anestesista,CRM_ANEST,Anestesia1,Anestesia2,Mot_Cancelam,id_cancelamento,responsabilidade_cancelamento,Obs_Cancelam_ANT,DIGITADO_POR,DIGITADO_EM,NEC_BIOPSIA,ESP_PEÇA_BIOP,sexo,crm_ass,medico_ass,especialidade_ass,Obs_Cancelam,horario_inicio,horario_fim,sala_cirurgica,codigo_tuss_sus,medico_auxiliar,instrumentador_enfermagem,biopsia_encaminhada,encaminhado_uti,necessitou_hemoderivados,descricao_cirurgica,procedimento_catalogo_codigo').eq('paciente_id',id).order('Data_da_Cirurgia',{ascending:false}).order('Identificação',{ascending:true}).range(inicio,inicio+lote-1);
-                if(error)throw error;todos=todos.concat(data||[]);if(!data||data.length<lote)break;
-            }todosRegistros=todos;aplicarFiltros();}
-            catch(error){console.error(error);document.getElementById('gridCirurgias').innerHTML='<tr><td colspan="6" class="p-8 text-center text-rose-600">Falha ao buscar histórico: '+escaparHtml(error.message)+'</td></tr>';exibirToast(mensagemErroAmigavel(error,'Não foi possível carregar o histórico do paciente. Tente novamente.'),'erro');}
-            await carregarDescricoesCirurgicas(id);
+                if(error)throw error;if(requisicaoProntuario!==sequenciaAberturaProntuario)return;todos=todos.concat(data||[]);if(!data||data.length<lote)break;
+            }if(requisicaoProntuario!==sequenciaAberturaProntuario)return;todosRegistros=todos;aplicarFiltros();}
+            catch(error){if(requisicaoProntuario!==sequenciaAberturaProntuario)return;console.error(error);document.getElementById('gridCirurgias').innerHTML='<tr><td colspan="6" class="p-8 text-center text-rose-600">Falha ao buscar histórico: '+escaparHtml(error.message)+'</td></tr>';exibirToast(mensagemErroAmigavel(error,'Não foi possível carregar o histórico do paciente. Tente novamente.'),'erro');}
+            if(requisicaoProntuario===sequenciaAberturaProntuario)await carregarDescricoesCirurgicas(id,requisicaoProntuario);
         }
         function voltarListaPacientes(){document.getElementById('secHistoricoCirurgias').classList.add('hidden');document.getElementById('secPacientes').classList.remove('hidden');pacienteHistoricoAtual=null;todosRegistros=[];registrosFiltrados=[];definirRota('/pesquisar-paciente',false);}
         function atualizarDashboard(){
@@ -7705,10 +7709,11 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 void (async function(){
                     try{
                         const {data,error}=await supabaseClient.from('pacientes').select('id').eq('codigo_paciente',rota.id).single();
+                        if(caminhoAtual()!==caminho)return;
                         if(error||!data)throw error||new Error('Paciente não encontrado.');
                         if(rota.tipo==='editar')await abrirCadastroPaciente(data.id,false);
                         else await abrirHistoricoPaciente(data.id,false);
-                    }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o prontuário do paciente. Tente novamente.'),'erro');definirRota('/pacientes',true);navegarSistema('pesquisa',false);}
+                    }catch(error){if(caminhoAtual()!==caminho)return;console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o prontuário do paciente. Tente novamente.'),'erro');definirRota('/pacientes',true);navegarSistema('pesquisa',false);}
                 })();
                 return;
             }
