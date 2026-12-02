@@ -3705,8 +3705,7 @@
 @media(max-width:420px){.regulados-card .grid.grid-cols-3{column-gap:.5rem}.regulados-card .grid.grid-cols-3 strong{font-size:10px;line-height:1.35}.regulados-card .grid.grid-cols-2 button{min-width:0;padding-left:.45rem;padding-right:.45rem;white-space:normal;line-height:1.25}}
 
 /* Campos de data em destaque nas telas do Bloco Cirúrgico */
-#pacientesHojeData,
-#mapaCirurgicoData{
+#pacientesHojeData{
   font-size:1.25rem!important;
   font-weight:700!important;
   text-align:center!important;
@@ -3716,24 +3715,53 @@
   line-height:1.2!important;
   box-sizing:border-box!important;
 }
+#mapaCirurgicoData{
+  font-size:1.875rem!important;
+  font-weight:800!important;
+  text-align:center!important;
+  height:56px!important;
+  min-height:56px!important;
+  padding:0 12px!important;
+  line-height:1.2!important;
+  box-sizing:border-box!important;
+}
+@media(min-width:640px){
+  #mapaCirurgicoData{font-size:2.25rem!important}
+}
 #pacientesHojeData::-webkit-datetime-edit,
 #pacientesHojeData::-webkit-datetime-edit-fields-wrapper,
 #pacientesHojeData::-webkit-datetime-edit-text,
 #pacientesHojeData::-webkit-datetime-edit-month-field,
 #pacientesHojeData::-webkit-datetime-edit-day-field,
-#pacientesHojeData::-webkit-datetime-edit-year-field,
+#pacientesHojeData::-webkit-datetime-edit-year-field{
+  font-size:1.25rem!important;
+  font-weight:700!important;
+}
 #mapaCirurgicoData::-webkit-datetime-edit,
 #mapaCirurgicoData::-webkit-datetime-edit-fields-wrapper,
 #mapaCirurgicoData::-webkit-datetime-edit-text,
 #mapaCirurgicoData::-webkit-datetime-edit-month-field,
 #mapaCirurgicoData::-webkit-datetime-edit-day-field,
 #mapaCirurgicoData::-webkit-datetime-edit-year-field{
-  font-size:1.25rem!important;
-  font-weight:700!important;
+  font-size:1.875rem!important;
+  font-weight:800!important;
 }
-#pacientesHojeData::-webkit-calendar-picker-indicator,
-#mapaCirurgicoData::-webkit-calendar-picker-indicator{
+@media(min-width:640px){
+  #mapaCirurgicoData::-webkit-datetime-edit,
+  #mapaCirurgicoData::-webkit-datetime-edit-fields-wrapper,
+  #mapaCirurgicoData::-webkit-datetime-edit-text,
+  #mapaCirurgicoData::-webkit-datetime-edit-month-field,
+  #mapaCirurgicoData::-webkit-datetime-edit-day-field,
+  #mapaCirurgicoData::-webkit-datetime-edit-year-field{
+    font-size:2.25rem!important;
+  }
+}
+#pacientesHojeData::-webkit-calendar-picker-indicator{
   transform:scale(1.2);
+  cursor:pointer;
+}
+#mapaCirurgicoData::-webkit-calendar-picker-indicator{
+  transform:scale(1.35);
   cursor:pointer;
 }
 
