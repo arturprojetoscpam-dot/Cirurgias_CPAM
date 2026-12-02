@@ -5383,7 +5383,7 @@ body #toastContainer>*{pointer-events:auto!important}
               <button type="button" onclick="verificarStatusSISREG(false)" class="w-full rounded-lg border border-emerald-200 bg-white px-3 py-2.5 text-[10px] font-semibold text-emerald-900 hover:bg-emerald-100 sm:w-auto"><i class="fa-solid fa-rotate mr-1"></i>Verificar conexão</button>
             </div>
             <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-2">
-              <div class="w-full min-w-0 sm:w-72 sm:flex-none"><label for="regularBuscaPaciente" class="mb-1 block text-[10px] font-semibold text-slate-600">CPF ou Cartão do SUS (CNS)</label><input id="regularBuscaPaciente" inputmode="numeric" class="w-full min-h-[48px] rounded-lg border border-emerald-300 bg-white px-3 py-3 text-base" autocomplete="off" maxlength="18" placeholder="Digite CPF ou Cartão do SUS" aria-describedby="regularBuscaAjuda"><p id="regularBuscaErro" class="mt-1 hidden text-xs font-semibold text-rose-700" role="alert" aria-live="assertive"></p></div>
+              <div class="w-full min-w-0 sm:w-72 sm:flex-none"><label for="regularBuscaPaciente" class="mb-1 block text-[10px] font-semibold text-slate-600">CPF ou Cartão do SUS (CNS)</label><input id="regularBuscaPaciente" inputmode="numeric" class="w-full min-h-[48px] rounded-lg border border-emerald-300 bg-white px-3 py-3 text-base" autocomplete="off" maxlength="18" placeholder="Digite CPF ou Cartão do SUS" aria-describedby="regularBuscaAjuda" onkeydown="if(event.key==='Enter'){event.preventDefault();consultarPacienteSISREG();}"><p id="regularBuscaErro" class="mt-1 hidden text-xs font-semibold text-rose-700" role="alert" aria-live="assertive"></p></div>
               <button id="btnConsultarSISREG" type="button" onclick="consultarPacienteSISREG()" class="w-full min-h-[48px] rounded-lg bg-emerald-800 px-4 py-3 text-[11px] font-bold text-white hover:bg-emerald-900 disabled:cursor-wait disabled:opacity-60 sm:w-auto"><i class="fa-solid fa-magnifying-glass mr-2"></i>Buscar paciente</button>
             </div>
             <p id="regularBuscaAjuda" class="mt-2 text-[10px] text-emerald-900/75">A identificação é automática: CPF com 11 dígitos ou CNS com 15 dígitos.</p>
@@ -6680,6 +6680,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 const r=await chamarRelaySISREG('status');
                 sisregConfigurado=!!r.configured;
                 atualizarBadgeSISREG(!sisregConfigurado?'desconectado':(r.connected?'conectado':'aguardando'));
+                if(!sisregConfigurado)abrirModalSISREG();
                 if(!silencioso)exibirToast(r.connected?'Conexão SISREG pronta para uso.':(r.configured?'Acesso salvo. O login será refeito automaticamente na próxima consulta.':'Configure seu acesso SISREG para habilitar a consulta.'),r.connected?'sucesso':'info');
             }catch(e){
                 atualizarBadgeSISREG(sisregConfigurado?'erro':'desconectado');
@@ -8894,7 +8895,7 @@ function renderizarPacientesAgendadosHoje(){
             else if(destino==='pacientesAgendadosHoje'){document.getElementById('secPacientesAgendadosHoje').classList.remove('hidden');inicializarPacientesAgendadosHoje();}
             else if(destino==='pendenciasBloco'){document.getElementById('secPendenciasBloco').classList.remove('hidden');renderizarPendenciasBloco();if(!agendaEletivaRegistros.length)carregarDadosAgendaEletiva().then(renderizarPendenciasBloco);}
             else if(destino==='mapaCirurgico'){document.getElementById('secMapaCirurgico').classList.remove('hidden');mapaCirurgicoInicializar();}
-            else if(destino==='regularCirurgia'){document.getElementById('secRegularCirurgia').classList.remove('hidden');inicializarFormularioRegular();gastroAtualizarMedicoRegular();regularAtualizarResumoProcedimento();}
+            else if(destino==='regularCirurgia'){document.getElementById('secRegularCirurgia').classList.remove('hidden');inicializarFormularioRegular();gastroAtualizarMedicoRegular();regularAtualizarResumoProcedimento();verificarStatusSISREG(true);}
             else if(destino==='pacientesRegulados'){document.getElementById('secPacientesRegulados').classList.remove('hidden');reguladosCarregar();}
             else if(destino==='agendaProcedimentos'){document.getElementById('secAgendaProcedimentos').classList.remove('hidden');agendaProcedimentosInicializar();}
             else if(destino==='gastro'){document.getElementById('secGastro').classList.remove('hidden');document.getElementById('gastroPainelPrincipal').classList.remove('hidden');document.getElementById('gastroPesquisaPacientes').classList.add('hidden');document.getElementById('gastroProntuarioPaciente').classList.add('hidden');document.getElementById('gastroListaPacientesRoute').classList.remove('hidden');document.getElementById('gastroAdminVinculos').classList.remove('hidden');document.getElementById('gastroFluxoTrabalho').classList.remove('hidden');carregarGastro();const laudoRota=new URLSearchParams(location.search).get('laudo');if(laudoRota)gastroAbrirEditorLaudo(laudoRota);}
