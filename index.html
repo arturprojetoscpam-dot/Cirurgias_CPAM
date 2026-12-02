@@ -6539,7 +6539,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                   .acoes{top:5px;margin-bottom:8px}
                   .acoes button{padding:10px 14px;font-size:13px}
                 }
-                @page{size:A4 portrait;margin:12mm 14mm 18mm}
+                @page{size:A4 portrait;margin:12mm 14mm 18mm;@bottom-left{content:"Impresso por: ${escape(impressor)} · ${escape(dataImpressao)}";font:7pt Arial,sans-serif;color:#52645a}@bottom-right{content:"Página " counter(page) " de " counter(pages);font:8pt Arial,sans-serif;color:#33483c}}
                 @media print{
                   html,body{background:#fff!important;margin:0!important;padding:0!important;width:auto!important}
                   body{font-size:10pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
