@@ -8366,7 +8366,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
  const ativos=registros.filter(r=>r.situacao!=='cancelada');
  const doDia=ativos.filter(r=>String(r.data_prevista||'').slice(0,10)===hoje);
  const pendencias=registros.filter(r=>r.situacao==='aguardando_bloco'&&String(r.data_prevista||'').slice(0,10)<hoje);
- const filaRegulacao=registros.filter(r=>r.identificacao_origem==='REGULACAO'&&r.situacao==='aguardando_bloco');
+ const filaRegulacao=registros.filter(r=>r.identificacao_origem==='REGULACAO'&&r.situacao!=='cancelada');
  const proximo=ativos.filter(r=>String(r.data_prevista||'').slice(0,10)>=hoje).sort((a,b)=>String(a.data_prevista||'').localeCompare(String(b.data_prevista||'')))[0];
  const setBadge=(id,valor,mostrar=true)=>{const el=document.getElementById(id);if(!el)return;const span=el.querySelector('span');if(span)span.textContent=valor;el.hidden=!mostrar;};
  setBadge('homeBadgeHoje',doDia.length+' '+(doDia.length===1?'agendado hoje':'agendados hoje'),true);
