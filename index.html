@@ -6841,9 +6841,20 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 atualizarBadgeVITAI(resposta.connected?'conectado':'aguardando');
                 if(!silencioso)exibirToast(resposta.connected?'Acesso VITAI validado e pronto para uso.':'Acesso VITAI salvo. A sessão será aberta automaticamente na próxima consulta.','sucesso');
             }catch(error){
-                atualizarBadgeVITAI(vitaiConfigurado?'desconectado':'nao_configurado');
-                if(!silencioso)exibirToast(mensagemErroAmigavel(error),'erro');
-                else console.warn('Não foi possível verificar o acesso VITAI:',error.message);
+                const mensagem=String(error&&error.message||'');
+                const falhaAutenticacao=/não confirmou a autenticação|confira usuário e senha|credenciais?[^.]{0,40}inválid|usuário[^.]{0,40}senha/i.test(mensagem);
+                if(falhaAutenticacao){
+                    vitaiConfigurado=false;
+                    atualizarBadgeVITAI('nao_configurado');
+                    abrirModalVITAI();
+                    const ajuda=document.getElementById('vitaiConfigAjuda');
+                    if(ajuda)ajuda.textContent='A sessão VITAI expirou e o login automático não foi aceito. Informe novamente seu usuário e senha para renovar o acesso.';
+                    if(!silencioso)exibirToast(mensagemErroAmigavel(error),'erro');
+                }else{
+                    atualizarBadgeVITAI(vitaiConfigurado?'desconectado':'nao_configurado');
+                    if(!silencioso)exibirToast(mensagemErroAmigavel(error),'erro');
+                    else console.warn('Não foi possível verificar o acesso VITAI:',error.message);
+                }
             }finally{vitaiVerificacaoEmAndamento=false;}
         }
         async function salvarCredenciaisVITAI(evento){
