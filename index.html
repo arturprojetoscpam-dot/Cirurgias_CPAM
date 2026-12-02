@@ -6966,7 +6966,8 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             finally{botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia';}
         }
         async function abrirRegistroCirurgiaDoAgendamento(id){
-            if(caminhoAtual()!=='/cirurgias/agendamento/'+encodeURIComponent(id)){definirRota('/cirurgias/agendamento/'+encodeURIComponent(id),false);resolverRotaAtual();return;}
+            const rotaResposta='/pendenciarespostabloco/'+encodeURIComponent(id);
+            if(caminhoAtual()!==rotaResposta){definirRota(rotaResposta,false);resolverRotaAtual();return;}
             if(!['administrador','bloco'].includes(perfilAtual?.role)){exibirToast('Apenas o Bloco ou o administrador pode responder à solicitação.','erro');return;}
             const registro=agendaEletivaRegistros.find(x=>String(x.id)===String(id));
             if(!registro||registro.situacao!=='aguardando_bloco'){exibirToast('Esta solicitação não está mais aguardando resposta. Atualize a agenda.','erro');return;}
@@ -7516,9 +7517,9 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 })();
                 return;
             }
-            if(caminho.startsWith('/cirurgias/agendamento/')){
-                ['secInicio','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secGastro'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
-                const idAgendamento=decodeURIComponent(caminho.split('/')[3]||'');
+            if(caminho.startsWith('/cirurgias/agendamento/')||caminho.startsWith('/pendenciarespostabloco/')){
+                ['secInicio','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPendenciasBloco','secMapaCirurgico','secGastro'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+                const idAgendamento=decodeURIComponent(caminho.startsWith('/pendenciarespostabloco/')?caminho.split('/')[2]||'':caminho.split('/')[3]||'');
                 if(!perfilAtual||!['administrador','bloco'].includes(perfilAtual.role)){definirRota('/agendamentos-eletivos',true);navegarSistema('agendamentos',false);return;}
                 void (async function(){try{
                     const {data:registro,error}=await supabaseClient.from('agendamentos_eletivos').select('*').eq('id',idAgendamento).single();
