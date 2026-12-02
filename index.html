@@ -9703,7 +9703,7 @@ let reguladosAgendasGastro={};
 let reguladosFiltrados=[];
 let reguladosEdicaoAtual=null;
 function reguladosHojeISO(){return typeof regularAgendaHojeISO==='function'?regularAgendaHojeISO():new Date().toISOString().slice(0,10);}
-function reguladosDataBR(iso){if(!iso)return '—';const p=String(iso).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:'—';}
+function reguladosDataBR(valor){if(!valor)return '—';const s=String(valor).trim().slice(0,10);let m=s.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);if(m)return m[3]+'/'+m[2]+'/'+m[1];m=s.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);if(m)return m[1]+'/'+m[2]+'/'+m[3];return '—';}
 function reguladosFoiRespondida(r){return r.situacao!=='aguardando_bloco'||!!r.respondido_em||!!r.respondido_por;}
 function reguladosPodeEditar(r){return r.situacao==='aguardando_bloco'&&!r.respondido_em&&!r.respondido_por&&!!r.data_prevista&&r.data_prevista>reguladosHojeISO();}
 function reguladosMotivoBloqueio(r){if(reguladosFoiRespondida(r))return 'Cirurgia já respondida pelo Bloco';if(!r.data_prevista||r.data_prevista<=reguladosHojeISO())return 'Fora do prazo — o Bloco Cirúrgico deve responder';return 'Edição não permitida';}
