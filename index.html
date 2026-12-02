@@ -3726,7 +3726,7 @@
   box-sizing:border-box!important;
 }
 @media(min-width:640px){
-  #mapaCirurgicoData{font-size:2.25rem!important}
+  #mapaCirurgicoData{font-size:1.875rem!important}
 }
 #pacientesHojeData::-webkit-datetime-edit,
 #pacientesHojeData::-webkit-datetime-edit-fields-wrapper,
@@ -3753,7 +3753,7 @@
   #mapaCirurgicoData::-webkit-datetime-edit-month-field,
   #mapaCirurgicoData::-webkit-datetime-edit-day-field,
   #mapaCirurgicoData::-webkit-datetime-edit-year-field{
-    font-size:2.25rem!important;
+    font-size:1.875rem!important;
   }
 }
 #pacientesHojeData::-webkit-calendar-picker-indicator{
@@ -5705,7 +5705,7 @@ body #toastContainer>*{pointer-events:auto!important}
   </section>
 </section>
 <section id="secMapaCirurgico" class="hidden w-full space-y-4" aria-labelledby="mapaCirurgicoTitulo">
-<header class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"><div class="flex flex-col gap-4"><div class="flex flex-col items-stretch gap-3 lg:flex-row lg:items-center lg:justify-between"><div class="flex min-w-0 items-center gap-2"><button type="button" onclick="mapaCirurgicoNavegarData(-1)" class="h-11 w-11 rounded-xl border border-slate-300 bg-white" aria-label="Dia anterior"><i class="fa-solid fa-chevron-left"></i></button><label class="min-w-0 flex-1" for="mapaCirurgicoData"><span class="mb-1 block text-[9px] font-extrabold uppercase tracking-wide text-slate-500">Data do mapa cirúrgico</span><input id="mapaCirurgicoData" type="date" onchange="mapaCirurgicoAlterarData()" style="font-size:clamp(1.75rem,4vw,2.25rem);font-weight:900;line-height:1.2;color:#0f172a" class="w-full min-h-14 rounded-xl border border-slate-300 px-2 py-2 text-center font-black tracking-tight text-slate-900"></label><button type="button" onclick="mapaCirurgicoNavegarData(1)" class="h-11 w-11 rounded-xl border border-slate-300 bg-white" aria-label="Próximo dia"><i class="fa-solid fa-chevron-right"></i></button></div><button type="button" onclick="mapaCirurgicoImprimir()" class="min-h-12 rounded-xl border-b-4 border-b-emerald-500 bg-[#123C32] px-4 py-3 text-sm font-extrabold text-white"><i class="fa-solid fa-print mr-2"></i>Imprimir mapa cirúrgico</button></div><div class="border-t border-slate-100 pt-3"><p class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-800">CPAM · BLOCO CIRÚRGICO</p><h2 id="mapaCirurgicoTitulo" class="mt-1 text-xl font-extrabold text-slate-900">Preparação do mapa cirúrgico</h2><p id="mapaCirurgicoDiaSemana" class="mt-1 text-sm font-semibold capitalize text-slate-600"></p><p class="mt-2 text-xs text-slate-500">Preencha turno, OPME e observações. As alterações serão utilizadas na impressão do mapa.</p></div></div></header>
+<header class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"><div class="flex flex-col gap-4"><div class="flex flex-col items-stretch gap-3 lg:flex-row lg:items-center lg:justify-between"><div class="flex min-w-0 items-center gap-2"><button type="button" onclick="mapaCirurgicoNavegarData(-1)" class="h-11 w-11 rounded-xl border border-slate-300 bg-white" aria-label="Dia anterior"><i class="fa-solid fa-chevron-left"></i></button><label class="min-w-0 flex-1" for="mapaCirurgicoData"><span class="mb-1 block text-base font-extrabold uppercase tracking-wide text-slate-500">Data do mapa cirúrgico</span><input id="mapaCirurgicoData" type="date" onchange="mapaCirurgicoAlterarData()" style="font-size:30px;font-weight:900;line-height:1.2;color:#0f172a" class="w-full min-h-14 rounded-xl border border-slate-300 px-2 py-2 text-center font-black tracking-tight text-slate-900"></label><button type="button" onclick="mapaCirurgicoNavegarData(1)" class="h-11 w-11 rounded-xl border border-slate-300 bg-white" aria-label="Próximo dia"><i class="fa-solid fa-chevron-right"></i></button></div><button type="button" onclick="mapaCirurgicoImprimir()" class="min-h-12 rounded-xl border-b-4 border-b-emerald-500 bg-[#123C32] px-4 py-3 text-sm font-extrabold text-white"><i class="fa-solid fa-print mr-2"></i>Imprimir mapa cirúrgico</button></div><div class="border-t border-slate-100 pt-3"><p class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-800">CPAM · BLOCO CIRÚRGICO</p><h2 id="mapaCirurgicoTitulo" class="mt-1 text-xl font-extrabold text-slate-900">Preparação do mapa cirúrgico</h2><p id="mapaCirurgicoDiaSemana" class="mt-1 text-sm font-semibold capitalize text-slate-600"></p><p class="mt-2 text-xs text-slate-500">Preencha turno, OPME e observações. As alterações serão utilizadas na impressão do mapa.</p></div></div></header>
 <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3"><div><h3 class="text-sm font-extrabold text-slate-800">Procedimentos do mapa</h3><p class="mt-1 text-[10px] text-slate-500">Dados operacionais do Bloco Cirúrgico</p></div><button type="button" onclick="carregarDadosAgendaEletiva().then(mapaCirurgicoRenderizar)" class="min-h-10 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold"><i class="fa-solid fa-rotate mr-1"></i>Atualizar</button></div><div id="mapaCirurgicoTabela" class="p-3 sm:p-4" aria-live="polite">Carregando procedimentos...</div></section>
 </section>
 <section id="secAgendamentosEletivos" class="hidden space-y-3">
