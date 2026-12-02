@@ -7308,7 +7308,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                     if(!agendaAtualizada)throw new Error('O registro cirúrgico foi salvo, mas a solicitação já não estava aguardando resposta na agenda. A coordenação deverá conferir o vínculo.');
                 }
                 const veioDaAgenda=!!agendamentoEletivoAtual;if(veioDaAgenda){agendamentoEletivoAtual=null;definirRota('/cirurgias/'+encodeURIComponent(resposta.data.id)+'/confirmacao',false);resolverRotaAtual();}else{fecharModalCirurgia();if(telaAnteriorCirurgia==='detalhes')fecharModalDetalhes();exibirToast(cirurgiaModalAtual?'Cirurgia atualizada com sucesso.':'Cirurgia registrada e vinculada ao paciente.','sucesso');if(telaAnteriorCirurgia==='cadastroPaciente'||(telaAnteriorCirurgia==='detalhes'&&telaAnteriorDetalhes==='cadastroPaciente')){await carregarHistoricoPacienteModal(p.id);document.getElementById('secCadastroPaciente').classList.remove('hidden');}else{await abrirHistoricoPaciente(p.id);}}
-            }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível salvar o registro cirúrgico. Confira os dados e tente novamente.'),'erro');}
+            }catch(error){console.error(error);if(error?.code==='42501'||String(error?.message||'').toLowerCase().includes('permission denied')||String(error?.message||'').toLowerCase().includes('row-level security')){await confirmarDialogo({titulo:'Acesso não autorizado',mensagem:'Seu perfil não possui permissão para realizar esta ação. Se você acredita que deveria ter acesso, entre em contato com a Administração do sistema.',detalhes:'Sua conta permanece protegida pelas regras de segurança do CPAM.',tipo:'erro-formulario'});}else{exibirToast(mensagemErroAmigavel(error,'Não foi possível salvar o registro cirúrgico. Confira os dados e tente novamente.'),'erro');}}
             finally{botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia';}
         }
         async function abrirRegistroCirurgiaDoAgendamento(id){
@@ -7609,7 +7609,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 limparPacienteSelecionado();
                 document.getElementById('Data_da_Cirurgia').valueAsDate=new Date();aoMudarSituacao();toggleFormulario();await carregarPacientes();await abrirHistoricoPaciente(pacienteIdSalvo);
             }catch(error){
-                console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível gravar a cirurgia. Confira os dados e tente novamente.'),'erro');
+                console.error(error);if(error?.code==='42501'||String(error?.message||'').toLowerCase().includes('permission denied')||String(error?.message||'').toLowerCase().includes('row-level security')){await confirmarDialogo({titulo:'Acesso não autorizado',mensagem:'Seu perfil não possui permissão para realizar esta ação. Se você acredita que deveria ter acesso, entre em contato com a Administração do sistema.',detalhes:'Sua conta permanece protegida pelas regras de segurança do CPAM.',tipo:'erro-formulario'});}else{exibirToast(mensagemErroAmigavel(error,'Não foi possível gravar a cirurgia. Confira os dados e tente novamente.'),'erro');}
             }finally{
                 botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk"></i> <span>Salvar cirurgia</span>';
             }
@@ -7743,7 +7743,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             if(codigo==='23505'||texto.includes('duplicate key'))return 'Este registro já existe. Confira os dados e tente novamente.';
             if(codigo==='23503')return 'Não foi possível concluir porque um dos registros relacionados não foi encontrado. Atualize a tela e tente novamente.';
             if(codigo==='23502')return 'Há informações obrigatórias que não foram preenchidas. Confira o formulário.';
-            if(codigo==='42501'||texto.includes('row-level security')||texto.includes('permission denied'))return 'Seu perfil não tem permissão para realizar esta ação. Se precisar de acesso, procure o Administrador.';
+            if(codigo==='42501'||texto.includes('row-level security')||texto.includes('permission denied'))return 'Seu perfil não possui permissão para realizar esta ação. Se você acredita que deveria ter acesso, entre em contato com a Administração do sistema.';
             if(texto.includes('failed to fetch')||texto.includes('network')||texto.includes('fetch'))return 'Não foi possível conectar ao sistema. Verifique sua internet e tente novamente.';
             if(texto.includes('timeout')||texto.includes('timed out'))return 'O sistema demorou para responder. Aguarde alguns instantes e tente novamente.';
             return contexto||'Não foi possível concluir a operação. Tente novamente. Se o problema persistir, procure o suporte do sistema.';
