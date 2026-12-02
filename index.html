@@ -5721,7 +5721,7 @@ body #toastContainer>*{pointer-events:auto!important}
                 </div>
               </div>
               <div class="detalhe-header-actions">
-                <button type="button" onclick="imprimirResumoCirurgia()" class="detalhe-header-button"><i class="fa-solid fa-print mr-1"></i>Imprimir</button>
+                <button type="button" onclick="imprimirResumoCirurgia()" class="detalhe-header-button"><i class="fa-solid fa-print mr-1"></i>Imprimir</button><button type="button" onclick="imprimirDescricaoCirurgica()" class="detalhe-header-button"><i class="fa-solid fa-file-lines mr-1"></i>Descrição cirúrgica</button>
                 <button type="button" onclick="editarCirurgiaDetalhe()" id="btnEditarCirurgiaCabecalho" class="detalhe-header-button detalhe-header-edit"><i class="fa-solid fa-pen-to-square mr-1"></i>Editar</button>
                 <button type="button" onclick="fecharModalDetalhes()" class="cpam-header-back"><i class="fa-solid fa-arrow-left mr-1"></i>Voltar</button>
               </div>
@@ -7334,6 +7334,48 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             if(atualizarHistorico)telaAnteriorDetalhes=!document.getElementById('secCadastroPaciente').classList.contains('hidden')?'cadastroPaciente':(!document.getElementById('secHistoricoCirurgias').classList.contains('hidden')?'historico':'pesquisa');['secPacientes','secHistoricoCirurgias','secCadastroPaciente','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secFormulario','secCancelamentos','secDashboards'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));document.getElementById('btnEditarCirurgiaDetalhe').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfilAtual.role));document.getElementById('btnEditarCirurgiaCabecalho').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfilAtual.role));document.getElementById('secDetalhesCirurgia').classList.remove('hidden');window.scrollTo({top:0,behavior:'auto'});
         }
         function imprimirResumoCirurgia(){const nome=(document.getElementById('detalhePacienteCabecalho')?.textContent||'-').trim().toLocaleUpperCase('pt-BR');const prontuario=document.getElementById('detalheProntuarioCabecalho')?.textContent||'-';document.getElementById('printPacienteNome').textContent=nome;document.getElementById('printPacienteProntuario').textContent=prontuario;document.getElementById('printDataEmissao').textContent=new Date().toLocaleString('pt-BR');window.print();}
+        function imprimirDescricaoCirurgica(){
+            const r=cirurgiaModalAtual;if(!r){exibirToast('Abra primeiro o registro da cirurgia.','aviso');return;}
+            const texto=id=>(document.getElementById(id)?.textContent||'').trim()||'Não informado';
+            const valor=v=>(v===null||v===undefined||String(v).trim()===''?'Não informado':String(v));
+            const escape=valorTexto=>escaparHtml(String(valorTexto)).replaceAll('\\n','<br>');
+            const nomeImpressor=perfilAtual?.full_name||perfilAtual?.nickname||usuarioAtual?.user_metadata?.full_name||usuarioAtual?.email||perfilAtual?.email||'Usuário autenticado';
+            const dataImpressao=new Date().toLocaleString('pt-BR');
+            const nomePaciente=texto('detalhePacienteCabecalho');
+            const prontuario=texto('detalheProntuarioCabecalho');
+            const procedimento=(texto('detalheProcedimentoCabecalho').replace(/^Procedimento:\\s*/,'')||texto('detalheProc1'));
+            const campos=[
+                ['Data da cirurgia',texto('detalheDataCirurgia')],['Especialidade',texto('detalheEspecialidadeCard')],
+                ['Caráter',valor(r.Carater_Atendimento)],['Situação',valor(r.Situaçao)],
+                ['Horário',texto('detalheHorario')],['Sala / Bloco',texto('detalheSala')],
+                ['BE VITAI',valor(r.NBE)],['Código TUSS / SUS',texto('detalheCodigo')]
+            ];
+            const equipe=[
+                ['Cirurgião principal',texto('detalheMedico')],['CRM',texto('detalheCrmCir')],
+                ['Médico auxiliar',texto('detalheAuxiliar')],['Anestesista',texto('detalheAnestesista')],
+                ['CRM do anestesista',texto('detalheCrmAnest')],['Tipo de anestesia',texto('detalheAnestesia')],
+                ['Instrumentador / Enfermagem',texto('detalheInstrumentador')]
+            ];
+            const grade=lista=>lista.map(([rotulo,dado])=>'<div class="campo"><span>'+escape(rotulo)+'</span><strong>'+escape(dado)+'</strong></div>').join('');
+            const html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Descrição Cirúrgica · '+escape(nomePaciente)+'</title><style>'+
+                '*{box-sizing:border-box}html,body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;color:#172b24;font-size:10pt;line-height:1.45}'+
+                '@page{size:A4 portrait;margin:37mm 14mm 21mm 14mm;@bottom-left{content:"Impresso por: '+escape(nomeImpressor)+' · '+escape(dataImpressao)+'";font:7.5pt Arial,sans-serif;color:#52645a}@bottom-right{content:"Página " counter(page) " de " counter(pages);font:8pt Arial,sans-serif;color:#33483c}}'+
+                '.cabecalho{position:fixed;top:-32mm;left:0;right:0;height:27mm;display:grid;grid-template-columns:30mm 1fr 29mm;align-items:center;gap:5mm;border-bottom:1px solid #aebdb3;padding-bottom:3mm;background:#fff}'+
+                '.logo{width:29mm;height:22mm;object-fit:contain}.logo-sespb{width:28mm;height:21mm;object-fit:contain;justify-self:end}.instituicao{text-align:center;color:#123c32}.instituicao strong{display:block;font-size:11pt;line-height:1.25}.instituicao span{display:block;margin-top:2mm;font-size:8.5pt;font-weight:700;letter-spacing:.4px}'+
+                'h1{font-size:17pt;color:#123c32;margin:0 0 1mm;text-align:left}.subtitulo{font-size:9pt;color:#5d6b63;margin:0 0 5mm}.paciente{padding:3mm 4mm;background:#f4f8f5;border:1px solid #dbe7df;border-left:3px solid #28664b;margin-bottom:4mm}.nome{font-size:13pt;font-weight:700}.meta{font-size:9pt;color:#45564c;margin-top:1mm}'+
+                'h2{font-size:10pt;text-transform:uppercase;color:#155b43;border-bottom:1px solid #d9e4dc;padding-bottom:1.5mm;margin:5mm 0 2.5mm}.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5mm 5mm}.campo{min-width:0;break-inside:avoid}.campo span{display:block;font-size:7pt;color:#65766b;text-transform:uppercase;font-weight:700;letter-spacing:.35px}.campo strong{display:block;font-size:9pt;font-weight:600;overflow-wrap:anywhere}.descricao{white-space:pre-wrap;overflow-wrap:anywhere;min-height:35mm;border:1px solid #cbd8cf;border-radius:2mm;padding:4mm;font-size:10pt;line-height:1.6}.observacao{white-space:pre-wrap;overflow-wrap:anywhere}.assinatura{margin:20mm auto 5mm;width:75%;text-align:center;break-inside:avoid}.linha{border-top:1px solid #26372d;margin-bottom:2mm}.assinatura strong{display:block;font-size:9.5pt}.assinatura span{font-size:8pt;color:#52645a}.nao-imprimir{display:none}@media screen{body{max-width:210mm;margin:12mm auto;padding:12mm 14mm;box-shadow:0 2px 18px #0002}.cabecalho{position:static;margin-bottom:7mm}.acoes{position:fixed;right:16px;top:16px}.acoes button{background:#123c32;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-weight:700;cursor:pointer}}@media print{.acoes{display:none!important}.cabecalho{position:fixed}}'+
+                '</style></head><body><div class="acoes"><button onclick="window.print()">Imprimir documento</button></div><header class="cabecalho"><img class="logo" src="/logo-cpam.png" alt="Logo CPAM"><div class="instituicao"><strong>COMPLEXO PEDIÁTRICO ARLINDA MARQUES</strong><span>CPAM · BLOCO CIRÚRGICO</span></div><img class="logo-sespb" src="/SESPB.png" alt="Logo SESPB"></header>'+
+                '<h1>DESCRIÇÃO CIRÚRGICA</h1><p class="subtitulo">Registro assistencial do procedimento cirúrgico</p>'+
+                '<section class="paciente"><div class="nome">'+escape(nomePaciente)+'</div><div class="meta">Prontuário Bloco: '+escape(prontuario)+' · Nascimento: '+escape(texto('detalheNascimento'))+' · Nome da mãe: '+escape(texto('detalheMae'))+'</div><div class="meta">CNS: '+escape(texto('detalheCns'))+'</div></section>'+
+                '<h2>Identificação do procedimento</h2><div class="grade">'+grade([['Procedimento realizado',procedimento],...campos])+'</div>'+
+                '<h2>Equipe cirúrgica</h2><div class="grade">'+grade(equipe)+'</div>'+
+                '<h2>Descrição do procedimento, achados operatórios e intercorrências</h2><div class="descricao">'+(r.descricao_cirurgica?escape(r.descricao_cirurgica):'')+'</div>'+
+                '<h2>Observações do Bloco</h2><div class="observacao">'+escape(r.observacao_bloco||'Não informado')+'</div>'+
+                '<div class="assinatura"><div class="linha"></div><strong>'+escape(texto('detalheMedico'))+'</strong><span>Cirurgião principal · CRM '+escape(texto('detalheCrmCir'))+'</span></div>'+
+                '<script>window.addEventListener("load",()=>setTimeout(()=>window.print(),350));<\\/script></body></html>';
+            const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para imprimir a descrição cirúrgica.','erro');return;}
+            w.document.open();w.document.write(html);w.document.close();
+        }
         function fecharModalDetalhes(){document.getElementById('secDetalhesCirurgia').classList.add('hidden');if(telaAnteriorDetalhes==='cadastroPaciente')document.getElementById('secCadastroPaciente').classList.remove('hidden');else if(telaAnteriorDetalhes==='historico')document.getElementById('secHistoricoCirurgias').classList.remove('hidden');else document.getElementById('secPacientes').classList.remove('hidden');window.scrollTo({top:0,behavior:'auto'});}
         function formatarData(d){if(!d)return '-';if(d.includes('/'))return d;const p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d;}
         function idadeNaData(nascimento, referencia){
