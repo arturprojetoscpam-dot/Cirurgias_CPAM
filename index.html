@@ -5104,31 +5104,31 @@ body #toastContainer>*{pointer-events:auto!important}
   <div class="flex flex-wrap items-end justify-between gap-3">
     <div><p class="text-[11px] font-bold uppercase tracking-[.18em] text-emerald-700">Bloco Cirúrgico · CPAM</p><h2 class="cpam-home-heading mt-1 text-2xl font-semibold tracking-tight text-slate-800 sm:text-3xl"><i class="fa-solid fa-bolt cpam-home-heading-icon" aria-hidden="true"></i><span>Acesso rápido</span></h2><p class="mt-2 text-sm text-slate-500">Acesse os módulos e acompanhe as atividades do Bloco Cirúrgico.</p></div>
   </div>
-  <a href="/pesquisar-paciente" class="cpam-home-card group" data-home-tone="green">
+  <a href="/pesquisar-paciente" onclick="event.preventDefault();navegarSistema('pesquisa')" class="cpam-home-card group" data-home-tone="green">
     <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-magnifying-glass"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
     <span class="cpam-home-title">Pesquisar Pacientes</span><span class="cpam-home-description">Localize pacientes, consulte seus dados e acesse o histórico de cirurgias.</span>
   </a>
-  <a href="/pacientes-agendados-hoje" class="cpam-home-card group" data-home-tone="green">
+  <a href="/pacientes-agendados-hoje" onclick="event.preventDefault();navegarSistema('pacientesAgendadosHoje')" class="cpam-home-card group" data-home-tone="green">
     <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-calendar-day"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
     <span class="cpam-home-title">Pacientes agendados pra hoje</span><span class="cpam-home-description">Consulte os procedimentos programados para hoje e responda às solicitações.</span>
     <span id="homeBadgeHoje" class="cpam-home-badge" hidden><i class="fa-solid fa-calendar-check"></i><span>Carregando agenda…</span></span>
   </a>
-  <a href="/mapa-cirurgico" class="cpam-home-card group" data-home-tone="green">
+  <a href="/mapa-cirurgico" onclick="event.preventDefault();navegarSistema('mapaCirurgico')" class="cpam-home-card group" data-home-tone="green">
     <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-clipboard-list"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
     <span class="cpam-home-title">Preparar mapa cirúrgico</span><span class="cpam-home-description">Organize turno, OPME e observações dos procedimentos e imprima o mapa.</span>
     <span id="homeBadgeMapa" class="cpam-home-badge" hidden><i class="fa-solid fa-clock"></i><span></span></span>
   </a>
-  <a href="/pendencias-bloco" class="cpam-home-card group" data-home-tone="orange">
+  <a href="/pendencias-bloco" onclick="event.preventDefault();navegarSistema('pendenciasBloco')" class="cpam-home-card group" data-home-tone="orange">
     <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-hourglass-half"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
     <span class="cpam-home-title">Pendências do Bloco</span><span class="cpam-home-description">Consulte as cirurgias com data vencida que ainda aguardam resposta do Bloco.</span>
     <span id="homeBadgePendencias" class="cpam-home-badge" hidden><i class="fa-solid fa-triangle-exclamation"></i><span></span></span>
   </a>
- <a href="/pacientes-regulados" class="cpam-home-card group" data-home-tone="blue">
+ <a href="/pacientes-regulados" onclick="event.preventDefault();navegarSistema('pacientesRegulados')" class="cpam-home-card group" data-home-tone="blue">
     <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-file-circle-check"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
     <span class="cpam-home-title">Regulação de Cirurgias</span><span class="cpam-home-description">Pesquise pacientes regulados e acompanhe os agendamentos encaminhados ao Bloco.</span>
     <span id="homeBadgeRegulacao" class="cpam-home-badge" hidden><i class="fa-solid fa-inbox"></i><span></span></span>
   </a>
-  <a id="homeCardGastro" href="/gastroenterologia" class="cpam-home-card group hidden" data-home-tone="purple">
+  <a id="homeCardGastro" href="/gastroenterologia" onclick="event.preventDefault();navegarSistema('gastro')" class="cpam-home-card group hidden" data-home-tone="purple">
     <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-stethoscope"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
     <span class="cpam-home-title">Gastroenterologia</span><span class="cpam-home-description">Acesse a agenda, a fila de exames e os atendimentos gastroenterológicos.</span>
   </a>
