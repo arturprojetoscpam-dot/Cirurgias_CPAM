@@ -6584,7 +6584,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                   <section class="identificacao-grid">
                     <div class="info-card"><span class="info-label">Data do documento</span><div class="info-value">${escape(dataDescricao)}</div></div>
                     <div class="info-card"><span class="info-label">Procedimento · Código</span><div class="info-value">${escape(procedimentoCodigo)}</div><span class="info-detail">${escape(procedimentoNome)}</span></div>
-                    <div class="info-card"><span class="info-label">Vínculo cirúrgico</span>${cirurgia?'<div class="info-value">'+escape(cirurgia.Procedimento1||'Cirurgia vinculada')+'</div><span class="info-vinculo">Cirurgia de '+escape(dataProcedimentoExibicao)+' · Dr(a). '+escape(cirurgia.Medico||'Não informado')+' · registrada pelo Bloco em '+escape(formatarData(cirurgia.DIGITADO_EM)||'data não informada')+'</span>':'<div class="info-detail">Documento sem vínculo com cirurgia programada.</div>'}</div>
+                    <div class="info-card"><span class="info-label">Vínculo cirúrgico</span>${cirurgia?'<div class="info-value">'+escape(cirurgia.Procedimento1||'Cirurgia vinculada')+'</div><span class="info-vinculo">Cirurgia de '+escape(dataProcedimentoExibicao)+' · Dr(a). '+escape(cirurgia.Medico||'Não informado')+' · registrada pelo Bloco em '+escape(formatarData(String(cirurgia.DIGITADO_EM||'').slice(0,10))||'data não informada')+'</span>':'<div class="info-detail">Documento sem vínculo com cirurgia programada.</div>'}</div>
                   </section>
                   ${bloco('Descrição do procedimento',d.descricao)}
                   ${bloco('Achados operatórios',d.achados_operatorios)}
