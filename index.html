@@ -3318,6 +3318,32 @@
         #secInicio .cpam-home-group-blue .cpam-home-action{color:#28558a!important}
         #secInicio .cpam-home-group-orange .cpam-home-action{color:#9a5725!important}
         @media(min-width:700px){#secInicio .cpam-home-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+        /* Acesso rápido compacto: cards menores e mais discretos. */
+        #secInicio .cpam-home-group{gap:7px!important;padding:10px!important;border-radius:15px!important}
+        #secInicio .cpam-home-group-heading{gap:7px!important;padding:0 1px 2px!important}
+        #secInicio .cpam-home-group-heading>i{width:23px!important;height:23px!important;border-radius:7px!important;font-size:11px!important}
+        #secInicio .cpam-home-group-heading h3{font-size:11px!important;letter-spacing:.06em!important}
+        #secInicio .cpam-home-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+        #secInicio .cpam-home-card{
+          display:grid!important;grid-template-columns:30px minmax(0,1fr)!important;
+          grid-template-rows:auto auto auto!important;grid-template-areas:"icon title" "icon description" "icon action"!important;
+          align-items:center!important;column-gap:8px!important;row-gap:2px!important;
+          min-height:0!important;padding:9px!important;border-radius:11px!important;
+          box-shadow:0 1px 4px rgba(18,46,33,.045)!important;
+        }
+        #secInicio .cpam-home-icon{grid-area:icon!important;width:29px!important;height:29px!important;min-width:29px!important;border-radius:8px!important;font-size:12px!important;align-self:center!important}
+        #secInicio .cpam-home-title{grid-area:title!important;font-size:11px!important;line-height:1.2!important;font-weight:700!important}
+        #secInicio .cpam-home-description{grid-area:description!important;font-size:9px!important;line-height:1.3!important}
+        #secInicio .cpam-home-action{grid-area:action!important;margin-top:3px!important;padding-top:4px!important;font-size:9px!important;line-height:1.15!important}
+        @media(min-width:1100px){
+          #secInicio .cpam-home-group-green .cpam-home-group-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+          #secInicio .cpam-home-group-blue .cpam-home-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+          #secInicio .cpam-home-group-orange .cpam-home-group-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+        }
+        @media(max-width:520px){
+          #secInicio .cpam-home-group-grid{grid-template-columns:minmax(0,1fr)!important}
+          #secInicio .cpam-home-card{padding:9px!important}
+        }
         /* Acabamento visual institucional do acesso rápido */
         #appShell{background:linear-gradient(180deg,#f5f9f7 0%,#eff5f2 100%)!important}
         #appShell>header.cpam-main-header{
