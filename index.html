@@ -8103,8 +8103,8 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
         async function regularAtualizarOrientacoesLegadas(){
  const campo=document.getElementById('regularOrientacoesPreparo');if(!campo)return;
  const anterior=campo.dataset.modeloLegado||'';if(campo.value.trim()&&campo.value.trim()!==anterior)return;
- const nome=String(document.getElementById('regularProcedimentoNome')?.value||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase();let texto='';
- if(/ENDOSCOPIA DIGESTIVA ALTA|\\bEDA\\b|GASTROSTOMIA ENDOSCOPICA/.test(nome)){
+ const nome=String(document.getElementById('regularProcedimentoNome')?.value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();let texto='';
+ if(/ENDOSCOPIA DIGESTIVA ALTA|\bEDA\b|GASTROSTOMIA ENDOSCOPICA/.test(nome)){
   texto='ORIENTAÇÕES PARA O EXAME\n\nA endoscopia digestiva alta é um exame realizado com sedação e acompanhamento anestésico.\n\nJEJUM: manter 8 horas de jejum. Para crianças em aleitamento materno, o jejum deve ser de 6 horas. O responsável deve garantir o cumprimento do jejum; o exame não será realizado se a criança não estiver em jejum.\n\nSe a criança apresentar resfriado, chiado no peito, febre ou estiver em uso de antibiótico, entre em contato com o serviço para orientação e possível remarcação. Caso não possa comparecer, avise o serviço.\n\nA criança deverá comparecer acompanhada por um adulto responsável e não deverá retornar para casa de motocicleta. O atendimento ocorre por ordem de chegada, respeitadas as prioridades legais.\n\nNO DIA DO EXAME: comparecer à recepção às 12h para realização da ficha e coleta de informações clínicas. Após o exame, a criança permanecerá em recuperação até receber alta da equipe.\n\nRESULTADO: o laudo estará disponível após 7 dias, no Ambulatório (8h às 16h). Se houver biópsia, o resultado estará disponível após 35 dias, no SAME (8h às 16h).';
  }
  campo.value=texto;campo.dataset.modeloLegado=texto;
