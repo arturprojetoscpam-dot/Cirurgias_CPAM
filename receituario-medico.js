@@ -119,7 +119,7 @@ function printHtml(d,p){
 }
 async function printDoc(id,existingWindow){
  let d=docs.find(x=>x.id===id);if(!d||d.id!==id){const r=await supabaseClient.from('cpam_receituarios').select('*').eq('id',id).eq('paciente_id',patient()?.id).single();if(r.error){say(r.error.message);return;}d=r.data;}
- const w=existingWindow||window.open('','_blank');if(!w){say('Permita a abertura de janelas para imprimir.');return;}w.onload=()=>{w.focus();w.print();};w.document.open();w.document.write(printHtml(d,patient()));w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch(e){console.warn('Impressão aguardando carregamento:',e);}},500);
+ const w=existingWindow||window.open('','_blank');if(!w){say('Permita a abertura de janelas para imprimir.');return;}let printed=false;const doPrint=()=>{if(printed)return;printed=true;try{w.focus();w.print();}catch(e){console.warn('Impressão aguardando carregamento:',e);}};w.onload=doPrint;w.document.open();w.document.write(printHtml(d,patient()));w.document.close();setTimeout(doPrint,800);
 }
 async function saveAddress(){
  if(!admin())return;
