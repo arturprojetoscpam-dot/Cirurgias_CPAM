@@ -166,3 +166,21 @@
 .cpam-evo-richtext{overflow-wrap:anywhere}
 .cpam-evo-richtext p,.cpam-evo-richtext div{margin:0 0 .35em}
 @media(max-width:640px){.cpam-evo-toolbar{gap:5px;padding:6px}.cpam-evo-toolbar button{width:34px;height:34px}.cpam-evo-rich-editor{min-height:210px}}
+
+/* Evolução médica — identificação moderna e destacada do paciente */
+.cpam-evo-patient-card{position:relative;overflow:hidden;border:1px solid #d4e5d9;border-radius:16px;background:linear-gradient(125deg,#f0f7f2 0%,#fff 62%);box-shadow:0 4px 14px rgba(18,60,50,.055);padding:16px 18px}
+.cpam-evo-patient-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#28704e}
+.cpam-evo-patient-top{display:flex;align-items:center;gap:12px;min-width:0}
+.cpam-evo-patient-icon{display:grid;width:42px;height:42px;flex:0 0 42px;place-items:center;border:1px solid #cfe3d4;border-radius:12px;background:#e3f1e7;color:#23613b;font-size:18px}
+.cpam-evo-patient-top>div{min-width:0;flex:1}
+.cpam-evo-patient-kicker{display:block;color:#668071;font-size:9px;font-weight:850;letter-spacing:.13em}
+.cpam-evo-patient-name{margin-top:3px;overflow-wrap:anywhere;color:#173b2b;font-size:18px;font-weight:850;line-height:1.25;letter-spacing:-.025em}
+.cpam-evo-patient-badge{display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;border:1px solid #cfe3d4;border-radius:999px;background:#fff;padding:6px 9px;color:#326247;font-size:9px;font-weight:800}
+.cpam-evo-patient-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
+.cpam-evo-patient-field{min-width:0;border:1px solid #e2ebe4;border-radius:9px;background:rgba(255,255,255,.86);padding:8px 10px}
+.cpam-evo-patient-field span{display:block;color:#718076;font-size:9px;font-weight:800;letter-spacing:.045em;text-transform:uppercase}
+.cpam-evo-patient-field strong{display:block;margin-top:4px;overflow-wrap:anywhere;color:#2d4435;font-size:12px;font-weight:750;line-height:1.35}
+.cpam-evo-patient-field.principal{background:#edf6ef;border-color:#d5e7d9}
+.cpam-evo-patient-field.principal strong{color:#174b30}
+@media(max-width:760px){.cpam-evo-patient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cpam-evo-patient-badge{display:none}}
+@media(max-width:420px){.cpam-evo-patient-card{padding:13px}.cpam-evo-patient-name{font-size:16px}.cpam-evo-patient-grid{gap:6px}.cpam-evo-patient-field{padding:7px 8px}.cpam-evo-patient-field strong{font-size:11px}}
