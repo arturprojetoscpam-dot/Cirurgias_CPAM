@@ -6672,7 +6672,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             const html=`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Descrição Cirúrgica - ${escape(paciente.nome_paciente)}</title><style>
                 *{box-sizing:border-box}
                 html{font-size:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#eef2f0}
-                body{margin:0;padding:24px 16px 40px;font-family:Arial,Helvetica,sans-serif;color:#172b24;font-size:10.5pt;line-height:1.55}
+                body{margin:0;padding:24px 16px 40px;font-family:Inter,"Segoe UI Variable",Aptos,"Segoe UI",sans-serif;color:#172b24;font-size:10.5pt;line-height:1.55}
                 .documento{width:100%;max-width:980px;min-height:260mm;margin:0 auto;padding:34px 42px;background:#fff;box-shadow:0 4px 24px rgba(15,45,32,.12);border:1px solid #e1e8e3}
                 .acoes{position:sticky;top:10px;z-index:5;display:flex;justify-content:flex-end;max-width:980px;margin:0 auto 12px}
                 .acoes button{background:#123c32;color:#fff;border:0;border-radius:9px;padding:12px 18px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px #0002}
@@ -6700,10 +6700,11 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 .campo-card{margin:0 0 13px}
                 .campo-card h2{margin:0 0 9px;padding:0 0 7px;border-bottom:1px solid #d9e4dc;font-size:12px;text-transform:uppercase;color:#155b43;letter-spacing:.25px}
                 .texto{white-space:pre-wrap;overflow-wrap:anywhere;min-height:8mm;font-size:10.5pt;line-height:1.65}
-                .assinatura{margin:20mm auto 5mm;width:75%;text-align:center;break-inside:avoid}
-                .linha{border-top:1px solid #26372d;margin-bottom:7px}
-                .assinatura strong{display:block}
-                .assinatura span{font-size:9pt;color:#52645a}
+                .assinatura{margin:20mm auto 5mm;width:100%;text-align:center;break-inside:avoid}
+                .linha{width:46%;max-width:280px;border-top:1px solid #52645a;margin:0 auto 9px}
+                .assinatura strong{display:block;font-size:12.5pt;font-weight:800;line-height:1.3;color:#173f32}
+                .assinatura span{display:block;margin-top:2px;font-size:9pt;line-height:1.35;color:#45564c}
+                .assinatura .crm{font-size:8.5pt;color:#64746a}
                 @media(max-width:600px){
                   body{padding:10px 8px 24px;font-size:10pt}
                   .documento{min-height:0;padding:20px 16px;margin:0;border-radius:8px}
@@ -6762,7 +6763,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                   ${bloco('Achados operatórios',d.achados_operatorios)}
                   ${bloco('Intercorrências',d.intercorrencias)}
                   ${bloco('Conduta / plano pós-operatório',d.conduta)}
-                  <div class="assinatura"><div class="linha"></div><strong>${escape(d.cirurgiao_nome)}</strong><span>Cirurgião · CRM ${escape(d.cirurgiao_crm||'Não informado')}</span></div>
+                  <div class="assinatura"><div class="linha"></div><strong>${escape(d.cirurgiao_nome)}</strong><span>Cirurgião Geral</span><span class="crm">CRM ${escape(d.cirurgiao_crm||'Não informado')}</span></div>
                 </main>
               <style>
 /* Ajuste exclusivo da tipografia da data do mapa cirúrgico, seguindo o padrão da programação */
