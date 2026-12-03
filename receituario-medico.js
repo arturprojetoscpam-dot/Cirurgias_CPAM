@@ -81,7 +81,6 @@ function form(type,d){
 function selectDoctor(){const p=profs.find(x=>x.id===$('recProf')?.value);if(p){$('recNome').value=p.nome;$('recCrm').value=p.crm;}}
 function readItems(){return Array.from(document.querySelectorAll('.cpam-rec-item')).map(c=>{const o={};c.querySelectorAll('[data-rec]').forEach(x=>o[x.dataset.rec]=x.value.trim());return o;}).filter(o=>Object.values(o).some(Boolean));}
 async function save(finalize){
- const printWindow=finalize?window.open('about:blank','_blank'):null;
  const p=patient(),items=readItems(),prof=admin()?profs.find(x=>x.id===$('recProf')?.value):linked;
  const name=admin()?($('recNome')?.value.trim()||''):linked?.nome||'',crm=admin()?($('recCrm')?.value.trim()||''):linked?.crm||'';
  if(!canWrite()){say('Sua conta não possui vínculo ativo com profissional e CRM. Solicite ao administrador.');return;}
@@ -90,6 +89,7 @@ async function save(finalize){
  if(!name||!crm){say('Informe o nome do médico e o CRM.');return;}
  const dados_complementares=kind==='controle_especial'?{endereco_paciente:$('recPacienteEndereco')?.value.trim()||'',documento_paciente:$('recPacienteDocumento')?.value.trim()||''}:{};
  if(kind==='controle_especial'&&(!dados_complementares.endereco_paciente||!dados_complementares.documento_paciente)){say('No controle especial, informe o endereço completo e o CPF ou passaporte do paciente.');return;}
+ const printWindow=finalize?window.open('about:blank','_blank'):null;
  const payload={paciente_id:p.id,tipo:kind,data_documento:$('recData').value||today(),itens,observacoes:$('recObs').value.trim()||null,dados_complementares,medico_profissional_id:admin()?(prof?.id||null):linked.id,medico_nome:name,medico_crm:crm,status:finalize?'finalizado':'rascunho'};
  try{
   let r=current?await supabaseClient.from('cpam_receituarios').update(payload).eq('id',current.id).eq('status','rascunho').select().maybeSingle():await supabaseClient.from('cpam_receituarios').insert(payload).select().single();
@@ -119,7 +119,7 @@ function printHtml(d,p){
 }
 async function printDoc(id,existingWindow){
  let d=docs.find(x=>x.id===id);if(!d||d.id!==id){const r=await supabaseClient.from('cpam_receituarios').select('*').eq('id',id).eq('paciente_id',patient()?.id).single();if(r.error){say(r.error.message);return;}d=r.data;}
- const w=existingWindow||window.open('','_blank');if(!w){say('Permita a abertura de janelas para imprimir.');return;}w.document.open();w.document.write(printHtml(d,patient()));w.document.close();w.onload=()=>{w.focus();w.print();};
+ const w=existingWindow||window.open('','_blank');if(!w){say('Permita a abertura de janelas para imprimir.');return;}w.onload=()=>{w.focus();w.print();};w.document.open();w.document.write(printHtml(d,patient()));w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch(e){console.warn('Impressão aguardando carregamento:',e);}},500);
 }
 async function saveAddress(){
  if(!admin())return;
