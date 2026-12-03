@@ -80,7 +80,7 @@ A identificação textual deve ser exatamente:
 
 **COMPLEXO PEDIÁTRICO ARLINDA MARQUES**
 
-**Bloco Cirúrgico | CPAM**
+**CPAM · BLOCO CIRÚRGICO**
 
 Regras obrigatórias:
 - Usar sempre “COMPLEXO PEDIÁTRICO ARLINDA MARQUES” como identificação institucional principal.
@@ -91,7 +91,9 @@ Regras obrigatórias:
 - Usar os arquivos oficiais existentes `logo-cpam.png` e `SESPB.png`, respeitando seus caminhos reais no projeto.
 - Não substituir as marcas por imagens encontradas na internet, imagens aproximadas ou versões redesenhadas.
 - Preservar integralmente proporção, nitidez e transparência das imagens; usar dimensões proporcionais e `object-fit: contain`.
-- Manter a composição horizontal equilibrada: logo CPAM, identificação institucional e logo SESPB.
+- Manter a composição horizontal: logo CPAM à esquerda, identificação institucional imediatamente à direita e logo SESPB à direita.
+- Alinhar à esquerda os dois textos institucionais; nunca centralizá-los.
+- Usar exatamente “CPAM · BLOCO CIRÚRGICO” em negrito como identificação do setor.
 - Utilizar o verde institucional como detalhe visual, por exemplo em uma linha superior ou divisória discreta.
 - Não colocar o título específico do documento dentro deste card.
 
