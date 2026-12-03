@@ -57,80 +57,174 @@ Regras de preservação:
 - Use o padrão aprovado como referência de composição e identidade, adaptando apenas o texto contextual, o título, o subtítulo, o ícone e as ações que já pertencem à seção.
 - Mantenha espaçamentos, tipografia, cores e comportamento responsivo coerentes com os componentes já existentes no sistema. Evite criar um segundo padrão visual para cabeçalhos equivalentes.
 
-## 4. Regras para documentos e impressão
+## 4. PADRÃO OBRIGATÓRIO DE DOCUMENTOS IMPRESSOS
 
-Estas regras se aplicam a todo relatório, ficha, comprovante, agendamento, formulário ou documento gerado pelo sistema para impressão ou exportação em formato de página.
+Estas regras se aplicam a todo relatório, ficha, comprovante, agendamento, formulário, laudo, descrição, evolução ou qualquer documento gerado pelo sistema para impressão ou exportação em formato de página.
 
-### 4.1 Formato de página
+A identidade visual institucional descrita nesta seção é obrigatória e deve ser aplicada sempre que um agente criar, alterar ou reorganizar um documento impresso. O conteúdo e a estrutura clínica/administrativa específica continuam sendo definidos pela finalidade de cada documento.
+
+### 4.1. Princípio de padronização
+
+- Todos os documentos devem compartilhar a mesma identidade institucional.
+- Não criar um cabeçalho diferente para cada módulo ou tipo de documento.
+- A padronização visual não autoriza alterar conteúdo clínico, administrativo, campos obrigatórios, regras de negócio ou significado dos dados.
+- Reutilizar componentes, estilos e recursos existentes sempre que possível.
+- Antes de criar um novo modelo, verificar se já existe um componente ou template de impressão que possa ser reaproveitado.
+- Não redesenhar documentos que não fazem parte do pedido.
+
+### 4.2. Cabeçalho institucional obrigatório
+
+O cabeçalho institucional deve ficar dentro de um único card próprio, preferencialmente branco, com bordas arredondadas, contorno discreto e acabamento limpo.
+
+A identificação textual deve ser exatamente:
+
+**COMPLEXO PEDIÁTRICO ARLINDA MARQUES**
+
+**Bloco Cirúrgico | CPAM**
+
+Regras obrigatórias:
+- Usar sempre “COMPLEXO PEDIÁTRICO ARLINDA MARQUES” como identificação institucional principal.
+- Usar sempre “Bloco Cirúrgico | CPAM” como identificação do setor.
+- Não usar “ORIENTAÇÕES”, “ORIENTAÇÕES PARA A CIRURGIA” ou “Cirurgia Geral | Complexo Pediátrico Arlinda Marques” como identificação institucional.
+- Não variar esses dois textos entre documentos.
+- Manter as logomarcas oficiais dentro do card, quando previstas no modelo institucional: logo CPAM à esquerda e logo SESPB à direita.
+- Usar os arquivos oficiais existentes `logo-cpam.png` e `SESPB.png`, respeitando seus caminhos reais no projeto.
+- Não substituir as marcas por imagens encontradas na internet, imagens aproximadas ou versões redesenhadas.
+- Preservar integralmente proporção, nitidez e transparência das imagens; usar dimensões proporcionais e `object-fit: contain`.
+- Manter a composição horizontal equilibrada: logo CPAM, identificação institucional e logo SESPB.
+- Utilizar o verde institucional como detalhe visual, por exemplo em uma linha superior ou divisória discreta.
+- Não colocar o título específico do documento dentro deste card.
+
+### 4.3. Título do documento — sempre abaixo do cabeçalho
+
+Imediatamente abaixo do card institucional deve aparecer o título específico do documento, em uma área separada do cabeçalho.
+
+Exemplos:
+- DESCRIÇÃO CIRÚRGICA
+- EVOLUÇÃO MÉDICA
+- ATESTADO MÉDICO
+- AVISO DE CIRURGIA
+- RELATÓRIO MÉDICO
+- LAUDO MÉDICO
+
+Regras obrigatórias:
+- O título deve ficar fora do card institucional, logo abaixo dele.
+- Alinhar o título à esquerda.
+- Utilizar fonte em negrito, com destaque visual claro e tamanho proporcional à importância do documento.
+- Não centralizar o título principal.
+- Não misturar o nome do hospital, o nome do setor e o título do documento na mesma linha.
+- O texto do título deve refletir o tipo real do documento.
+- Subtítulos ou descrições complementares são permitidos abaixo do título, também alinhados à esquerda e com hierarquia tipográfica inferior.
+
+### 4.4. Estrutura dos cards e conteúdo
+
+Usar cards independentes para agrupar informações relacionadas sempre que isso melhorar a leitura.
+
+Características:
+- Fundo branco ou tonalidade muito clara.
+- Bordas discretas e cantos arredondados.
+- Títulos de seção em verde escuro.
+- Divisórias finas e discretas.
+- Espaçamento interno consistente.
+- Hierarquia clara entre título, subtítulo, rótulos e conteúdo.
+
+Regras:
+- Não transformar cada campo em um card isolado.
+- Agrupar informações relacionadas e evitar excesso de caixas.
+- Priorizar economia de espaço sem sacrificar legibilidade.
+- Usar listas numeradas quando houver sequência de orientações ou etapas; não impor listas a documentos narrativos ou clínicos.
+- Preservar a estrutura própria de cada documento. Uma Descrição Cirúrgica, por exemplo, deve manter sua organização clínica e não deve ser forçada a imitar uma folha de orientações.
+- Usar cores de alerta apenas quando houver advertência real e relevante.
+
+### 4.5. Paleta de cores de referência
+
+Utilizar a seguinte paleta como referência visual, mantendo coerência com os recursos já existentes no sistema:
+
+- Verde escuro: `#176B43` — títulos, destaques e elementos institucionais.
+- Verde claro: `#EAF2E3` — fundos suaves e informações de apoio.
+- Branco: `#FFFFFF` — fundo principal dos cards.
+- Cinza claro: `#E5E7EB` — bordas e divisórias.
+- Vermelho: `#B83D42` — alertas e advertências relevantes.
+- Vermelho claro: `#FCEEEE` — fundo de alertas.
+
+As cores são referências aproximadas extraídas do documento institucional de orientação analisado; não representam um manual oficial de marca. Evitar cores vibrantes, neon, gradientes excessivos ou sombras pesadas.
+
+### 4.6. Tipografia
+
+- Utilizar tipografia legível e consistente, preferencialmente a já adotada pelo projeto; alternativas incluem Inter, Segoe UI ou Arial.
+- Nome institucional: destaque e negrito.
+- Identificação do setor: tamanho menor, subordinado ao nome institucional.
+- Título do documento: destaque e negrito.
+- Títulos de seção: negrito, preferencialmente em verde escuro.
+- Conteúdo: tamanho confortável para leitura impressa.
+- Informações secundárias: podem usar fonte menor, desde que permaneçam legíveis.
+- Não reduzir excessivamente a fonte para fazer o conteúdo caber em uma página.
+
+### 4.7. Formato de página e impressão
 
 - **A4 é o formato padrão obrigatório** para documentos impressos.
-- Configure o formato por CSS de impressão, preferencialmente com `@page { size: A4; }`.
-- Respeite margens adequadas e a área imprimível.
-- Evite cortes, sobreposições, conteúdo fora da página, páginas em branco e quebras em locais inadequados.
+- Configurar o formato por CSS de impressão, preferencialmente com `@page { size: A4; }`.
+- Respeitar margens adequadas e a área imprimível.
+- Evitar cortes, sobreposições, conteúdo fora da página, páginas em branco e quebras em locais inadequados.
 - Se um documento precisar excepcionalmente de outro formato ou orientação, isso deve ser solicitado ou aprovado pelo responsável pelo sistema.
+- Não imprimir menus, botões de ação, controles de navegação ou elementos exclusivos da interface.
+- Garantir que nomes, datas, identificadores e informações clínicas/administrativas não sejam truncados.
+- Não inventar nem omitir dados para preencher espaços.
+- Verificar a visualização e a impressão real, incluindo imagens, margens, cabeçalho e quebras de página.
 
-### 4.2 Cabeçalho institucional obrigatório
+### 4.8. Paginação e documentos com várias páginas
 
-Todo documento deve utilizar o mesmo padrão institucional no topo da primeira página e, quando o documento tiver mais páginas, repetir o cabeçalho ou ao menos a identificação institucional conforme a necessidade de leitura e as limitações técnicas da impressão.
+- Quando houver mais de uma página, utilizar paginação no formato “Página X de Y”.
+- Manter a identidade institucional nas páginas seguintes, repetindo o cabeçalho ou uma identificação institucional compacta conforme a necessidade e a limitação técnica.
+- Evitar que títulos de seção fiquem isolados no final de uma página.
+- Evitar dividir cards ou blocos de informação de maneira que prejudique a leitura.
+- Não esconder conteúdo para reduzir o número de páginas.
+- Não sacrificar legibilidade para forçar o documento a caber em uma única página.
 
-A composição obrigatória é:
+### 4.9. Estrutura conceitual do cabeçalho
 
-- **Canto superior esquerdo:** imagem institucional CPAM, usando o arquivo existente `logo-cpam.png`.
-- **Área central:** identificação:
-  - `COMPLEXO PEDIÁTRICO ARLINDA MARQUES`
-  - `CPAM · BLOCO CIRÚRGICO`
-- **Canto superior direito:** imagem `SESPB.png`, já existente no repositório.
-- **Abaixo da linha divisória:** título do documento e subtítulo descritivo específico.
-
-Referências dos arquivos (usar os caminhos reais e compatíveis com a forma como o sistema serve os arquivos):
-- `logo-cpam.png`
-- `SESPB.png`
-
-Requisitos visuais:
-- Use tipografia equivalente a `Inter`, `Segoe UI` ou `Arial`, conforme os recursos já disponíveis.
-- Preserve integralmente a proporção das duas imagens; use `object-fit: contain` e dimensões proporcionais.
-- Não estique, deforme, recorte, redesenhe ou substitua as marcas por imagens aproximadas.
-- Mantenha a identificação institucional centralizada e visualmente equilibrada entre as duas marcas.
-- Use a linha divisória discreta, o título em destaque e o subtítulo em hierarquia inferior, conforme o padrão aprovado.
-- O título e o subtítulo variam conforme o documento; a identificação institucional e a posição das marcas não variam.
-- Não use um cabeçalho improvisado ou diferente em cada módulo.
-
-- **Alinhamento do título:** o título principal de todo documento deve ficar alinhado à esquerda, logo abaixo da linha divisória do cabeçalho institucional. Exemplo: `Agendamento Interno`. Nunca centralize o título principal. O subtítulo, quando existir, também deve seguir o alinhamento à esquerda.
-
-### 4.3 Estrutura de referência do cabeçalho
-
-Use esta estrutura como referência conceitual e adapte apenas classes, dimensões e caminhos de imagem à implementação existente, sem alterar a identidade definida:
+Usar a estrutura abaixo como referência conceitual. Adaptar nomes de classes e caminhos à implementação real do projeto:
 
 ```html
 <header class="print-document-header">
-  <div class="print-institution-row">
+  <div class="print-institution-card">
     <img src="logo-cpam.png" alt="Logo CPAM"
          class="print-logo print-logo-cpam" />
+
     <div class="print-institution-name">
       <div>COMPLEXO PEDIÁTRICO ARLINDA MARQUES</div>
-      <div>CPAM · BLOCO CIRÚRGICO</div>
+      <div>Bloco Cirúrgico | CPAM</div>
     </div>
+
     <img src="SESPB.png" alt="Logo Secretaria de Estado da Saúde da Paraíba"
          class="print-logo print-logo-sespb" />
   </div>
-  <div class="print-document-title">
-    <h1>{{TITULO_DO_DOCUMENTO}}</h1>
-    <p>{{SUBTITULO_DESCRITIVO}}</p>
-  </div>
 </header>
+
+<section class="print-document-heading">
+  <h1>{{TITULO_DO_DOCUMENTO}}</h1>
+  <p>{{SUBTITULO_OPCIONAL}}</p>
+</section>
 ```
 
-O cabeçalho deve manter a distribuição esquerda-centro-direita: logo CPAM, identificação institucional e logo SESPB. Não substitua os arquivos oficiais por URLs externas ou imagens obtidas por busca.
+O título deve permanecer fora e abaixo do card institucional. Não inverter essa ordem.
 
-### 4.4 Conteúdo e comportamento de impressão
+### 4.10. Verificação obrigatória antes de concluir
 
-- O conteúdo deve ser organizado para leitura em papel, não apenas para aparência na tela.
-- Não imprimir menus, botões de ação, controles de navegação ou elementos exclusivos da interface.
-- Mantenha datas, nomes, identificadores e informações clínicas/administrativas legíveis e sem truncamento.
-- Não invente nem omita dados para preencher espaços.
-- Não altere o significado ou a ordem dos dados do documento sem autorização.
-- Antes de concluir, verifique visualização de impressão, orientação, margens, quebras de página, imagens e legibilidade.
+Para toda criação ou alteração de documento impresso:
+1. Confirmar o texto institucional exato: “COMPLEXO PEDIÁTRICO ARLINDA MARQUES”.
+2. Confirmar o texto do setor exato: “Bloco Cirúrgico | CPAM”.
+3. Confirmar que ambos estão dentro do card institucional.
+4. Confirmar que o título específico está fora do card e imediatamente abaixo dele.
+5. Confirmar alinhamento à esquerda do título.
+6. Conferir logomarcas oficiais, proporções e caminhos.
+7. Conferir cores, tipografia, espaçamentos, margens e tamanho de página.
+8. Conferir pré-visualização, quebras de página, paginação e legibilidade em A4.
+9. Confirmar que os dados, campos, conteúdo clínico e regras funcionais originais foram preservados.
+10. Revisar o diff para garantir que somente o escopo solicitado foi alterado.
 
+Se não for possível visualizar ou testar a impressão, declarar explicitamente essa limitação. Nunca afirmar que a impressão foi validada sem executar a verificação.
+ 
 ## 5. Segurança e dados
 
 - Nunca exponha chaves, tokens, senhas, cookies, segredos ou credenciais em código público, logs, documentação ou mensagens.
