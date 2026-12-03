@@ -95,7 +95,7 @@ async function save(finalize){
  const dados_complementares={documento_paciente:$('recPacienteDocumento')?.value.trim()||p.cpf||''};
  if(kind==='controle_especial'){dados_complementares.endereco_paciente=$('recPacienteEndereco')?.value.trim()||'';if(!dados_complementares.endereco_paciente||!dados_complementares.documento_paciente){say('No controle especial, informe o endereço completo e o CPF ou passaporte do paciente.');return;}}
  const printWindow=finalize?window.open('about:blank','_blank'):null;
- const payload={paciente_id:p.id,tipo:kind,data_documento:$('recData').value||today(),itens,observacoes:$('recObs').value.trim()||null,dados_complementares,medico_profissional_id:admin()?(prof?.id||null):linked.id,medico_nome:name,medico_crm:crm,status:finalize?'finalizado':'rascunho'};
+ const payload={paciente_id:p.id,tipo:kind,data_documento:$('recData').value||today(),itens:items,observacoes:$('recObs').value.trim()||null,dados_complementares,medico_profissional_id:admin()?(prof?.id||null):linked.id,medico_nome:name,medico_crm:crm,status:finalize?'finalizado':'rascunho'};
  try{
   let r=current?await supabaseClient.from('cpam_receituarios').update(payload).eq('id',current.id).eq('status','rascunho').select().maybeSingle():await supabaseClient.from('cpam_receituarios').insert(payload).select().single();
   if(r.error)throw r.error;if(!r.data)throw new Error('Nenhum registro foi atualizado. O rascunho pode ter sido finalizado em outra sessão. Atualize a tela e tente novamente.');current=r.data;
