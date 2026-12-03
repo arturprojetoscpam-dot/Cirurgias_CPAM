@@ -25,7 +25,7 @@ async function loadDoctors(){
   const p=await supabaseClient.from('profissionais').select('id,nome,crm,especialidade').eq('ativo',true).not('crm','is',null).order('nome');
   if(p.error)throw p.error;profs=(p.data||[]).filter(x=>String(x.crm||'').trim());
  }
- const cfg=await supabaseClient.from('configuracoes_instituicao').select('id,nome_instituicao,endereco,telefone').eq('ativo',true).order('atualizado_em',{ascending:false}).limit(1).maybeSingle();
+ const cfg=await supabaseClient.from('configuracoes_instituicao').select('id,nome_instituicao,endereco,telefone,cnpj_cnes,cidade_uf').eq('ativo',true).order('atualizado_em',{ascending:false}).limit(1).maybeSingle();
  if(!cfg.error)institution=cfg.data||null;
 }
 function patientBox(p){return '<div class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5"><div class="text-[9px] font-bold uppercase tracking-wide text-slate-500">Paciente</div><strong class="block text-sm text-slate-900">'+esc(p.nome_paciente)+'</strong><div class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-600"><span>Prontuário: '+esc(p.codigo_paciente||p.numero_cadastro_ambulatorio||'—')+'</span><span>Nascimento: '+esc(dateBR(p.data_nascimento))+'</span>'+(p.cpf?'<span>CPF: '+esc(p.cpf)+'</span>':'')+'</div></div>';}
