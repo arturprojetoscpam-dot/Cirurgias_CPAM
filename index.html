@@ -9286,7 +9286,7 @@ async function renderizarPacientesAgendadosHoje(){
         async function gastroAbrirEditorColon(atendimentoId){
           const painel=document.getElementById('gastroEditorColon');painel.classList.remove('hidden');painel.innerHTML='<div class="p-6 text-center text-sm text-slate-500">Carregando editor do laudo...</div>';painel.scrollIntoView({behavior:'smooth',block:'start'});
           try{
-            const [ar,dr]=await Promise.all([supabaseClient.from('gastro_agendamentos').select('*').eq('id',atendimentoId).single(),supabaseClient.from('gastro_documentos').select('*').eq('atendimento_id',atendimentoId).eq('tipo','laudo').maybeSingle()]);
+            const [ar,dr]=await Promise.all([supabaseClient.from('gastro_agendamentos').select('*').eq('id',atendimentoId).single(),supabaseClient.from('gastro_documentos').select('*').eq('atendimento_id',atendimentoId).eq('tipo','laudo').order('versao',{ascending:false}).order('criado_em',{ascending:false}).limit(1).maybeSingle()]);
             if(ar.error)throw ar.error;if(dr.error)throw dr.error;const a=ar.data;
             if(!a||a.situacao!=='realizado'||!/ENDOSCOPIA DIGESTIVA ALTA|\bColonoscopia\b/i.test(a.procedimento_nome||''))throw new Error('O laudo Colonoscopia só pode ser iniciado para exame registrado como realizado.');
             gastroColonAtual=a;gastroColonDocumento=dr.data||null;const finalizado=gastroColonDocumento?.status==='finalizado',c=gastroColonDocumento?.conteudo||{};
