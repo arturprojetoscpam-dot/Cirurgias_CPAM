@@ -9133,7 +9133,7 @@ async function renderizarPacientesAgendadosHoje(){
         }
         async function gastroImprimirDocumentoSalvo(documentoId,janela=null){
             if(!gastroPacienteProntuarioAtual){exibirToast('Abra o prontuário antes de imprimir o laudo.','erro');return;}
-            const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para visualizar a impressão.','erro');return;}
+            const w=janela||window.open('','_blank');if(!w||w.closed){exibirToast('Permita a abertura de janelas para visualizar a impressão.','erro');return;}
             w.document.open();w.document.write('<!doctype html><html lang="pt-BR"><body style="font:14px Arial;padding:24px">Preparando laudo...</body></html>');w.document.close();
             try{
                 const [pr,dr]=await Promise.all([
