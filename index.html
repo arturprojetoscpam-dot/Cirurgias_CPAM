@@ -9195,9 +9195,17 @@ async function renderizarPacientesAgendadosHoje(){
         }
         function gastroAbrirProntuario(pacienteId){
             if(!pacienteId)return;
-            const url=location.origin+'/gastroenterologia/prontuario/'+encodeURIComponent(pacienteId);
-            const novaAba=window.open(url,'_blank');
-            if(!novaAba)exibirToast('O navegador bloqueou a nova aba. Permita pop-ups para abrir o prontuário.','erro');
+            // Mantém o usuário na guia atual e reutiliza a abertura oficial do prontuário.
+            // Assim, a Gastro não cria uma tela paralela nem uma nova janela.
+            document.getElementById('secGastro')?.classList.add('hidden');
+            void (async function(){
+                try{
+                    await abrirHistoricoPaciente(pacienteId,true);
+                }catch(error){
+                    console.error('Falha ao abrir o prontuário convencional pela Gastro:',error);
+                    exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o prontuário deste paciente.'),'erro');
+                }
+            })();
         }
         function gastroFecharProntuario(){
             definirRota('/gastroenterologia/pacientes',true);
