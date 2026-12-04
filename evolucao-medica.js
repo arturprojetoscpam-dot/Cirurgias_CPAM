@@ -312,7 +312,7 @@
             cab.classList.add('cpam-patient-record-header');
             cab.classList.add('cpam-prontuario-heading');
             const titulo=cab.querySelector('h2');if(titulo){titulo.classList.add('cpam-patient-record-kicker');titulo.innerHTML='<i class="fa-solid fa-folder-open mr-2 text-emerald-700"></i>Prontuário do paciente';}
-            const nome=cab.querySelector('#tituloPacienteHistorico');if(nome)nome.classList.add('cpam-patient-record-name');
+            const nome=cab.querySelector('#tituloPacienteHistorico');if(nome){nome.classList.add('cpam-patient-record-name');nome.classList.add('cpam-prontuario-patient-context');}
             const meta=cab.querySelector('#subtituloPacienteHistorico');if(meta)meta.classList.add('cpam-patient-record-meta');
         }
         const nav=document.getElementById('cpamProntuarioNav');if(!nav)return false;
