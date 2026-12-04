@@ -296,9 +296,23 @@
             if(alvo&&!alvo.dataset.ready){alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · DOCUMENTOS CLÍNICOS</span><h3>'+nomes[valido]+'</h3><p>'+textos[valido]+'</p></div><div class="cpam-prontuario-empty"><i class="fa-regular fa-folder-open"></i><strong>Tela específica preparada</strong><p>Esta seção já possui navegação própria. A elaboração e o armazenamento do documento serão adicionados sem misturar com as demais áreas.</p></div>';alvo.dataset.ready='1';}
         }
     };
+    function cpamProntuarioVincularNavegacao(nav){
+        if(!nav||nav.dataset.cpamProntuarioEventsBound==='1')return;
+        nav.addEventListener('click',function(evento){
+            const botao=evento.target.closest('[data-cpam-prontuario-tab]');
+            if(!botao||!nav.contains(botao))return;
+            if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela(botao.dataset.cpamProntuarioTab);
+        });
+        nav.dataset.cpamProntuarioEventsBound='1';
+    }
     function cpamInicializarProntuario(){
         const h=document.getElementById('secHistoricoCirurgias');if(!h)return false;
-        if(document.getElementById('cpamProntuarioPages')){if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('dados');return true;}
+        const navExistente=document.getElementById('cpamProntuarioNav');
+        if(document.getElementById('cpamProntuarioPages')){
+            cpamProntuarioVincularNavegacao(navExistente);
+            if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('dados');
+            return true;
+        }
         const cab=h.firstElementChild;
         if(cab){
             cab.classList.add('cpam-prontuario-heading');
@@ -313,10 +327,11 @@
         const layout=document.createElement('div');layout.id='cpamProntuarioPages';layout.className='space-y-4';
         const nav=document.getElementById('cpamProntuarioNav');
         if(!nav)return false;
+        cpamProntuarioVincularNavegacao(nav);
         nav.innerHTML='';
         nav.setAttribute('role','tablist');nav.setAttribute('aria-label','Seções do prontuário');
         cpamProntuarioMenu.forEach(([id,nome,icone])=>{
-            const b=document.createElement('button');b.type='button';b.className='cpam-prontuario-tab';b.dataset.cpamProntuarioTab=id;b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.innerHTML='<i class="fa-solid '+icone+'" aria-hidden="true"></i><span>'+nome+'</span>';b.addEventListener('click',()=>window.cpamProntuarioAbrirTela(id));nav.appendChild(b);
+            const b=document.createElement('button');b.type='button';b.className='cpam-prontuario-tab';b.dataset.cpamProntuarioTab=id;b.setAttribute('role','tab');b.setAttribute('aria-selected','false');b.innerHTML='<i class="fa-solid '+icone+'" aria-hidden="true"></i><span>'+nome+'</span>';nav.appendChild(b);
         });
         const paginas=document.createElement('div');paginas.className='min-w-0';
         const criarPane=(id,conteudo)=>{const p=document.createElement('section');p.className='hidden cpam-prontuario-pane';p.dataset.cpamProntuarioPane=id;p.id='cpamProntuarioPane'+id.charAt(0).toUpperCase()+id.slice(1);if(conteudo)p.appendChild(conteudo);paginas.appendChild(p);return p;};
