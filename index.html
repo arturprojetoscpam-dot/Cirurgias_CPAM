@@ -7482,8 +7482,15 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             const requisicaoProntuario=++sequenciaAberturaProntuario;
             const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select(CAMPOS_PACIENTE_MODAL).eq('id',id).single();if(erroPaciente)throw erroPaciente;
             if(requisicaoProntuario!==sequenciaAberturaProntuario)return;
-            if(!atualizarHistorico){const rotaAtual=obterRotaPaciente();const normalizarCodigoPaciente=valor=>String(valor??'').trim().replace(/^0+(?=[0-9])/,'');if(!rotaAtual||rotaAtual.tipo!=='historico'||normalizarCodigoPaciente(rotaAtual.id)!==normalizarCodigoPaciente(paciente.codigo_paciente))return;}
-            if(atualizarHistorico)definirRota('/pacientes/'+encodeURIComponent(paciente.codigo_paciente),false);else if(caminhoAtual().startsWith('/prontuariopacientes/'))definirRota('/pacientes/'+encodeURIComponent(paciente.codigo_paciente),true);
+            if(!atualizarHistorico){
+                const rotaAtual=obterRotaPaciente();
+                const normalizarCodigoPaciente=valor=>String(valor??'').trim().replace(/^0+(?=[0-9])/,'');
+                const corresponde=rotaAtual&&(rotaAtual.tipo==='historico-id'?String(rotaAtual.id)===String(paciente.id):rotaAtual.tipo==='historico'&&normalizarCodigoPaciente(rotaAtual.id)===normalizarCodigoPaciente(paciente.codigo_paciente));
+                if(!corresponde)return;
+            }
+            const rotaCanonica='/pacientes/id/'+encodeURIComponent(paciente.id);
+            if(atualizarHistorico)definirRota(rotaCanonica,false);
+            else if(caminhoAtual().startsWith('/prontuariopacientes/')||obterRotaPaciente()?.tipo==='historico')definirRota(rotaCanonica,true);
             pacienteHistoricoAtual=paciente;atualizarResumoPacienteHistorico(paciente);document.getElementById('btnNovaCirurgiaHistorico').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfilAtual.role));document.getElementById('btnEditarPacienteHistorico').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfilAtual.role));const secProntuario=document.getElementById('secHistoricoCirurgias');secProntuario.classList.add('hidden');let prontuarioPronto=false;try{if(typeof window.cpamInicializarProntuario!=='function'){if(!window.cpamProntuarioScriptPromise){window.cpamProntuarioScriptPromise=new Promise((resolve,reject)=>{const scriptAtual=document.createElement('script');scriptAtual.src=new URL('/evolucao-medica.js?v=20261204-10',location.origin).href;scriptAtual.onload=()=>resolve();scriptAtual.onerror=()=>reject(new Error('Não foi possível carregar o módulo do prontuário.'));document.head.appendChild(scriptAtual);});}await Promise.race([window.cpamProntuarioScriptPromise,new Promise((_,reject)=>setTimeout(()=>reject(new Error('O carregamento do prontuário excedeu o tempo limite.')),12000))]);}const limite=Date.now()+2500;while(Date.now()<limite&&!prontuarioPronto){const montado=typeof window.cpamInicializarProntuario==='function'&&window.cpamInicializarProntuario();const nav=document.getElementById('cpamProntuarioNav'),paginas=document.getElementById('cpamProntuarioPages');prontuarioPronto=!!(montado&&nav?.querySelector('[data-cpam-prontuario-tab="dados"]')&&paginas?.querySelector('[data-cpam-prontuario-pane="dados"]'));if(prontuarioPronto)break;await new Promise(resolve=>setTimeout(resolve,50));}if(!prontuarioPronto)throw new Error('O novo modelo do prontuário não foi inicializado.');if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('dados');}catch(erro){console.error('CPAM: falha ao preparar a navegação do prontuário; exibindo conteúdo de segurança:',erro);secProntuario.classList.remove('hidden');document.getElementById('secPacientes').classList.add('hidden');exibirToast('O novo menu do prontuário não carregou. Exibindo os dados do paciente no modo de segurança.','erro');}secProntuario.classList.remove('hidden');document.getElementById('secPacientes').classList.add('hidden');
             atualizarCabecalhoProntuarioPaciente(paciente);
             document.getElementById('gridCirurgias').innerHTML='<tr><td colspan="6" class="p-8 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2 text-teal-600"></i>Carregando histórico...</td></tr>';
@@ -7959,6 +7966,8 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
         function obterRotaPaciente(){
             const caminho=caminhoAtual();
             if(caminho==='/pacientes/novo')return {tipo:'novo',id:null};
+            const historicoPorId=caminho.match(/^\/pacientes\/id\/([^/]+)$/);
+            if(historicoPorId)return {tipo:'historico-id',id:decodeURIComponent(historicoPorId[1])};
             const edicao=caminho.match(/^\/pacientes\/([^/]+)\/editar$/);
             if(edicao)return {tipo:'editar',id:decodeURIComponent(edicao[1])};
             const historico=caminho.match(/^\/(?:pacientes|prontuariopacientes)\/([^/]+)$/);
@@ -8016,19 +8025,26 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 const inicio=document.getElementById('secInicio');if(inicio)inicio.style.setProperty('display','none','important');
                 void (async function(){
                     try{
-                        // Aceita o código exatamente como está na URL e suas formas
-                        // equivalentes com/sem zeros à esquerda (ex.: 7289 / 0007289).
-                        const codigoBruto=String(rota.id??'').trim();
-                        const codigoSemZeros=codigoBruto.replace(/^0+(?=[0-9])/,'');
-                        const codigos=[...new Set([codigoBruto,codigoBruto.padStart(7,'0'),codigoSemZeros,codigoSemZeros.padStart(7,'0')].filter(Boolean))];
                         let pacienteEncontrado=null,erroBusca=null;
-                        for(const codigo of codigos){
-                            const consulta=await supabaseClient.from('pacientes').select('id,codigo_paciente').eq('codigo_paciente',codigo).maybeSingle();
-                            if(consulta.error){erroBusca=consulta.error;continue;}
-                            if(consulta.data){pacienteEncontrado=consulta.data;break;}
+                        if(rota.tipo==='historico-id'){
+                            // Rota canônica: restaura exatamente o mesmo registro pelo UUID,
+                            // sem depender do código numérico exibido ao usuário.
+                            const consulta=await supabaseClient.from('pacientes').select('id,codigo_paciente').eq('id',rota.id).maybeSingle();
+                            if(consulta.error)erroBusca=consulta.error;
+                            else pacienteEncontrado=consulta.data;
+                        }else{
+                            // Compatibilidade com URLs antigas que ainda usam o código do paciente.
+                            const codigoBruto=String(rota.id??'').trim();
+                            const codigoSemZeros=codigoBruto.replace(/^0+(?=[0-9])/,'');
+                            const codigos=[...new Set([codigoBruto,codigoBruto.padStart(7,'0'),codigoSemZeros,codigoSemZeros.padStart(7,'0')].filter(Boolean))];
+                            for(const codigo of codigos){
+                                const consulta=await supabaseClient.from('pacientes').select('id,codigo_paciente').eq('codigo_paciente',codigo).maybeSingle();
+                                if(consulta.error){erroBusca=consulta.error;continue;}
+                                if(consulta.data){pacienteEncontrado=consulta.data;break;}
+                            }
                         }
                         if(caminhoAtual()!==caminho)return;
-                        if(!pacienteEncontrado)throw erroBusca||new Error('Paciente não encontrado para o código '+codigoBruto+'.');
+                        if(!pacienteEncontrado)throw erroBusca||new Error('Paciente não encontrado para a identificação informada na URL.');
                         if(rota.tipo==='editar')await abrirCadastroPaciente(pacienteEncontrado.id,false);
                         else await abrirHistoricoPaciente(pacienteEncontrado.id,false);
                     }catch(error){if(caminhoAtual()!==caminho)return;console.error('Falha ao restaurar a rota do prontuário:',error);exibirToast(mensagemErroAmigavel(error,'Não foi possível restaurar o prontuário deste paciente. Tente novamente.'),'erro');definirRota('/pacientes',true);navegarSistema('pesquisa',false);}
