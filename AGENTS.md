@@ -341,3 +341,15 @@ Não esconda erros, limitações ou incertezas. Se o pedido puder afetar dados, 
 ## Regra de ouro
 
 **Preservar o que funciona, alterar somente o necessário e validar antes de publicar.**
+
+## 8. Orientações de preparo e dados da Regulação
+
+- As orientações de preparo devem ser mantidas no cadastro central do Supabase, na tabela `public.orientacoes_preparo_procedimentos`, vinculadas ao código do procedimento do catálogo `public.procedimentos`.
+- Ao selecionar um procedimento na tela **Regular Cirurgia**, o sistema deve consultar o cadastro e carregar automaticamente o texto ativo correspondente.
+- Nunca reutilizar o preparo de outro procedimento. Se não houver orientação cadastrada, informar claramente que não existe preparo cadastrado e deixar o campo sem texto automático.
+- Somente perfis **Administrador** e **Coordenação** podem criar ou atualizar orientações. Os demais perfis autenticados podem consultar as orientações para a Regulação.
+- O texto carregado no agendamento deve ser salvo como cópia daquele atendimento em `agendamentos_eletivos.orientacoes_preparo`, preservando o conteúdo encaminhado ao Bloco mesmo que o cadastro central seja atualizado posteriormente.
+- A pergunta **OPME necessária?** é obrigatória na Regulação e deve aceitar somente **Sim** ou **Não**. Quando a resposta for **Sim**, a descrição dos materiais/equipamentos é obrigatória. Quando for **Não**, a descrição deve ficar vazia e ser gravada como `NULL`.
+- A validação de OPME deve existir tanto na interface quanto na função de banco `public.regulacao_agendamento_criar` / `private.regulacao_agendamento_criar`; não confiar somente na validação do navegador.
+- **Turno** e **local da cirurgia** são opcionais na Regulação. Não preencher valores presumidos nem impedir o salvamento quando estiverem vazios. A programação específica da equipe Gastro continua respeitando a agenda configurada para o profissional.
+- O Bloco Cirúrgico deve receber e visualizar as orientações, a resposta de OPME e sua descrição, além do turno e local quando definidos. Não remover esses campos das consultas, telas, histórico ou impressões relacionadas ao agendamento.
