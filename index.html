@@ -8984,7 +8984,7 @@ async function renderizarPacientesAgendadosHoje(){
         }
         async function gastroImprimirExameHistorico(registroId){
             if(!gastroPacienteProntuarioAtual){exibirToast('Abra o prontuário do paciente antes de imprimir.','erro');return;}
-            const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para visualizar a impressão.','erro');return;}
+            const w=janela||window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para visualizar a impressão.','erro');return;}
             w.document.open();w.document.write('<!doctype html><html lang="pt-BR"><body style="font:14px Arial;padding:24px">Preparando laudo...</body></html>');w.document.close();
             try{
                 const [pr,hr]=await Promise.all([
@@ -9086,7 +9086,7 @@ async function renderizarPacientesAgendadosHoje(){
                 b.setAttribute('aria-selected',ativo?'true':'false');
             });
         }
-        async function gastroImprimirDocumentoSalvo(documentoId){
+        async function gastroImprimirDocumentoSalvo(documentoId,janela=null){
             if(!gastroPacienteProntuarioAtual){exibirToast('Abra o prontuário antes de imprimir o laudo.','erro');return;}
             const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para visualizar a impressão.','erro');return;}
             w.document.open();w.document.write('<!doctype html><html lang="pt-BR"><body style="font:14px Arial;padding:24px">Preparando laudo...</body></html>');w.document.close();
@@ -9224,14 +9224,15 @@ async function renderizarPacientesAgendadosHoje(){
         }
         async function gastroImprimirLaudoGenerico(){
             if(!gastroLaudoAtual)return;
+            const janela=window.open('','_blank');if(!janela){exibirToast('Permita a abertura de janelas para visualizar e imprimir o laudo.','erro');return;}
             try{
                 let documento=gastroLaudoDocumento;
-                if(!documento||documento.status!=='finalizado'){documento=await gastroSalvarLaudoGenerico(false);if(!documento)return;}
+                if(!documento||documento.status!=='finalizado'){documento=await gastroSalvarLaudoGenerico(false);if(!documento)throw new Error('Salve o rascunho antes de imprimir.');}
                 const anterior=gastroPacienteProntuarioAtual;
                 gastroPacienteProntuarioAtual=gastroLaudoAtual.paciente_id;
-                await gastroImprimirDocumentoSalvo(documento.id);
+                await gastroImprimirDocumentoSalvo(documento.id,janela);
                 gastroPacienteProntuarioAtual=anterior;
-            }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível preparar a impressão do laudo.'),'erro');}
+            }catch(error){try{janela.close();}catch(_){}console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível preparar a impressão do laudo.'),'erro');}
         }
         
         let gastroEDAAtual=null,gastroEDADocumento=null;
@@ -9269,15 +9270,16 @@ async function renderizarPacientesAgendadosHoje(){
         async function gastroSalvarAdendoEDA(){const texto=document.getElementById('gastroEDA_adendo_texto')?.value.trim()||'',justificativa=document.getElementById('gastroEDA_adendo_just')?.value.trim()||'';if(!gastroEDADocumento||gastroEDADocumento.status!=='finalizado'||!texto||!justificativa){exibirToast('Informe o texto e a justificativa.','erro');return;}const {error}=await supabaseClient.from('gastro_adendos').insert({documento_id:gastroEDADocumento.id,texto,justificativa});if(error){exibirToast(mensagemErroAmigavel(error,'Não foi possível registrar o adendo. Confira os dados e tente novamente.'),'erro');return;}exibirToast('Adendo registrado; laudo original preservado.','sucesso');await gastroAbrirEditorEDA(gastroEDAAtual.id);}
         async function gastroImprimirLaudoEDA(){
           if(!gastroEDAAtual)return;
+          const janela=window.open('','_blank');if(!janela){exibirToast('Permita a abertura de janelas para visualizar e imprimir o laudo.','erro');return;}
           try{
             let documento=gastroEDADocumento;
             if(!documento||documento.status!=='finalizado')documento=await gastroSalvarRascunhoEDA();
-            if(!documento)return;
+            if(!documento)throw new Error('Salve o rascunho antes de imprimir.');
             const anterior=gastroPacienteProntuarioAtual;
             gastroPacienteProntuarioAtual=gastroEDAAtual.paciente_id;
-            await gastroImprimirDocumentoSalvo(documento.id);
+            await gastroImprimirDocumentoSalvo(documento.id,janela);
             gastroPacienteProntuarioAtual=anterior;
-          }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível preparar a impressão do laudo.'),'erro');}
+          }catch(error){try{janela.close();}catch(_){}console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível preparar a impressão do laudo.'),'erro');}
         }
 
         let gastroColonAtual=null,gastroColonDocumento=null;
@@ -9299,15 +9301,16 @@ async function renderizarPacientesAgendadosHoje(){
         async function gastroSalvarAdendoColonoscopia(){const texto=document.getElementById('gastroColon_adendo_texto')?.value.trim()||'',justificativa=document.getElementById('gastroColon_adendo_just')?.value.trim()||'';if(!gastroColonDocumento||gastroColonDocumento.status!=='finalizado'||!texto||!justificativa){exibirToast('Informe o texto e a justificativa.','erro');return;}const {error}=await supabaseClient.from('gastro_adendos').insert({documento_id:gastroColonDocumento.id,texto,justificativa});if(error){exibirToast(mensagemErroAmigavel(error,'Não foi possível registrar o adendo. Confira os dados e tente novamente.'),'erro');return;}exibirToast('Adendo registrado; laudo original preservado.','sucesso');await gastroAbrirEditorColon(gastroColonAtual.id);}
         async function gastroImprimirLaudoColonoscopia(){
             if(!gastroColonAtual)return;
+            const janela=window.open('','_blank');if(!janela){exibirToast('Permita a abertura de janelas para visualizar e imprimir o laudo.','erro');return;}
             try{
                 let documento=gastroColonDocumento;
                 if(!documento||documento.status!=='finalizado')documento=await gastroSalvarRascunhoColonoscopia();
-                if(!documento)return;
+                if(!documento)throw new Error('Salve o rascunho antes de imprimir.');
                 const anterior=gastroPacienteProntuarioAtual;
                 gastroPacienteProntuarioAtual=gastroColonAtual.paciente_id;
-                await gastroImprimirDocumentoSalvo(documento.id);
+                await gastroImprimirDocumentoSalvo(documento.id,janela);
                 gastroPacienteProntuarioAtual=anterior;
-            }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível preparar a impressão do laudo.'),'erro');}
+            }catch(error){try{janela.close();}catch(_){}console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível preparar a impressão do laudo.'),'erro');}
         }
         async function gastroAbrirTodosDocumentos(){
             const painel=document.getElementById('gastroTodosDocumentos');painel.classList.remove('hidden');painel.innerHTML='<div class="p-6 text-center text-sm text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando documentos...</div>';
