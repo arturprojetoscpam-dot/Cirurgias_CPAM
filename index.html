@@ -8933,6 +8933,47 @@ async function renderizarPacientesAgendadosHoje(){
                 exibirToast('Falha ao carregar a agenda de Gastroenterologia.','erro');
             }
         }
+        let gastroMenuOpcoesAberto=null;
+        function gastroFecharMenuOpcoes(){
+            if(!gastroMenuOpcoesAberto)return;
+            const {menu,trigger}=gastroMenuOpcoesAberto;
+            menu?.remove();
+            trigger?.setAttribute('aria-expanded','false');
+            gastroMenuOpcoesAberto=null;
+        }
+        function gastroAlternarMenuOpcoes(event,agendamentoId,pacienteId,podeLaudar,podeAusencia){
+            event?.stopPropagation();
+            const trigger=event?.currentTarget;
+            if(gastroMenuOpcoesAberto?.trigger===trigger){gastroFecharMenuOpcoes();return;}
+            gastroFecharMenuOpcoes();
+            const menu=document.createElement('div');
+            menu.setAttribute('role','menu');
+            menu.setAttribute('aria-label','Opções do exame');
+            menu.className='fixed z-[99999] w-[min(280px,calc(100vw-24px))] overflow-hidden rounded-xl border border-emerald-200 bg-white p-2 shadow-2xl ring-1 ring-slate-900/10';
+            const item=(tipo,icone,titulo,descricao,cor,disabled=false)=>'<button type="button" role="menuitem" '+(disabled?'disabled':'')+' onclick="gastroExecutarOpcaoAgenda(\\''+tipo+'\\',\\''+agendamentoId+'\\',\\''+pacienteId+'\\')" class="flex w-full items-start gap-3 rounded-lg px-3 py-3 text-left transition '+(disabled?'cursor-not-allowed opacity-40':'hover:bg-emerald-50 focus:bg-emerald-50')+'"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg '+cor+'"><i class="'+icone+'"></i></span><span class="min-w-0"><strong class="block text-sm font-bold text-slate-800">'+titulo+'</strong><span class="mt-0.5 block text-xs leading-snug text-slate-500">'+descricao+'</span></span></button>';
+            menu.innerHTML=item('laudo','fa-solid fa-file-pen',podeLaudar?'Laudo':'Laudo indisponível',podeLaudar?'Abrir o editor ou visualizar o laudo':'Indisponível para a situação atual','bg-emerald-100 text-emerald-900',!podeLaudar)+'<div class="mx-2 border-t border-slate-100"></div>'+item('prontuario','fa-regular fa-folder-open','Prontuário','Abrir o prontuário completo do paciente','bg-slate-100 text-slate-700')+'<div class="mx-2 border-t border-slate-100"></div>'+item('ausencia','fa-solid fa-user-xmark','Registrar ausência','Informar que o paciente não compareceu','bg-rose-50 text-rose-700',!podeAusencia);
+            document.body.appendChild(menu);
+            const rect=trigger.getBoundingClientRect(),largura=Math.min(280,window.innerWidth-24);
+            const left=Math.max(12,Math.min(rect.right-largura,window.innerWidth-largura-12));
+            const altura=Math.min(menu.offsetHeight||230,window.innerHeight-24);
+            const top=rect.bottom+6+altura<=window.innerHeight?rect.bottom+6:Math.max(12,rect.top-altura-6);
+            menu.style.left=left+'px';menu.style.top=top+'px';
+            trigger.setAttribute('aria-expanded','true');
+            gastroMenuOpcoesAberto={menu,trigger};
+            if(!window.__gastroMenuOpcoesListeners){
+                document.addEventListener('click',e=>{if(gastroMenuOpcoesAberto&&!gastroMenuOpcoesAberto.menu.contains(e.target)&&!e.target.closest('[data-gastro-opcoes-trigger]'))gastroFecharMenuOpcoes();});
+                document.addEventListener('keydown',e=>{if(e.key==='Escape'&&gastroMenuOpcoesAberto){gastroFecharMenuOpcoes();}});
+                window.addEventListener('resize',gastroFecharMenuOpcoes);
+                window.addEventListener('scroll',gastroFecharMenuOpcoes,true);
+                window.__gastroMenuOpcoesListeners=true;
+            }
+        }
+        function gastroExecutarOpcaoAgenda(tipo,agendamentoId,pacienteId){
+            gastroFecharMenuOpcoes();
+            if(tipo==='laudo')return gastroAbrirEditorLaudo(agendamentoId);
+            if(tipo==='prontuario')return gastroAbrirProntuario(pacienteId);
+            if(tipo==='ausencia')return gastroRegistrarAusencia(agendamentoId);
+        }
         function gastroRenderizarLista(){
             const lista=document.getElementById('gastroListaAtendimentos');if(!lista)return;
             const busca=gastroNormalizarPesquisa(document.getElementById('gastroBusca')?.value||'');
@@ -8973,11 +9014,8 @@ async function renderizarPacientesAgendadosHoje(){
                 const botaoLaudo=podeLaudar
                     ?'<button type="button" onclick="gastroAbrirEditorLaudo(\''+a.id+'\')" class="inline-flex h-7 w-full items-center justify-center gap-1 whitespace-nowrap rounded-md bg-[#123C32] px-2.5 text-xs font-medium text-white transition hover:bg-[#1b5948]"><i class="fa-solid fa-file-pen text-[10px]"></i>'+rotuloLaudo+'</button>'
                     :'<button type="button" disabled title="Laudo indisponível para este estado" class="inline-flex h-7 w-full cursor-not-allowed items-center justify-center gap-1 whitespace-nowrap rounded-md bg-slate-100 px-2.5 text-xs font-medium text-slate-400"><i class="fa-solid fa-file-pen text-[10px]"></i>'+rotuloLaudo+'</button>';
-                const botaoProntuario='<button type="button" onclick="gastroAbrirProntuario(\''+a.paciente_id+'\')" class="inline-flex items-center rounded-sm px-0.5 py-0.5 text-[11px] font-medium text-slate-500 transition hover:text-emerald-800 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"><i class="fa-regular fa-folder-open mr-1 text-[10px]"></i>Prontuário</button>';
-                const botaoAusencia=podeAusencia
-                    ?'<button type="button" onclick="gastroRegistrarAusencia(\''+a.id+'\')" class="inline-flex items-center rounded-sm px-0.5 py-0.5 text-[11px] font-medium text-rose-600 transition hover:text-rose-700 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-600"><i class="fa-solid fa-user-xmark mr-1 text-[10px]"></i>Ausência</button>'
-                    :'<span></span>';
-                return '<tr class="border-b border-slate-100 last:border-0 hover:bg-slate-50/70"><td class="whitespace-nowrap px-2 py-2 align-middle"><span class="inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-emerald-100 bg-emerald-50 px-1.5 text-sm font-extrabold tabular-nums text-emerald-800">'+(index+1)+'</span></td><td class="min-w-[210px] px-2 py-1.5 align-middle"><button type="button" onclick="gastroAbrirProntuario(\''+a.paciente_id+'\')" class="m-0 block max-w-full p-0 text-left text-sm font-extrabold leading-[1.05] text-slate-900 hover:text-emerald-800">'+escaparHtml(a.nome_paciente||'Paciente sem nome')+'</button><span class="mt-0 block text-[10px] leading-[1.05] text-slate-500">Idade: '+escaparHtml(idade==='-'?'Não informada':idade)+' <span class="text-slate-300">·</span> CPF: '+escaparHtml(a.cpf||'—')+'</span></td><td class="min-w-[250px] px-3 py-1.5 align-middle"><strong class="block text-xs font-extrabold leading-tight text-slate-800">'+escaparHtml(a.procedimento_nome||'Exame gastroenterológico')+'</strong><span class="mt-1 block text-[11px] leading-tight text-slate-500">'+escaparHtml(a.medico_nome||'Médico não informado')+(a.medico_crm?' <span class="whitespace-nowrap">· CRM '+escaparHtml(a.medico_crm)+'</span>':'')+'</span></td><td class="min-w-[125px] px-3 py-2 align-middle"><strong class="block text-[11px] font-extrabold text-slate-800">'+escaparHtml(turno.toLocaleUpperCase('pt-BR'))+'</strong><span class="mt-0 block text-[10px] leading-[1.05] text-slate-500">'+escaparHtml(horario)+'</span></td><td class="whitespace-nowrap px-3 py-3"><span class="inline-flex rounded-full border px-2.5 py-1 text-[10px] font-bold '+classeBadge+'">'+escaparHtml(rotulo)+'</span></td><td class="min-w-[170px] px-2 py-1.5 align-middle"><div class="flex min-w-[158px] flex-col items-start gap-1">'+botaoLaudo+'<div class="flex flex-wrap items-center gap-x-1.5">'+botaoProntuario+(podeAusencia?'<span class="text-[10px] text-slate-300">·</span>'+botaoAusencia:'')+'</div></div></td></tr>';
+                const menuOpcoes='<button type="button" data-gastro-opcoes-trigger="true" aria-label="Mais opções" aria-haspopup="menu" aria-expanded="false" onclick="gastroAlternarMenuOpcoes(event,\\''+a.id+'\\',\\''+a.paciente_id+'\\','+podeLaudar+','+podeAusencia+')" class="inline-flex h-7 w-8 shrink-0 items-center justify-center rounded-md border border-emerald-200 bg-white text-lg font-bold leading-none text-emerald-900 shadow-sm transition hover:border-emerald-400 hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700" title="Mais opções">⋮</button>';
+                return '<tr class="border-b border-slate-100 last:border-0 hover:bg-slate-50/70"><td class="whitespace-nowrap px-2 py-2 align-middle"><span class="inline-flex h-7 min-w-7 items-center justify-center rounded-lg border border-emerald-100 bg-emerald-50 px-1.5 text-sm font-extrabold tabular-nums text-emerald-800">'+(index+1)+'</span></td><td class="min-w-[210px] px-2 py-1.5 align-middle"><button type="button" onclick="gastroAbrirProntuario(\''+a.paciente_id+'\')" class="m-0 block max-w-full p-0 text-left text-sm font-extrabold leading-[1.05] text-slate-900 hover:text-emerald-800">'+escaparHtml(a.nome_paciente||'Paciente sem nome')+'</button><span class="mt-0 block text-[10px] leading-[1.05] text-slate-500">Idade: '+escaparHtml(idade==='-'?'Não informada':idade)+' <span class="text-slate-300">·</span> CPF: '+escaparHtml(a.cpf||'—')+'</span></td><td class="min-w-[250px] px-3 py-1.5 align-middle"><strong class="block text-xs font-extrabold leading-tight text-slate-800">'+escaparHtml(a.procedimento_nome||'Exame gastroenterológico')+'</strong><span class="mt-1 block text-[11px] leading-tight text-slate-500">'+escaparHtml(a.medico_nome||'Médico não informado')+(a.medico_crm?' <span class="whitespace-nowrap">· CRM '+escaparHtml(a.medico_crm)+'</span>':'')+'</span></td><td class="min-w-[125px] px-3 py-2 align-middle"><strong class="block text-[11px] font-extrabold text-slate-800">'+escaparHtml(turno.toLocaleUpperCase('pt-BR'))+'</strong><span class="mt-0 block text-[10px] leading-[1.05] text-slate-500">'+escaparHtml(horario)+'</span></td><td class="whitespace-nowrap px-3 py-3"><span class="inline-flex rounded-full border px-2.5 py-1 text-[10px] font-bold '+classeBadge+'">'+escaparHtml(rotulo)+'</span></td><td class="whitespace-nowrap px-2 py-1.5 align-middle"><div class="flex min-w-[142px] items-center gap-1.5">'+botaoLaudo+menuOpcoes+'</div></td></tr>';
             }).join('');
             lista.innerHTML='<div class="mb-5 mt-1 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-100 bg-emerald-50/50 px-4 py-3"><span class="text-lg font-extrabold tracking-tight text-emerald-950 sm:text-xl">'+registros.length+' '+(registros.length===1?'Exame Gastro na programação':'Exames Gastro na programação')+'</span><span class="text-xs text-slate-500">Fila assistencial · '+escaparHtml(gastroFormatarData(hojeISO))+'</span></div><div class="w-full overflow-x-auto rounded-xl border border-slate-200"><table class="w-full min-w-[980px] border-collapse text-left"><colgroup><col style="width:4%"><col style="width:25%"><col style="width:25%"><col style="width:14%"><col style="width:16%"><col style="width:16%"></colgroup><thead class="bg-slate-100"><tr><th class="px-2 py-2.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-700">Nº</th><th class="px-2 py-2.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-700">Paciente / dados</th><th class="px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-700">Exame / procedimento</th><th class="px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-700">Turno / horário</th><th class="px-3 py-2.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-700">Situação</th><th class="px-2 py-2.5 text-[11px] font-extrabold uppercase tracking-wide text-slate-700">Ação</th></tr></thead><tbody>'+linhas+'</tbody></table></div><div class="border-t border-slate-100 bg-slate-50/60 px-4 py-3 text-[10px] text-slate-500">Exibindo '+registros.length+' de '+baseHoje.length+' exame(s) previstos para '+gastroFormatarData(hojeISO)+'.</div>';
         }
