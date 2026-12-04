@@ -360,9 +360,11 @@
         nav.scrollLeft=0;
         return true;
     }
+    // A montagem do prontuário NÃO deve ocorrer no carregamento global da página.
+    // Em um F5, o módulo é avaliado antes da restauração da sessão e da rota do paciente.
+    // A montagem antecipada reorganizava o DOM vazio e fazia a abertura seguir um fluxo
+    // diferente daquele usado ao entrar normalmente no prontuário.
+    // O único ponto de montagem é abrirProntuarioUnico(), depois de carregar o paciente.
     window.cpamInicializarProntuario=cpamInicializarProntuario;
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cpamInicializarProntuario,{once:true});
-    else cpamInicializarProntuario();
-    window.addEventListener('pageshow',function(){if(document.getElementById('secHistoricoCirurgias')&&!document.getElementById('cpamProntuarioPages'))cpamInicializarProntuario();});
 
 })();
