@@ -241,6 +241,41 @@ Se não for possível visualizar ou testar a impressão, declarar explicitamente
 
 ## 6. Regras de negócio e integridade funcional
 
+### 6.1. Regulação de Cirurgias — orientações, OPME, local e turno
+
+Estas regras são obrigatórias para a criação e edição de registros na Regulação de Cirurgias e para a transmissão das informações ao Bloco Cirúrgico.
+
+**Orientações do procedimento**
+- As orientações devem ser consultadas e carregadas dinamicamente do banco de dados conforme o procedimento selecionado.
+- Exemplo: ao selecionar Endoscopia, buscar no banco a orientação cadastrada para Endoscopia.
+- Não escrever orientações fixas no formulário nem reutilizar orientação de outro procedimento.
+- Se não houver orientação cadastrada para o procedimento, informar claramente que não existe orientação cadastrada; nunca inventar ou presumir um texto.
+
+**OPME — resposta obrigatória**
+- O usuário deve responder obrigatoriamente se a cirurgia terá OPME: **Sim** ou **Não**.
+- Não permitir salvar o registro enquanto essa pergunta não tiver sido respondida.
+- Quando a resposta for **Sim**, exibir um campo de descrição dos materiais necessários, seguindo o padrão visual do campo de Observações.
+- Com OPME = **Sim**, a descrição dos materiais também é obrigatória; não permitir salvar uma resposta afirmativa sem especificação.
+- Quando a resposta for **Não**, ocultar o campo de descrição e registrar explicitamente que a cirurgia não terá OPME.
+- Ao alterar de **Sim** para **Não**, não manter uma descrição antiga como se ainda fosse válida; garantir que o dado persistido represente a resposta atual.
+
+**Local da cirurgia — opcional**
+- A Regulação pode informar o local onde a cirurgia será realizada, quando souber.
+- O preenchimento não é obrigatório e a ausência do local não pode bloquear o salvamento.
+- Não presumir nem preencher automaticamente um local sem informação confirmada.
+
+**Turno — opcional**
+- A Regulação pode informar o turno da cirurgia, quando souber.
+- O preenchimento não é obrigatório e a ausência do turno não pode bloquear o salvamento.
+- Não presumir nem preencher automaticamente um turno sem informação confirmada.
+
+**Integração com o Bloco Cirúrgico**
+- As orientações vinculadas ao procedimento, a resposta sobre OPME, a descrição dos materiais (quando aplicável), o local e o turno devem acompanhar o registro e ficar disponíveis para consulta pelo Bloco Cirúrgico.
+- Preservar essas informações durante visualização, edição, programação e impressão, nos locais em que forem pertinentes.
+- Não transformar os campos opcionais de local e turno em obrigatórios em etapas posteriores sem autorização expressa.
+- Validar tanto a interface quanto as regras de gravação no banco; validação apenas visual não é suficiente para garantir a integridade dos dados.
+
+
 - Não presuma regras clínicas, administrativas ou de regulação.
 - Preserve o histórico de pacientes e ocorrências cirúrgicas.
 - Não confunda dados do paciente com dados específicos de cada cirurgia ou agendamento.
