@@ -9280,7 +9280,6 @@ async function renderizarPacientesAgendadosHoje(){
           }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível preparar a impressão do laudo.'),'erro');}
         }
 
-        let gastroColonAtual=null
         let gastroColonAtual=null,gastroColonDocumento=null;
         const gastroColon_campos=[['indicacao_clinica','Indicação clínica'],['preparo','Preparo intestinal / escala de Boston'],['progressao','Progressão do aparelho e alcance'],['ceco','Ceco e referências anatômicas'],['ileoterminal','Íleo terminal (se avaliado)'],['colon_direito','Cólon direito / ascendente'],['colon_transverso','Cólon transverso'],['colon_esquerdo','Cólon esquerdo / descendente'],['sigmoide','Sigmoide'],['reto_anal','Reto e canal anal'],['biopsias','Biópsias / materiais coletados'],['intervencoes','Polipectomias / intervenções / intercorrências'],['conclusao','Impressão diagnóstica / conclusão']];
         function gastroColonLerConteudo(){const c={};gastroColon_campos.forEach(([id])=>c[id]=document.getElementById('gastroColon_'+id)?.value.trim()||'');c.data_exame=document.getElementById('gastroColon_data')?.value||'';c.medico_nome=gastroColonAtual?.medico_nome||'';c.medico_crm=gastroColonAtual?.medico_crm||'';return c;}
