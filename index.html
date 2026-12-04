@@ -9193,11 +9193,19 @@ async function renderizarPacientesAgendadosHoje(){
                 painel.scrollIntoView({behavior:'smooth',block:'start'});
             }catch(error){console.error(error);painel.innerHTML='<div class="p-6 text-sm font-semibold text-rose-700">Não foi possível abrir o prontuário: '+escaparHtml(error.message||'erro inesperado')+'</div>';}
         }
-        function gastroAbrirProntuario(pacienteId){
+        async function gastroAbrirProntuario(pacienteId){
             if(!pacienteId)return;
-            const url=location.origin+'/gastroenterologia/prontuario/'+encodeURIComponent(pacienteId);
-            const novaAba=window.open(url,'_blank');
-            if(!novaAba)exibirToast('O navegador bloqueou a nova aba. Permita pop-ups para abrir o prontuário.','erro');
+            try{
+                const {data:paciente,error}=await supabaseClient.from('pacientes').select('codigo_paciente').eq('id',pacienteId).single();
+                if(error)throw error;
+                if(!paciente?.codigo_paciente)throw new Error('O paciente não possui um código de prontuário CPAM válido.');
+                const rota='/pacientes/'+encodeURIComponent(paciente.codigo_paciente);
+                // Abre o prontuário convencional na guia atual, sem criar uma nova aba.
+                location.assign(rota);
+            }catch(error){
+                console.error('Falha ao direcionar para o prontuário convencional:',error);
+                exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o prontuário convencional deste paciente.'),'erro');
+            }
         }
         function gastroFecharProntuario(){
             definirRota('/gastroenterologia/pacientes',true);
