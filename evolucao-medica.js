@@ -268,7 +268,7 @@
         let raiz=document.getElementById('cpamProntuarioPages');
         if(!raiz&&typeof cpamInicializarProntuario==='function'){cpamInicializarProntuario();raiz=document.getElementById('cpamProntuarioPages');}
         if(!raiz){console.error('CPAM: não foi possível montar as abas do prontuário.');return;}
-        const valido=cpamProntuarioMenu.some(x=>x[0]===tipo)?tipo:'dados';
+        const valido=cpamProntuarioMenu.some(x=>x[0]===tipo)?tipo:'dados';try{const pacienteAtual=cpamEvoPaciente();if(pacienteAtual?.id)sessionStorage.setItem('cpam_prontuario_aba_'+pacienteAtual.id,valido);}catch(_){} 
         raiz.querySelectorAll('[data-cpam-prontuario-pane]').forEach(p=>p.classList.toggle('hidden',p.dataset.cpamProntuarioPane!==valido));
         raiz.querySelectorAll('[data-cpam-prontuario-tab]').forEach(b=>{
             const ativo=b.dataset.cpamProntuarioTab===valido;
