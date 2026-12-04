@@ -9132,7 +9132,7 @@ async function renderizarPacientesAgendadosHoje(){
                 }
                 const analise=sec('ANÁLISE',analiseHtml);
                 const impressaoValor=c.impressao_diagnostica||c.conclusao||camposAnalise.conclusao||'';
-                const impressaoHtml=String(impressaoValor||'').includes('<')?rich(impressaoValor):String(impressaoValor||'').split(/\\n|;/).map(x=>x.trim()).filter(Boolean).map((x,i)=>'<p><strong>'+( /^\\d+\\s*[-.)]/.test(x)?safe(x):(i+1)+'- '+safe(x))+'</strong></p>').join('');
+                const impressaoHtml=String(impressaoValor||'').includes('<')?rich(impressaoValor):String(impressaoValor||'').split(/\n|;/).map(x=>x.trim()).filter(Boolean).map((x,i)=>'<p><strong>'+( /^\d+\s*[-.)]/.test(x)?safe(x):(i+1)+'- '+safe(x))+'</strong></p>').join('');
                 const impressao=sec('IMPRESSÃO DIAGNÓSTICA',impressaoHtml);
                 const ureaseTexto=String(c.urease||camposAnalise.urease||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();
                 const urease=sec('TESTE DA UREASE','<div class="urease"><span>('+(/positiv/.test(ureaseTexto)?'X':'&nbsp;')+') Positivo</span><span>('+(/negativ/.test(ureaseTexto)?'X':'&nbsp;')+') Negativo</span></div>');
