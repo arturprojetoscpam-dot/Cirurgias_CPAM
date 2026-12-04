@@ -7475,7 +7475,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
         function paginaPacientesAnterior(){if(paginaPacientes>1){paginaPacientes--;carregarPacientes();}}
         function proximaPaginaPacientes(){if(paginaPacientes<Math.ceil(totalPacientes/50)){paginaPacientes++;carregarPacientes();}}
         let sequenciaAberturaProntuario=0;
-        async function abrirHistoricoPaciente(id,atualizarHistorico=true){
+        async function abrirProntuarioUnico(id,atualizarHistorico=true){
             const requisicaoProntuario=++sequenciaAberturaProntuario;
             const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select(CAMPOS_PACIENTE_MODAL).eq('id',id).single();if(erroPaciente)throw erroPaciente;
             if(requisicaoProntuario!==sequenciaAberturaProntuario)return;
@@ -7492,6 +7492,8 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             catch(error){if(requisicaoProntuario!==sequenciaAberturaProntuario)return;console.error(error);document.getElementById('gridCirurgias').innerHTML='<tr><td colspan="6" class="p-8 text-center text-rose-600">Falha ao buscar histórico: '+escaparHtml(error.message)+'</td></tr>';exibirToast(mensagemErroAmigavel(error,'Não foi possível carregar o histórico do paciente. Tente novamente.'),'erro');}
             if(requisicaoProntuario===sequenciaAberturaProntuario)await carregarDescricoesCirurgicas(id,requisicaoProntuario);
         }
+        // Alias de compatibilidade: chamadas existentes são encaminhadas ao único fluxo oficial.
+        function abrirHistoricoPaciente(id,atualizarHistorico=true){return abrirProntuarioUnico(id,atualizarHistorico);}
         function voltarListaPacientes(){document.getElementById('secHistoricoCirurgias').classList.add('hidden');document.getElementById('secPacientes').classList.remove('hidden');pacienteHistoricoAtual=null;todosRegistros=[];registrosFiltrados=[];definirRota('/pesquisar-paciente',false);}
         function atualizarDashboard(){
             const total=todosRegistros.length;
@@ -8066,8 +8068,29 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             if(rotaProntuarioGastro){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
                 if(!acessoGastroAtual){definirRota('/inicio',true);navegarSistema('inicio',false);return;}
-                navegarSistema('gastroPacientes',false);
-                void gastroCarregarProntuarioAtual(decodeURIComponent(rotaProntuarioGastro[1]));
+                const rotaAntiga=caminho;
+                void (async function(){
+                    try{
+                        const identificador=decodeURIComponent(rotaProntuarioGastro[1]);
+                        let consulta=await supabaseClient.from('pacientes').select('id,codigo_paciente').eq('id',identificador).maybeSingle();
+                        if(consulta.error)throw consulta.error;
+                        let paciente=consulta.data;
+                        if(!paciente){
+                            consulta=await supabaseClient.from('pacientes').select('id,codigo_paciente').eq('codigo_paciente',identificador).maybeSingle();
+                            if(consulta.error)throw consulta.error;
+                            paciente=consulta.data;
+                        }
+                        if(!paciente)throw new Error('Paciente não encontrado.');
+                        if(caminhoAtual()!==rotaAntiga)return;
+                        definirRota('/pacientes/'+encodeURIComponent(paciente.codigo_paciente),true);
+                        await abrirProntuarioUnico(paciente.id,true);
+                    }catch(error){
+                        if(caminhoAtual()!==rotaAntiga)return;
+                        console.error('Falha ao normalizar a rota antiga do prontuário Gastro:',error);
+                        exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o prontuário do paciente.'),'erro');
+                        definirRota('/gastroenterologia/pacientes',true);navegarSistema('gastroPacientes',false);
+                    }
+                })();
                 return;
             }
             if(caminho==='/gastroenterologia/pacientes'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}if(!acessoGastroAtual){definirRota('/inicio',true);navegarSistema('inicio',false);return;}navegarSistema('gastroPacientes',false);return;}
@@ -9235,17 +9258,11 @@ async function renderizarPacientesAgendadosHoje(){
         }
         function gastroAbrirProntuario(pacienteId){
             if(!pacienteId)return;
-            // Mantém o usuário na guia atual e reutiliza a abertura oficial do prontuário.
-            // Assim, a Gastro não cria uma tela paralela nem uma nova janela.
             document.getElementById('secGastro')?.classList.add('hidden');
-            void (async function(){
-                try{
-                    await abrirHistoricoPaciente(pacienteId,true);
-                }catch(error){
-                    console.error('Falha ao abrir o prontuário convencional pela Gastro:',error);
-                    exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o prontuário deste paciente.'),'erro');
-                }
-            })();
+            void abrirProntuarioUnico(pacienteId,true).catch(error=>{
+                console.error('Falha ao abrir o prontuário pela Gastro:',error);
+                exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o prontuário deste paciente.'),'erro');
+            });
         }
         function gastroFecharProntuario(){
             definirRota('/gastroenterologia/pacientes',true);
