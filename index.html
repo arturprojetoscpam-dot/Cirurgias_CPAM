@@ -8852,6 +8852,19 @@ async function renderizarPacientesAgendadosHoje(){
                     }
                 });
             }
+            // Ao atualizar o navegador dentro de um prontuário, voltar à Pesquisa sem recarregar a aplicação.
+            // Isso evita restaurar uma tela de prontuário parcialmente inicializada após F5 ou Ctrl+R.
+            document.addEventListener('keydown',evento=>{
+                const tecla=evento.key;
+                const atualizar=tecla==='F5'||((evento.ctrlKey||evento.metaKey)&&tecla.toLowerCase()==='r');
+                if(!atualizar)return;
+                const rotaPaciente=obterRotaPaciente();
+                if(!rotaPaciente||!['historico-id','historico'].includes(rotaPaciente.tipo))return;
+                evento.preventDefault();
+                evento.stopImmediatePropagation();
+                definirRota('/pesquisar-paciente',true);
+                navegarSistema('pesquisa',false);
+            },true);
             document.addEventListener('keydown',evento=>{
                 if((evento.ctrlKey||evento.metaKey)&&evento.key.toLowerCase()==='k'){evento.preventDefault();if(caixaBusca&&window.matchMedia('(max-width: 700px)').matches)caixaBusca.classList.add('mobile-search-open');if(busca){busca.focus();busca.select();}}
                 if(evento.key==='Escape'){fecharMenuPerfil();caixaBusca?.classList.remove('mobile-search-open');}
