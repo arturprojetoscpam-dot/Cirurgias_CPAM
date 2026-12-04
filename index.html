@@ -8008,14 +8008,30 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 if(!rota){navegarSistema('pesquisa',false);return;}
                 if(rota.tipo==='novo'){void abrirCadastroPaciente(null,false);return;}
                 if(rota.legado){void abrirCadastroPaciente(rota.id,true);return;}
+                // A rota do paciente deve ser restaurada isoladamente: nenhuma outra tela,
+                // inclusive o Acesso Rápido, pode permanecer visível após um F5.
+                ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro'].forEach(id=>{
+                    const tela=document.getElementById(id);if(tela)tela.classList.add('hidden');
+                });
+                const inicio=document.getElementById('secInicio');if(inicio)inicio.style.setProperty('display','none','important');
                 void (async function(){
                     try{
-                        const {data,error}=await supabaseClient.from('pacientes').select('id').eq('codigo_paciente',rota.id).single();
+                        // Aceita o código exatamente como está na URL e suas formas
+                        // equivalentes com/sem zeros à esquerda (ex.: 7289 / 0007289).
+                        const codigoBruto=String(rota.id??'').trim();
+                        const codigoSemZeros=codigoBruto.replace(/^0+(?=\\d)/,'');
+                        const codigos=[...new Set([codigoBruto,codigoBruto.padStart(7,'0'),codigoSemZeros,codigoSemZeros.padStart(7,'0')].filter(Boolean))];
+                        let pacienteEncontrado=null,erroBusca=null;
+                        for(const codigo of codigos){
+                            const consulta=await supabaseClient.from('pacientes').select('id,codigo_paciente').eq('codigo_paciente',codigo).maybeSingle();
+                            if(consulta.error){erroBusca=consulta.error;continue;}
+                            if(consulta.data){pacienteEncontrado=consulta.data;break;}
+                        }
                         if(caminhoAtual()!==caminho)return;
-                        if(error||!data)throw error||new Error('Paciente não encontrado.');
-                        if(rota.tipo==='editar')await abrirCadastroPaciente(data.id,false);
-                        else await abrirHistoricoPaciente(data.id,false);
-                    }catch(error){if(caminhoAtual()!==caminho)return;console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o prontuário do paciente. Tente novamente.'),'erro');definirRota('/pacientes',true);navegarSistema('pesquisa',false);}
+                        if(!pacienteEncontrado)throw erroBusca||new Error('Paciente não encontrado para o código '+codigoBruto+'.');
+                        if(rota.tipo==='editar')await abrirCadastroPaciente(pacienteEncontrado.id,false);
+                        else await abrirHistoricoPaciente(pacienteEncontrado.id,false);
+                    }catch(error){if(caminhoAtual()!==caminho)return;console.error('Falha ao restaurar a rota do prontuário:',error);exibirToast(mensagemErroAmigavel(error,'Não foi possível restaurar o prontuário deste paciente. Tente novamente.'),'erro');definirRota('/pacientes',true);navegarSistema('pesquisa',false);}
                 })();
                 return;
             }
