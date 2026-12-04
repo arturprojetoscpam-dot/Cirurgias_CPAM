@@ -8019,7 +8019,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                         // Aceita o código exatamente como está na URL e suas formas
                         // equivalentes com/sem zeros à esquerda (ex.: 7289 / 0007289).
                         const codigoBruto=String(rota.id??'').trim();
-                        const codigoSemZeros=codigoBruto.replace(/^0+(?=\\d)/,'');
+                        const codigoSemZeros=codigoBruto.replace(/^0+(?=[0-9])/,'');
                         const codigos=[...new Set([codigoBruto,codigoBruto.padStart(7,'0'),codigoSemZeros,codigoSemZeros.padStart(7,'0')].filter(Boolean))];
                         let pacienteEncontrado=null,erroBusca=null;
                         for(const codigo of codigos){
