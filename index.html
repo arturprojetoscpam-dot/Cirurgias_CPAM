@@ -9103,7 +9103,7 @@ async function renderizarPacientesAgendadosHoje(){
                 const nomeExame=a.procedimento_nome||d.titulo||'Exame gastroenterológico';
                 const safe=v=>escaparHtml(String(v??'').trim()||'Não informado');
                 const rich=v=>String(v||'').trim()?gastroSanitizarRichHTML(String(v)):'';
-                const line=v=>safe(v).replaceAll('\\n','<br>');
+                const line=v=>safe(v).replaceAll('\n','<br>');
                 const sec=(title,body)=>body?'<section class="bloco"><h2>'+title+'</h2><div>'+body+'</div></section>':'';
                 const dataExame=c.data_exame||a.data_prevista||'';
                 const idadeNaData=(nasc,ref)=>{
