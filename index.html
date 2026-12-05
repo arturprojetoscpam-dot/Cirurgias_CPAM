@@ -5029,13 +5029,13 @@ body #toastContainer>*{pointer-events:auto!important}
         #cpamLoadingOverlay .cpam-logo-progress{position:relative;width:min(72vw,330px);height:auto;margin-bottom:26px}
         #cpamLoadingOverlay .cpam-logo-progress>img{display:block;width:100%;height:auto;object-fit:contain}
         #cpamLoadingOverlay .cpam-logo-color-mask{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 100% 0 0);transition:clip-path .24s ease-out;will-change:clip-path}
-        #cpamLoadingOverlay.cpam-loading-force-progress .cpam-logo-color-mask{animation:cpamLogoColorFill 1s linear forwards}
+        #cpamLoadingOverlay.cpam-loading-force-progress .cpam-logo-color-mask{animation:cpamLogoColorFill 3s linear forwards}
         @keyframes cpamLogoColorFill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
         #cpamLoadingOverlay .cpam-logo-color-mask img{display:block;width:100%;height:100%;object-fit:contain}
         #cpamLoadingOverlay .cpam-loading-title{margin:0;color:#245b43;font-size:15px;font-weight:600;letter-spacing:.01em}
         #cpamLoadingOverlay .cpam-loading-subtitle{margin:7px 0 18px;color:#718078;font-size:12px}
         #cpamLoadingOverlay .cpam-loading-track{width:min(68vw,260px);height:4px;overflow:hidden;border-radius:999px;background:#e7eee9}
-        #cpamLoadingOverlay .cpam-loading-indicator{width:38%;height:100%;border-radius:inherit;background:#39865d;transform:translateX(-110%);animation:cpamLoadingIndeterminate 1.25s ease-in-out infinite}
+        #cpamLoadingOverlay .cpam-loading-indicator{width:100%;height:100%;border-radius:inherit;background:#39865d;transform:scaleX(0);transform-origin:left center;transition:transform .08s linear;animation:none}\n        #cpamLoadingOverlay .cpam-loading-percent{margin:8px 0 0;color:#39865d;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
         @keyframes cpamLoadingIndeterminate{0%{transform:translateX(-110%)}55%{transform:translateX(175%)}100%{transform:translateX(290%)}}
         @media(prefers-reduced-motion:reduce){#cpamLoadingOverlay,#cpamLoadingOverlay .cpam-logo-color-mask{transition:none}#cpamLoadingOverlay .cpam-loading-indicator{animation-duration:2.5s}}
 
@@ -5056,7 +5056,7 @@ body #toastContainer>*{pointer-events:auto!important}
         </div>
         <p class="cpam-loading-title">Preparando o sistema...</p>
         <p class="cpam-loading-subtitle">Aguarde enquanto concluímos esta etapa</p>
-        <div class="cpam-loading-track" aria-hidden="true"><div class="cpam-loading-indicator"></div></div>
+        <div class="cpam-loading-track" aria-hidden="true"><div class="cpam-loading-indicator"></div></div><p class="cpam-loading-percent" id="cpamLoadingPercent">0%</p>
       </div>
     </div>
 
@@ -6237,7 +6237,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
 
 
         // Controlador isolado da tela de carregamento. Sem polling e sem interferir nas tarefas.
-        const cpamLoadingController={active:0,timer:null,hideTimer:null};
+        const cpamLoadingController={active:0,timer:null,hideTimer:null,progressTimer:null,progressStartedAt:0};
         function cpamLoadingMostrar(animarPreenchimento=false){
             const overlay=document.getElementById('cpamLoadingOverlay');if(!overlay)return;
             const mascara=overlay.querySelector('.cpam-logo-color-mask');
@@ -9899,7 +9899,7 @@ async function renderizarPacientesAgendadosHoje(){
             else if(destino==='gastroPacientes'){document.getElementById('secGastro').classList.remove('hidden');document.getElementById('gastroPainelPrincipal').classList.add('hidden');document.getElementById('gastroPesquisaPacientes').classList.remove('hidden');document.getElementById('gastroProntuarioPaciente').classList.add('hidden');document.getElementById('gastroListaPacientesRoute').classList.remove('hidden');document.getElementById('gastroEditorLaudo').classList.add('hidden');document.getElementById('gastroEditorEDA').classList.add('hidden');document.getElementById('gastroEditorColon').classList.add('hidden');document.getElementById('gastroTodosDocumentos').classList.add('hidden');document.getElementById('gastroArquivoHistorico').classList.add('hidden');document.getElementById('gastroAdminVinculos').classList.add('hidden');document.getElementById('gastroFluxoTrabalho').classList.add('hidden');cpamAcompanharTarefa(()=>gastroCarregarPacientesPesquisa());}
             else if(destino==='registro'){document.getElementById('secFormulario').classList.remove('hidden');}
             else if(destino==='medicos'){document.getElementById('secProfissionais').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarProfissionais());}
-            else if(destino==='pesquisa'){document.getElementById('secPacientes').classList.remove('hidden');pacienteHistoricoAtual=null;todosRegistros=[];registrosFiltrados=[];cpamAcompanharTarefa(()=>carregarPacientes(),1000);}
+            else if(destino==='pesquisa'){document.getElementById('secPacientes').classList.remove('hidden');pacienteHistoricoAtual=null;todosRegistros=[];registrosFiltrados=[];cpamAcompanharTarefa(()=>carregarPacientes(),3000);}
             else if(destino==='novoPaciente'){pacienteHistoricoAtual=null;abrirCadastroPaciente();}
             else if(destino==='cancelamentos'){document.getElementById('secCancelamentos').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarCancelamentos());}
             else if(destino==='dashboards'){document.getElementById('secDashboards').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarDashboard());}
