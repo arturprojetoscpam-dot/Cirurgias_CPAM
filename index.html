@@ -6837,7 +6837,35 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                   .texto{orphans:3;widows:3}
                   .assinatura{break-inside:avoid;page-break-inside:avoid}
                 }
-              </style></head><body>
+              
+        /* Feedback simples e consistente para todos os botões */
+        #appShell button,#authScreen button{
+          transition:background-color .16s ease,color .16s ease,border-color .16s ease,
+            box-shadow .16s ease,transform .12s ease,opacity .16s ease!important;
+          -webkit-tap-highlight-color:transparent;
+        }
+        #appShell button:not(:disabled):hover,#authScreen button:not(:disabled):hover{
+          filter:brightness(.97);
+        }
+        #appShell button:not(:disabled):active,#authScreen button:not(:disabled):active,
+        #appShell button.cpam-click-feedback,#authScreen button.cpam-click-feedback{
+          transform:translateY(1px) scale(.985)!important;
+          filter:brightness(.93)!important;
+          box-shadow:inset 0 2px 4px rgba(15,45,30,.16)!important;
+        }
+        #appShell button:focus-visible,#authScreen button:focus-visible{
+          outline:3px solid rgba(49,95,67,.35)!important;
+          outline-offset:2px!important;
+        }
+        #appShell button:disabled,#authScreen button:disabled{
+          cursor:not-allowed!important;
+          opacity:.58!important;
+          filter:grayscale(.12);
+        }
+        @media(prefers-reduced-motion:reduce){
+          #appShell button,#authScreen button{transition:none!important}
+        }
+</style></head><body>
                 <div class="acoes"><button type="button" onclick="window.print()">Imprimir documento</button></div>
                 <main class="documento">
                   <header class="cabecalho">
@@ -6889,6 +6917,22 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
   }
 }
 </style>
+
+<script>
+/* Confirma visualmente o clique sem interferir na ação original do botão. */
+(function(){
+  if(window.__cpamButtonFeedbackInstalled)return;
+  window.__cpamButtonFeedbackInstalled=true;
+  document.addEventListener('click',function(event){
+    const button=event.target&&event.target.closest?event.target.closest('#appShell button, #authScreen button'):null;
+    if(!button||button.disabled)return;
+    button.classList.remove('cpam-click-feedback');
+    void button.offsetWidth;
+    button.classList.add('cpam-click-feedback');
+    window.setTimeout(function(){button.classList.remove('cpam-click-feedback');},420);
+  },true);
+})();
+</script>
 </body></html>`;
             const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para imprimir a descrição cirúrgica.','erro');return;}w.document.open();w.document.write(html);w.document.close();
         }
