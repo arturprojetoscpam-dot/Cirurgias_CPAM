@@ -5035,7 +5035,8 @@ body #toastContainer>*{pointer-events:auto!important}
         #cpamLoadingOverlay .cpam-loading-title{margin:0;color:#245b43;font-size:15px;font-weight:600;letter-spacing:.01em}
         #cpamLoadingOverlay .cpam-loading-subtitle{margin:7px 0 18px;color:#718078;font-size:12px}
         #cpamLoadingOverlay .cpam-loading-track{width:min(68vw,260px);height:4px;overflow:hidden;border-radius:999px;background:#e7eee9}
-        #cpamLoadingOverlay .cpam-loading-indicator{width:100%;height:100%;border-radius:inherit;background:#39865d;transform:scaleX(0);transform-origin:left center;transition:transform .08s linear;animation:none}\n        #cpamLoadingOverlay .cpam-loading-percent{margin:8px 0 0;color:#39865d;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
+        #cpamLoadingOverlay .cpam-loading-indicator{width:100%;height:100%;border-radius:inherit;background:#39865d;transform:scaleX(0);transform-origin:left center;transition:transform .08s linear;animation:none}
+        #cpamLoadingOverlay .cpam-loading-percent{margin:8px 0 0;color:#39865d;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
         @keyframes cpamLoadingIndeterminate{0%{transform:translateX(-110%)}55%{transform:translateX(175%)}100%{transform:translateX(290%)}}
         @media(prefers-reduced-motion:reduce){#cpamLoadingOverlay,#cpamLoadingOverlay .cpam-logo-color-mask{transition:none}#cpamLoadingOverlay .cpam-loading-indicator{animation-duration:2.5s}}
 
@@ -6242,6 +6243,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             const overlay=document.getElementById('cpamLoadingOverlay');if(!overlay)return;
             const mascara=overlay.querySelector('.cpam-logo-color-mask');
             if(animarPreenchimento&&mascara){
+                cpamLoadingIniciarPercentual();
                 overlay.classList.remove('cpam-loading-force-progress');
                 mascara.style.animation='none';
                 mascara.style.clipPath='inset(0 100% 0 0)';
@@ -6251,7 +6253,23 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             }
             overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');
         }
+        function cpamLoadingIniciarPercentual(){
+            if(cpamLoadingController.progressTimer)clearInterval(cpamLoadingController.progressTimer);
+            cpamLoadingController.progressStartedAt=Date.now();
+            const barra=document.querySelector('#cpamLoadingOverlay .cpam-loading-indicator');
+            const texto=document.getElementById('cpamLoadingPercent');
+            const atualizar=()=>{
+                const percentual=Math.min(100,Math.round((Date.now()-cpamLoadingController.progressStartedAt)/3000*100));
+                if(barra)barra.style.transform='scaleX('+(percentual/100)+')';
+                if(texto)texto.textContent=percentual+'%';
+                if(percentual>=100&&cpamLoadingController.progressTimer){clearInterval(cpamLoadingController.progressTimer);cpamLoadingController.progressTimer=null;}
+            };
+            atualizar();cpamLoadingController.progressTimer=setInterval(atualizar,30);
+        }
         function cpamLoadingOcultar(){
+            if(cpamLoadingController.progressTimer){clearInterval(cpamLoadingController.progressTimer);cpamLoadingController.progressTimer=null;}
+            const barra=document.querySelector('#cpamLoadingOverlay .cpam-loading-indicator');if(barra)barra.style.transform='scaleX(0)';
+            const texto=document.getElementById('cpamLoadingPercent');if(texto)texto.textContent='0%';
             const overlay=document.getElementById('cpamLoadingOverlay');if(!overlay)return;
             overlay.classList.remove('is-visible','cpam-loading-force-progress');overlay.setAttribute('aria-hidden','true');
             const mascara=overlay.querySelector('.cpam-logo-color-mask');if(mascara){mascara.style.animation='none';mascara.style.clipPath='inset(0 100% 0 0)';}
@@ -6273,6 +6291,8 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             if(overlay&&overlay.classList.contains('is-visible')){
                 const mascara=overlay.querySelector('.cpam-logo-color-mask');
                 if(mascara)mascara.style.clipPath='inset(0 0 0 0)';
+                const barra=document.querySelector('#cpamLoadingOverlay .cpam-loading-indicator');if(barra)barra.style.transform='scaleX(1)';
+                const texto=document.getElementById('cpamLoadingPercent');if(texto)texto.textContent='100%';
                 // Encerramento curto: não acrescenta uma espera perceptível após os dados chegarem.
                 cpamLoadingController.hideTimer=setTimeout(()=>{cpamLoadingOcultar();cpamLoadingController.hideTimer=null;},80);
             }else cpamLoadingOcultar();
