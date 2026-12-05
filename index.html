@@ -6504,7 +6504,7 @@ async function entrar(evento){
                         const resultado=await supabaseClient.auth.signInWithPassword({email:identificador,password:senha});
                         usuario=resultado.data?.user||null;erroAuth=resultado.error||null;
                     }else{
-                        const cpf=identificador.replace(/\\D/g,'');
+                        const cpf=identificador.replace(/\D/g,'');
                         if(cpf.length!==11){mostrarMensagemAuth('Informe um e-mail válido ou um CPF com 11 números.');return;}
                         const resultado=await supabaseClient.functions.invoke('cpam-login-cpf',{body:{cpf,password:senha}});
                         if(resultado.error){
