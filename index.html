@@ -9872,7 +9872,7 @@ function regularAtualizarNavegacaoData(){
 function regularCalcularDataOrientacaoCirurgia(dataCirurgia){
  const valor=String(dataCirurgia||'').trim().slice(0,10);
  const partes=valor.split('-').map(Number);
- if(partes.length!==3||!/^\\d{4}-\\d{2}-\\d{2}$/.test(valor)||!partes.every(Number.isFinite))return '';
+ if(partes.length!==3||!/^\d{4}-\d{2}-\d{2}$/.test(valor)||!partes.every(Number.isFinite))return '';
  const [ano,mes,dia]=partes;
  const data=new Date(ano,mes-1,dia,12);
  if(data.getFullYear()!==ano||data.getMonth()!==mes-1||data.getDate()!==dia)return '';
