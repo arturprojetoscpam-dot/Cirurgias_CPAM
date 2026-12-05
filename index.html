@@ -8152,10 +8152,10 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 if(['auditoria','usuarios','vinculosProfissionais'].includes(destino)&&perfilAtual.role!=='administrador'){
                     definirRota('/pacientes',true);navegarSistema('pesquisa',false);return;
                 }
-                if(destino==='agendaProcedimentos'&&!['administrador','coordenacao'].includes(perfilAtual.role)){definirRota('/inicio',true);navegarSistema('inicio',false);return;}
-                if(destino==='regularCirurgia'&&!['administrador','regulacao','coordenacao'].includes(perfilAtual.role)){definirRota('/inicio',true);navegarSistema('inicio',false);return;}
+                if(destino==='agendaProcedimentos'&&!cpamTemCapacidade('coordenacao')){definirRota('/inicio',true);navegarSistema('inicio',false);return;}
+                if(destino==='regularCirurgia'&&!(cpamTemCapacidade('regulacao')||cpamTemCapacidade('coordenacao'))){definirRota('/inicio',true);navegarSistema('inicio',false);return;}
                 if(destino==='gastro'&&!acessoGastroAtual){definirRota('/inicio',true);navegarSistema('inicio',false);return;}
-                if(destino==='medicos'&&!['administrador','coordenacao','cadastro'].includes(perfilAtual.role)){
+                if(destino==='medicos'&&!(cpamTemCapacidade('coordenacao')||cpamTemCapacidade('cadastro'))){
                     definirRota('/pacientes',true);navegarSistema('pesquisa',false);return;
                 }
                 navegarSistema(destino,false);return;
