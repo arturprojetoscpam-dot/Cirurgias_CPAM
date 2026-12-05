@@ -5021,7 +5021,23 @@ body #toastContainer>*{pointer-events:auto!important}
  #secHistoricoCirurgias .cpam-prontuario-document-card,#secHistoricoCirurgias .cpam-evo-card{padding:13px}
  #secHistoricoCirurgias .cpam-evo-patient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-</style>
+
+        /* Carregamento institucional CPAM: componente visual isolado */
+        #cpamLoadingOverlay{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(255,255,255,.97);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s ease,visibility .22s ease}
+        #cpamLoadingOverlay.is-visible{opacity:1;visibility:visible;pointer-events:auto}
+        #cpamLoadingOverlay .cpam-loading-content{width:min(100%,420px);display:flex;flex-direction:column;align-items:center;text-align:center}
+        #cpamLoadingOverlay .cpam-logo-progress{position:relative;width:min(72vw,330px);height:auto;margin-bottom:26px}
+        #cpamLoadingOverlay .cpam-logo-progress>img{display:block;width:100%;height:auto;object-fit:contain}
+        #cpamLoadingOverlay .cpam-logo-color-mask{position:absolute;inset:0;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path .24s ease-out;will-change:clip-path}
+        #cpamLoadingOverlay .cpam-logo-color-mask img{display:block;width:100%;height:100%;object-fit:contain}
+        #cpamLoadingOverlay .cpam-loading-title{margin:0;color:#245b43;font-size:15px;font-weight:600;letter-spacing:.01em}
+        #cpamLoadingOverlay .cpam-loading-subtitle{margin:7px 0 18px;color:#718078;font-size:12px}
+        #cpamLoadingOverlay .cpam-loading-track{width:min(68vw,260px);height:4px;overflow:hidden;border-radius:999px;background:#e7eee9}
+        #cpamLoadingOverlay .cpam-loading-indicator{width:38%;height:100%;border-radius:inherit;background:#39865d;transform:translateX(-110%);animation:cpamLoadingIndeterminate 1.25s ease-in-out infinite}
+        @keyframes cpamLoadingIndeterminate{0%{transform:translateX(-110%)}55%{transform:translateX(175%)}100%{transform:translateX(290%)}}
+        @media(prefers-reduced-motion:reduce){#cpamLoadingOverlay,#cpamLoadingOverlay .cpam-logo-color-mask{transition:none}#cpamLoadingOverlay .cpam-loading-indicator{animation-duration:2.5s}}
+
+    </style>
 
 
 
@@ -5030,6 +5046,18 @@ body #toastContainer>*{pointer-events:auto!important}
 
     <!-- Toast Notifications Container -->
     <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+    <div id="cpamLoadingOverlay" role="status" aria-live="polite" aria-label="Preparando o sistema" aria-hidden="true">
+      <div class="cpam-loading-content">
+        <div class="cpam-logo-progress">
+          <img src="/logo-cpam-peb.png" alt="Logotipo CPAM">
+          <div class="cpam-logo-color-mask" aria-hidden="true"><img src="/logo-cpam.png" alt=""></div>
+        </div>
+        <p class="cpam-loading-title">Preparando o sistema...</p>
+        <p class="cpam-loading-subtitle">Aguarde enquanto concluímos esta etapa</p>
+        <div class="cpam-loading-track" aria-hidden="true"><div class="cpam-loading-indicator"></div></div>
+      </div>
+    </div>
+
 
 <section id="authScreen" class="login-screen hidden">
   <div class="login-card">
@@ -6205,6 +6233,43 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         let acessoGastroAtual=false, profissionalGastroAtual=null, gastroAtendimentosCache=[], gastroProfissionaisCache=[], gastroLaudosAgendaCache={}, gastroPacienteSelecionado=null, gastroUsuariosCache=[], gastroVinculosCache=[], gastroDocumentosCache=[], gastroMedicosRegulacaoCache=null, gastroPacientesPesquisaCache=[], gastroPaginaPesquisa=1;
         const ROTULOS_PERFIL={administrador:'Administrador',coordenacao:'Coordenação',cadastro:'Cadastro',consulta:'Consulta',regulacao:'Regulação',bloco:'Bloco Cirúrgico'};
 
+
+        // Controlador isolado da tela de carregamento. Sem polling e sem interferir nas tarefas.
+        const cpamLoadingController={active:0,timer:null,hideTimer:null};
+        function cpamLoadingMostrar(){
+            const overlay=document.getElementById('cpamLoadingOverlay');if(!overlay)return;
+            overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');
+        }
+        function cpamLoadingOcultar(){
+            const overlay=document.getElementById('cpamLoadingOverlay');if(!overlay)return;
+            overlay.classList.remove('is-visible');overlay.setAttribute('aria-hidden','true');
+            const mascara=overlay.querySelector('.cpam-logo-color-mask');if(mascara)mascara.style.clipPath='inset(100% 0 0 0)';
+        }
+        function cpamLoadingIniciar(){
+            cpamLoadingController.active++;
+            if(cpamLoadingController.hideTimer){clearTimeout(cpamLoadingController.hideTimer);cpamLoadingController.hideTimer=null;}
+            if(cpamLoadingController.active===1){
+                if(cpamLoadingController.timer)clearTimeout(cpamLoadingController.timer);
+                cpamLoadingController.timer=setTimeout(()=>{if(cpamLoadingController.active>0)cpamLoadingMostrar();},320);
+            }
+        }
+        function cpamLoadingFinalizar(){
+            cpamLoadingController.active=Math.max(0,cpamLoadingController.active-1);
+            if(cpamLoadingController.active!==0)return;
+            if(cpamLoadingController.timer){clearTimeout(cpamLoadingController.timer);cpamLoadingController.timer=null;}
+            const overlay=document.getElementById('cpamLoadingOverlay');
+            if(overlay&&overlay.classList.contains('is-visible')){
+                const mascara=overlay.querySelector('.cpam-logo-color-mask');
+                if(mascara)mascara.style.clipPath='inset(0 0 0 0)';
+                cpamLoadingController.hideTimer=setTimeout(()=>{cpamLoadingOcultar();cpamLoadingController.hideTimer=null;},260);
+            }else cpamLoadingOcultar();
+        }
+        async function cpamExecutarComLoading(acao){
+            cpamLoadingIniciar();
+            try{return await acao();}
+            finally{cpamLoadingFinalizar();}
+        }
+
         window.addEventListener('DOMContentLoaded',async function(){
             document.getElementById('Data_da_Cirurgia').valueAsDate=new Date();
             // A sessão é restaurada uma única vez por getSession().
@@ -6218,9 +6283,11 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
                     if(telaAuth&&telaAuth.classList.contains('hidden'))mostrarLogin();
                 }
             });
-            const {data,error}=await supabaseClient.auth.getSession();
-            if(error){mostrarLogin();mostrarMensagemAuth(error.message);return;}
-            if(data.session&&data.session.user){await ativarSessao(data.session.user);}else mostrarLogin();
+            await cpamExecutarComLoading(async function(){
+                const {data,error}=await supabaseClient.auth.getSession();
+                if(error){mostrarLogin();mostrarMensagemAuth(error.message);return;}
+                if(data.session&&data.session.user){await ativarSessao(data.session.user);}else mostrarLogin();
+            });
         });
 
         function mostrarMensagemAuth(mensagem,sucesso){
@@ -6450,7 +6517,7 @@ async function entrar(evento){
                 }
             };
             try{
-                await executarLogin();
+                await cpamExecutarComLoading(executarLogin);
             }finally{
                 botao.disabled=false;botao.innerHTML='<span>ACESSAR SISTEMA</span><i class="fa-solid fa-arrow-right"></i>';
             }
@@ -9770,7 +9837,7 @@ async function renderizarPacientesAgendadosHoje(){
         }
 
         function navegarSistema(destino,atualizarHistorico=true){
-            const cpamAcompanharTarefa=(acao)=>{try{const resultado=acao();if(resultado&&typeof resultado.then==='function')resultado.catch(erro=>console.error('Erro ao carregar a tela:',erro));}catch(erro){console.error('Erro ao iniciar carregamento da tela:',erro);}};
+            const cpamAcompanharTarefa=(acao)=>{cpamExecutarComLoading(acao).catch(erro=>console.error('Erro ao carregar a tela:',erro));};
             const podeEditar=perfilAtual&&(cpamTemCapacidade('coordenacao')||cpamTemCapacidade('cadastro'));
             const podeAdministrar=perfilAtual&&perfilAtual.role==='administrador';
             const moduloDestino=cpamModuloPorDestino(destino);
