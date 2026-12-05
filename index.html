@@ -5259,7 +5259,6 @@ body #toastContainer>*{pointer-events:auto!important}
                     <button id="navMapaCirurgico" data-nav="mapaCirurgico" onclick="navegarSistema('mapaCirurgico')" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-clipboard-list w-5 text-center text-base"></i><span>Mapa Cirúrgico</span></button>
                     <button id="navPendenciasBloco" data-nav="pendenciasBloco" onclick="navegarSistema('pendenciasBloco')" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-hourglass-half w-5 text-center text-base"></i><span>Pendências (Bloco)</span></button>
                     <button id="navGastro" data-nav="gastro" onclick="navegarSistema('gastro')" class="hidden flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-stethoscope w-5 text-center text-base"></i><span>Gastroenterologia</span></button>
-                    <button id="navRegistro" data-nav="registro" onclick="navegarSistema('registro')" class="hidden flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-file-circle-plus w-5 text-center text-base"></i><span>Registrar Cirurgia</span></button>
                     <button id="navMedicos" data-nav="medicos" onclick="navegarSistema('medicos')" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-user-doctor w-5 text-center text-base"></i><span>Profissionais</span></button>
                     <button id="navDashboards" data-nav="dashboards" onclick="navegarSistema('dashboards')" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-chart-pie w-5 text-center text-base"></i><span>Dashboards</span></button>
                     <button id="navAuditoria" data-nav="auditoria" onclick="navegarSistema('auditoria')" class="hidden flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-clipboard-list w-5 text-center text-base"></i><span>Auditoria</span></button>
@@ -7619,7 +7618,10 @@ async function entrar(evento){
             }catch(error){console.error(error);if(error?.code==='42501'||String(error?.message||'').toLowerCase().includes('permission denied')||String(error?.message||'').toLowerCase().includes('row-level security')){await confirmarDialogo({titulo:'Acesso não autorizado',mensagem:'Seu perfil não possui permissão para realizar esta ação. Se você acredita que deveria ter acesso, entre em contato com a Administração do sistema.',detalhes:'Sua conta permanece protegida pelas regras de segurança do CPAM.',tipo:'erro-formulario'});}else{exibirToast(mensagemErroAmigavel(error,'Não foi possível salvar o registro cirúrgico. Confira os dados e tente novamente.'),'erro');}}
             finally{if(!botao.dataset.cpamSucesso){botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia';}}
         }
-        async function abrirRegistroCirurgiaDoAgendamento(id){
+        function abrirRegistroCirurgiaDoAgendamento(id){
+ return cpamExecutarComLoading(()=>abrirRegistroCirurgiaDoAgendamentoInterno(id),1000).catch(erro=>console.error('Erro ao abrir resposta da solicitação:',erro));
+}
+async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             const rotaResposta='/pendenciarespostabloco/'+encodeURIComponent(id);
             if(caminhoAtual()!==rotaResposta){definirRota(rotaResposta,false);resolverRotaAtual();return;}
             if(!['administrador','bloco'].includes(perfilAtual?.role)){exibirToast('Apenas o Bloco ou o administrador pode responder à solicitação.','erro');return;}
@@ -8924,10 +8926,12 @@ function inicializarPacientesAgendadosHoje(){
  return carregamento;
 }
 function pacientesHojeAdicionarUrgencia(){
- if(!perfilAtual||!['administrador','coordenacao','cadastro'].includes(perfilAtual.role)){
-  exibirToast('Seu perfil não possui permissão para abrir o cadastro e a pesquisa de BE do VITAI. Solicite acesso à Coordenação.','erro');return;
- }
- navegarSistema('novoPaciente');
+ return cpamExecutarComLoading(async()=>{
+  if(!perfilAtual||!['administrador','coordenacao','cadastro'].includes(perfilAtual.role)){
+   exibirToast('Seu perfil não possui permissão para abrir o cadastro e a pesquisa de BE do VITAI. Solicite acesso à Coordenação.','erro');return;
+  }
+  navegarSistema('novoPaciente');
+ },1000).catch(erro=>console.error('Erro ao abrir registro de urgência:',erro));
 }
 let pacientesHojeConsultaRealizadasSeq=0;
 async function renderizarPacientesAgendadosHoje(){
@@ -9876,7 +9880,7 @@ async function renderizarPacientesAgendadosHoje(){
         }
 
         function navegarSistema(destino,atualizarHistorico=true){
-            const cpamAcompanharTarefa=(acao,tempoMinimo=0)=>{cpamExecutarComLoading(acao,tempoMinimo).catch(erro=>console.error('Erro ao carregar a tela:',erro));};
+            const cpamAcompanharTarefa=(acao,tempoMinimo=1000)=>{cpamExecutarComLoading(acao,tempoMinimo).catch(erro=>console.error('Erro ao carregar a tela:',erro));};
             const podeEditar=perfilAtual&&(cpamTemCapacidade('coordenacao')||cpamTemCapacidade('cadastro'));
             const podeAdministrar=perfilAtual&&perfilAtual.role==='administrador';
             const moduloDestino=cpamModuloPorDestino(destino);
@@ -11000,7 +11004,6 @@ const CPAM_MODULOS_PERMISSAO=[
  {key:'mapa',label:'Mapa Cirúrgico',nav:'navMapaCirurgico',roles:['administrador','bloco','coordenacao']},
  {key:'pendencias',label:'Pendências (Bloco)',nav:'navPendenciasBloco',roles:['administrador','bloco','coordenacao']},
  {key:'gastro',label:'Gastroenterologia',nav:'navGastro',roles:['administrador']},
- {key:'registro',label:'Registrar Cirurgia',nav:'navRegistro',roles:['administrador','cadastro','coordenacao','bloco']},
  {key:'profissionais',label:'Profissionais',nav:'navMedicos',roles:['administrador','cadastro','coordenacao']},
  {key:'dashboards',label:'Dashboards',nav:'navDashboards',roles:['administrador','coordenacao','cadastro','consulta','regulacao','bloco']},
  {key:'agenda',label:'Agenda de procedimentos',nav:'navAgendaProcedimentos',roles:['administrador','coordenacao']},
@@ -11024,7 +11027,7 @@ function cpamTemCapacidade(role){
  return override?override.enabled===true:perfilAtual.role===role;
 }
 function cpamModuloPorDestino(destino){
- const mapa={pesquisa:'pesquisa',pacientesRegulados:'regulacao',regularCirurgia:'regulacao',pacientesAgendadosHoje:'cirurgias_dia',mapaCirurgico:'mapa',pendenciasBloco:'pendencias',gastro:'gastro',gastroPacientes:'gastro',registro:'registro',medicos:'profissionais',dashboards:'dashboards',agendaProcedimentos:'agenda',usuarios:'usuarios',auditoria:'auditoria',vinculosProfissionais:'vinculos',agendamentos:'regulacao'};
+ const mapa={pesquisa:'pesquisa',pacientesRegulados:'regulacao',regularCirurgia:'regulacao',pacientesAgendadosHoje:'cirurgias_dia',mapaCirurgico:'mapa',pendenciasBloco:'pendencias',gastro:'gastro',gastroPacientes:'gastro',medicos:'profissionais',dashboards:'dashboards',agendaProcedimentos:'agenda',usuarios:'usuarios',auditoria:'auditoria',vinculosProfissionais:'vinculos',agendamentos:'regulacao'};
  return mapa[destino]||null;
 }
 function cpamModuloPadrao(modulo,perfil){
