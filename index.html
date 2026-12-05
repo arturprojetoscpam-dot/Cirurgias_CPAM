@@ -6250,7 +6250,8 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             if(cpamLoadingController.hideTimer){clearTimeout(cpamLoadingController.hideTimer);cpamLoadingController.hideTimer=null;}
             if(cpamLoadingController.active===1){
                 if(cpamLoadingController.timer)clearTimeout(cpamLoadingController.timer);
-                cpamLoadingController.timer=setTimeout(()=>{if(cpamLoadingController.active>0)cpamLoadingMostrar();},320);
+                // Exibe apenas quando a operação realmente ultrapassa o tempo de resposta imediata.
+                cpamLoadingController.timer=setTimeout(()=>{if(cpamLoadingController.active>0)cpamLoadingMostrar();},120);
             }
         }
         function cpamLoadingFinalizar(){
@@ -6261,7 +6262,8 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             if(overlay&&overlay.classList.contains('is-visible')){
                 const mascara=overlay.querySelector('.cpam-logo-color-mask');
                 if(mascara)mascara.style.clipPath='inset(0 0 0 0)';
-                cpamLoadingController.hideTimer=setTimeout(()=>{cpamLoadingOcultar();cpamLoadingController.hideTimer=null;},260);
+                // Encerramento curto: não acrescenta uma espera perceptível após os dados chegarem.
+                cpamLoadingController.hideTimer=setTimeout(()=>{cpamLoadingOcultar();cpamLoadingController.hideTimer=null;},80);
             }else cpamLoadingOcultar();
         }
         async function cpamExecutarComLoading(acao){
