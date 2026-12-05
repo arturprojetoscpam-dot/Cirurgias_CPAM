@@ -6165,7 +6165,7 @@ body #toastContainer>*{pointer-events:auto!important}
    ser sempre perceptível, inclusive quando as consultas terminam rapidamente. */
 (function(){
  let sequencia=0,temporizadorMensagens=null,animacao=null,temporizadorSaida=null;
- const ATRASO_EXIBICAO=220;
+ const TEMPO_MINIMO_EXIBICAO=700;
  const mensagens=['A preparar o sistema...','A carregar dados...','A organizar as informações...','Quase pronto...','A finalizar...'];
  function elemento(id){return document.getElementById(id);}
  window.cpamExibirLoadingAteConcluir=function(promessa,obterProgresso=()=>0){
@@ -6178,7 +6178,8 @@ body #toastContainer>*{pointer-events:auto!important}
   overlay.setAttribute('aria-hidden','true');
   barra.style.width='0%';percentual.textContent='0%';
   if(logo){logo.style.transition='none';logo.style.width='0%';}
-  let exibido=false,concluido=false,indiceMensagem=0,atraso=null;
+  let exibido=false,concluido=false,finalizacaoAgendada=false,indiceMensagem=0,atraso=null;
+  const inicio=Date.now();
   const reduzir=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const exibir=()=>{
    if(id!==sequencia||concluido||exibido)return;
@@ -6196,13 +6197,14 @@ body #toastContainer>*{pointer-events:auto!important}
    };
    animacao=requestAnimationFrame(atualizar);
   };
-  atraso=setTimeout(exibir,ATRASO_EXIBICAO);
+  exibir();
   return Promise.resolve(promessa).then(resultado=>{concluir();return resultado;},erro=>{concluir();throw erro;});
   function concluir(){
-   if(id!==sequencia)return;
+   if(id!==sequencia||concluido||finalizacaoAgendada)return;
+   const restante=TEMPO_MINIMO_EXIBICAO-(Date.now()-inicio);
+   if(restante>0){finalizacaoAgendada=true;atraso=setTimeout(()=>{finalizacaoAgendada=false;concluir();},restante);return;}
    concluido=true;
    if(atraso)clearTimeout(atraso);
-   if(!exibido)return;
    if(temporizadorMensagens)clearInterval(temporizadorMensagens);
    if(animacao)cancelAnimationFrame(animacao);
    barra.style.width='100%';percentual.textContent='100%';
