@@ -5060,7 +5060,7 @@ body #toastContainer>*{pointer-events:auto!important}
     </div>
     <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-<section id="authScreen" class="login-screen">
+<section id="authScreen" class="login-screen" style="display:flex!important;visibility:visible!important;opacity:1!important">
   <div class="login-card">
     <aside class="login-brand">
       <div class="login-brand-photo" aria-hidden="true"></div>
@@ -6294,6 +6294,12 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         const ROTULOS_PERFIL={administrador:'Administrador',coordenacao:'Coordenação',cadastro:'Cadastro',consulta:'Consulta',regulacao:'Regulação',bloco:'Bloco Cirúrgico'};
 
         window.addEventListener('DOMContentLoaded',async function(){
+            // Mostra o login imediatamente enquanto a sessão é verificada.
+            const authInicial=document.getElementById('authScreen');
+            const appInicial=document.getElementById('appShell');
+            if(authInicial){authInicial.classList.remove('hidden');authInicial.style.setProperty('display','flex','important');}
+            if(appInicial)appInicial.classList.add('hidden');
+
             document.getElementById('Data_da_Cirurgia').valueAsDate=new Date();
             // A sessão é restaurada uma única vez por getSession().
             // O listener fica responsável apenas por recuperação de senha e logout.
