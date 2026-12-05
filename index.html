@@ -5028,9 +5028,7 @@ body #toastContainer>*{pointer-events:auto!important}
         #cpamLoadingOverlay .cpam-loading-content{width:min(100%,420px);display:flex;flex-direction:column;align-items:center;text-align:center}
         #cpamLoadingOverlay .cpam-logo-progress{position:relative;width:min(72vw,330px);height:auto;margin-bottom:26px}
         #cpamLoadingOverlay .cpam-logo-progress>img{display:block;width:100%;height:auto;object-fit:contain}
-        #cpamLoadingOverlay .cpam-logo-color-mask{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 100% 0 0);transition:clip-path .24s ease-out;will-change:clip-path}
-        #cpamLoadingOverlay.cpam-loading-force-progress .cpam-logo-color-mask{animation:cpamLogoColorFill 1s linear forwards}
-        @keyframes cpamLogoColorFill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+        #cpamLoadingOverlay .cpam-logo-color-mask{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 100% 0 0);transition:clip-path .06s linear;will-change:clip-path}
         #cpamLoadingOverlay .cpam-logo-color-mask img{display:block;width:100%;height:100%;object-fit:contain}
         #cpamLoadingOverlay .cpam-loading-title{margin:0;color:#245b43;font-size:15px;font-weight:600;letter-spacing:.01em}
         #cpamLoadingOverlay .cpam-loading-subtitle{margin:7px 0 18px;color:#718078;font-size:12px}
@@ -6247,30 +6245,24 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         }
         function cpamLoadingMostrar(animarPreenchimento=false){
             const overlay=document.getElementById('cpamLoadingOverlay');if(!overlay)return;
-            const mascara=overlay.querySelector('.cpam-logo-color-mask');
-            if(animarPreenchimento&&mascara){
-                cpamLoadingIniciarPercentual();
-                overlay.classList.remove('cpam-loading-force-progress');
-                mascara.style.animation='none';
-                mascara.style.clipPath='inset(0 100% 0 0)';
-                void mascara.offsetWidth;
-                mascara.style.animation='';
-                overlay.classList.add('cpam-loading-force-progress');
-            }
+            if(animarPreenchimento)cpamLoadingIniciarPercentual();
             overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');
         }
         function cpamLoadingIniciarPercentual(){
             if(cpamLoadingController.progressTimer)clearInterval(cpamLoadingController.progressTimer);
             cpamLoadingController.progressAtual=0;cpamLoadingController.progressAlvo=8;
             const barra=document.querySelector('#cpamLoadingOverlay .cpam-loading-indicator');
+            const mascara=document.querySelector('#cpamLoadingOverlay .cpam-logo-color-mask');
             const texto=document.getElementById('cpamLoadingPercent');
             const atualizar=()=>{
                 const diferenca=cpamLoadingController.progressAlvo-cpamLoadingController.progressAtual;
-                if(diferenca>0)cpamLoadingController.progressAtual=Math.min(cpamLoadingController.progressAlvo,cpamLoadingController.progressAtual+Math.max(0.5,diferenca*0.18));
-                const percentual=Math.min(95,Math.floor(cpamLoadingController.progressAtual));
-                if(barra)barra.style.transform='scaleX('+(percentual/100)+')';
+                if(Math.abs(diferenca)>0.01)cpamLoadingController.progressAtual+=diferenca>0?Math.min(diferenca,Math.max(0.12,diferenca*0.18)):Math.max(diferenca,Math.min(-0.12,diferenca*0.18));
+                const progresso=Math.max(0,Math.min(100,cpamLoadingController.progressAtual));
+                const percentual=Math.min(95,Math.floor(progresso));
+                if(barra)barra.style.transform='scaleX('+(progresso/100)+')';
+                if(mascara)mascara.style.clipPath='inset(0 '+(100-progresso)+'% 0 0)';
                 if(texto)texto.textContent=percentual+'%';
-                if(cpamLoadingController.progressAtual>=95&&cpamLoadingController.progressTimer){clearInterval(cpamLoadingController.progressTimer);cpamLoadingController.progressTimer=null;}
+                if(progresso>=95&&cpamLoadingController.progressTimer){clearInterval(cpamLoadingController.progressTimer);cpamLoadingController.progressTimer=null;}
             };
             atualizar();cpamLoadingController.progressTimer=setInterval(atualizar,25);
         }
@@ -6280,8 +6272,8 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             const texto=document.getElementById('cpamLoadingPercent');if(texto)texto.textContent='0%';
             cpamLoadingController.progressAtual=0;cpamLoadingController.progressAlvo=0;
             const overlay=document.getElementById('cpamLoadingOverlay');if(!overlay)return;
-            overlay.classList.remove('is-visible','cpam-loading-force-progress');overlay.setAttribute('aria-hidden','true');
-            const mascara=overlay.querySelector('.cpam-logo-color-mask');if(mascara){mascara.style.animation='none';mascara.style.clipPath='inset(0 100% 0 0)';}
+            overlay.classList.remove('is-visible');overlay.setAttribute('aria-hidden','true');
+            const mascara=overlay.querySelector('.cpam-logo-color-mask');if(mascara){mascara.style.clipPath='inset(0 100% 0 0)';}
         }
         function cpamLoadingIniciar(){
             cpamLoadingController.active++;
@@ -6300,7 +6292,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             if(overlay&&overlay.classList.contains('is-visible')){
                 cpamLoadingController.progressAlvo=100;cpamLoadingController.progressAtual=100;
                 const mascara=overlay.querySelector('.cpam-logo-color-mask');
-                if(mascara)mascara.style.clipPath='inset(0 0 0 0)';
+                if(mascara)mascara.style.clipPath='inset(0 0% 0 0)';
                 const barra=document.querySelector('#cpamLoadingOverlay .cpam-loading-indicator');if(barra)barra.style.transform='scaleX(1)';
                 const texto=document.getElementById('cpamLoadingPercent');if(texto)texto.textContent='100%';
                 // A operação terminou: completa o indicador e remove a tela sem pausa artificial.
