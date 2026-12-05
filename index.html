@@ -11008,10 +11008,11 @@ async function cpamRemoverPermissaoSelecionada(key){
 </script>
 
 <script>
-/* Indicador de espera das telas: aparece antes do navegador pintar a tela de destino
-   e permanece até as consultas reais terminarem. */
+/* Carregador com tempo mínimo de animação para a pintura da logomarca
+   ser sempre perceptível, inclusive quando as consultas terminam rapidamente. */
 (function(){
  let sequencia=0,temporizadorMensagens=null,animacao=null,temporizadorSaida=null;
+ const DURACAO_MINIMA_PINTURA=1800;
  const mensagens=['A preparar o sistema...','A carregar dados...','A organizar as informações...','Quase pronto...','A finalizar...'];
  function elemento(id){return document.getElementById(id);}
  window.cpamExibirLoadingAteConcluir=function(promessa){
@@ -11021,39 +11022,52 @@ async function cpamRemoverPermissaoSelecionada(key){
   if(animacao)cancelAnimationFrame(animacao);
   if(temporizadorSaida)clearTimeout(temporizadorSaida);
   overlay.classList.remove('cpam-loading-saindo','cpam-loading-visible');
-  barra.style.width='0%';percentual.textContent='0%';if(logo)logo.style.clipPath='inset(0 100% 0 0)';
-  let inicio=0,progresso=0,indiceMensagem=0,visivel=true;
-  const reduzido=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Mostrar sincronamente: evita que a tela de destino apareça antes do carregamento.
+  barra.style.width='0%';percentual.textContent='0%';
+  if(logo){logo.style.transition='none';logo.style.clipPath='inset(0 100% 0 0)';}
+  let inicio=performance.now(),progresso=0,indiceMensagem=0;
+  const reduzir=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // O overlay é exibido imediatamente, ainda antes da próxima pintura da tela.
   overlay.classList.add('cpam-loading-visible');overlay.setAttribute('aria-hidden','false');
   temporizadorMensagens=setInterval(()=>{if(id!==sequencia)return;indiceMensagem=(indiceMensagem+1)%mensagens.length;mensagem.textContent=mensagens[indiceMensagem];},2600);
   const atualizar=()=>{
    if(id!==sequencia)return;
-   if(!inicio)inicio=performance.now();
    const decorrido=performance.now()-inicio;
-   const alvo=decorrido<4500?84*(1-Math.exp(-decorrido/1650)):84+(10*(1-Math.exp(-(decorrido-4500)/11000)));
-   progresso=Math.max(progresso,Math.min(94,alvo));
-   barra.style.width=progresso.toFixed(1)+'%';percentual.textContent=Math.floor(progresso)+'%';
+   // A logo percorre toda a largura em pelo menos 1,8 s.
+   const fracao=Math.min(1,decorrido/DURACAO_MINIMA_PINTURA);
+   progresso=decorrido<=DURACAO_MINIMA_PINTURA
+    ? 100*(1-Math.pow(1-fracao,2))
+    : Math.min(94,94+(6*(1-Math.exp(-(decorrido-DURACAO_MINIMA_PINTURA)/9000))));
+   barra.style.width=progresso.toFixed(1)+'%';
+   percentual.textContent=Math.floor(progresso)+'%';
    if(logo)logo.style.clipPath='inset(0 '+(100-progresso).toFixed(1)+'% 0 0)';
    animacao=requestAnimationFrame(atualizar);
   };
-  if(reduzido){barra.style.width='100%';percentual.textContent='100%';if(logo)logo.style.clipPath='inset(0 0 0 0)';}
-  else animacao=requestAnimationFrame(atualizar);
-  const concluir=()=>{
+  // A animação da logo é mantida mesmo com preferência de movimento reduzido,
+  // pois ela é a própria indicação visual solicitada pelo usuário.
+  animacao=requestAnimationFrame(atualizar);
+  const concluir=async()=>{
+   if(id!==sequencia)return;
+   const restante=Math.max(0,DURACAO_MINIMA_PINTURA-(performance.now()-inicio));
+   if(restante)await new Promise(resolve=>setTimeout(resolve,restante));
    if(id!==sequencia)return;
    if(temporizadorMensagens)clearInterval(temporizadorMensagens);
    if(animacao)cancelAnimationFrame(animacao);
-   barra.style.width='100%';percentual.textContent='100%';if(logo)logo.style.clipPath='inset(0 0 0 0)';
+   barra.style.width='100%';percentual.textContent='100%';
+   if(logo)logo.style.clipPath='inset(0 0 0 0)';
    mensagem.textContent='Tudo pronto!';
    temporizadorSaida=setTimeout(()=>{
     if(id!==sequencia)return;
     overlay.classList.add('cpam-loading-saindo');
-    temporizadorSaida=setTimeout(()=>{if(id!==sequencia)return;overlay.classList.remove('cpam-loading-visible','cpam-loading-saindo');overlay.setAttribute('aria-hidden','true');},340);
-   },reduzido?0:180);
+    temporizadorSaida=setTimeout(()=>{
+     if(id!==sequencia)return;
+     overlay.classList.remove('cpam-loading-visible','cpam-loading-saindo');
+     overlay.setAttribute('aria-hidden','true');
+    },340);
+   },reduzir?0:180);
   };
   return Promise.resolve(promessa).finally(concluir);
  };
-})();
+})(); 
 </script>
 </body>
 </html>
