@@ -5023,41 +5023,12 @@ body #toastContainer>*{pointer-events:auto!important}
 }
 </style>
 
-<style>
-#appShell.cpam-nav-loading-pending{visibility:hidden!important;pointer-events:none!important}
-.cpam-loading-screen{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(250,252,250,.97);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s ease,visibility .32s ease}
-.cpam-loading-screen.cpam-loading-visible{opacity:1;visibility:visible;pointer-events:auto}
-.cpam-loading-screen.cpam-loading-saindo{opacity:0;visibility:hidden;pointer-events:none}
-.cpam-loading-content{width:min(88vw,390px);display:flex;flex-direction:column;align-items:center;text-align:center}
-.cpam-loading-logo{position:relative;width:min(58vw,230px);height:min(40vw,190px);min-height:125px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
-.cpam-loading-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.cpam-loading-logo-base{z-index:1}
-.cpam-loading-logo-reveal{position:absolute;z-index:2;left:0;top:0;bottom:0;width:0;overflow:hidden;pointer-events:none;will-change:width}.cpam-loading-logo-reveal img{position:absolute;left:0;top:0;width:min(58vw,230px);height:min(40vw,190px);max-width:none;object-fit:contain}
-.cpam-loading-caption{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#315b45}
-.cpam-loading-state{min-height:20px;margin-top:16px;font-size:13px;font-weight:600;color:#52675a}
-.cpam-loading-progress-track{width:100%;height:4px;margin-top:14px;overflow:hidden;border-radius:99px;background:#e1eae3}
-.cpam-loading-progress-fill{height:100%;width:0;background:#328052;border-radius:99px;transition:width .18s linear}
-.cpam-loading-percent{margin-top:8px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;color:#315b45}
-.cpam-loading-screen.cpam-loading-saindo .cpam-loading-content{transform:translateY(-4px);transition:transform .32s ease}
-@media(prefers-reduced-motion:reduce){.cpam-loading-screen,.cpam-loading-progress-fill,.cpam-loading-screen.cpam-loading-saindo .cpam-loading-content{transition:none!important}.cpam-loading-logo-reveal{will-change:auto}}
-</style>
+
 
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
     <!-- Toast Notifications Container -->
-    <div id="cpamLoadingScreen" class="cpam-loading-screen" aria-hidden="true" role="status" aria-live="polite">
-      <div class="cpam-loading-content">
-        <div class="cpam-loading-logo" aria-label="Carregando o Sistema CPAM">
-          <img class="cpam-loading-logo-base" src="/logo-cpam-peb.png" alt="">
-          <div class="cpam-loading-logo-reveal" aria-hidden="true"><img src="/logo-cpam.png" alt=""></div>
-        </div>
-        <div class="cpam-loading-caption">SISTEMA DE REGISTRO DE CIRURGIAS</div>
-        <div class="cpam-loading-state" id="cpamLoadingMessage">A preparar o sistema...</div>
-        <div class="cpam-loading-progress-track"><div class="cpam-loading-progress-fill" id="cpamLoadingBar"></div></div>
-        <div class="cpam-loading-percent" id="cpamLoadingPercent">0%</div>
-      </div>
-    </div>
     <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
 <section id="authScreen" class="login-screen hidden">
@@ -6160,73 +6131,7 @@ body #toastContainer>*{pointer-events:auto!important}
   },true);
 })();
 </script>
-<script>
-/* Carregador sob demanda: não atrasa operações rápidas e só aparece após 380 ms. */
-(function(){
- let sequencia=0,temporizadorMensagens=null,animacao=null,temporizadorSaida=null,temporizadorExibicao=null;
- const ATRASO_EXIBICAO=240, TEMPO_MINIMO_VISIVEL=520;
- const mensagens=['A preparar o sistema...','A carregar dados...','A organizar as informações...','Quase pronto...','A finalizar...'];
- function elemento(id){return document.getElementById(id);}
- window.cpamExibirLoadingAteConcluir=function(promessa,obterProgresso=()=>0){
-  const id=++sequencia,overlay=elemento('cpamLoadingScreen'),logo=overlay?.querySelector('.cpam-loading-logo-reveal'),barra=elemento('cpamLoadingBar'),percentual=elemento('cpamLoadingPercent'),mensagem=elemento('cpamLoadingMessage');
-  if(!overlay||!barra||!percentual||!mensagem)return Promise.resolve(promessa);
-  if(temporizadorMensagens)clearInterval(temporizadorMensagens);
-  if(animacao)cancelAnimationFrame(animacao);
-  if(temporizadorSaida)clearTimeout(temporizadorSaida);
-  if(temporizadorExibicao)clearTimeout(temporizadorExibicao);
-  overlay.classList.remove('cpam-loading-saindo','cpam-loading-visible');
-  overlay.setAttribute('aria-hidden','true');
-  barra.style.width='0%';percentual.textContent='0%';mensagem.textContent=mensagens[0];
-  if(logo){logo.style.transition='none';logo.style.width='0%';}
-  let exibido=false,concluido=false,indiceMensagem=0,instanteExibicao=0,progressoVisual=0,instanteInicio=Date.now();
-  const reduzir=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const atualizar=()=>{
-   if(id!==sequencia||concluido||!exibido)return;
-   let valor=0;try{valor=Number(obterProgresso())||0;}catch(_){}
-   const progressoReal=Math.max(0,Math.min(94,valor));
-   // Avanço visual contínuo enquanto as consultas da tela ainda estão em andamento.
-   const tempoDecorrido=Date.now()-instanteInicio;
-   const progressoAnimado=Math.min(88,88*(1-Math.exp(-tempoDecorrido/1900)));
-   const alvo=Math.max(progressoReal,progressoAnimado);
-   progressoVisual+=(alvo-progressoVisual)*0.075;
-   progressoVisual=Math.min(94,Math.max(0,progressoVisual));
-   barra.style.width=progressoVisual.toFixed(1)+'%';
-   percentual.textContent=Math.floor(progressoVisual)+'%';
-   if(logo)logo.style.width=progressoVisual.toFixed(1)+'%';
-   animacao=requestAnimationFrame(atualizar);
-  };
-  const exibir=()=>{
-   if(id!==sequencia||concluido||exibido)return;
-   exibido=true;instanteExibicao=Date.now();
-   overlay.classList.add('cpam-loading-visible');overlay.setAttribute('aria-hidden','false');
-   temporizadorMensagens=setInterval(()=>{if(id!==sequencia||concluido)return;indiceMensagem=(indiceMensagem+1)%mensagens.length;mensagem.textContent=mensagens[indiceMensagem];},2600);
-   animacao=requestAnimationFrame(atualizar);
-  };
-  temporizadorExibicao=setTimeout(exibir,ATRASO_EXIBICAO);
-  return Promise.resolve(promessa).then(resultado=>{concluir();return resultado;},erro=>{concluir();throw erro;});
-  function concluir(){
-   if(id!==sequencia||concluido)return;
-   concluido=true;
-   if(temporizadorExibicao)clearTimeout(temporizadorExibicao);
-   if(temporizadorMensagens)clearInterval(temporizadorMensagens);
-   if(animacao)cancelAnimationFrame(animacao);
-   if(!exibido)return;
-   barra.style.width='100%';percentual.textContent='100%';
-   if(logo)logo.style.width='100%';
-   mensagem.textContent='Tudo pronto!';
-   const aguardar=Math.max(0,TEMPO_MINIMO_VISIVEL-(Date.now()-instanteExibicao));
-   temporizadorSaida=setTimeout(()=>{
-    if(id!==sequencia)return;
-    overlay.classList.add('cpam-loading-saindo');
-    temporizadorSaida=setTimeout(()=>{
-     if(id!==sequencia)return;
-     overlay.classList.remove('cpam-loading-visible','cpam-loading-saindo');
-     overlay.setAttribute('aria-hidden','true');
-    },reduzir?0:180);
-   },reduzir?0:aguardar+100);
-  }
-})();; 
-</script>
+
 <script>
 /* Confirmação breve no próprio botão, somente após sucesso confirmado pelo servidor. */
 function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
@@ -6315,7 +6220,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             });
             const {data,error}=await supabaseClient.auth.getSession();
             if(error){mostrarLogin();mostrarMensagemAuth(error.message);return;}
-            if(data.session&&data.session.user){const tarefa=ativarSessao(data.session.user);if(typeof window.cpamExibirLoadingAteConcluir==='function')await window.cpamExibirLoadingAteConcluir(tarefa,()=>72);else await tarefa;}else mostrarLogin();
+            if(data.session&&data.session.user){await ativarSessao(data.session.user);}else mostrarLogin();
         });
 
         function mostrarMensagemAuth(mensagem,sucesso){
@@ -6501,7 +6406,6 @@ async function entrar(evento){
             ocultarMensagemAuth();
             const botao=document.getElementById('btnEntrar');
             botao.disabled=true;botao.textContent='Autenticando...';
-            let progressoLogin=8;
             const executarLogin=async()=>{
                 try{
                     const identificador=document.getElementById('loginEmail').value.trim();
@@ -6521,7 +6425,6 @@ async function entrar(evento){
                         }
                         const sessaoCpf=resultado.data;
                         if(!sessaoCpf?.access_token||!sessaoCpf?.refresh_token){mostrarMensagemAuth('Não foi possível concluir o login por CPF. Tente novamente.');return;}
-                        progressoLogin=38;
                         const sessaoAplicada=await supabaseClient.auth.setSession({access_token:sessaoCpf.access_token,refresh_token:sessaoCpf.refresh_token});
                         usuario=sessaoAplicada.data?.user||sessaoCpf.user||null;erroAuth=sessaoAplicada.error||null;
                     }
@@ -6538,10 +6441,8 @@ async function entrar(evento){
                         return;
                     }
                     if(usuario){
-                        progressoLogin=62;
                         cpamStartSessionControl(usuario.id,true);
                         await ativarSessao(usuario);
-                        progressoLogin=100;
                     }
                 }catch(error){
                     console.error('Erro inesperado no login:',error);
@@ -6549,9 +6450,7 @@ async function entrar(evento){
                 }
             };
             try{
-                const tarefa=executarLogin();
-                if(typeof window.cpamExibirLoadingAteConcluir==='function')await window.cpamExibirLoadingAteConcluir(tarefa,()=>progressoLogin);
-                else await tarefa;
+                await executarLogin();
             }finally{
                 botao.disabled=false;botao.innerHTML='<span>ACESSAR SISTEMA</span><i class="fa-solid fa-arrow-right"></i>';
             }
@@ -9871,8 +9770,7 @@ async function renderizarPacientesAgendadosHoje(){
         }
 
         function navegarSistema(destino,atualizarHistorico=true){
-            const cpamTarefasCarregamento=[];let cpamTarefasConcluidas=0;
-            const cpamAcompanharTarefa=(acao)=>{try{const resultado=acao();if(resultado&&typeof resultado.then==='function'){const tarefa=Promise.resolve(resultado).finally(()=>{cpamTarefasConcluidas++;});cpamTarefasCarregamento.push(tarefa);}}catch(erro){console.error('Erro ao iniciar carregamento da tela:',erro);}};
+            const cpamAcompanharTarefa=(acao)=>{try{const resultado=acao();if(resultado&&typeof resultado.then==='function')resultado.catch(erro=>console.error('Erro ao carregar a tela:',erro));}catch(erro){console.error('Erro ao iniciar carregamento da tela:',erro);}};
             const podeEditar=perfilAtual&&(cpamTemCapacidade('coordenacao')||cpamTemCapacidade('cadastro'));
             const podeAdministrar=perfilAtual&&perfilAtual.role==='administrador';
             const moduloDestino=cpamModuloPorDestino(destino);
@@ -9925,7 +9823,6 @@ async function renderizarPacientesAgendadosHoje(){
             const btnPacientesReguladosPesquisa=document.getElementById('btnPacientesReguladosPesquisa');if(btnPacientesReguladosPesquisa)btnPacientesReguladosPesquisa.classList.toggle('hidden',!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role));
             document.querySelectorAll('#menuLateral [data-nav]').forEach(function(btn){const ativo=btn.getAttribute('data-nav')===destino;btn.classList.toggle('nav-ativo',ativo);btn.setAttribute('aria-current',ativo?'page':'false');});
             fecharMenuLateral();window.scrollTo({top:0,behavior:'smooth'});
-            if(cpamTarefasCarregamento.length){const shell=document.getElementById('appShell');if(shell)shell.classList.add('cpam-nav-loading-pending');const tarefas=Promise.allSettled(cpamTarefasCarregamento);(typeof window.cpamExibirLoadingAteConcluir==='function'?window.cpamExibirLoadingAteConcluir(tarefas,()=>cpamTarefasCarregamento.length?100*cpamTarefasConcluidas/cpamTarefasCarregamento.length:0):Promise.resolve(tarefas)).finally(()=>{if(shell)shell.classList.remove('cpam-nav-loading-pending');});}
         }
         function alternarPainelUsuarios(){
             if(!perfilAtual||perfilAtual.role!=='administrador')return;
