@@ -6659,7 +6659,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
                 pacientesEncontrados=pacientesEncontrados.map(p=>p.id===resposta.data.id?resposta.data:p);
                 if(pacienteHistoricoAtual&&pacienteHistoricoAtual.id===resposta.data.id){pacienteHistoricoAtual=resposta.data;atualizarResumoPacienteHistorico(resposta.data);}
                 await carregarHistoricoPacienteModal(resposta.data.id);await carregarPacientes();
-                cpamBotaoMostrarSucesso(botao,eraEdicao?'Atualizado':'Salvo');
+                cpamBotaoMostrarSucesso(botao,eraEdicao?'Atualizado':'Salvo','<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cadastro');
                 exibirToast(eraEdicao?'Cadastro do paciente atualizado com sucesso.':'Paciente cadastrado com sucesso.','sucesso');
             }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível salvar o cadastro do paciente. Confira os dados e tente novamente.'),'erro');}
             finally{if(!botao.dataset.cpamSucesso){botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cadastro';}}
@@ -6936,10 +6936,10 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
 </script>
 <script>
 /* Confirmação breve no próprio botão, somente após sucesso confirmado pelo servidor. */
-function cpamBotaoMostrarSucesso(botao,rotulo='Salvo'){
+function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
  if(!botao)return;
  if(botao._cpamSucessoTimer)clearTimeout(botao._cpamSucessoTimer);
- const original=botao.dataset.cpamHtmlOriginal||botao.innerHTML;
+ const original=htmlOriginal||botao.dataset.cpamHtmlOriginal||botao.innerHTML;
  botao.dataset.cpamHtmlOriginal=original;
  botao.dataset.cpamSucesso='1';
  botao.disabled=true;
@@ -7484,7 +7484,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo'){
                     if(erroAgenda)throw new Error('Registro cirúrgico salvo, mas a agenda não foi atualizada: '+erroAgenda.message);
                     if(!agendaAtualizada)throw new Error('O registro cirúrgico foi salvo, mas a solicitação já não estava aguardando resposta na agenda. A coordenação deverá conferir o vínculo.');
                 }
-                cpamBotaoMostrarSucesso(botao,cirurgiaModalAtual?'Atualizada':'Salva');const veioDaAgenda=!!agendamentoEletivoAtual;if(veioDaAgenda){agendamentoEletivoAtual=null;definirRota('/cirurgias/'+encodeURIComponent(resposta.data.id)+'/confirmacao',false);resolverRotaAtual();}else{fecharModalCirurgia();if(telaAnteriorCirurgia==='detalhes')fecharModalDetalhes();exibirToast(cirurgiaModalAtual?'Cirurgia atualizada com sucesso.':'Cirurgia registrada e vinculada ao paciente.','sucesso');if(telaAnteriorCirurgia==='cadastroPaciente'||(telaAnteriorCirurgia==='detalhes'&&telaAnteriorDetalhes==='cadastroPaciente')){await carregarHistoricoPacienteModal(p.id);document.getElementById('secCadastroPaciente').classList.remove('hidden');}else{await abrirHistoricoPaciente(p.id);}}
+                cpamBotaoMostrarSucesso(botao,cirurgiaModalAtual?'Atualizada':'Salva','<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia');const veioDaAgenda=!!agendamentoEletivoAtual;if(veioDaAgenda){agendamentoEletivoAtual=null;definirRota('/cirurgias/'+encodeURIComponent(resposta.data.id)+'/confirmacao',false);resolverRotaAtual();}else{fecharModalCirurgia();if(telaAnteriorCirurgia==='detalhes')fecharModalDetalhes();exibirToast(cirurgiaModalAtual?'Cirurgia atualizada com sucesso.':'Cirurgia registrada e vinculada ao paciente.','sucesso');if(telaAnteriorCirurgia==='cadastroPaciente'||(telaAnteriorCirurgia==='detalhes'&&telaAnteriorDetalhes==='cadastroPaciente')){await carregarHistoricoPacienteModal(p.id);document.getElementById('secCadastroPaciente').classList.remove('hidden');}else{await abrirHistoricoPaciente(p.id);}}
             }catch(error){console.error(error);if(error?.code==='42501'||String(error?.message||'').toLowerCase().includes('permission denied')||String(error?.message||'').toLowerCase().includes('row-level security')){await confirmarDialogo({titulo:'Acesso não autorizado',mensagem:'Seu perfil não possui permissão para realizar esta ação. Se você acredita que deveria ter acesso, entre em contato com a Administração do sistema.',detalhes:'Sua conta permanece protegida pelas regras de segurança do CPAM.',tipo:'erro-formulario'});}else{exibirToast(mensagemErroAmigavel(error,'Não foi possível salvar o registro cirúrgico. Confira os dados e tente novamente.'),'erro');}}
             finally{if(!botao.dataset.cpamSucesso){botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia';}}
         }
@@ -8442,7 +8442,7 @@ function buscarProcedimentosRegular(){
                 const payload={paciente_id:pacienteId,profissional_responsavel_id:profissionalResponsavelId,procedimento_catalogo_codigo:codigo,procedimento_nome:procedimento,procedimento_codigo_origem:document.getElementById('regularCodigoOrigem').value.trim()||codigo,identificacao_origem:'REGULACAO',id_ss:null,prontuario_legado:amb||null,data_prevista:data,turno_atend:null,turno_cirurgico:document.getElementById('regularTurnoCirurgico')?.value||null,local:document.getElementById('regularLocalCirurgico')?.value.trim()||null,orientacoes_preparo:document.getElementById('regularOrientacoesPreparo')?.value.trim()||null,opme_necessaria:document.getElementById('regularOpmeNecessaria')?.value==='true',opme_descricao:document.getElementById('regularOpmeNecessaria')?.value==='true'?(document.getElementById('regularOpmeDescricao')?.value.trim()||null):null,dados_origem:{origem:regularDadosSISREG?'sisreg':'cadastro_manual_regulacao',observacao:document.getElementById('regularObservacao').value.trim()||null}};
                 const profissionalRegulacao=(gastroMedicosRegulacaoCache||[]).find(p=>p.id===profissionalResponsavelId);
                 const especialidadeRegulacao=String(profissionalRegulacao?.especialidade||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
-                const idAgendamento=await regulacaoAgendamentoComSenha(payload);if(!idAgendamento)return;cpamBotaoMostrarSucesso(btn,'Agendado');exibirToast('Agendamento registrado com sucesso. Paciente vinculado · Prontuário interno do Bloco #'+String(codigoBlocoGerado||'').padStart(7,'0')+'.','sucesso');
+                const idAgendamento=await regulacaoAgendamentoComSenha(payload);if(!idAgendamento)return;cpamBotaoMostrarSucesso(btn,'Agendado','<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar agendamento');exibirToast('Agendamento registrado com sucesso. Paciente vinculado · Prontuário interno do Bloco #'+String(codigoBlocoGerado||'').padStart(7,'0')+'.','sucesso');
                 if(!especialidadeRegulacao.includes('GASTRO')){
                     const ehOrtopedia=especialidadeRegulacao.includes('ORTOPED');
                     const dataSisregOrientacao=regularCalcularDataOrientacaoCirurgia(data);
