@@ -9702,7 +9702,7 @@ async function renderizarPacientesAgendadosHoje(){
             else if(destino==='cancelamentos'){document.getElementById('secCancelamentos').classList.remove('hidden');carregarCancelamentos();}
             else if(destino==='dashboards'){document.getElementById('secDashboards').classList.remove('hidden');carregarDashboard();}
             else if(destino==='auditoria'){document.getElementById('secAuditoria').classList.remove('hidden');carregarAuditoria();}
-            else if(destino==='usuarios'){document.getElementById('secAdmin').classList.remove('hidden');carregarUsuarios();}
+            else if(destino==='usuarios'){document.getElementById('secAdmin').classList.remove('hidden');carregarUsuarios();cpamCarregarListaPermissoesAdmin();}
             else if(destino==='vinculosProfissionais'){document.getElementById('secVinculosProfissionais').classList.remove('hidden');carregarVinculosProfissionais();}
             const btnPacientesReguladosPesquisa=document.getElementById('btnPacientesReguladosPesquisa');if(btnPacientesReguladosPesquisa)btnPacientesReguladosPesquisa.classList.toggle('hidden',!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role));
             document.querySelectorAll('#menuLateral [data-nav]').forEach(function(btn){const ativo=btn.getAttribute('data-nav')===destino;btn.classList.toggle('nav-ativo',ativo);btn.setAttribute('aria-current',ativo?'page':'false');});
