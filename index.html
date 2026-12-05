@@ -5024,6 +5024,7 @@ body #toastContainer>*{pointer-events:auto!important}
 </style>
 
 <style>
+#appShell.cpam-nav-loading-pending{visibility:hidden!important;pointer-events:none!important}
 .cpam-loading-screen{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(250,252,250,.97);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s ease,visibility .32s ease}
 .cpam-loading-screen.cpam-loading-visible{opacity:1;visibility:visible;pointer-events:auto}
 .cpam-loading-screen.cpam-loading-saindo{opacity:0;visibility:hidden;pointer-events:none}
@@ -9831,7 +9832,7 @@ async function renderizarPacientesAgendadosHoje(){
             const btnPacientesReguladosPesquisa=document.getElementById('btnPacientesReguladosPesquisa');if(btnPacientesReguladosPesquisa)btnPacientesReguladosPesquisa.classList.toggle('hidden',!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role));
             document.querySelectorAll('#menuLateral [data-nav]').forEach(function(btn){const ativo=btn.getAttribute('data-nav')===destino;btn.classList.toggle('nav-ativo',ativo);btn.setAttribute('aria-current',ativo?'page':'false');});
             fecharMenuLateral();window.scrollTo({top:0,behavior:'smooth'});
-            if(cpamTarefasCarregamento.length){const tarefas=Promise.allSettled(cpamTarefasCarregamento);cpamExibirLoadingAteConcluir(tarefas,()=>cpamTarefasCarregamento.length?100*cpamTarefasConcluidas/cpamTarefasCarregamento.length:0);}
+            if(cpamTarefasCarregamento.length){const shell=document.getElementById('appShell');if(shell)shell.classList.add('cpam-nav-loading-pending');const tarefas=Promise.allSettled(cpamTarefasCarregamento);cpamExibirLoadingAteConcluir(tarefas,()=>cpamTarefasCarregamento.length?100*cpamTarefasConcluidas/cpamTarefasCarregamento.length:0).finally(()=>{if(shell)shell.classList.remove('cpam-nav-loading-pending');});}
         }
         function alternarPainelUsuarios(){
             if(!perfilAtual||perfilAtual.role!=='administrador')return;
