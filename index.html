@@ -5031,14 +5031,14 @@ body #toastContainer>*{pointer-events:auto!important}
 .cpam-loading-logo{position:relative;width:min(58vw,230px);height:min(40vw,190px);min-height:125px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
 .cpam-loading-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .cpam-loading-logo-base{z-index:1}
-.cpam-loading-logo-color{z-index:2;clip-path:inset(0 100% 0 0);will-change:clip-path}
+.cpam-loading-logo-reveal{position:absolute;z-index:2;left:0;top:0;bottom:0;width:0;overflow:hidden;pointer-events:none;will-change:width}.cpam-loading-logo-reveal img{position:absolute;left:0;top:0;width:min(58vw,230px);height:min(40vw,190px);max-width:none;object-fit:contain}
 .cpam-loading-caption{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#315b45}
 .cpam-loading-state{min-height:20px;margin-top:16px;font-size:13px;font-weight:600;color:#52675a}
 .cpam-loading-progress-track{width:100%;height:4px;margin-top:14px;overflow:hidden;border-radius:99px;background:#e1eae3}
 .cpam-loading-progress-fill{height:100%;width:0;background:#328052;border-radius:99px;transition:width .18s linear}
 .cpam-loading-percent{margin-top:8px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;color:#315b45}
 .cpam-loading-screen.cpam-loading-saindo .cpam-loading-content{transform:translateY(-4px);transition:transform .32s ease}
-@media(prefers-reduced-motion:reduce){.cpam-loading-screen,.cpam-loading-progress-fill,.cpam-loading-screen.cpam-loading-saindo .cpam-loading-content{transition:none!important}.cpam-loading-logo-color{will-change:auto}}
+@media(prefers-reduced-motion:reduce){.cpam-loading-screen,.cpam-loading-progress-fill,.cpam-loading-screen.cpam-loading-saindo .cpam-loading-content{transition:none!important}.cpam-loading-logo-reveal{will-change:auto}}
 </style>
 
 </head>
@@ -5049,7 +5049,7 @@ body #toastContainer>*{pointer-events:auto!important}
       <div class="cpam-loading-content">
         <div class="cpam-loading-logo" aria-label="Carregando o Sistema CPAM">
           <img class="cpam-loading-logo-base" src="/logo-cpam-peb.png" alt="">
-          <img class="cpam-loading-logo-color" src="/logo-cpam.png" alt="">
+          <div class="cpam-loading-logo-reveal" aria-hidden="true"><img src="/logo-cpam.png" alt=""></div>
         </div>
         <div class="cpam-loading-caption">SISTEMA DE REGISTRO DE CIRURGIAS</div>
         <div class="cpam-loading-state" id="cpamLoadingMessage">A preparar o sistema...</div>
@@ -11016,14 +11016,14 @@ async function cpamRemoverPermissaoSelecionada(key){
  const mensagens=['A preparar o sistema...','A carregar dados...','A organizar as informações...','Quase pronto...','A finalizar...'];
  function elemento(id){return document.getElementById(id);}
  window.cpamExibirLoadingAteConcluir=function(promessa){
-  const id=++sequencia,overlay=elemento('cpamLoadingScreen'),logo=overlay?.querySelector('.cpam-loading-logo-color'),barra=elemento('cpamLoadingBar'),percentual=elemento('cpamLoadingPercent'),mensagem=elemento('cpamLoadingMessage');
+  const id=++sequencia,overlay=elemento('cpamLoadingScreen'),logo=overlay?.querySelector('.cpam-loading-logo-reveal'),barra=elemento('cpamLoadingBar'),percentual=elemento('cpamLoadingPercent'),mensagem=elemento('cpamLoadingMessage');
   if(!overlay||!barra||!percentual||!mensagem)return Promise.resolve(promessa);
   if(temporizadorMensagens)clearInterval(temporizadorMensagens);
   if(animacao)cancelAnimationFrame(animacao);
   if(temporizadorSaida)clearTimeout(temporizadorSaida);
   overlay.classList.remove('cpam-loading-saindo','cpam-loading-visible');
   barra.style.width='0%';percentual.textContent='0%';
-  if(logo){logo.style.transition='none';logo.style.clipPath='inset(0 100% 0 0)';}
+  if(logo){logo.style.transition='none';logo.style.width='0%';}
   let inicio=performance.now(),progresso=0,indiceMensagem=0;
   const reduzir=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // O overlay é exibido imediatamente, ainda antes da próxima pintura da tela.
@@ -11039,7 +11039,7 @@ async function cpamRemoverPermissaoSelecionada(key){
     : Math.min(94,94+(6*(1-Math.exp(-(decorrido-DURACAO_MINIMA_PINTURA)/9000))));
    barra.style.width=progresso.toFixed(1)+'%';
    percentual.textContent=Math.floor(progresso)+'%';
-   if(logo)logo.style.clipPath='inset(0 '+(100-progresso).toFixed(1)+'% 0 0)';
+   if(logo)logo.style.width=progresso.toFixed(1)+'%';
    animacao=requestAnimationFrame(atualizar);
   };
   // A animação da logo é mantida mesmo com preferência de movimento reduzido,
@@ -11053,7 +11053,7 @@ async function cpamRemoverPermissaoSelecionada(key){
    if(temporizadorMensagens)clearInterval(temporizadorMensagens);
    if(animacao)cancelAnimationFrame(animacao);
    barra.style.width='100%';percentual.textContent='100%';
-   if(logo)logo.style.clipPath='inset(0 0 0 0)';
+   if(logo)logo.style.width='100%';
    mensagem.textContent='Tudo pronto!';
    temporizadorSaida=setTimeout(()=>{
     if(id!==sequencia)return;
