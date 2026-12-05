@@ -5060,7 +5060,7 @@ body #toastContainer>*{pointer-events:auto!important}
     </div>
     <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-<section id="authScreen" class="login-screen" style="display:flex!important;visibility:visible!important;opacity:1!important">
+<section id="authScreen" class="login-screen hidden">
   <div class="login-card">
     <aside class="login-brand">
       <div class="login-brand-photo" aria-hidden="true"></div>
@@ -5096,15 +5096,15 @@ body #toastContainer>*{pointer-events:auto!important}
           <div class="login-status"><span class="login-status-dot"></span><span>Acesso protegido · Somente usuários autorizados</span></div>
           <form id="formLogin" onsubmit="entrar(event)" class="login-form">
             <div class="login-field">
-              <label for="loginEmail">E-mail</label>
-              <div class="login-input-wrap"><i class="fa-regular fa-user"></i><input id="loginEmail" type="email" required autocomplete="username" placeholder="seu.email@gmail.com"></div>
+              <label for="loginEmail">Usuário</label>
+              <div class="login-input-wrap"><i class="fa-regular fa-user"></i><input id="loginEmail" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Digite seu e-mail ou CPF"></div>
             </div>
             <div class="login-field">
               <label for="loginSenha">Senha</label>
               <div class="login-input-wrap"><i class="fa-solid fa-key"></i><input id="loginSenha" type="password" required autocomplete="current-password" placeholder="Digite sua senha"><button type="button" onclick="alternarVisibilidadeSenha('loginSenha',this)" class="login-eye" aria-label="Mostrar ou ocultar senha"><i class="fa-solid fa-eye"></i></button></div>
             </div>
             <div class="login-options"><label class="login-remember"><input id="lembrarAcesso" type="checkbox"><span>Lembrar meu acesso</span></label><button type="button" onclick="solicitarRecuperacao()" class="login-forgot">Esqueceu a senha?</button></div>
-            <button id="btnEntrar" type="submit" onclick="autorizarEnvioLogin()" class="login-submit"><span>ACESSAR SISTEMA</span><i class="fa-solid fa-arrow-right"></i></button>
+            <button id="btnEntrar" type="submit" class="login-submit"><span>ACESSAR SISTEMA</span><i class="fa-solid fa-arrow-right"></i></button>
           </form>
           <p class="login-privacy"><i class="fa-solid fa-shield-halved"></i> Acesso restrito a usuários autorizados.</p>
           <div class="login-auth-divider"><span>ou</span></div>
@@ -6294,12 +6294,6 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         const ROTULOS_PERFIL={administrador:'Administrador',coordenacao:'Coordenação',cadastro:'Cadastro',consulta:'Consulta',regulacao:'Regulação',bloco:'Bloco Cirúrgico'};
 
         window.addEventListener('DOMContentLoaded',async function(){
-            // Mostra o login imediatamente enquanto a sessão é verificada.
-            const authInicial=document.getElementById('authScreen');
-            const appInicial=document.getElementById('appShell');
-            if(authInicial){authInicial.classList.remove('hidden');authInicial.style.setProperty('display','flex','important');}
-            if(appInicial)appInicial.classList.add('hidden');
-
             document.getElementById('Data_da_Cirurgia').valueAsDate=new Date();
             // A sessão é restaurada uma única vez por getSession().
             // O listener fica responsável apenas por recuperação de senha e logout.
@@ -6314,7 +6308,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             });
             const {data,error}=await supabaseClient.auth.getSession();
             if(error){mostrarLogin();mostrarMensagemAuth(error.message);return;}
-            if(data.session&&data.session.user) await ativarSessao(data.session.user); else mostrarLogin();
+            if(data.session&&data.session.user){const tarefa=ativarSessao(data.session.user);if(typeof window.cpamExibirLoadingAteConcluir==='function')await window.cpamExibirLoadingAteConcluir(tarefa,()=>72);else await tarefa;}else mostrarLogin();
         });
 
         function mostrarMensagemAuth(mensagem,sucesso){
@@ -6495,37 +6489,64 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
                 botao.disabled=false;botao.innerHTML='<span>CRIAR CONTA</span><i class="fa-solid fa-arrow-right"></i>';
             }
         }
-function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
-        async function entrar(evento){
+async function entrar(evento){
             evento.preventDefault();
-            if(!loginEnviadoPorClique)return;
-            loginEnviadoPorClique=false;
             ocultarMensagemAuth();
             const botao=document.getElementById('btnEntrar');
             botao.disabled=true;botao.textContent='Autenticando...';
-            try{
-                const {data,error}=await supabaseClient.auth.signInWithPassword({
-                    email:document.getElementById('loginEmail').value.trim(),
-                    password:document.getElementById('loginSenha').value
-                });
-                if(error){
-                    console.error('Falha na autenticação:',error);
-                    if(error.code==='email_not_confirmed'){
-                        mostrarMensagemAuth('Seu e-mail ainda não foi confirmado. Confirme pelo link enviado quando você criou sua conta. Depois da confirmação, o sistema verificará se seu acesso já foi autorizado pela Administração.');
-                        document.getElementById('authReenviarConfirmacao').classList.remove('hidden');
-                    }else if(error.code==='invalid_credentials'){
-                        mostrarMensagemAuth('Não foi possível entrar. Confira o e-mail e a senha.');
+            let progressoLogin=8;
+            const executarLogin=async()=>{
+                try{
+                    const identificador=document.getElementById('loginEmail').value.trim();
+                    const senha=document.getElementById('loginSenha').value;
+                    let usuario=null,erroAuth=null;
+                    if(identificador.includes('@')){
+                        const resultado=await supabaseClient.auth.signInWithPassword({email:identificador,password:senha});
+                        usuario=resultado.data?.user||null;erroAuth=resultado.error||null;
                     }else{
-                        mostrarMensagemAuth('Não foi possível concluir o login neste momento. Tente novamente ou procure a Administração do sistema.');
+                        const cpf=identificador.replace(/\\D/g,'');
+                        if(cpf.length!==11){mostrarMensagemAuth('Informe um e-mail válido ou um CPF com 11 números.');return;}
+                        const resultado=await supabaseClient.functions.invoke('cpam-login-cpf',{body:{cpf,password:senha}});
+                        if(resultado.error){
+                            let mensagem='Não foi possível entrar. Confira o CPF e a senha.';
+                            try{const detalhe=await resultado.error.context?.json();if(detalhe?.error)mensagem=detalhe.error;}catch(_){}
+                            mostrarMensagemAuth(mensagem);return;
+                        }
+                        const sessaoCpf=resultado.data;
+                        if(!sessaoCpf?.access_token||!sessaoCpf?.refresh_token){mostrarMensagemAuth('Não foi possível concluir o login por CPF. Tente novamente.');return;}
+                        progressoLogin=38;
+                        const sessaoAplicada=await supabaseClient.auth.setSession({access_token:sessaoCpf.access_token,refresh_token:sessaoCpf.refresh_token});
+                        usuario=sessaoAplicada.data?.user||sessaoCpf.user||null;erroAuth=sessaoAplicada.error||null;
                     }
-                    return;
+                    if(erroAuth){
+                        console.error('Falha na autenticação:',erroAuth);
+                        if(erroAuth.code==='email_not_confirmed'){
+                            mostrarMensagemAuth('Seu e-mail ainda não foi confirmado. Confirme pelo link enviado quando você criou sua conta. Depois da confirmação, o sistema verificará se seu acesso já foi autorizado pela Administração.');
+                            document.getElementById('authReenviarConfirmacao').classList.remove('hidden');
+                        }else if(erroAuth.code==='invalid_credentials'){
+                            mostrarMensagemAuth('Não foi possível entrar. Confira o usuário e a senha.');
+                        }else{
+                            mostrarMensagemAuth('Não foi possível concluir o login neste momento. Tente novamente ou procure a Administração do sistema.');
+                        }
+                        return;
+                    }
+                    if(usuario){
+                        progressoLogin=62;
+                        cpamStartSessionControl(usuario.id,true);
+                        await ativarSessao(usuario);
+                        progressoLogin=100;
+                    }
+                }catch(error){
+                    console.error('Erro inesperado no login:',error);
+                    mostrarMensagemAuth(error?.message||'Ocorreu um erro ao tentar entrar. Tente novamente.');
                 }
-                if(data.user){cpamStartSessionControl(data.user.id,true);await ativarSessao(data.user);}
-            }catch(error){
-                console.error('Erro inesperado no login:',error);
-                mostrarMensagemAuth('Ocorreu um erro ao tentar entrar. Tente novamente.');
+            };
+            try{
+                const tarefa=executarLogin();
+                if(typeof window.cpamExibirLoadingAteConcluir==='function')await window.cpamExibirLoadingAteConcluir(tarefa,()=>progressoLogin);
+                else await tarefa;
             }finally{
-                botao.disabled=false;botao.textContent='Entrar';
+                botao.disabled=false;botao.innerHTML='<span>ACESSAR SISTEMA</span><i class="fa-solid fa-arrow-right"></i>';
             }
         }
         
