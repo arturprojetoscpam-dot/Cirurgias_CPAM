@@ -8834,7 +8834,7 @@ function buscarProcedimentosRegular(){
 function dataLocalISOAgenda(data){return data.getFullYear()+'-'+String(data.getMonth()+1).padStart(2,'0')+'-'+String(data.getDate()).padStart(2,'0');}
         function obterDataAgendaSelecionada(){const campo=document.getElementById('filtroDataAgendaEletiva');if(campo&&campo.value){const p=campo.value.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],12);}return new Date();}
         function definirDataAgenda(data){const campo=document.getElementById('filtroDataAgendaEletiva');if(campo)campo.value=dataLocalISOAgenda(data);atualizarSemanaAgendaEletiva();}
-        function inicializarAgendaEletiva(){const campo=document.getElementById('filtroDataAgendaEletiva');if(!campo)return;if(!campo.value)campo.value=dataLocalISOAgenda(new Date());atualizarSemanaAgendaEletiva();carregarDadosAgendaEletiva();}
+        function inicializarAgendaEletiva(){const campo=document.getElementById('filtroDataAgendaEletiva');if(!campo)return Promise.resolve();if(!campo.value)campo.value=dataLocalISOAgenda(new Date());atualizarSemanaAgendaEletiva();return carregarDadosAgendaEletiva();}
 
 function mapaCirurgicoHojeISO(){return dataLocalISOAgenda(new Date());}
 function mapaCirurgicoDataISO(){return document.getElementById('mapaCirurgicoData')?.value||dataLocalISOAgenda(new Date(Date.now()+86400000));}
@@ -8866,8 +8866,9 @@ function inicializarPacientesAgendadosHoje(){
  campo.value=dataLocalISOAgenda(new Date());
  const tabela=document.getElementById('pacientesHojeTabela');
  if(tabela)tabela.innerHTML='<div class="py-10 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando procedimentos...</div>';
- carregarDadosAgendaEletiva();
+ const carregamento=carregarDadosAgendaEletiva();
  renderizarPacientesAgendadosHoje();
+ return carregamento;
 }
 function pacientesHojeAdicionarUrgencia(){
  if(!perfilAtual||!['administrador','coordenacao','cadastro'].includes(perfilAtual.role)){
@@ -9855,8 +9856,8 @@ async function renderizarPacientesAgendadosHoje(){
             if(['medicos','novoPaciente'].includes(destino)&&!podeEditar){exibirToast('Seu perfil não permite acessar esta função.','erro');fecharMenuLateral();return;}
             ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro'].forEach(function(id){const el=document.getElementById(id);if(el)el.classList.add('hidden');});
             if(destino==='inicio'){document.getElementById('secInicio').classList.remove('hidden');if(agendaEletivaRegistros.length)atualizarBadgesAcessoRapido();else cpamAcompanharTarefa(()=>carregarDadosAgendaEletiva());}
-            else if(destino==='agendamentos'){document.getElementById('secAgendamentosEletivos').classList.remove('hidden');inicializarAgendaEletiva();}
-            else if(destino==='pacientesAgendadosHoje'){document.getElementById('secPacientesAgendadosHoje').classList.remove('hidden');inicializarPacientesAgendadosHoje();}
+            else if(destino==='agendamentos'){document.getElementById('secAgendamentosEletivos').classList.remove('hidden');cpamAcompanharTarefa(()=>inicializarAgendaEletiva());}
+            else if(destino==='pacientesAgendadosHoje'){document.getElementById('secPacientesAgendadosHoje').classList.remove('hidden');cpamAcompanharTarefa(()=>inicializarPacientesAgendadosHoje());}
             else if(destino==='pendenciasBloco'){document.getElementById('secPendenciasBloco').classList.remove('hidden');renderizarPendenciasBloco();if(!agendaEletivaRegistros.length)cpamAcompanharTarefa(()=>carregarDadosAgendaEletiva().then(renderizarPendenciasBloco));}
             else if(destino==='mapaCirurgico'){document.getElementById('secMapaCirurgico').classList.remove('hidden');cpamAcompanharTarefa(()=>mapaCirurgicoInicializar());}
             else if(destino==='regularCirurgia'){document.getElementById('secRegularCirurgia').classList.remove('hidden');inicializarFormularioRegular();gastroAtualizarMedicoRegular();regularAtualizarResumoProcedimento();verificarStatusSISREG(true);}
