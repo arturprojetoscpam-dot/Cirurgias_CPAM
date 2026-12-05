@@ -6244,7 +6244,7 @@ body #toastContainer>*{pointer-events:auto!important}
                 document.getElementById('navAgendaProcedimentos').classList.toggle('hidden',!['administrador','coordenacao'].includes(perfil.role));
                 document.getElementById('navMedicos').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfil.role));
                 document.getElementById('navPesquisa').classList.remove('hidden');
-                document.getElementById('navNovoPaciente').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfil.role));
+                document.getElementById('navNovoPaciente')?.classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfil.role));
                 // navCancelamentos não faz parte do menu atual; validar elementos opcionais evita interromper a sessão.
                 document.getElementById('navCancelamentos')?.classList.remove('hidden');
                 document.getElementById('navDashboards')?.classList.remove('hidden');
