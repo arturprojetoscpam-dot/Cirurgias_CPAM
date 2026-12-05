@@ -5299,7 +5299,20 @@ body #toastContainer>*{pointer-events:auto!important}
               <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><div><label for="prof_nome_abreviado" class="mb-1 block text-xs font-semibold text-slate-700">Nome abreviado</label><input id="prof_nome_abreviado" maxlength="120" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div><label for="prof_cbo" class="mb-1 block text-xs font-semibold text-slate-700">CBO</label><input id="prof_cbo" maxlength="20" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div></div>
               <div class="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end"><button type="button" onclick="fecharModalProfissional()" class="rounded-lg border border-slate-300 px-4 py-2.5 text-xs font-semibold text-slate-700">Cancelar</button><button id="btnSalvarProfissional" type="submit" class="rounded-lg bg-teal-700 px-5 py-2.5 text-xs font-bold text-white">Salvar profissional</button></div>
             </form></div></section>
-<section id="secAdmin" class="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4"><div><h2 class="font-bold text-slate-800"><i class="fa-solid fa-user-shield mr-2 text-teal-700"></i>Gestão de usuários</h2><p class="mt-1 text-xs text-slate-500">Altere perfis e suspenda acessos. Convide novas contas pelo Supabase Auth.</p></div><a href="https://supabase.com/dashboard/project/uazilxyspnycvntxcxzu/auth/users" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-teal-200 px-3 py-2 text-xs font-semibold text-teal-800">Convidar usuário <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a></div><div class="mt-4 overflow-x-auto"><table class="w-full min-w-[1050px] text-left text-xs"><thead class="bg-slate-50 text-slate-500"><tr><th class="p-3">E-mail</th><th class="p-3">Nome</th><th class="p-3">CPF</th><th class="p-3">Função no Arlinda</th><th class="p-3">Perfil</th><th class="p-3">Acesso</th><th class="p-3">Ação</th></tr></thead><tbody id="gridUsuarios" class="divide-y divide-slate-100"><tr><td colspan="7" class="p-4 text-center text-slate-400">Carregando...</td></tr></tbody></table></div><p class="mt-3 text-[10px] text-slate-400">Novas contas recebem inicialmente o perfil Consulta.</p></section>
+<section id="secAdmin" class="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4"><div><h2 class="font-bold text-slate-800"><i class="fa-solid fa-user-shield mr-2 text-teal-700"></i>Gestão de usuários</h2><p class="mt-1 text-xs text-slate-500">Altere perfis e suspenda acessos. Convide novas contas pelo Supabase Auth.</p></div><a href="https://supabase.com/dashboard/project/uazilxyspnycvntxcxzu/auth/users" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-teal-200 px-3 py-2 text-xs font-semibold text-teal-800">Convidar usuário <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a></div><div class="mt-4 overflow-x-auto"><table class="w-full min-w-[1050px] text-left text-xs"><thead class="bg-slate-50 text-slate-500"><tr><th class="p-3">E-mail</th><th class="p-3">Nome</th><th class="p-3">CPF</th><th class="p-3">Função no Arlinda</th><th class="p-3">Perfil</th><th class="p-3">Acesso</th><th class="p-3">Ação</th></tr></thead><tbody id="gridUsuarios" class="divide-y divide-slate-100"><tr><td colspan="7" class="p-4 text-center text-slate-400">Carregando...</td></tr></tbody></table></div><p class="mt-3 text-[10px] text-slate-400">Novas contas recebem inicialmente o perfil Consulta.</p>
+<div class="mt-6 border-t border-slate-100 pt-5">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div><h3 class="font-bold text-slate-800"><i class="fa-solid fa-sliders mr-2 text-emerald-700"></i>Permissões individuais</h3><p class="mt-1 max-w-2xl text-xs text-slate-500">Escolha um funcionário e personalize os módulos do menu e os grupos de operações que ele poderá utilizar. As alterações são salvas automaticamente.</p></div>
+    <span class="rounded-full bg-emerald-50 px-3 py-1.5 text-[10px] font-bold text-emerald-800">Somente administrador</span>
+  </div>
+  <div class="mt-4 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+    <div><label for="cpamPermissaoUsuario" class="mb-1 block text-xs font-semibold text-slate-700">Funcionário</label><select id="cpamPermissaoUsuario" onchange="cpamSelecionarUsuarioPermissoes()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"><option value="">Carregando funcionários...</option></select></div>
+    <button type="button" onclick="cpamCarregarListaPermissoesAdmin()" class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate mr-1"></i>Atualizar lista</button>
+  </div>
+  <div id="cpamPermissoesAviso" class="mt-3 hidden rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-relaxed text-amber-900"></div>
+  <div id="cpamPermissoesPainel" class="mt-4 grid gap-4 xl:grid-cols-2"><div class="rounded-xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500">Selecione um funcionário para configurar as permissões.</div></div>
+  <p class="mt-3 text-[10px] leading-relaxed text-slate-400">As permissões operacionais são aplicadas também pelas regras de acesso do banco de dados. O perfil define os padrões; uma alteração individual pode liberar ou restringir grupos de operações. A Gastroenterologia continua exigindo o vínculo clínico quando aplicável.</p>
+</div></section>
 <section id="secVinculosProfissionais" class="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4"><div><p class="text-[10px] font-extrabold uppercase tracking-[.14em] text-emerald-700">Administração · Acesso clínico</p><h2 class="mt-1 font-bold text-slate-800"><i class="fa-solid fa-link mr-2 text-teal-700"></i>Vínculo de profissionais</h2><p class="mt-1 text-xs text-slate-500">Associe cada conta a um profissional ativo com CRM cadastrado. Essa associação libera a criação de receitas para usuários não administradores.</p></div><button type="button" onclick="carregarVinculosProfissionais()" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700"><i class="fa-solid fa-rotate mr-1"></i>Atualizar</button></div><div id="gridVinculosProfissionais" class="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-2"><div class="rounded-xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">Carregando vínculos...</div></div><p class="mt-3 text-[10px] text-slate-400">Cada profissional poderá ser vinculado a uma única conta. O banco rejeita vínculos com CRM ausente ou profissional inativo.</p></section>
 
 
@@ -6213,7 +6226,7 @@ body #toastContainer>*{pointer-events:auto!important}
                 if(!perfil)throw new Error('Perfil de usuário não encontrado.');
                 if(!perfil.nickname&&(usuario.app_metadata?.provider==='google'||usuario.identities?.some(function(identidade){return identidade.provider==='google';}))){mostrarConfiguracaoNicknameGoogle(usuario);return;}
                 if(!perfil.active){await supabaseClient.auth.signOut();mostrarLogin();mostrarMensagemAuth('Sua conta está aguardando autorização do administrador do sistema. Assim que o acesso for aprovado, você poderá entrar normalmente.',true);return;}
-                usuarioAtual=usuario;perfilAtual=perfil;await atualizarAcessoGastro();regularAtualizarPermissaoGerenciarOrientacoes();
+                usuarioAtual=usuario;perfilAtual=perfil;await atualizarAcessoGastro();await cpamCarregarPermissoesUsuario();regularAtualizarPermissaoGerenciarOrientacoes();
                 if(caminhoAtual()==='/'||caminhoAtual()==='/login')definirRota('/inicio',true);
                 document.getElementById('authScreen').classList.add('hidden');document.getElementById('appShell').classList.remove('hidden');
                 const nomeExibicao=perfil.full_name||usuario.user_metadata?.full_name||usuario.email||perfil.email||'Usuário';
@@ -9660,8 +9673,10 @@ async function renderizarPacientesAgendadosHoje(){
         }
 
         function navegarSistema(destino,atualizarHistorico=true){
-            const podeEditar=perfilAtual&&['administrador','coordenacao','cadastro'].includes(perfilAtual.role);
+            const podeEditar=perfilAtual&&(cpamTemCapacidade('coordenacao')||cpamTemCapacidade('cadastro'));
             const podeAdministrar=perfilAtual&&perfilAtual.role==='administrador';
+            const moduloDestino=cpamModuloPorDestino(destino);
+            if(moduloDestino&&!cpamTemModulo(moduloDestino)){exibirToast('Seu usuário não possui permissão para acessar esta área.','erro');fecharMenuLateral();return;}
             // A tela inicial deve ser exclusiva da rota /inicio. Oculte-a diretamente
             // também por estilo inline para evitar que regras de layout a mantenham visível.
             const secaoInicio=document.getElementById('secInicio');
@@ -9675,9 +9690,9 @@ async function renderizarPacientesAgendadosHoje(){
                 }
             }
             if(['auditoria','usuarios','vinculosProfissionais'].includes(destino)&&!podeAdministrar){exibirToast('Acesso restrito ao perfil Administrador.','erro');return;}
-            if(destino==='agendaProcedimentos'&&(!perfilAtual||!['administrador','coordenacao'].includes(perfilAtual.role))){exibirToast('A Agenda de procedimentos é exclusiva da Coordenação e Administração.','erro');return;}
-            if(destino==='regularCirurgia'&&(!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role))){exibirToast('A tela Regular Cirurgia é exclusiva da Regulação, com acesso excepcional do Coordenador e Administrador.','erro');return;}
-            if(destino==='pacientesRegulados'&&(!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role))){exibirToast('Pacientes Regulados é uma área exclusiva da Regulação, com acesso excepcional do Coordenador e Administrador.','erro');return;}
+            if(destino==='agendaProcedimentos'&&!cpamTemCapacidade('coordenacao')){exibirToast('A Agenda de procedimentos é exclusiva da Coordenação e Administração.','erro');return;}
+            if(destino==='regularCirurgia'&&!(cpamTemCapacidade('regulacao')||cpamTemCapacidade('coordenacao'))){exibirToast('A tela Regular Cirurgia é exclusiva da Regulação, com acesso excepcional do Coordenador e Administrador.','erro');return;}
+            if(destino==='pacientesRegulados'&&!(cpamTemCapacidade('regulacao')||cpamTemCapacidade('coordenacao'))){exibirToast('Pacientes Regulados é uma área exclusiva da Regulação, com acesso excepcional do Coordenador e Administrador.','erro');return;}
             if(['gastro','gastroPacientes'].includes(destino)&&!acessoGastroAtual){exibirToast('Seu usuário ainda não possui acesso à Gastroenterologia.','erro');return;}
             if(destino==='medicos'&&!podeEditar){exibirToast('Seu perfil não permite acessar os profissionais.','erro');return;}
             if(destino==='pesquisa'&&atualizarHistorico)definirRota('/pesquisar-paciente',false);
@@ -10772,5 +10787,118 @@ window.alternarVisibilidadeSenha = function (campoId, botao) {
 </script>
 <script src="/evolucao-medica.js?v=20261204-12"></script>
     <script src="/receituario-medico.js?v=20261204-03"></script>
+
+<script id="cpam-permissoes-individuais">
+const CPAM_MODULOS_PERMISSAO=[
+ {key:'pesquisa',label:'Pesquisa de Pacientes',nav:'navPesquisa',roles:['administrador','coordenacao','cadastro','consulta','regulacao','bloco']},
+ {key:'regulacao',label:'Regulação de Cirurgias',nav:'navRegularCirurgia',roles:['administrador','regulacao','coordenacao']},
+ {key:'cirurgias_dia',label:'Cirurgias do Dia (Bloco)',nav:'navPacientesAgendadosHoje',roles:['administrador','bloco','coordenacao']},
+ {key:'mapa',label:'Mapa Cirúrgico',nav:'navMapaCirurgico',roles:['administrador','bloco','coordenacao']},
+ {key:'pendencias',label:'Pendências (Bloco)',nav:'navPendenciasBloco',roles:['administrador','bloco','coordenacao']},
+ {key:'gastro',label:'Gastroenterologia',nav:'navGastro',roles:['administrador']},
+ {key:'registro',label:'Registrar Cirurgia',nav:'navRegistro',roles:['administrador','cadastro','coordenacao','bloco']},
+ {key:'profissionais',label:'Profissionais',nav:'navMedicos',roles:['administrador','cadastro','coordenacao']},
+ {key:'dashboards',label:'Dashboards',nav:'navDashboards',roles:['administrador','coordenacao','cadastro','consulta','regulacao','bloco']},
+ {key:'agenda',label:'Agenda de procedimentos',nav:'navAgendaProcedimentos',roles:['administrador','coordenacao']},
+ {key:'usuarios',label:'Gestão de usuários',nav:'navUsuarios',roles:['administrador']},
+ {key:'auditoria',label:'Auditoria',nav:'navAuditoria',roles:['administrador']},
+ {key:'vinculos',label:'Vínculo de profissionais',nav:'navVinculosProfissionais',roles:['administrador']}
+];
+const CPAM_CAPACIDADES_PERMISSAO=[
+ {key:'consulta',label:'Consultar informações',desc:'Acesso de leitura às áreas autorizadas.'},
+ {key:'cadastro',label:'Cadastrar e editar pacientes e registros',desc:'Cadastro e atualização de dados operacionais.'},
+ {key:'regulacao',label:'Regular e reagendar cirurgias',desc:'Operações da Regulação e agendamentos.'},
+ {key:'bloco',label:'Operações do Bloco Cirúrgico',desc:'Atualizações operacionais do Bloco e documentos relacionados.'},
+ {key:'coordenacao',label:'Ações de coordenação',desc:'Permissões adicionais previstas para Coordenação.'}
+];
+let cpamPermissoesAtuais=[],cpamUsuariosPermissoesCache=[],cpamPermissoesSelecionado=null;
+function cpamOverride(key,lista=cpamPermissoesAtuais){return lista.find(x=>x.permission_key===key)||null;}
+function cpamTemCapacidade(role){
+ if(!perfilAtual||!perfilAtual.active)return false;
+ if(perfilAtual.role==='administrador')return true;
+ const override=cpamOverride('role:'+role);
+ return override?override.enabled===true:perfilAtual.role===role;
+}
+function cpamModuloPorDestino(destino){
+ const mapa={pesquisa:'pesquisa',pacientesRegulados:'regulacao',regularCirurgia:'regulacao',pacientesAgendadosHoje:'cirurgias_dia',mapaCirurgico:'mapa',pendenciasBloco:'pendencias',gastro:'gastro',gastroPacientes:'gastro',registro:'registro',medicos:'profissionais',dashboards:'dashboards',agendaProcedimentos:'agenda',usuarios:'usuarios',auditoria:'auditoria',vinculosProfissionais:'vinculos',agendamentos:'regulacao'};
+ return mapa[destino]||null;
+}
+function cpamModuloPadrao(modulo,perfil){
+ if(!perfil||!modulo)return false;
+ if(perfil.role==='administrador')return true;
+ if(modulo.key==='gastro')return !!acessoGastroAtual;
+ return modulo.roles.includes(perfil.role);
+}
+function cpamTemModulo(key,perfil=perfilAtual,lista=cpamPermissoesAtuais){
+ if(!perfil||!perfil.active)return false;
+ if(perfil.role==='administrador')return true;
+ const override=cpamOverride('menu:'+key,lista);
+ const modulo=CPAM_MODULOS_PERMISSAO.find(x=>x.key===key);
+ return override?override.enabled===true:cpamModuloPadrao(modulo,perfil);
+}
+async function cpamCarregarPermissoesUsuario(){
+ if(!usuarioAtual||!perfilAtual)return;
+ try{
+  const {data,error}=await supabaseClient.from('user_permission_overrides').select('permission_key,enabled').eq('user_id',usuarioAtual.id);
+  if(error)throw error;
+  cpamPermissoesAtuais=data||[];
+ }catch(e){console.error('Falha ao carregar permissões individuais:',e);exibirToast('Não foi possível carregar as permissões individuais.','erro');}
+}
+function cpamAplicarPermissoesMenu(){
+ if(!perfilAtual)return;
+ CPAM_MODULOS_PERMISSAO.forEach(m=>{const el=document.getElementById(m.nav);if(el)el.classList.toggle('hidden',!cpamTemModulo(m.key));});
+}
+async function cpamCarregarListaPermissoesAdmin(){
+ if(perfilAtual?.role!=='administrador')return;
+ const select=document.getElementById('cpamPermissaoUsuario'),painel=document.getElementById('cpamPermissoesPainel');
+ if(select)select.innerHTML='<option value="">Carregando...</option>';
+ try{
+  const {data,error}=await supabaseClient.from('user_profiles').select('user_id,email,full_name,role,active').order('full_name',{ascending:true});
+  if(error)throw error;
+  cpamUsuariosPermissoesCache=data||[];
+  if(!select)return;
+  select.innerHTML='<option value="">Selecione um funcionário</option>'+cpamUsuariosPermissoesCache.map(u=>'<option value="'+escaparHtml(u.user_id)+'">'+escaparHtml(u.full_name||u.email||'Usuário')+' · '+escaparHtml(ROTULOS_PERFIL[u.role]||u.role)+(u.active?'':' · Suspenso')+'</option>').join('');
+  if(cpamPermissoesSelecionado&&cpamUsuariosPermissoesCache.some(u=>u.user_id===cpamPermissoesSelecionado))select.value=cpamPermissoesSelecionado;
+  else if(cpamUsuariosPermissoesCache.length){select.value=cpamUsuariosPermissoesCache[0].user_id;cpamPermissoesSelecionado=select.value;}
+  await cpamSelecionarUsuarioPermissoes();
+ }catch(e){console.error(e);if(painel)painel.textContent='Não foi possível carregar os funcionários: '+(e.message||e);}
+}
+async function cpamSelecionarUsuarioPermissoes(){
+ const select=document.getElementById('cpamPermissaoUsuario'),painel=document.getElementById('cpamPermissoesPainel'),aviso=document.getElementById('cpamPermissoesAviso');
+ const id=select?.value||'';cpamPermissoesSelecionado=id;
+ if(!id){if(painel)painel.innerHTML='<div class="rounded-xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500">Selecione um funcionário.</div>';if(aviso)aviso.classList.add('hidden');return;}
+ const usuario=cpamUsuariosPermissoesCache.find(u=>u.user_id===id);if(!usuario)return;
+ if(painel)painel.innerHTML='<div class="rounded-xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500">Carregando permissões...</div>';
+ try{
+  const {data,error}=await supabaseClient.from('user_permission_overrides').select('permission_key,enabled').eq('user_id',id);if(error)throw error;
+  const overrides=data||[],admin=usuario.role==='administrador';
+  const liberacoesExtras=!admin&&(overrides.some(o=>o.enabled&&o.permission_key.startsWith('role:')&&o.permission_key!=='role:'+usuario.role)||CPAM_MODULOS_PERMISSAO.some(m=>{const o=overrides.find(x=>x.permission_key==='menu:'+m.key);return !!(o&&o.enabled&&!cpamModuloPadrao(m,usuario));}));
+  if(aviso){aviso.classList.toggle('hidden',!admin&&!liberacoesExtras);aviso.textContent=admin?'Este usuário é administrador. O acesso total é permanente e não pode ser restringido por esta tela.':liberacoesExtras?'Atenção: este funcionário possui permissões liberadas além das previstas no perfil padrão. Essas exceções foram autorizadas individualmente pelo administrador.':'';}
+  const renderSwitch=(key,label,desc,checked,disabled,custom)=>'<div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3"><div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><p class="text-xs font-bold text-slate-800">'+label+'</p>'+(custom?'<span class="rounded-full bg-amber-50 px-2 py-0.5 text-[9px] font-bold text-amber-800">Personalizado</span>':'')+'</div><p class="mt-1 text-[10px] leading-relaxed text-slate-500">'+desc+'</p></div><div class="flex shrink-0 items-center gap-2"><button type="button" '+(disabled?'disabled':'')+' aria-label="'+(checked?'Desativar ':'Ativar ')+label+'" aria-checked="'+(checked?'true':'false')+'" role="switch" onclick="cpamSalvarPermissaoSelecionada(\''+key+'\','+(!checked)+')" class="relative h-7 w-12 rounded-full transition '+(checked?'bg-emerald-600':'bg-slate-300')+' '+(disabled?'cursor-not-allowed opacity-50':'')+'"><span class="absolute top-1 h-5 w-5 rounded-full bg-white shadow transition '+(checked?'left-6':'left-1')+'"></span></button><span class="w-7 text-[9px] font-bold '+(checked?'text-emerald-700':'text-slate-400')+'">'+(checked?'ON':'OFF')+'</span>'+(custom&&!disabled?'<button type="button" title="Restaurar padrão" onclick="cpamRemoverPermissaoSelecionada(\''+key+'\')" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><i class="fa-solid fa-rotate-left"></i></button>':'')+'</div></div>';
+  const modulos=CPAM_MODULOS_PERMISSAO.map(m=>{const ov=overrides.find(x=>x.permission_key==='menu:'+m.key);const value=admin?true:(ov?ov.enabled:cpamModuloPadrao(m,usuario));return renderSwitch('menu:'+m.key,m.label,'Exibir este item no menu lateral.',value,admin,!!ov);}).join('');
+  const capacidades=CPAM_CAPACIDADES_PERMISSAO.map(c=>{const ov=overrides.find(x=>x.permission_key==='role:'+c.key);const value=admin?true:(ov?ov.enabled:usuario.role===c.key);return renderSwitch('role:'+c.key,c.label,c.desc,value,admin,!!ov);}).join('');
+  if(painel)painel.innerHTML='<section class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4"><div class="mb-3"><h4 class="text-sm font-extrabold text-slate-800"><i class="fa-solid fa-bars mr-2 text-emerald-700"></i>Menu lateral</h4><p class="mt-1 text-[10px] text-slate-500">Escolha quais áreas aparecem para este funcionário.</p></div><div class="space-y-2">'+modulos+'</div></section><section class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 sm:p-4"><div class="mb-3"><h4 class="text-sm font-extrabold text-slate-800"><i class="fa-solid fa-shield-halved mr-2 text-emerald-700"></i>Permissões de operações</h4><p class="mt-1 text-[10px] text-slate-500">Esses grupos também são considerados pelas políticas de segurança do banco.</p></div><div class="space-y-2">'+capacidades+'</div></section>';
+ }catch(e){console.error(e);if(painel)painel.textContent='Não foi possível carregar as permissões: '+(e.message||e);}
+}
+async function cpamSalvarPermissaoSelecionada(key,enabled){
+ if(perfilAtual?.role!=='administrador'||!cpamPermissoesSelecionado)return;
+ const usuario=cpamUsuariosPermissoesCache.find(u=>u.user_id===cpamPermissoesSelecionado);if(!usuario||usuario.role==='administrador')return;
+ try{
+  const {error}=await supabaseClient.from('user_permission_overrides').upsert({user_id:usuario.user_id,permission_key:key,enabled:!!enabled,updated_by:usuarioAtual.id},{onConflict:'user_id,permission_key'});if(error)throw error;
+  exibirToast('Permissão '+(enabled?'ativada':'desativada')+' para '+(usuario.full_name||usuario.email)+'.','sucesso');
+  await cpamSelecionarUsuarioPermissoes();
+  if(usuario.user_id===usuarioAtual.id){await cpamCarregarPermissoesUsuario();cpamAplicarPermissoesMenu();}
+ }catch(e){console.error(e);exibirToast('Não foi possível salvar a permissão: '+(e.message||e),'erro');}
+}
+async function cpamRemoverPermissaoSelecionada(key){
+ if(perfilAtual?.role!=='administrador'||!cpamPermissoesSelecionado)return;
+ try{
+  const {error}=await supabaseClient.from('user_permission_overrides').delete().eq('user_id',cpamPermissoesSelecionado).eq('permission_key',key);if(error)throw error;
+  exibirToast('Permissão restaurada para o padrão do perfil.','sucesso');await cpamSelecionarUsuarioPermissoes();
+  if(cpamPermissoesSelecionado===usuarioAtual.id){await cpamCarregarPermissoesUsuario();cpamAplicarPermissoesMenu();}
+ }catch(e){console.error(e);exibirToast('Não foi possível restaurar o padrão: '+(e.message||e),'erro');}
+}
+</script>
+
 </body>
 </html>
