@@ -6237,7 +6237,14 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
 
 
         // Controlador isolado da tela de carregamento. Sem polling e sem interferir nas tarefas.
-        const cpamLoadingController={active:0,timer:null,hideTimer:null,progressTimer:null,progressStartedAt:0};
+        const cpamLoadingController={active:0,timer:null,hideTimer:null,progressTimer:null,progressStartedAt:0,progressAtual:0,progressAlvo:0};
+        function cpamLoadingAtualizar(percentual,titulo,subtitulo){
+            const alvo=Math.max(cpamLoadingController.progressAlvo,Math.min(95,Math.max(0,Number(percentual)||0)));
+            cpamLoadingController.progressAlvo=alvo;
+            const overlay=document.getElementById('cpamLoadingOverlay');
+            if(titulo){const el=overlay?.querySelector('.cpam-loading-title');if(el)el.textContent=titulo;}
+            if(subtitulo){const el=overlay?.querySelector('.cpam-loading-subtitle');if(el)el.textContent=subtitulo;}
+        }
         function cpamLoadingMostrar(animarPreenchimento=false){
             const overlay=document.getElementById('cpamLoadingOverlay');if(!overlay)return;
             const mascara=overlay.querySelector('.cpam-logo-color-mask');
@@ -6254,21 +6261,24 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         }
         function cpamLoadingIniciarPercentual(){
             if(cpamLoadingController.progressTimer)clearInterval(cpamLoadingController.progressTimer);
-            cpamLoadingController.progressStartedAt=Date.now();
+            cpamLoadingController.progressAtual=0;cpamLoadingController.progressAlvo=8;
             const barra=document.querySelector('#cpamLoadingOverlay .cpam-loading-indicator');
             const texto=document.getElementById('cpamLoadingPercent');
             const atualizar=()=>{
-                const percentual=Math.min(95,Math.round((Date.now()-cpamLoadingController.progressStartedAt)/1000*100));
+                const diferenca=cpamLoadingController.progressAlvo-cpamLoadingController.progressAtual;
+                if(diferenca>0)cpamLoadingController.progressAtual=Math.min(cpamLoadingController.progressAlvo,cpamLoadingController.progressAtual+Math.max(0.5,diferenca*0.18));
+                const percentual=Math.min(95,Math.floor(cpamLoadingController.progressAtual));
                 if(barra)barra.style.transform='scaleX('+(percentual/100)+')';
                 if(texto)texto.textContent=percentual+'%';
-                if(percentual>=100&&cpamLoadingController.progressTimer){clearInterval(cpamLoadingController.progressTimer);cpamLoadingController.progressTimer=null;}
+                if(cpamLoadingController.progressAtual>=95&&cpamLoadingController.progressTimer){clearInterval(cpamLoadingController.progressTimer);cpamLoadingController.progressTimer=null;}
             };
-            atualizar();cpamLoadingController.progressTimer=setInterval(atualizar,30);
+            atualizar();cpamLoadingController.progressTimer=setInterval(atualizar,25);
         }
         function cpamLoadingOcultar(){
             if(cpamLoadingController.progressTimer){clearInterval(cpamLoadingController.progressTimer);cpamLoadingController.progressTimer=null;}
             const barra=document.querySelector('#cpamLoadingOverlay .cpam-loading-indicator');if(barra)barra.style.transform='scaleX(0)';
             const texto=document.getElementById('cpamLoadingPercent');if(texto)texto.textContent='0%';
+            cpamLoadingController.progressAtual=0;cpamLoadingController.progressAlvo=0;
             const overlay=document.getElementById('cpamLoadingOverlay');if(!overlay)return;
             overlay.classList.remove('is-visible','cpam-loading-force-progress');overlay.setAttribute('aria-hidden','true');
             const mascara=overlay.querySelector('.cpam-logo-color-mask');if(mascara){mascara.style.animation='none';mascara.style.clipPath='inset(0 100% 0 0)';}
@@ -6288,6 +6298,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             if(cpamLoadingController.timer){clearTimeout(cpamLoadingController.timer);cpamLoadingController.timer=null;}
             const overlay=document.getElementById('cpamLoadingOverlay');
             if(overlay&&overlay.classList.contains('is-visible')){
+                cpamLoadingController.progressAlvo=100;cpamLoadingController.progressAtual=100;
                 const mascara=overlay.querySelector('.cpam-logo-color-mask');
                 if(mascara)mascara.style.clipPath='inset(0 0 0 0)';
                 const barra=document.querySelector('#cpamLoadingOverlay .cpam-loading-indicator');if(barra)barra.style.transform='scaleX(1)';
@@ -8094,12 +8105,23 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         }
         function dataRelatorioISO(valor){const d=dataRelatorioParaDate(valor);return d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):'';}
         async function buscarDadosRelatorios(){
-            if(dadosRelatoriosCirurgias)return dadosRelatoriosCirurgias;
+            if(dadosRelatoriosCirurgias){cpamLoadingAtualizar(78,'Dados disponíveis','Organizando os indicadores do dashboard');return dadosRelatoriosCirurgias;}
             if(carregandoRelatorios)throw new Error('Os indicadores já estão sendo carregados. Aguarde.');
             carregandoRelatorios=true;
             try{
-                const todos=[];let inicio=0,lote=[];
-                do{const {data,error}=await supabaseClient.from('cirurgias').select('Data_da_Cirurgia,Situaçao,Especialidade,id_cancelamento,responsabilidade_cancelamento,Mot_Cancelam,cancelamentos(motivo,tipo)').order('Identificação',{ascending:true}).range(inicio,inicio+999);if(error)throw error;lote=data||[];todos.push(...lote);inicio+=lote.length;}while(lote.length===1000);
+                cpamLoadingAtualizar(12,'Consultando cirurgias','Buscando o total de registros no banco de dados');
+                const todos=[];let inicio=0,lote=[],total=null,primeiraConsulta=true;
+                do{
+                    let consulta=supabaseClient.from('cirurgias').select('Data_da_Cirurgia,Situaçao,Especialidade,id_cancelamento,responsabilidade_cancelamento,Mot_Cancelam,cancelamentos(motivo,tipo)',primeiraConsulta?{count:'exact'}:undefined).order('Identificação',{ascending:true}).range(inicio,inicio+999);
+                    const resultado=await consulta;if(resultado.error)throw resultado.error;
+                    if(primeiraConsulta){total=resultado.count;primeiraConsulta=false;}
+                    lote=resultado.data||[];todos.push(...lote);inicio+=lote.length;
+                    if(Number.isFinite(total)&&total>0){
+                        const progresso=12+Math.min(63,(todos.length/total)*63);
+                        cpamLoadingAtualizar(progresso,'Carregando registros',' '+todos.length.toLocaleString('pt-BR')+' de '+total.toLocaleString('pt-BR')+' cirurgias consultadas');
+                    }else cpamLoadingAtualizar(55,'Carregando registros','Recebendo os dados das cirurgias');
+                }while(lote.length===1000);
+                cpamLoadingAtualizar(78,'Dados recebidos','Preparando os indicadores e gráficos');
                 dadosRelatoriosCirurgias=todos;return todos;
             }finally{carregandoRelatorios=false;}
         }
@@ -8146,8 +8168,15 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         }
         function paginaCancelamentos(delta){const total=obterCancelamentosFiltrados().length;paginaAtualCancelamentos=Math.max(1,Math.min(Math.ceil(total/TAMANHO_PAGINA_CANCELAMENTOS)||1,paginaAtualCancelamentos+delta));renderizarCancelamentos();}
         async function carregarDashboard(forcar){
-            try{if(forcar)dadosRelatoriosCirurgias=null;document.getElementById('dashFonteInfo').textContent='Carregando indicadores...';await buscarDadosRelatorios();renderizarDashboard();}
-            catch(error){document.getElementById('dashFonteInfo').textContent='Não foi possível carregar os indicadores: '+error.message;}
+            try{
+                cpamLoadingAtualizar(10,'Preparando dashboard','Iniciando a consulta dos indicadores');
+                if(forcar)dadosRelatoriosCirurgias=null;
+                document.getElementById('dashFonteInfo').textContent='Carregando indicadores...';
+                await buscarDadosRelatorios();
+                cpamLoadingAtualizar(84,'Calculando indicadores','Organizando os dados e preparando os gráficos');
+                renderizarDashboard();
+                cpamLoadingAtualizar(95,'Dashboard pronto','Finalizando a apresentação dos indicadores');
+            }catch(error){document.getElementById('dashFonteInfo').textContent='Não foi possível carregar os indicadores: '+error.message;}
         }
         function limparFiltrosDashboard(){document.getElementById('filtroDashInicio').value='';document.getElementById('filtroDashFim').value='';renderizarDashboard();}
         function desenharBarras(id,itens,cor){
@@ -8896,7 +8925,7 @@ function mapaCirurgicoHojeISO(){return dataLocalISOAgenda(new Date());}
 function mapaCirurgicoDataISO(){return document.getElementById('mapaCirurgicoData')?.value||dataLocalISOAgenda(new Date(Date.now()+86400000));}
 function mapaCirurgicoNavegarData(n){const c=document.getElementById('mapaCirurgicoData');if(!c)return;const d=new Date(mapaCirurgicoDataISO()+'T12:00:00');d.setDate(d.getDate()+n);const v=dataLocalISOAgenda(d),h=mapaCirurgicoHojeISO();c.value=v<h?h:v;mapaCirurgicoRenderizar();}
 function mapaCirurgicoAlterarData(){const c=document.getElementById('mapaCirurgicoData');if(c&&c.value<mapaCirurgicoHojeISO())c.value=mapaCirurgicoHojeISO();mapaCirurgicoRenderizar();}
-async function mapaCirurgicoInicializar(){const c=document.getElementById('mapaCirurgicoData');if(!c)return;const d=new Date();d.setDate(d.getDate()+1);c.min=mapaCirurgicoHojeISO();c.value=dataLocalISOAgenda(d);await carregarDadosAgendaEletiva();mapaCirurgicoRenderizar();}
+async function mapaCirurgicoInicializar(){const c=document.getElementById('mapaCirurgicoData');if(!c)return;cpamLoadingAtualizar(12,'Preparando mapa cirúrgico','Definindo a data da programação');const d=new Date();d.setDate(d.getDate()+1);c.min=mapaCirurgicoHojeISO();c.value=dataLocalISOAgenda(d);cpamLoadingAtualizar(30,'Consultando programação','Buscando cirurgias e respostas do Bloco');await carregarDadosAgendaEletiva();cpamLoadingAtualizar(88,'Montando mapa cirúrgico','Organizando procedimentos, equipes e materiais');mapaCirurgicoRenderizar();cpamLoadingAtualizar(95,'Mapa cirúrgico pronto','Finalizando a tela');}
 function mapaCirurgicoAlternarOPME(id){const sim=document.getElementById('mapa-opme-sim-'+id),area=document.getElementById('mapa-opme-area-'+id);if(area)area.classList.toggle('hidden',!sim?.checked);}
 function renderizarPendenciasBloco(){
  const tabela=document.getElementById('pendenciasBlocoTabela'),total=document.getElementById('pendenciasBlocoTotal');if(!tabela)return;
@@ -10869,16 +10898,20 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
 }
 async function reguladosCarregar(){
  const box=document.getElementById('reguladosLista');if(!box)return;
+ cpamLoadingAtualizar(12,'Consultando pacientes regulados','Buscando as solicitações encaminhadas ao Bloco');
  box.innerHTML='<div class="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando cirurgias reguladas...</div>';
  try{
   const r=await supabaseClient.from('agendamentos_eletivos').select('id,paciente_id,profissional_responsavel_id,procedimento_nome,procedimento_catalogo_codigo,procedimento_codigo_origem,data_prevista,turno_atend,turno_cirurgico,local,situacao,identificacao_origem,respondido_por,respondido_em,criado_em,atualizado_em,cirurgia_id,observacao_bloco,opme_necessaria,opme_descricao,horario_atendimento,orientacoes_preparo').eq('identificacao_origem','REGULACAO').order('data_prevista',{ascending:false}).limit(5000);
   if(r.error)throw r.error;
   reguladosRegistros=r.data||[];
+  cpamLoadingAtualizar(52,'Carregando dados dos pacientes','Consultando prontuários e profissionais vinculados');
   const ids=[...new Set(reguladosRegistros.map(x=>x.paciente_id).filter(Boolean))],profIds=[...new Set(reguladosRegistros.map(x=>x.profissional_responsavel_id).filter(Boolean))];
   reguladosPacientes={};reguladosProfissionais={};reguladosAgendasGastro={};
   if(ids.length){const p=await supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente,cpf,cns,data_nascimento,numero_cadastro_ambulatorio,nome_mae,telefone').in('id',ids);if(p.error)throw p.error;for(const x of p.data||[])reguladosPacientes[x.id]=x;}
   if(profIds.length){const [p,g]=await Promise.all([supabaseClient.from('profissionais').select('id,nome,nome_abreviado,crm,especialidade').in('id',profIds),supabaseClient.from('gastro_agenda_profissionais').select('profissional_id,turno,hora_inicio,consultorio,ativo').in('profissional_id',profIds)]);if(p.error)throw p.error;if(g.error)throw g.error;for(const x of p.data||[])reguladosProfissionais[x.id]=x;for(const x of g.data||[])reguladosAgendasGastro[x.profissional_id]=x;}
+  cpamLoadingAtualizar(90,'Organizando pacientes regulados','Atualizando contadores e filtros da listagem');
   reguladosAtualizarContadores();reguladosAplicarFiltros();
+  cpamLoadingAtualizar(95,'Pacientes regulados prontos','Finalizando a listagem');
  }catch(error){console.error('Pacientes Regulados:',error);box.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><strong>Não foi possível carregar as cirurgias reguladas.</strong><p class="mt-1 text-xs">'+escaparHtml(error.message||'Verifique sua conexão e tente novamente.')+'</p></div>';}
 }
 function reguladosAtualizarContadores(){
