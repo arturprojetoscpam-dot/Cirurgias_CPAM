@@ -6990,53 +6990,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
 #appShell button.cpam-botao-sucesso{background:#e7f5ec!important;border-color:#2f7650!important;color:#205b3b!important;box-shadow:inset 0 0 0 1px rgba(47,118,80,.15)!important}
 </style>
 
-<script>
-/* Indicador de espera das telas: a conclusão só ocorre quando as consultas reais terminam. */
-(function(){
- let sequencia=0,temporizadorInicio=null,temporizadorMensagens=null,animacao=null;
- const mensagens=['A preparar o sistema...','A carregar dados...','A organizar as informações...','Quase pronto...','A finalizar...'];
- function elemento(id){return document.getElementById(id);}
- window.cpamExibirLoadingAteConcluir=function(promessa){
-  const id=++sequencia,overlay=elemento('cpamLoadingScreen'),logo=overlay?.querySelector('.cpam-loading-logo-color'),barra=elemento('cpamLoadingBar'),percentual=elemento('cpamLoadingPercent'),mensagem=elemento('cpamLoadingMessage');
-  if(!overlay||!barra||!percentual||!mensagem)return Promise.resolve(promessa);
-  if(temporizadorInicio)clearTimeout(temporizadorInicio);
-  if(temporizadorMensagens)clearInterval(temporizadorMensagens);
-  if(animacao)cancelAnimationFrame(animacao);
-  overlay.classList.remove('cpam-loading-saindo','cpam-loading-visible');overlay.setAttribute('aria-hidden','true');
-  barra.style.width='0%';percentual.textContent='0%';if(logo)logo.style.clipPath='inset(0 100% 0 0)';
-  let inicio=0,progresso=0,indiceMensagem=0,visivel=false;
-  const reduzido=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mostrar=()=>{if(id!==sequencia)return;visivel=true;overlay.classList.add('cpam-loading-visible');overlay.setAttribute('aria-hidden','false');};
-  temporizadorInicio=setTimeout(mostrar,380);
-  temporizadorMensagens=setInterval(()=>{if(id!==sequencia)return;indiceMensagem=(indiceMensagem+1)%mensagens.length;mensagem.textContent=mensagens[indiceMensagem];},2600);
-  const atualizar=()=>{
-   if(id!==sequencia)return;
-   if(!inicio)inicio=performance.now();
-   const decorrido=performance.now()-inicio;
-   const alvo=decorrido<4500?84*(1-Math.exp(-decorrido/1650)):84+(10*(1-Math.exp(-(decorrido-4500)/11000)));
-   progresso=Math.max(progresso,Math.min(94,alvo));
-   barra.style.width=progresso.toFixed(1)+'%';percentual.textContent=Math.floor(progresso)+'%';
-   if(logo)logo.style.clipPath='inset(0 '+(100-progresso).toFixed(1)+'% 0 0)';
-   animacao=requestAnimationFrame(atualizar);
-  };
-  if(!reduzido)animacao=requestAnimationFrame(atualizar);
-  const concluir=()=>{
-   if(id!==sequencia)return;
-   if(temporizadorInicio)clearTimeout(temporizadorInicio);
-   if(temporizadorMensagens)clearInterval(temporizadorMensagens);
-   if(animacao)cancelAnimationFrame(animacao);
-   if(visivel){
-    barra.style.width='100%';percentual.textContent='100%';if(logo)logo.style.clipPath='inset(0 0 0 0)';
-    mensagem.textContent='Tudo pronto!';
-    setTimeout(()=>{if(id!==sequencia)return;overlay.classList.add('cpam-loading-saindo');setTimeout(()=>{if(id!==sequencia)return;overlay.classList.remove('cpam-loading-visible','cpam-loading-saindo');overlay.setAttribute('aria-hidden','true');},340);},reduzido?0:180);
-   }else{
-    overlay.classList.remove('cpam-loading-visible');overlay.setAttribute('aria-hidden','true');
-   }
-  };
-  return Promise.resolve(promessa).finally(concluir);
- };
-})();
-</script>
+
 
 </body></html>`;
             const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para imprimir a descrição cirúrgica.','erro');return;}w.document.open();w.document.write(html);w.document.close();
@@ -11053,5 +11007,52 @@ async function cpamRemoverPermissaoSelecionada(key){
 }
 </script>
 
+<script>
+/* Indicador de espera das telas: a conclusão só ocorre quando as consultas reais terminam. */
+(function(){
+ let sequencia=0,temporizadorInicio=null,temporizadorMensagens=null,animacao=null;
+ const mensagens=['A preparar o sistema...','A carregar dados...','A organizar as informações...','Quase pronto...','A finalizar...'];
+ function elemento(id){return document.getElementById(id);}
+ window.cpamExibirLoadingAteConcluir=function(promessa){
+  const id=++sequencia,overlay=elemento('cpamLoadingScreen'),logo=overlay?.querySelector('.cpam-loading-logo-color'),barra=elemento('cpamLoadingBar'),percentual=elemento('cpamLoadingPercent'),mensagem=elemento('cpamLoadingMessage');
+  if(!overlay||!barra||!percentual||!mensagem)return Promise.resolve(promessa);
+  if(temporizadorInicio)clearTimeout(temporizadorInicio);
+  if(temporizadorMensagens)clearInterval(temporizadorMensagens);
+  if(animacao)cancelAnimationFrame(animacao);
+  overlay.classList.remove('cpam-loading-saindo','cpam-loading-visible');overlay.setAttribute('aria-hidden','true');
+  barra.style.width='0%';percentual.textContent='0%';if(logo)logo.style.clipPath='inset(0 100% 0 0)';
+  let inicio=0,progresso=0,indiceMensagem=0,visivel=false;
+  const reduzido=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mostrar=()=>{if(id!==sequencia)return;visivel=true;overlay.classList.add('cpam-loading-visible');overlay.setAttribute('aria-hidden','false');};
+  temporizadorInicio=setTimeout(mostrar,380);
+  temporizadorMensagens=setInterval(()=>{if(id!==sequencia)return;indiceMensagem=(indiceMensagem+1)%mensagens.length;mensagem.textContent=mensagens[indiceMensagem];},2600);
+  const atualizar=()=>{
+   if(id!==sequencia)return;
+   if(!inicio)inicio=performance.now();
+   const decorrido=performance.now()-inicio;
+   const alvo=decorrido<4500?84*(1-Math.exp(-decorrido/1650)):84+(10*(1-Math.exp(-(decorrido-4500)/11000)));
+   progresso=Math.max(progresso,Math.min(94,alvo));
+   barra.style.width=progresso.toFixed(1)+'%';percentual.textContent=Math.floor(progresso)+'%';
+   if(logo)logo.style.clipPath='inset(0 '+(100-progresso).toFixed(1)+'% 0 0)';
+   animacao=requestAnimationFrame(atualizar);
+  };
+  if(!reduzido)animacao=requestAnimationFrame(atualizar);
+  const concluir=()=>{
+   if(id!==sequencia)return;
+   if(temporizadorInicio)clearTimeout(temporizadorInicio);
+   if(temporizadorMensagens)clearInterval(temporizadorMensagens);
+   if(animacao)cancelAnimationFrame(animacao);
+   if(visivel){
+    barra.style.width='100%';percentual.textContent='100%';if(logo)logo.style.clipPath='inset(0 0 0 0)';
+    mensagem.textContent='Tudo pronto!';
+    setTimeout(()=>{if(id!==sequencia)return;overlay.classList.add('cpam-loading-saindo');setTimeout(()=>{if(id!==sequencia)return;overlay.classList.remove('cpam-loading-visible','cpam-loading-saindo');overlay.setAttribute('aria-hidden','true');},340);},reduzido?0:180);
+   }else{
+    overlay.classList.remove('cpam-loading-visible');overlay.setAttribute('aria-hidden','true');
+   }
+  };
+  return Promise.resolve(promessa).finally(concluir);
+ };
+})();
+</script>
 </body>
 </html>
