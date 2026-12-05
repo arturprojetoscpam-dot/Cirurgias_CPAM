@@ -6145,6 +6145,107 @@ body #toastContainer>*{pointer-events:auto!important}
     </div>
 
 
+<script>
+/* Confirma visualmente o clique sem interferir na ação original do botão. */
+(function(){
+  if(window.__cpamButtonFeedbackInstalled)return;
+  window.__cpamButtonFeedbackInstalled=true;
+  document.addEventListener('click',function(event){
+    const button=event.target&&event.target.closest?event.target.closest('#appShell button, #authScreen button'):null;
+    if(!button||button.disabled)return;
+    button.classList.remove('cpam-click-feedback');
+    void button.offsetWidth;
+    button.classList.add('cpam-click-feedback');
+    window.setTimeout(function(){button.classList.remove('cpam-click-feedback');},420);
+  },true);
+})();
+</script>
+<script>
+/* Carregador com tempo mínimo de animação para a pintura da logomarca
+   ser sempre perceptível, inclusive quando as consultas terminam rapidamente. */
+(function(){
+ let sequencia=0,temporizadorMensagens=null,animacao=null,temporizadorSaida=null;
+ const ATRASO_EXIBICAO=220;
+ const mensagens=['A preparar o sistema...','A carregar dados...','A organizar as informações...','Quase pronto...','A finalizar...'];
+ function elemento(id){return document.getElementById(id);}
+ window.cpamExibirLoadingAteConcluir=function(promessa,obterProgresso=()=>0){
+  const id=++sequencia,overlay=elemento('cpamLoadingScreen'),logo=overlay?.querySelector('.cpam-loading-logo-reveal'),barra=elemento('cpamLoadingBar'),percentual=elemento('cpamLoadingPercent'),mensagem=elemento('cpamLoadingMessage');
+  if(!overlay||!barra||!percentual||!mensagem)return Promise.resolve(promessa);
+  if(temporizadorMensagens)clearInterval(temporizadorMensagens);
+  if(animacao)cancelAnimationFrame(animacao);
+  if(temporizadorSaida)clearTimeout(temporizadorSaida);
+  overlay.classList.remove('cpam-loading-saindo','cpam-loading-visible');
+  overlay.setAttribute('aria-hidden','true');
+  barra.style.width='0%';percentual.textContent='0%';
+  if(logo){logo.style.transition='none';logo.style.width='0%';}
+  let exibido=false,concluido=false,indiceMensagem=0,atraso=null;
+  const reduzir=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const exibir=()=>{
+   if(id!==sequencia||concluido||exibido)return;
+   exibido=true;
+   overlay.classList.add('cpam-loading-visible');overlay.setAttribute('aria-hidden','false');
+   temporizadorMensagens=setInterval(()=>{if(id!==sequencia)return;indiceMensagem=(indiceMensagem+1)%mensagens.length;mensagem.textContent=mensagens[indiceMensagem];},2600);
+   const atualizar=()=>{
+    if(id!==sequencia||concluido)return;
+    let valor=0;try{valor=Number(obterProgresso())||0;}catch(_){}
+    const progresso=Math.max(0,Math.min(99,valor));
+    barra.style.width=progresso.toFixed(1)+'%';
+    percentual.textContent=Math.floor(progresso)+'%';
+    if(logo)logo.style.width=progresso.toFixed(1)+'%';
+    animacao=requestAnimationFrame(atualizar);
+   };
+   animacao=requestAnimationFrame(atualizar);
+  };
+  atraso=setTimeout(exibir,ATRASO_EXIBICAO);
+  return Promise.resolve(promessa).then(resultado=>{concluir();return resultado;},erro=>{concluir();throw erro;});
+  function concluir(){
+   if(id!==sequencia)return;
+   concluido=true;
+   if(atraso)clearTimeout(atraso);
+   if(!exibido)return;
+   if(temporizadorMensagens)clearInterval(temporizadorMensagens);
+   if(animacao)cancelAnimationFrame(animacao);
+   barra.style.width='100%';percentual.textContent='100%';
+   if(logo)logo.style.width='100%';
+   mensagem.textContent='Tudo pronto!';
+   temporizadorSaida=setTimeout(()=>{
+    if(id!==sequencia)return;
+    overlay.classList.add('cpam-loading-saindo');
+    temporizadorSaida=setTimeout(()=>{
+     if(id!==sequencia)return;
+     overlay.classList.remove('cpam-loading-visible','cpam-loading-saindo');
+     overlay.setAttribute('aria-hidden','true');
+    },340);
+   },reduzir?0:180);
+  }
+})();; 
+</script>
+<script>
+/* Confirmação breve no próprio botão, somente após sucesso confirmado pelo servidor. */
+function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
+ if(!botao)return;
+ if(botao._cpamSucessoTimer)clearTimeout(botao._cpamSucessoTimer);
+ const original=htmlOriginal||botao.dataset.cpamHtmlOriginal||botao.innerHTML;
+ botao.dataset.cpamHtmlOriginal=original;
+ botao.dataset.cpamSucesso='1';
+ botao.disabled=true;
+ botao.innerHTML='<i class="fa-solid fa-circle-check mr-2"></i>'+rotulo;
+ botao.classList.add('cpam-botao-sucesso');
+ botao._cpamSucessoTimer=setTimeout(()=>{
+  if(!botao.isConnected)return;
+  botao.innerHTML=botao.dataset.cpamHtmlOriginal||original;
+  botao.disabled=false;
+  delete botao.dataset.cpamSucesso;
+  delete botao.dataset.cpamHtmlOriginal;
+  botao.classList.remove('cpam-botao-sucesso');
+  botao._cpamSucessoTimer=null;
+ },1100);
+}
+</script>
+<style>
+#appShell button.cpam-botao-sucesso{background:#e7f5ec!important;border-color:#2f7650!important;color:#205b3b!important;box-shadow:inset 0 0 0 1px rgba(47,118,80,.15)!important}
+</style>
+
     <!-- SCRIPT DE LÓGICA E INTEGRAÇÃO -->
 
     <script>
@@ -6949,108 +7050,6 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
   }
 }
 </style>
-
-<script>
-/* Confirma visualmente o clique sem interferir na ação original do botão. */
-(function(){
-  if(window.__cpamButtonFeedbackInstalled)return;
-  window.__cpamButtonFeedbackInstalled=true;
-  document.addEventListener('click',function(event){
-    const button=event.target&&event.target.closest?event.target.closest('#appShell button, #authScreen button'):null;
-    if(!button||button.disabled)return;
-    button.classList.remove('cpam-click-feedback');
-    void button.offsetWidth;
-    button.classList.add('cpam-click-feedback');
-    window.setTimeout(function(){button.classList.remove('cpam-click-feedback');},420);
-  },true);
-})();
-</script>
-<script>
-/* Carregador com tempo mínimo de animação para a pintura da logomarca
-   ser sempre perceptível, inclusive quando as consultas terminam rapidamente. */
-(function(){
- let sequencia=0,temporizadorMensagens=null,animacao=null,temporizadorSaida=null;
- const ATRASO_EXIBICAO=220;
- const mensagens=['A preparar o sistema...','A carregar dados...','A organizar as informações...','Quase pronto...','A finalizar...'];
- function elemento(id){return document.getElementById(id);}
- window.cpamExibirLoadingAteConcluir=function(promessa,obterProgresso=()=>0){
-  const id=++sequencia,overlay=elemento('cpamLoadingScreen'),logo=overlay?.querySelector('.cpam-loading-logo-reveal'),barra=elemento('cpamLoadingBar'),percentual=elemento('cpamLoadingPercent'),mensagem=elemento('cpamLoadingMessage');
-  if(!overlay||!barra||!percentual||!mensagem)return Promise.resolve(promessa);
-  if(temporizadorMensagens)clearInterval(temporizadorMensagens);
-  if(animacao)cancelAnimationFrame(animacao);
-  if(temporizadorSaida)clearTimeout(temporizadorSaida);
-  overlay.classList.remove('cpam-loading-saindo','cpam-loading-visible');
-  overlay.setAttribute('aria-hidden','true');
-  barra.style.width='0%';percentual.textContent='0%';
-  if(logo){logo.style.transition='none';logo.style.width='0%';}
-  let exibido=false,concluido=false,indiceMensagem=0,atraso=null;
-  const reduzir=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const exibir=()=>{
-   if(id!==sequencia||concluido||exibido)return;
-   exibido=true;
-   overlay.classList.add('cpam-loading-visible');overlay.setAttribute('aria-hidden','false');
-   temporizadorMensagens=setInterval(()=>{if(id!==sequencia)return;indiceMensagem=(indiceMensagem+1)%mensagens.length;mensagem.textContent=mensagens[indiceMensagem];},2600);
-   const atualizar=()=>{
-    if(id!==sequencia||concluido)return;
-    let valor=0;try{valor=Number(obterProgresso())||0;}catch(_){}
-    const progresso=Math.max(0,Math.min(99,valor));
-    barra.style.width=progresso.toFixed(1)+'%';
-    percentual.textContent=Math.floor(progresso)+'%';
-    if(logo)logo.style.width=progresso.toFixed(1)+'%';
-    animacao=requestAnimationFrame(atualizar);
-   };
-   animacao=requestAnimationFrame(atualizar);
-  };
-  atraso=setTimeout(exibir,ATRASO_EXIBICAO);
-  return Promise.resolve(promessa).then(resultado=>{concluir();return resultado;},erro=>{concluir();throw erro;});
-  function concluir(){
-   if(id!==sequencia)return;
-   concluido=true;
-   if(atraso)clearTimeout(atraso);
-   if(!exibido)return;
-   if(temporizadorMensagens)clearInterval(temporizadorMensagens);
-   if(animacao)cancelAnimationFrame(animacao);
-   barra.style.width='100%';percentual.textContent='100%';
-   if(logo)logo.style.width='100%';
-   mensagem.textContent='Tudo pronto!';
-   temporizadorSaida=setTimeout(()=>{
-    if(id!==sequencia)return;
-    overlay.classList.add('cpam-loading-saindo');
-    temporizadorSaida=setTimeout(()=>{
-     if(id!==sequencia)return;
-     overlay.classList.remove('cpam-loading-visible','cpam-loading-saindo');
-     overlay.setAttribute('aria-hidden','true');
-    },340);
-   },reduzir?0:180);
-  }
-})();; 
-</script>
-<script>
-/* Confirmação breve no próprio botão, somente após sucesso confirmado pelo servidor. */
-function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
- if(!botao)return;
- if(botao._cpamSucessoTimer)clearTimeout(botao._cpamSucessoTimer);
- const original=htmlOriginal||botao.dataset.cpamHtmlOriginal||botao.innerHTML;
- botao.dataset.cpamHtmlOriginal=original;
- botao.dataset.cpamSucesso='1';
- botao.disabled=true;
- botao.innerHTML='<i class="fa-solid fa-circle-check mr-2"></i>'+rotulo;
- botao.classList.add('cpam-botao-sucesso');
- botao._cpamSucessoTimer=setTimeout(()=>{
-  if(!botao.isConnected)return;
-  botao.innerHTML=botao.dataset.cpamHtmlOriginal||original;
-  botao.disabled=false;
-  delete botao.dataset.cpamSucesso;
-  delete botao.dataset.cpamHtmlOriginal;
-  botao.classList.remove('cpam-botao-sucesso');
-  botao._cpamSucessoTimer=null;
- },1100);
-}
-</script>
-<style>
-#appShell button.cpam-botao-sucesso{background:#e7f5ec!important;border-color:#2f7650!important;color:#205b3b!important;box-shadow:inset 0 0 0 1px rgba(47,118,80,.15)!important}
-</style>
-
 
 
 </body></html>`;
