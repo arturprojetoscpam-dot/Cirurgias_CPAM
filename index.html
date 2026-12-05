@@ -6266,10 +6266,16 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
                 cpamLoadingController.hideTimer=setTimeout(()=>{cpamLoadingOcultar();cpamLoadingController.hideTimer=null;},80);
             }else cpamLoadingOcultar();
         }
-        async function cpamExecutarComLoading(acao){
+        async function cpamExecutarComLoading(acao,tempoMinimo=0){
+            const inicio=Date.now();
             cpamLoadingIniciar();
+            if(tempoMinimo>0)cpamLoadingMostrar();
             try{return await acao();}
-            finally{cpamLoadingFinalizar();}
+            finally{
+                const restante=Math.max(0,tempoMinimo-(Date.now()-inicio));
+                if(restante>0)await new Promise(resolve=>setTimeout(resolve,restante));
+                cpamLoadingFinalizar();
+            }
         }
 
         window.addEventListener('DOMContentLoaded',async function(){
@@ -9839,7 +9845,7 @@ async function renderizarPacientesAgendadosHoje(){
         }
 
         function navegarSistema(destino,atualizarHistorico=true){
-            const cpamAcompanharTarefa=(acao)=>{cpamExecutarComLoading(acao).catch(erro=>console.error('Erro ao carregar a tela:',erro));};
+            const cpamAcompanharTarefa=(acao,tempoMinimo=0)=>{cpamExecutarComLoading(acao,tempoMinimo).catch(erro=>console.error('Erro ao carregar a tela:',erro));};
             const podeEditar=perfilAtual&&(cpamTemCapacidade('coordenacao')||cpamTemCapacidade('cadastro'));
             const podeAdministrar=perfilAtual&&perfilAtual.role==='administrador';
             const moduloDestino=cpamModuloPorDestino(destino);
@@ -9882,7 +9888,7 @@ async function renderizarPacientesAgendadosHoje(){
             else if(destino==='gastroPacientes'){document.getElementById('secGastro').classList.remove('hidden');document.getElementById('gastroPainelPrincipal').classList.add('hidden');document.getElementById('gastroPesquisaPacientes').classList.remove('hidden');document.getElementById('gastroProntuarioPaciente').classList.add('hidden');document.getElementById('gastroListaPacientesRoute').classList.remove('hidden');document.getElementById('gastroEditorLaudo').classList.add('hidden');document.getElementById('gastroEditorEDA').classList.add('hidden');document.getElementById('gastroEditorColon').classList.add('hidden');document.getElementById('gastroTodosDocumentos').classList.add('hidden');document.getElementById('gastroArquivoHistorico').classList.add('hidden');document.getElementById('gastroAdminVinculos').classList.add('hidden');document.getElementById('gastroFluxoTrabalho').classList.add('hidden');cpamAcompanharTarefa(()=>gastroCarregarPacientesPesquisa());}
             else if(destino==='registro'){document.getElementById('secFormulario').classList.remove('hidden');}
             else if(destino==='medicos'){document.getElementById('secProfissionais').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarProfissionais());}
-            else if(destino==='pesquisa'){document.getElementById('secPacientes').classList.remove('hidden');pacienteHistoricoAtual=null;todosRegistros=[];registrosFiltrados=[];cpamAcompanharTarefa(()=>carregarPacientes());}
+            else if(destino==='pesquisa'){document.getElementById('secPacientes').classList.remove('hidden');pacienteHistoricoAtual=null;todosRegistros=[];registrosFiltrados=[];cpamAcompanharTarefa(()=>carregarPacientes(),1000);}
             else if(destino==='novoPaciente'){pacienteHistoricoAtual=null;abrirCadastroPaciente();}
             else if(destino==='cancelamentos'){document.getElementById('secCancelamentos').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarCancelamentos());}
             else if(destino==='dashboards'){document.getElementById('secDashboards').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarDashboard());}
