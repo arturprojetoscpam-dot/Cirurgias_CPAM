@@ -6235,6 +6235,7 @@ body #toastContainer>*{pointer-events:auto!important}
                 // navCancelamentos não faz parte do menu atual; validar elementos opcionais evita interromper a sessão.
                 document.getElementById('navCancelamentos')?.classList.remove('hidden');
                 document.getElementById('navDashboards')?.classList.remove('hidden');
+                cpamAplicarPermissoesMenu();
                 document.getElementById('secPacientes').classList.add('hidden');document.getElementById('secHistoricoCirurgias').classList.add('hidden');
                 document.getElementById('secCadastroPaciente').classList.add('hidden');document.getElementById('secFormulario').classList.add('hidden');
                 atualizarBadgeConexao(true,'Sessão autenticada');atualizarBadgeVITAI('desconhecido','VERIFICAÇÃO NÃO SOLICITADA');resolverRotaAtual();
@@ -8014,6 +8015,7 @@ function autorizarEnvioLogin(){loginEnviadoPorClique=true;}
             }
             if(caminho==='/pacientes'||caminho.startsWith('/pacientes/')||caminho.startsWith('/prontuariopacientes/')){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
+                if(!cpamTemModulo('pesquisa')){definirRota('/inicio',true);navegarSistema('inicio',false);return;}
                 const rota=obterRotaPaciente();
                 if(!rota){navegarSistema('pesquisa',false);return;}
                 if(rota.tipo==='novo'){void abrirCadastroPaciente(null,false);return;}
@@ -9683,7 +9685,8 @@ async function renderizarPacientesAgendadosHoje(){
             const rotasDestino={'vinculosProfissionais':'/vinculos-profissionais','inicio':'/inicio','pacientesAgendadosHoje':'/pacientes-agendados-hoje','pendenciasBloco':'/pendencias-bloco','agendamentos':'/agendamentos-eletivos','regularCirurgia':'/regular-cirurgia','pacientesRegulados':'/pacientes-regulados','agendaProcedimentos':'/agenda-procedimentos','gastro':'/gastroenterologia','gastroPacientes':'/gastroenterologia/pacientes','cancelamentos':'/cancelamentos','dashboards':'/dashboards','auditoria':'/auditoria','usuarios':'/usuarios','medicos':'/profissionais','mapaCirurgico':'/mapa-cirurgico'};
             if(atualizarHistorico&&rotasDestino[destino])definirRota(rotasDestino[destino],false);
             if(destino!=='novoPaciente'&&location.hash.startsWith('#/pacientes/novo'))history.replaceState({tela:'app'},'',location.pathname+location.search);
-            if(['registro','medicos','novoPaciente'].includes(destino)&&!podeEditar){exibirToast('Seu perfil não permite acessar esta função.','erro');fecharMenuLateral();return;}
+            if(destino==='registro'&&!(podeEditar||cpamTemCapacidade('bloco'))){exibirToast('Seu usuário não possui permissão para registrar cirurgias.','erro');fecharMenuLateral();return;}
+            if(['medicos','novoPaciente'].includes(destino)&&!podeEditar){exibirToast('Seu perfil não permite acessar esta função.','erro');fecharMenuLateral();return;}
             ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro'].forEach(function(id){const el=document.getElementById(id);if(el)el.classList.add('hidden');});
             if(destino==='inicio'){document.getElementById('secInicio').classList.remove('hidden');if(agendaEletivaRegistros.length)atualizarBadgesAcessoRapido();else carregarDadosAgendaEletiva();}
             else if(destino==='agendamentos'){document.getElementById('secAgendamentosEletivos').classList.remove('hidden');inicializarAgendaEletiva();}
