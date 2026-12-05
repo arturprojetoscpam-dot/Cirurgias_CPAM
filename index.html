@@ -5029,7 +5029,7 @@ body #toastContainer>*{pointer-events:auto!important}
         #cpamLoadingOverlay .cpam-logo-progress{position:relative;width:min(72vw,330px);height:auto;margin-bottom:26px}
         #cpamLoadingOverlay .cpam-logo-progress>img{display:block;width:100%;height:auto;object-fit:contain}
         #cpamLoadingOverlay .cpam-logo-color-mask{position:absolute;inset:0;overflow:hidden;clip-path:inset(0 100% 0 0);transition:clip-path .24s ease-out;will-change:clip-path}
-        #cpamLoadingOverlay.cpam-loading-force-progress .cpam-logo-color-mask{animation:cpamLogoColorFill 3s linear forwards}
+        #cpamLoadingOverlay.cpam-loading-force-progress .cpam-logo-color-mask{animation:cpamLogoColorFill 1s linear forwards}
         @keyframes cpamLogoColorFill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
         #cpamLoadingOverlay .cpam-logo-color-mask img{display:block;width:100%;height:100%;object-fit:contain}
         #cpamLoadingOverlay .cpam-loading-title{margin:0;color:#245b43;font-size:15px;font-weight:600;letter-spacing:.01em}
@@ -6259,7 +6259,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             const barra=document.querySelector('#cpamLoadingOverlay .cpam-loading-indicator');
             const texto=document.getElementById('cpamLoadingPercent');
             const atualizar=()=>{
-                const percentual=Math.min(100,Math.round((Date.now()-cpamLoadingController.progressStartedAt)/3000*100));
+                const percentual=Math.min(100,Math.round((Date.now()-cpamLoadingController.progressStartedAt)/1000*100));
                 if(barra)barra.style.transform='scaleX('+(percentual/100)+')';
                 if(texto)texto.textContent=percentual+'%';
                 if(percentual>=100&&cpamLoadingController.progressTimer){clearInterval(cpamLoadingController.progressTimer);cpamLoadingController.progressTimer=null;}
@@ -9919,7 +9919,7 @@ async function renderizarPacientesAgendadosHoje(){
             else if(destino==='gastroPacientes'){document.getElementById('secGastro').classList.remove('hidden');document.getElementById('gastroPainelPrincipal').classList.add('hidden');document.getElementById('gastroPesquisaPacientes').classList.remove('hidden');document.getElementById('gastroProntuarioPaciente').classList.add('hidden');document.getElementById('gastroListaPacientesRoute').classList.remove('hidden');document.getElementById('gastroEditorLaudo').classList.add('hidden');document.getElementById('gastroEditorEDA').classList.add('hidden');document.getElementById('gastroEditorColon').classList.add('hidden');document.getElementById('gastroTodosDocumentos').classList.add('hidden');document.getElementById('gastroArquivoHistorico').classList.add('hidden');document.getElementById('gastroAdminVinculos').classList.add('hidden');document.getElementById('gastroFluxoTrabalho').classList.add('hidden');cpamAcompanharTarefa(()=>gastroCarregarPacientesPesquisa());}
             else if(destino==='registro'){document.getElementById('secFormulario').classList.remove('hidden');}
             else if(destino==='medicos'){document.getElementById('secProfissionais').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarProfissionais());}
-            else if(destino==='pesquisa'){document.getElementById('secPacientes').classList.remove('hidden');pacienteHistoricoAtual=null;todosRegistros=[];registrosFiltrados=[];cpamAcompanharTarefa(()=>carregarPacientes(),3000);}
+            else if(destino==='pesquisa'){document.getElementById('secPacientes').classList.remove('hidden');pacienteHistoricoAtual=null;todosRegistros=[];registrosFiltrados=[];cpamAcompanharTarefa(()=>carregarPacientes(),1000);}
             else if(destino==='novoPaciente'){pacienteHistoricoAtual=null;abrirCadastroPaciente();}
             else if(destino==='cancelamentos'){document.getElementById('secCancelamentos').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarCancelamentos());}
             else if(destino==='dashboards'){document.getElementById('secDashboards').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarDashboard());}
