@@ -7184,7 +7184,7 @@ async function entrar(evento){
         };
         function rotuloGrupoProfissional(grupo){return grupo==='Cirurgiao'?'Cirurgião':grupo==='Anestesista'?'Anestesista':'Instrumentador';}
         function alternarProfissionais(){if(!perfilAtual||!['administrador','coordenacao','cadastro'].includes(perfilAtual.role))return;const sec=document.getElementById('secProfissionais'),abrir=sec.classList.contains('hidden');sec.classList.toggle('hidden',!abrir);if(abrir){cpamAcompanharTarefa(()=>carregarProfissionais());sec.scrollIntoView({behavior:'smooth'});}}
-        async function carregarProfissionais(){const corpo=document.getElementById('gridProfissionais');corpo.innerHTML='<tr><td colspan="8" class="p-5 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando...</td></tr>';const {data,error}=await supabaseClient.from('profissionais').select('id,id_origem,crm,nome,sigla,nome_abreviado,cbo,especialidade,grupo,ativo').order('nome',{ascending:true});if(error){corpo.innerHTML='<tr><td colspan="8" class="p-5 text-center text-rose-600"></td></tr>';corpo.querySelector('td').textContent=error.message;return;}profissionaisCache=data||[];filtrarProfissionais();}
+        async function carregarProfissionais(){cpamLoadingAtualizar(12,'Consultando profissionais','Buscando a equipe cadastrada');const corpo=document.getElementById('gridProfissionais');corpo.innerHTML='<tr><td colspan="8" class="p-5 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando...</td></tr>';const {data,error}=await supabaseClient.from('profissionais').select('id,id_origem,crm,nome,sigla,nome_abreviado,cbo,especialidade,grupo,ativo').order('nome',{ascending:true});if(error){corpo.innerHTML='<tr><td colspan="8" class="p-5 text-center text-rose-600"></td></tr>';corpo.querySelector('td').textContent=error.message;return;}profissionaisCache=data||[];cpamLoadingAtualizar(88,'Organizando profissionais','Montando a lista da equipe');filtrarProfissionais();cpamLoadingAtualizar(95,'Profissionais prontos','Equipe disponível para consulta');}
         function filtrarProfissionais(){const termo=(document.getElementById('buscaProfissionais').value||'').trim().toLocaleLowerCase('pt-BR'),status=document.getElementById('filtroStatusProfissionais').value,grupo=document.getElementById('filtroGrupoProfissionais').value;const itens=profissionaisCache.filter(p=>(grupo==='todos'||p.grupo===grupo)&&(status==='todos'||(status==='ativos'?p.ativo:!p.ativo))&&(!termo||[p.nome,p.crm,p.sigla,p.especialidade,p.nome_abreviado].some(v=>(v||'').toLocaleLowerCase('pt-BR').includes(termo))));document.getElementById('totalProfissionais').textContent=itens.length+' de '+profissionaisCache.length+' profissionais';document.getElementById('gridProfissionais').innerHTML=itens.map(p=>'<tr><td class="p-3 font-semibold text-slate-800">'+escaparHtml(p.nome)+'</td><td class="p-3">'+escaparHtml(rotuloGrupoProfissional(p.grupo))+'</td><td class="p-3 font-mono">'+escaparHtml(p.crm||'-')+'</td><td class="p-3">'+escaparHtml(p.especialidade||'-')+'</td><td class="p-3">'+escaparHtml(p.sigla||'-')+'</td><td class="p-3 font-mono">'+escaparHtml(p.cbo||'-')+'</td><td class="p-3"><span class="rounded-full px-2 py-1 text-[10px] font-bold '+(p.ativo?'bg-emerald-50 text-emerald-700':'bg-slate-100 text-slate-600')+'">'+(p.ativo?'Ativo':'Inativo')+'</span></td><td class="p-3 text-right whitespace-nowrap"><button type="button" onclick="abrirModalProfissional(\''+p.id+'\')" class="mr-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-[10px] font-semibold hover:bg-slate-50">Editar</button><button type="button" onclick="alterarStatusProfissional(\''+p.id+'\','+(!p.ativo)+')" class="rounded-lg border border-slate-200 px-2.5 py-1.5 text-[10px] font-semibold hover:bg-slate-50">'+(p.ativo?'Desativar':'Reativar')+'</button></td></tr>').join('')||'<tr><td colspan="8" class="p-5 text-center text-slate-400">Nenhum profissional encontrado.</td></tr>';}
         function abrirModalProfissional(id){if(!perfilAtual||!['administrador','coordenacao','cadastro'].includes(perfilAtual.role))return;const form=document.getElementById('formProfissional');form.reset();document.getElementById('profissional_id').value='';document.getElementById('tituloModalProfissional').textContent=id?'Editar profissional':'Novo profissional';if(id){const p=profissionaisCache.find(x=>x.id===id);if(!p)return;preencherCampo('profissional_id',p.id);preencherCampo('prof_nome',p.nome);preencherCampo('prof_grupo',p.grupo);preencherCampo('prof_crm',p.crm);preencherCampo('prof_especialidade',p.especialidade);preencherCampo('prof_sigla',p.sigla);preencherCampo('prof_nome_abreviado',p.nome_abreviado);preencherCampo('prof_cbo',p.cbo);}document.getElementById('secProfissionais').classList.add('hidden');document.getElementById('secCadastroProfissional').classList.remove('hidden');window.scrollTo({top:0,behavior:'auto'});}
         function fecharModalProfissional(){document.getElementById('secCadastroProfissional').classList.add('hidden');document.getElementById('secProfissionais').classList.remove('hidden');window.scrollTo({top:0,behavior:'auto'});}
@@ -7677,6 +7677,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         function dataInputParaBanco(valor){if(!valor)return '';const p=valor.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:'';}
         async function carregarPacientes(){
             if(!usuarioAtual||!perfilAtual)return;
+            cpamLoadingAtualizar(12,'Consultando pacientes','Buscando os registros cadastrados');
             const tbody=document.getElementById('gridPacientes');
             tbody.innerHTML='<tr><td colspan="5" class="p-8 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2 text-emerald-600"></i>Carregando pacientes...</td></tr>';
             try{
@@ -7691,6 +7692,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 const dataNascimentoLista=dataInputParaBanco(document.getElementById('buscaDataNascimentoLista').value);
                 if(dataNascimentoLista)consulta=consulta.eq('data_nascimento',dataNascimentoLista);
                 const {data,error,count}=await consulta;if(error)throw error;
+                cpamLoadingAtualizar(62,'Carregando histórico','Consultando os procedimentos dos pacientes encontrados');
                 pacientesPagina=data||[];totalPacientes=count||0;
                 const ultimasCirurgiasPorPaciente={};
                 if(pacientesPagina.length){const idsPacientes=pacientesPagina.map(p=>p.id);const consultaCirurgias=await supabaseClient.from('cirurgias').select('paciente_id,Data_da_Cirurgia,Procedimento1,Situaçao').in('paciente_id',idsPacientes).order('Data_da_Cirurgia',{ascending:false});if(consultaCirurgias.error)throw consultaCirurgias.error;for(const cirurgia of consultaCirurgias.data||[]){if(!ultimasCirurgiasPorPaciente[cirurgia.paciente_id])ultimasCirurgiasPorPaciente[cirurgia.paciente_id]=cirurgia;}}
@@ -7700,8 +7702,10 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 document.getElementById('lblPaginaPacientes').textContent='Pág. '+paginaPacientes+' de '+Math.max(1,Math.ceil(totalPacientes/50));
                 document.getElementById('btnPacientesAnterior').disabled=paginaPacientes<=1;
                 document.getElementById('btnPacientesProxima').disabled=paginaPacientes>=Math.ceil(totalPacientes/50);
-                if(!pacientesPagina.length){tbody.innerHTML='<tr><td colspan="5" class="p-8 text-center text-slate-400">Nenhum paciente encontrado.</td></tr>';return;}
+                if(!pacientesPagina.length){tbody.innerHTML='<tr><td colspan="5" class="p-8 text-center text-slate-400">Nenhum paciente encontrado.</td></tr>';cpamLoadingAtualizar(95,'Pesquisa pronta','Nenhum registro encontrado para os filtros');return;}
+                cpamLoadingAtualizar(88,'Organizando resultados','Montando a listagem e os dados do histórico');
                 tbody.innerHTML=pacientesPagina.map(function(p){const ultima=ultimasCirurgiasPorPaciente[p.id]||null;const nomeMae=p.nome_mae||'Não informado';const documentoCpf=p.cpf?'CPF: '+p.cpf:'CPF: —';const documentoCns=p.cns?'CNS: '+p.cns:'CNS: —';const procedimento=ultima?.Procedimento1||'Nenhuma cirurgia registrada';const dataCirurgia=ultima?.Data_da_Cirurgia?formatarData(ultima.Data_da_Cirurgia):'';return '<tr role="link" tabindex="0" aria-label="Abrir prontuário de '+escaparHtml(p.nome_paciente||'paciente')+'" onclick="abrirHistoricoPaciente(\''+p.id+'\')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();abrirHistoricoPaciente(\''+p.id+'\')}" title="Abrir prontuário deste paciente" class="cursor-pointer transition hover:bg-emerald-50/60 focus:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-emerald-500"><td class="px-4 py-3.5"><div class="font-extrabold text-slate-800">'+escaparHtml(p.nome_paciente||'-')+'</div><div class="mt-1 text-[10px] text-slate-500">Mãe: '+escaparHtml(nomeMae)+'</div><div class="mt-1 text-[10px] font-bold text-emerald-800">Prontuário CPAM: #'+escaparHtml(formatarCodigoPaciente(p.codigo_paciente))+'</div></td><td class="px-4 py-3.5"><div class="font-bold text-slate-800">'+escaparHtml(procedimento)+'</div>'+(dataCirurgia?'<div class="mt-1 text-[10px] text-slate-500">'+escaparHtml(dataCirurgia)+(ultima?.Situaçao?' · '+escaparHtml(ultima.Situaçao):'')+'</div>':'<div class="mt-1 text-[10px] text-slate-400">Sem registro cirúrgico</div>')+'</td><td class="px-4 py-3.5"><div class="text-[11px] text-slate-700">'+escaparHtml(documentoCpf)+'</div><div class="mt-1 break-all font-mono text-[10px] text-slate-500">'+escaparHtml(documentoCns)+'</div></td><td class="whitespace-nowrap px-3 py-3.5 text-slate-700">'+escaparHtml(formatarData(p.data_nascimento))+'</td><td class="px-3 py-3.5 text-right"><button type="button" onclick="event.stopPropagation();abrirHistoricoPaciente(\''+p.id+'\')" class="whitespace-nowrap rounded-lg bg-emerald-700 px-3 py-2.5 text-[10px] font-extrabold text-white hover:bg-emerald-800">Prontuário</button></td></tr>';}).join('');
+                cpamLoadingAtualizar(95,'Pesquisa pronta','Resultados organizados para consulta');
             }catch(error){console.error(error);tbody.innerHTML='<tr><td colspan="5" class="p-8 text-center text-rose-600">Falha ao carregar pacientes: '+escaparHtml(error.message)+'</td></tr>';exibirToast(mensagemErroAmigavel(error,'Não foi possível carregar a lista de pacientes. Atualize a tela e tente novamente.'),'erro');}
         }
         function pesquisarListaPacientes(){if(timerListaPacientes)window.clearTimeout(timerListaPacientes);timerListaPacientes=window.setTimeout(function(){termoListaPacientes=document.getElementById('buscaListaPacientes').value.trim();paginaPacientes=1;carregarPacientes();},300);}
@@ -8136,9 +8140,10 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             }finally{carregandoCancelamentos=false;}
         }
         async function carregarCancelamentos(forcar){
+            cpamLoadingAtualizar(12,'Consultando cancelamentos','Buscando cirurgias canceladas');
             const corpo=document.getElementById('gridCancelamentos');if(!corpo)return;
             corpo.innerHTML='<tr><td colspan="5" class="p-5 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando cancelamentos...</td></tr>';
-            try{if(forcar)dadosRelatorioCancelamentos=null;await buscarDadosCancelamentos();paginaAtualCancelamentos=1;renderizarCancelamentos();}
+            try{if(forcar)dadosRelatorioCancelamentos=null;await buscarDadosCancelamentos();cpamLoadingAtualizar(82,'Organizando cancelamentos','Aplicando filtros e calculando indicadores');paginaAtualCancelamentos=1;renderizarCancelamentos();cpamLoadingAtualizar(95,'Cancelamentos prontos','Listagem atualizada');}
             catch(error){corpo.innerHTML='<tr><td colspan="5" class="p-5 text-center text-rose-600"></td></tr>';corpo.querySelector('td').textContent='Não foi possível carregar os cancelamentos: '+error.message;}
         }
         function obterCancelamentosFiltrados(){
@@ -8686,6 +8691,7 @@ function buscarProcedimentosRegular(){
         }
 
         async function carregarDadosAgendaEletiva(){
+            cpamLoadingAtualizar(12,'Consultando agenda cirúrgica','Buscando a programação e as solicitações');
             const token=++agendaEletivaRequestToken;
             agendaEletivaCarregando=true;
             renderizarDadosAgendaEletiva();
@@ -8695,6 +8701,7 @@ function buscarProcedimentosRegular(){
                     .order('data_prevista',{ascending:true}).limit(2000);
                 if(error)throw error;
                 if(token!==agendaEletivaRequestToken)return;
+                cpamLoadingAtualizar(48,'Carregando pacientes','Consultando os dados dos pacientes agendados');
                 const registros=data||[],ids=[...new Set(registros.map(x=>x.paciente_id).filter(Boolean))];
                 const pacientes={};
                 if(ids.length){
@@ -8703,6 +8710,7 @@ function buscarProcedimentosRegular(){
                     for(const x of p.data||[])pacientes[x.id]=x;
                 }
                 if(token!==agendaEletivaRequestToken)return;
+                cpamLoadingAtualizar(76,'Carregando equipe','Consultando os profissionais responsáveis');
                 const profissionaisIds=[...new Set(registros.map(x=>x.profissional_responsavel_id).filter(Boolean))];
                 const profissionais={};
                 if(profissionaisIds.length){const prof=await supabaseClient.from('profissionais').select('id,nome,nome_abreviado,crm,especialidade').in('id',profissionaisIds);if(prof.error)throw prof.error;for(const x of prof.data||[])profissionais[x.id]=x;}
@@ -8710,10 +8718,12 @@ function buscarProcedimentosRegular(){
                 agendaEletivaPacientes=pacientes;
                 atualizarBadgesAcessoRapido();
                 agendaEletivaProfissionais=profissionais;
+                cpamLoadingAtualizar(90,'Organizando programação','Atualizando agenda, pendências e cirurgias do dia');
                 agendaEletivaCarregando=false;
                 atualizarSemanaAgendaEletiva();
                 renderizarPacientesAgendadosHoje();
                 renderizarPendenciasBloco();
+                cpamLoadingAtualizar(95,'Agenda pronta','Programação e pendências atualizadas');
             }catch(error){
                 if(token!==agendaEletivaRequestToken)return;
                 console.error('Agenda Cirúrgica Eletiva:',error);
@@ -9220,6 +9230,7 @@ async function renderizarPacientesAgendadosHoje(){
         function gastroMudarPaginaPesquisa(delta){gastroPaginaPesquisa=Math.max(1,gastroPaginaPesquisa+delta);gastroRenderizarPesquisaPacientes();}
         async function carregarGastro(){
             if(!acessoGastroAtual)return;
+            cpamLoadingAtualizar(12,'Consultando Gastroenterologia','Buscando exames da data selecionada');
             const lista=document.getElementById('gastroListaAtendimentos');
             if(lista)lista.innerHTML='<div class="p-8 text-center text-sm text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando exames da data selecionada...</div>';
             try{
@@ -9235,9 +9246,11 @@ async function renderizarPacientesAgendadosHoje(){
                     supabaseClient.from('profissionais').select('id,nome,crm,especialidade').eq('ativo',true).eq('grupo','Cirurgiao').ilike('especialidade','%gastro%').order('nome')
                 ]);
                 if(atendimentos.error)throw atendimentos.error;if(profissionais.error)throw profissionais.error;
+                cpamLoadingAtualizar(58,'Carregando dados dos exames','Consultando pacientes e profissionais');
                 gastroAtendimentosCache=atendimentos.data||[];gastroProfissionaisCache=profissionais.data||[];
                 const pacientesGastroIds=[...new Set(gastroAtendimentosCache.map(a=>a.paciente_id).filter(Boolean))];
                 if(pacientesGastroIds.length){const pr=await supabaseClient.from('pacientes').select('id,data_nascimento').in('id',pacientesGastroIds);if(pr.error)throw pr.error;const nascPorPaciente=new Map((pr.data||[]).map(p=>[p.id,p.data_nascimento]));gastroAtendimentosCache=gastroAtendimentosCache.map(a=>({...a,data_nascimento:a.data_nascimento||nascPorPaciente.get(a.paciente_id)||null}));}
+                cpamLoadingAtualizar(82,'Consultando documentos','Verificando laudos vinculados aos exames');
                 gastroLaudosAgendaCache={};
                 const idsAtendimentos=gastroAtendimentosCache.map(a=>a.id);
                 if(idsAtendimentos.length){const docs=await supabaseClient.from('gastro_documentos').select('atendimento_id,status,tipo').in('atendimento_id',idsAtendimentos).eq('tipo','laudo');if(docs.error)throw docs.error;(docs.data||[]).forEach(d=>{if(!gastroLaudosAgendaCache[d.atendimento_id]||d.status==='finalizado')gastroLaudosAgendaCache[d.atendimento_id]=d.status;});}
@@ -9970,10 +9983,12 @@ async function renderizarPacientesAgendadosHoje(){
         }
         async function carregarUsuarios(){
             if(!perfilAtual||perfilAtual.role!=='administrador')return;
+            cpamLoadingAtualizar(12,'Consultando usuários','Buscando contas e permissões cadastradas');
             const corpo=document.getElementById('gridUsuarios');
             corpo.innerHTML='<tr><td colspan="7" class="p-4 text-center text-slate-400">Carregando...</td></tr>';
             const {data,error}=await supabaseClient.from('user_profiles').select('user_id,email,full_name,nickname,cpf,institutional_function,role,active,created_at').order('created_at',{ascending:true});
             if(error){corpo.innerHTML='<tr><td colspan="7" class="p-4 text-center text-rose-600"></td></tr>';corpo.querySelector('td').textContent=error.message;return;}
+            cpamLoadingAtualizar(88,'Organizando usuários','Montando a lista de contas e acessos');
             corpo.innerHTML=(data||[]).map(function(p){
                 const opts=Object.keys(ROTULOS_PERFIL).map(function(role){return '<option value="'+role+'"'+(p.role===role?' selected':'')+'>'+ROTULOS_PERFIL[role]+'</option>';}).join('');
                 return '<tr><td class="p-3 font-medium">'+escaparHtml(p.email)+'</td><td class="p-3"><input id="nome-usuario-'+p.user_id+'" value="'+escaparHtml(p.full_name||'')+'" placeholder="Nome completo" class="w-40 rounded-lg border border-slate-300 p-2 text-xs" maxlength="120"></td>'+
@@ -9986,6 +10001,7 @@ async function renderizarPacientesAgendadosHoje(){
         }
         async function carregarVinculosProfissionais(){
             if(!perfilAtual||perfilAtual.role!=='administrador')return;
+            cpamLoadingAtualizar(12,'Consultando vínculos','Buscando usuários e profissionais ativos');
             const alvo=document.getElementById('gridVinculosProfissionais');
             alvo.innerHTML='<div class="rounded-xl border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">Carregando usuários e profissionais...</div>';
             try{
@@ -9995,6 +10011,7 @@ async function renderizarPacientesAgendadosHoje(){
                 ]);
                 if(usuarios.error)throw usuarios.error;
                 if(profissionais.error)throw profissionais.error;
+                cpamLoadingAtualizar(82,'Organizando vínculos','Verificando disponibilidade dos profissionais');
                 const listaProfissionais=(profissionais.data||[]).filter(p=>String(p.crm||'').trim());
                 const usados=new Set((usuarios.data||[]).filter(u=>u.profissional_id).map(u=>u.profissional_id));
                 alvo.innerHTML=(usuarios.data||[]).map(u=>{
@@ -10034,12 +10051,14 @@ async function renderizarPacientesAgendadosHoje(){
         }
         async function carregarAuditoria(){
             if(!perfilAtual||perfilAtual.role!=='administrador')return;
+            cpamLoadingAtualizar(12,'Consultando auditoria','Buscando os registros recentes de atividade');
             const corpo=document.getElementById('gridAuditoria');
             corpo.innerHTML='<tr><td colspan="5" class="p-4 text-center text-slate-400">Carregando...</td></tr>';
             const {data,error}=await supabaseClient.from('audit_logs')
                 .select('occurred_at,actor_email,action,record_id,changed_fields')
                 .order('occurred_at',{ascending:false}).limit(100);
             if(error){corpo.innerHTML='<tr><td colspan="5" class="p-4 text-center text-rose-600"></td></tr>';corpo.querySelector('td').textContent=error.message;return;}
+            cpamLoadingAtualizar(88,'Organizando auditoria','Montando a tabela de atividades');
             corpo.innerHTML=(data||[]).map(function(log){
                 const dataHora=log.occurred_at?new Date(log.occurred_at).toLocaleString('pt-BR'):'-';
                 const campos=(log.changed_fields||[]).join(', ')||'-';
@@ -10047,6 +10066,7 @@ async function renderizarPacientesAgendadosHoje(){
                     '<td class="p-3 font-semibold">'+escaparHtml(log.action)+'</td><td class="p-3 font-mono">'+escaparHtml(log.record_id||'-')+'</td>'+
                     '<td class="p-3">'+escaparHtml(campos)+'</td></tr>';
             }).join('')||'<tr><td colspan="5" class="p-4 text-center text-slate-400">Nenhuma operação registrada ainda.</td></tr>';
+            cpamLoadingAtualizar(95,'Auditoria pronta','Registros de atividade disponíveis');
         }
         async function enviarLinkRedefinicao(emailCodificado){if(!perfilAtual||perfilAtual.role!=='administrador')return;const email=decodeURIComponent(emailCodificado||'');if(!email)return;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});if(error){exibirToast(mensagemErroAmigavel(error,'Não foi possível enviar o link de redefinição. Confira o e-mail e tente novamente.'),'erro');return;}exibirToast('Link de redefinição enviado para '+email+'.','sucesso');}
         async function salvarPerfilUsuario(id){
