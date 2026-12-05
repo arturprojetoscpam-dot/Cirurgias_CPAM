@@ -6258,7 +6258,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             const barra=document.querySelector('#cpamLoadingOverlay .cpam-loading-indicator');
             const texto=document.getElementById('cpamLoadingPercent');
             const atualizar=()=>{
-                const percentual=Math.min(100,Math.round((Date.now()-cpamLoadingController.progressStartedAt)/1000*100));
+                const percentual=Math.min(95,Math.round((Date.now()-cpamLoadingController.progressStartedAt)/1000*100));
                 if(barra)barra.style.transform='scaleX('+(percentual/100)+')';
                 if(texto)texto.textContent=percentual+'%';
                 if(percentual>=100&&cpamLoadingController.progressTimer){clearInterval(cpamLoadingController.progressTimer);cpamLoadingController.progressTimer=null;}
@@ -6292,8 +6292,9 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
                 if(mascara)mascara.style.clipPath='inset(0 0 0 0)';
                 const barra=document.querySelector('#cpamLoadingOverlay .cpam-loading-indicator');if(barra)barra.style.transform='scaleX(1)';
                 const texto=document.getElementById('cpamLoadingPercent');if(texto)texto.textContent='100%';
-                // Encerramento curto: não acrescenta uma espera perceptível após os dados chegarem.
-                cpamLoadingController.hideTimer=setTimeout(()=>{cpamLoadingOcultar();cpamLoadingController.hideTimer=null;},80);
+                // A operação terminou: completa o indicador e remove a tela sem pausa artificial.
+                cpamLoadingOcultar();
+                cpamLoadingController.hideTimer=null;
             }else cpamLoadingOcultar();
         }
         async function cpamExecutarComLoading(acao,tempoMinimo=0){
