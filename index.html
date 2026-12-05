@@ -9891,7 +9891,7 @@ async function renderizarPacientesAgendadosHoje(){
             const btnPacientesReguladosPesquisa=document.getElementById('btnPacientesReguladosPesquisa');if(btnPacientesReguladosPesquisa)btnPacientesReguladosPesquisa.classList.toggle('hidden',!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role));
             document.querySelectorAll('#menuLateral [data-nav]').forEach(function(btn){const ativo=btn.getAttribute('data-nav')===destino;btn.classList.toggle('nav-ativo',ativo);btn.setAttribute('aria-current',ativo?'page':'false');});
             fecharMenuLateral();window.scrollTo({top:0,behavior:'smooth'});
-            if(cpamTarefasCarregamento.length){const shell=document.getElementById('appShell');if(shell)shell.classList.add('cpam-nav-loading-pending');const tarefas=Promise.allSettled(cpamTarefasCarregamento);cpamExibirLoadingAteConcluir(tarefas,()=>cpamTarefasCarregamento.length?100*cpamTarefasConcluidas/cpamTarefasCarregamento.length:0).finally(()=>{if(shell)shell.classList.remove('cpam-nav-loading-pending');});}
+            if(cpamTarefasCarregamento.length){const shell=document.getElementById('appShell');if(shell)shell.classList.add('cpam-nav-loading-pending');const tarefas=Promise.allSettled(cpamTarefasCarregamento);(typeof window.cpamExibirLoadingAteConcluir==='function'?window.cpamExibirLoadingAteConcluir(tarefas,()=>cpamTarefasCarregamento.length?100*cpamTarefasConcluidas/cpamTarefasCarregamento.length:0):Promise.resolve(tarefas)).finally(()=>{if(shell)shell.classList.remove('cpam-nav-loading-pending');});}
         }
         function alternarPainelUsuarios(){
             if(!perfilAtual||perfilAtual.role!=='administrador')return;
