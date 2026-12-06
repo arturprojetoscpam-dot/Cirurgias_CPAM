@@ -6304,10 +6304,15 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         }
         function cpamLoadingMostrar(animarPreenchimento=false){
             const overlay=document.getElementById('cpamLoadingOverlay');if(!overlay)return;
-            // O Acesso Rápido é a tela inicial: nunca deve ser coberto pelo overlay global,
-            // inclusive durante tarefas secundárias disparadas na restauração da sessão.
+            // Login e Acesso Rápido nunca usam o overlay global.
+            // A proteção pela seção visível também cobre transições de rota e tarefas tardias.
             const rotaAtualLoading=typeof caminhoAtual==='function'?caminhoAtual():'';
-            if(rotaAtualLoading==='/'||rotaAtualLoading==='/inicio')return;
+            const secaoInicio=document.getElementById('secInicio');
+            const inicioVisivel=!!secaoInicio&&!secaoInicio.classList.contains('hidden')&&secaoInicio.style.display!=='none';
+            if(rotaAtualLoading==='/'||rotaAtualLoading==='/login'||rotaAtualLoading==='/inicio'||inicioVisivel){
+                cpamLoadingOcultar();
+                return;
+            }
             if(animarPreenchimento)cpamLoadingIniciarPercentual();
             overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');
         }
@@ -6344,7 +6349,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             if(cpamLoadingController.active===1){
                 if(cpamLoadingController.timer)clearTimeout(cpamLoadingController.timer);
                 // Exibe apenas quando a operação realmente ultrapassa o tempo de resposta imediata.
-                cpamLoadingController.timer=setTimeout(()=>{if(cpamLoadingController.active>0)cpamLoadingMostrar();},120);
+                cpamLoadingController.timer=setTimeout(()=>{if(cpamLoadingController.active>0)cpamLoadingMostrar(true);},120);
             }
         }
         function cpamLoadingFinalizar(){
@@ -6358,9 +6363,13 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
                 if(mascara)mascara.style.clipPath='inset(0 0% 0 0)';
                 const barra=document.querySelector('#cpamLoadingOverlay .cpam-loading-indicator');if(barra)barra.style.transform='scaleX(1)';
                 const texto=document.getElementById('cpamLoadingPercent');if(texto)texto.textContent='100%';
-                // A operação terminou: completa o indicador e remove a tela sem pausa artificial.
-                cpamLoadingOcultar();
-                cpamLoadingController.hideTimer=null;
+                // Conclui o preenchimento visual e mantém a tela por um instante para
+                // que o usuário perceba o logotipo totalmente colorido antes do fade-out.
+                if(cpamLoadingController.hideTimer)clearTimeout(cpamLoadingController.hideTimer);
+                cpamLoadingController.hideTimer=setTimeout(()=>{
+                    cpamLoadingController.hideTimer=null;
+                    if(cpamLoadingController.active===0)cpamLoadingOcultar();
+                },220);
             }else cpamLoadingOcultar();
         }
         async function cpamExecutarComLoading(acao,tempoMinimo=0){
@@ -6623,7 +6632,9 @@ async function entrar(evento){
                 }
             };
             try{
-                await cpamExecutarComLoading(executarLogin);
+                // A autenticação já possui feedback no próprio botão. Não usar o overlay
+                // global aqui evita que ele atravesse a transição e cubra o Acesso Rápido.
+                await executarLogin();
             }finally{
                 botao.disabled=false;botao.innerHTML='<span>ACESSAR SISTEMA</span><i class="fa-solid fa-arrow-right"></i>';
             }
@@ -10047,7 +10058,7 @@ async function renderizarPacientesAgendadosHoje(){
             else if(destino==='gastroPacientes'){document.getElementById('secGastro').classList.remove('hidden');document.getElementById('gastroPainelPrincipal').classList.add('hidden');document.getElementById('gastroPesquisaPacientes').classList.remove('hidden');document.getElementById('gastroProntuarioPaciente').classList.add('hidden');document.getElementById('gastroListaPacientesRoute').classList.remove('hidden');document.getElementById('gastroEditorLaudo').classList.add('hidden');document.getElementById('gastroEditorEDA').classList.add('hidden');document.getElementById('gastroEditorColon').classList.add('hidden');document.getElementById('gastroTodosDocumentos').classList.add('hidden');document.getElementById('gastroArquivoHistorico').classList.add('hidden');document.getElementById('gastroAdminVinculos').classList.add('hidden');document.getElementById('gastroFluxoTrabalho').classList.add('hidden');cpamAcompanharTarefa(()=>gastroCarregarPacientesPesquisa());}
             else if(destino==='registro'){document.getElementById('secFormulario').classList.remove('hidden');}
             else if(destino==='medicos'){document.getElementById('secProfissionais').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarProfissionais());}
-            else if(destino==='pesquisa'){document.getElementById('secPacientes').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarPacientes(),500);}
+            else if(destino==='pesquisa'){document.getElementById('secPacientes').classList.remove('hidden');cpamExecutarComLoading(()=>carregarPacientes(),1000).catch(erro=>console.error('Erro ao carregar a pesquisa de pacientes:',erro));}
             else if(destino==='novoPaciente'){cpamTelasExecutarUmaVez('novoPaciente',()=>{pacienteHistoricoAtual=null;return abrirCadastroPaciente();},0);}
             else if(destino==='cancelamentos'){document.getElementById('secCancelamentos').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarCancelamentos());}
             else if(destino==='dashboards'){document.getElementById('secDashboards').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarDashboard());}
