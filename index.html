@@ -6304,6 +6304,10 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         }
         function cpamLoadingMostrar(animarPreenchimento=false){
             const overlay=document.getElementById('cpamLoadingOverlay');if(!overlay)return;
+            // O Acesso Rápido é a tela inicial: nunca deve ser coberto pelo overlay global,
+            // inclusive durante tarefas secundárias disparadas na restauração da sessão.
+            const rotaAtualLoading=typeof caminhoAtual==='function'?caminhoAtual():'';
+            if(rotaAtualLoading==='/'||rotaAtualLoading==='/inicio')return;
             if(animarPreenchimento)cpamLoadingIniciarPercentual();
             overlay.classList.add('is-visible');overlay.setAttribute('aria-hidden','false');
         }
