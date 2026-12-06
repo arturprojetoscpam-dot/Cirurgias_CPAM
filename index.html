@@ -674,9 +674,10 @@
 
 
 /* Pesquisa de pacientes: composição compacta e responsiva */
-#secPacientes .cpam-btn-novo-paciente{min-height:42px;border:2px solid #050505!important;border-bottom:4px solid #fff!important;border-radius:9999px!important;background:#132a4a!important;color:#fff!important;box-shadow:4px 4px 0 #17202a!important;letter-spacing:.01em}
-#secPacientes .cpam-btn-novo-paciente:hover{background:#1b3b65!important;transform:translate(-1px,-1px)}
-#secPacientes .cpam-btn-novo-paciente:focus-visible{outline:3px solid rgba(19,42,74,.28);outline-offset:3px}
+#secPacientes .cpam-btn-novo-paciente{min-height:42px;border:2px solid #000!important;border-bottom:4px solid #0f294a!important;border-radius:9999px!important;background:#bfdbfe!important;color:#090d16!important;font-weight:800!important;box-shadow:4px 4px 0 #17202a!important;letter-spacing:.01em}
+#secPacientes .cpam-btn-novo-paciente i,#secPacientes .cpam-btn-novo-paciente span{color:#090d16!important}
+#secPacientes .cpam-btn-novo-paciente:hover{background:#93c5fd!important;transform:translate(-1px,-1px)}
+#secPacientes .cpam-btn-novo-paciente:focus-visible{outline:3px solid rgba(15,41,74,.3);outline-offset:3px}
 #secPacientes .cpam-pacientes-mobile{display:none}
 #secPacientes .cpam-cirurgia-status{display:inline-flex;align-items:center;border:1px solid;border-radius:999px;padding:2px 7px;font-size:9px;font-weight:800;letter-spacing:.035em;line-height:1.45;white-space:nowrap}
 #secPacientes .cpam-cirurgia-status.realizada{border-color:#b7dfc8;background:#eaf7ef;color:#17643c}
@@ -713,19 +714,9 @@
         }
 
         /* Correção definitiva: reserva espaço físico para a lupa no campo de pesquisa */
-        #buscaListaPacientes{
-          padding-left:2.75rem!important;
-          text-indent:0!important;
-          box-sizing:border-box!important;
-        }
-        #appShell .relative:has(>#buscaListaPacientes)>i{
-          left:12px!important;
-          top:50%!important;
-          transform:translateY(-50%)!important;
-          width:14px!important;
-          text-align:center!important;
-          pointer-events:none!important;
-        }
+        #secPacientes .cpam-busca-principal{display:flex!important;align-items:center!important;gap:10px!important;min-width:0}
+        #secPacientes .cpam-busca-principal>i{position:static!important;display:inline-flex!important;flex:0 0 18px!important;width:18px!important;align-items:center!important;justify-content:center!important;transform:none!important;pointer-events:none!important}
+        #secPacientes .cpam-busca-principal>input{flex:1 1 auto!important;width:100%!important;min-width:0!important;padding-left:.75rem!important;text-indent:0!important;box-sizing:border-box!important}
         /* Botão da marca com indicação explícita de navegação em dispositivos móveis */
         @media(max-width:767px){
           #appShell .header-logo-button{
@@ -5648,7 +5639,7 @@ body #toastContainer>*{pointer-events:auto!important}
         <section id="secPacientes" class="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm">
             <div class="space-y-4 border-b border-slate-200 bg-slate-50/60 p-4 sm:p-5">
                 <div class="flex min-w-0 flex-wrap items-center justify-between gap-3"><div class="min-w-0"><h2 class="text-base font-extrabold tracking-tight text-slate-800"><i class="fa-solid fa-users mr-2 text-emerald-700"></i>Pesquisar pacientes</h2><p class="mt-1 text-xs text-slate-500">Consulte pacientes e abra o prontuário para visualizar o histórico cirúrgico.</p></div><button type="button" onclick="abrirCadastroPaciente()" id="btnNovoPacienteLista" class="cpam-btn-novo-paciente inline-flex shrink-0 items-center justify-center gap-2 rounded-full border-2 border-black bg-[#132a4a] px-5 py-2.5 text-xs font-extrabold text-white shadow-[4px_4px_0_#17202a] transition hover:bg-[#1b3b65]"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Novo paciente</span></button></div>
-                <div class="grid min-w-0 grid-cols-1 items-end gap-2 sm:grid-cols-[minmax(0,1fr)_auto]"><div class="relative min-w-0"><label for="buscaListaPacientes" class="mb-1.5 block text-[11px] font-bold text-slate-700">Busca principal</label><i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-3.5 top-[2.55rem] -translate-y-1/2 text-sm text-slate-400" aria-hidden="true"></i><input id="buscaListaPacientes" type="search" oninput="pesquisarListaPacientes()" placeholder="Nome, CPF, Cartão SUS, prontuário ou cadastro..." class="min-h-11 w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-10 pr-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"></div><button type="button" onclick="carregarPacientes()" class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate" aria-hidden="true"></i>Atualizar</button></div>
+                <div class="grid min-w-0 grid-cols-1 items-end gap-2 sm:grid-cols-[minmax(0,1fr)_auto]"><div class="min-w-0"><label for="buscaListaPacientes" class="mb-1.5 block text-[11px] font-bold text-slate-700">Busca principal</label><div class="cpam-busca-principal min-h-11 rounded-lg border border-slate-300 bg-white px-3"><i class="fa-solid fa-magnifying-glass text-sm text-slate-400" aria-hidden="true"></i><input id="buscaListaPacientes" type="search" oninput="pesquisarListaPacientes()" placeholder="Nome, CPF, Cartão SUS, prontuário ou cadastro..." class="min-h-11 w-full min-w-0 flex-1 border-0 bg-transparent py-2.5 text-sm outline-none focus:ring-0"></div></div><button type="button" onclick="carregarPacientes()" class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate" aria-hidden="true"></i>Atualizar</button></div>
                 <div class="flex min-w-0 flex-wrap items-end gap-x-3 gap-y-1"><div class="w-full max-w-xs sm:w-auto"><label for="buscaDataNascimentoLista" class="mb-1 block text-[11px] font-semibold text-slate-600">Data de nascimento</label><input id="buscaDataNascimentoLista" type="date" onchange="pesquisarListaPacientes()" class="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"></div><p class="pb-1 text-[10px] text-slate-500">A data pode ser usada sozinha ou junto com a pesquisa.</p></div>
             </div>
             <div class="cpam-pacientes-tabela overflow-hidden rounded-xl border border-slate-200"><table class="w-full table-fixed border-collapse text-left text-xs"><colgroup><col style="width:29%"><col style="width:29%"><col style="width:18%"><col style="width:12%"><col style="width:12%"></colgroup>
