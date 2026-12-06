@@ -6384,11 +6384,11 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
                     if(telaAuth&&telaAuth.classList.contains('hidden'))mostrarLogin();
                 }
             });
-            await cpamExecutarComLoading(async function(){
-                const {data,error}=await supabaseClient.auth.getSession();
-                if(error){mostrarLogin();mostrarMensagemAuth(error.message);return;}
-                if(data.session&&data.session.user){await ativarSessao(data.session.user);}else mostrarLogin();
-            });
+            // A restauração inicial da sessão não deve acionar a tela global de carregamento.
+            // O Acesso Rápido abre diretamente; o indicador fica reservado às operações dos módulos.
+            const {data,error}=await supabaseClient.auth.getSession();
+            if(error){mostrarLogin();mostrarMensagemAuth(error.message);return;}
+            if(data.session&&data.session.user){await ativarSessao(data.session.user);}else mostrarLogin();
         });
 
         function mostrarMensagemAuth(mensagem,sucesso){
