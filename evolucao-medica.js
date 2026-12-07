@@ -196,7 +196,7 @@
             alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · REGULAÇÃO CIRÚRGICA</span><h3>Cirurgias agendadas</h3><p>Consulte os procedimentos encaminhados para agendamento e acompanhe as datas e informações do Bloco Cirúrgico.</p></div>'+secao('Próximas cirurgias',futuros,'Nenhuma cirurgia futura agendada.')+secao('Aguardando definição ou com data anterior',anteriores,'Nenhuma cirurgia nesta situação.');
         }catch(error){
             console.error('Falha ao carregar cirurgias agendadas do prontuário:',error);
-            alvo.innerHTML='<div class="cpam-evo-list-error"><strong>Não foi possível carregar as cirurgias agendadas.</strong><p>'+esc(error.message||'Verifique as permissões de acesso e tente novamente.')+'</p><button type="button" onclick="cpamProntuarioRenderizarAgendadasPublico()" class="cpam-evo-action-view"><i class="fa-solid fa-rotate"></i><span>Tentar novamente</span></button></div>';
+            alvo.innerHTML='<div class="cpam-evo-list-error"><strong>Não foi possível carregar as cirurgias agendadas.</strong><p>'+cpamEvoEsc(error.message||'Verifique as permissões de acesso e tente novamente.')+'</p><button type="button" onclick="cpamProntuarioRenderizarAgendadasPublico()" class="cpam-evo-action-view"><i class="fa-solid fa-rotate"></i><span>Tentar novamente</span></button></div>';
         }
     }
     window.cpamProntuarioRenderizarAgendadasPublico=cpamProntuarioRenderizarAgendadas;
