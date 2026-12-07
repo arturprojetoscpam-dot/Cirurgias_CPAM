@@ -164,8 +164,9 @@
     window.cpamEvoImprimirAtual=function(){try{const d=cpamEvoLerFormulario();d.status=cpamEvoDocumentoAtual?.status||'rascunho';cpamEvoAbrirJanelaImpressao(d);}catch(e){cpamEvoAviso('Não foi possível preparar a impressão.');}};
     function cpamEvoAbrirJanelaImpressao(d){const w=window.open('','_blank');if(!w){cpamEvoAviso('Permita a abertura de janelas para imprimir o documento.');return;}w.addEventListener('load',async()=>{const imagens=Array.from(w.document.images);await Promise.all(imagens.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});})));w.focus();w.print();},{once:true});w.document.open();w.document.write(cpamEvoHtmlImpressao(d,cpamEvoPaciente()));w.document.close();}
     const cpamProntuarioMenu=[
-        ['dados','Dados pessoais','fa-user'],
         ['cirurgias','Cirurgias','fa-list-check'],
+        ['agendadas','Cirurgias agendadas','fa-calendar-check'],
+        ['dados','Dados pessoais','fa-user'],
         ['apac','Laudo APAC','fa-file-medical'],
         ['gastro','Laudos Gastro','fa-file-waveform'],
         ['evolucao','Evolução','fa-notes-medical'],
@@ -174,6 +175,31 @@
         ['biopsias','Biópsias','fa-microscope'],
         ['descricao','Descrição Cirúrgica','fa-file-lines']
     ];
+    async function cpamProntuarioRenderizarAgendadas(){
+        const alvo=document.getElementById('cpamProntuarioPaneAgendadas'),paciente=cpamEvoPaciente();
+        if(!alvo||!paciente?.id)return;
+        alvo.innerHTML='<div class="cpam-evo-list-loading"><i class="fa-solid fa-spinner fa-spin"></i><span>Consultando cirurgias agendadas...</span></div>';
+        try{
+            const r=await supabaseClient.from('agendamentos_eletivos').select('*').eq('paciente_id',paciente.id).order('data_prevista',{ascending:true}).limit(300);
+            if(r.error)throw r.error;
+            const hoje=cpamEvoHoje();
+            const ativos=(r.data||[]).filter(a=>!['realizada','realizado','finalizado','concluido','concluído','cancelada','cancelado'].includes(String(a.situacao||a.status||'').toLowerCase()));
+            const futuros=ativos.filter(a=>String(a.data_prevista||'').slice(0,10)>=hoje);
+            const anteriores=ativos.filter(a=>!a.data_prevista||String(a.data_prevista).slice(0,10)<hoje);
+            const esc=cpamEvoEsc;
+            const card=a=>{
+                const data=cpamEvoDataBR(a.data_prevista),turno=a.turno_cirurgico||a.turno_atend||'Turno a definir';
+                const local=a.local||'Local a definir',situacao=a.situacao||a.status||'Agendada';
+                return '<article class="cpam-prontuario-document-card"><div class="flex flex-wrap items-start justify-between gap-3"><div class="min-w-0"><strong class="block text-sm font-extrabold text-slate-900">'+esc(a.procedimento_nome||a.procedimento||'Procedimento cirúrgico')+'</strong><p class="mt-1 text-xs font-semibold text-slate-600"><i class="fa-regular fa-calendar mr-1 text-emerald-700"></i>'+esc(data)+'</p></div><span class="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-extrabold text-emerald-800">'+esc(situacao.replace(/_/g,' ').toUpperCase())+'</span></div><div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2"><div class="rounded-lg bg-slate-50 p-3"><span class="block text-[9px] font-bold uppercase text-slate-500">Turno</span><strong class="mt-1 block text-xs text-slate-800">'+esc(turno)+'</strong></div><div class="rounded-lg bg-slate-50 p-3"><span class="block text-[9px] font-bold uppercase text-slate-500">Local</span><strong class="mt-1 block text-xs text-slate-800">'+esc(local)+'</strong></div></div>'+(a.observacao_bloco?'<p class="mt-3 whitespace-pre-wrap text-xs text-slate-600">'+esc(a.observacao_bloco)+'</p>':'')+'</article>';
+            };
+            const secao=(titulo,lista,vazio)=>'<section class="mt-4"><div class="mb-3"><h4 class="text-sm font-extrabold text-slate-800">'+titulo+'</h4><p class="mt-1 text-xs text-slate-500">'+lista.length+' registro(s)</p></div>'+(lista.length?'<div class="grid grid-cols-1 gap-3 lg:grid-cols-2">'+lista.map(card).join('')+'</div>':'<div class="cpam-prontuario-empty"><i class="fa-regular fa-calendar-xmark"></i><strong>'+vazio+'</strong></div>')+'</section>';
+            alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · REGULAÇÃO CIRÚRGICA</span><h3>Cirurgias agendadas</h3><p>Consulte os procedimentos encaminhados para agendamento e acompanhe as datas e informações do Bloco Cirúrgico.</p></div>'+secao('Próximas cirurgias',futuros,'Nenhuma cirurgia futura agendada.')+secao('Aguardando definição ou com data anterior',anteriores,'Nenhuma cirurgia nesta situação.');
+        }catch(error){
+            console.error('Falha ao carregar cirurgias agendadas do prontuário:',error);
+            alvo.innerHTML='<div class="cpam-evo-list-error"><strong>Não foi possível carregar as cirurgias agendadas.</strong><p>'+esc(error.message||'Verifique as permissões de acesso e tente novamente.')+'</p><button type="button" onclick="cpamProntuarioRenderizarAgendadasPublico()" class="cpam-evo-action-view"><i class="fa-solid fa-rotate"></i><span>Tentar novamente</span></button></div>';
+        }
+    }
+    window.cpamProntuarioRenderizarAgendadasPublico=cpamProntuarioRenderizarAgendadas;
     function cpamProntuarioRenderizarBiopsias(){
         const alvo=document.getElementById('cpamProntuarioPaneBiopsias');if(!alvo)return;
         const itens=(Array.isArray(todosRegistros)?todosRegistros:[]).filter(r=>r.biopsia_encaminhada===true||r.NEC_BIOPSIA===true||['SIM','TRUE','1','S'].includes(String(r.biopsia_encaminhada??r.NEC_BIOPSIA??'').trim().toUpperCase()));
@@ -286,6 +312,7 @@
             if(nova)nova.classList.toggle('hidden',!cpamEvoPodeEditar());
             cpamEvoCarregarLista();
         }
+        if(valido==='agendadas')cpamProntuarioRenderizarAgendadas();
         if(valido==='gastro')cpamProntuarioRenderizarGastro();
         if(valido==='biopsias')cpamProntuarioRenderizarBiopsias();
         if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
@@ -356,7 +383,7 @@
         if(abas.length!==idsMenu.length)return false;
         abas.forEach(b=>{b.classList.remove('cpam-prontuario-tab-active');b.setAttribute('aria-selected','false');});
         nav.scrollLeft=0;
-        if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('dados');
+        if(typeof window.cpamProntuarioAbrirTela==='function')window.cpamProntuarioAbrirTela('cirurgias');
         nav.scrollLeft=0;
         return true;
     }
