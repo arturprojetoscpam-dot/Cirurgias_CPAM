@@ -5020,11 +5020,13 @@ body #toastContainer>*{pointer-events:auto!important}
 #secHistoricoCirurgias .cpam-patient-record-header{position:relative;background:linear-gradient(110deg,#f0f8f2 0%,#f8fcf9 58%,#fff 100%);border:1px solid #d5e6d9;border-left:5px solid #28734b;border-radius:18px;padding:20px 22px;box-shadow:0 3px 12px rgba(20,60,42,.05)}
 #secHistoricoCirurgias .cpam-prontuario-patient-context{color:#64756a;font-size:12px;font-weight:700}
 #secHistoricoCirurgias .cpam-prontuario-nav{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:visible;padding:9px;margin:2px 0 14px;border:1px solid #dce8df;border-radius:15px;background:#fff}
-#secHistoricoCirurgias .cpam-prontuario-tab{display:inline-flex;flex:0 1 auto;min-width:0;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 14px;border:1px solid #dce7df;border-radius:11px;background:#fff;color:#52645a;font-size:12px;font-weight:700;white-space:normal;text-align:center;line-height:1.25;cursor:pointer;transition:all .15s ease}
-#secHistoricoCirurgias .cpam-prontuario-tab i{color:#64816e}
-#secHistoricoCirurgias .cpam-prontuario-tab:hover{background:#f3f8f4;border-color:#b8d0bf;color:#145c3c}
-#secHistoricoCirurgias .cpam-prontuario-tab-active{background:#145c3c;border-color:#145c3c;color:#fff;box-shadow:0 2px 5px rgba(20,92,60,.18)}
-#secHistoricoCirurgias .cpam-prontuario-tab-active i{color:#fff}
+#secHistoricoCirurgias .cpam-prontuario-tab{display:inline-flex;flex:0 1 auto;min-width:0;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 14px;border:1px solid #e2e8f0;border-radius:11px;background:#fff;color:#334155;font-size:12px;font-weight:600;white-space:normal;text-align:center;line-height:1.25;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease}
+#secHistoricoCirurgias .cpam-prontuario-tab i{color:inherit}
+#secHistoricoCirurgias .cpam-prontuario-tab:hover:not(.cpam-prontuario-tab-active):not(.active):not([aria-selected="true"]):not([data-state="active"]){background:#f8fafc;border-color:#cbd5e1;color:#1e293b}
+#secHistoricoCirurgias .cpam-prontuario-tab:is(.cpam-prontuario-tab-active,.active,[aria-selected="true"],[data-state="active"]){background:#14532d!important;border:1px solid #052e16!important;color:#ffffff!important;font-weight:600!important;box-shadow:0 1px 3px rgba(2,46,22,.18)!important}
+#secHistoricoCirurgias .cpam-prontuario-tab:is(.cpam-prontuario-tab-active,.active,[aria-selected="true"],[data-state="active"]) i,
+#secHistoricoCirurgias .cpam-prontuario-tab:is(.cpam-prontuario-tab-active,.active,[aria-selected="true"],[data-state="active"]) svg{color:#ffffff!important;stroke:currentColor}
+#secHistoricoCirurgias .cpam-prontuario-tab:is(.cpam-prontuario-tab-active,.active,[aria-selected="true"],[data-state="active"]) svg *{stroke:currentColor}
 #secHistoricoCirurgias #cpamProntuarioPages{min-width:0}
 #secHistoricoCirurgias .cpam-prontuario-pane{min-width:0;animation:cpamProntuarioEntrada .18s ease-out}
 #secHistoricoCirurgias .cpam-prontuario-pane.hidden{display:none!important}
