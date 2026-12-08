@@ -359,6 +359,7 @@ Não esconda erros, limitações ou incertezas. Se o pedido puder afetar dados, 
 Estas regras são obrigatórias para qualquer laudo cujo modelo oficial, formulário de origem ou arquivo HTML/PDF tenha sido fornecido pelo responsável pelo sistema.
 
 ### Fidelidade absoluta ao modelo
+- Quando o responsável confirmar expressamente que o formulário fornecido possui somente uma página, ajustar a paginação para `pg. 1/1`; não solicitar nem presumir uma segunda página. Para o Laudo APAC deste projeto, foi confirmado que o formulário tem uma página e que a imagem do cabeçalho é `suscruz.png`.
 - O arquivo original fornecido é a fonte visual e estrutural de verdade. A tela de preenchimento deve reproduzir o formulário original, permitindo digitação diretamente nos campos correspondentes.
 - A impressão/PDF deve reproduzir o mesmo formulário original, com a mesma geometria, proporções, cabeçalho oficial, logomarcas, cores, bordas, tipografia, rótulos, numeração, campos, opções, caixas de seleção, pentes de dígitos e paginação.
 - Não redesenhar, simplificar, modernizar, substituir ou adaptar o formulário para o padrão de cabeçalho institucional CPAM quando isso descaracterizar o modelo oficial. A regra de fidelidade ao formulário original prevalece para esses documentos específicos.
