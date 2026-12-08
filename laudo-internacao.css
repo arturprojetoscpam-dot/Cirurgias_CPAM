@@ -1,0 +1,33 @@
+/* Laudo AIH — interface do prontuário */
+.cpam-aih-intro{background:#fff;border:1px solid #dce8df;border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(18,60,50,.045)}
+.cpam-aih-intro>span{font-size:9px;font-weight:850;letter-spacing:.13em;color:#668071}
+.cpam-aih-intro h3{font-size:19px;line-height:1.3;font-weight:850;color:#173b2b;margin:4px 0}
+.cpam-aih-intro p{font-size:12px;color:#64756a;margin:0}
+.cpam-aih-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:13px 15px;background:#f7faf8;border:1px solid #e1ebe4;border-radius:12px}
+.cpam-aih-toolbar h4{font-size:14px;font-weight:850;color:#1d3d2b;margin:0}.cpam-aih-toolbar p{font-size:11px;color:#718076;margin:3px 0 0}
+.cpam-aih-primary,.cpam-aih-secondary,.cpam-aih-actions button,.cpam-aih-adendo button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 13px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer}
+.cpam-aih-primary{background:#123c32;color:#fff;border:1px solid #123c32}.cpam-aih-primary:hover{background:#1b5948}
+.cpam-aih-secondary,.cpam-aih-actions button,.cpam-aih-adendo button{background:#fff;color:#315b40;border:1px solid #d6e3d9}
+.cpam-aih-document{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px;margin:9px 0;background:#fff;border:1px solid #e1e9e3;border-radius:12px}
+.cpam-aih-document>div:first-child{min-width:0}.cpam-aih-document strong{font-size:13px;color:#203b2b}
+.cpam-aih-document p{font-size:11px;color:#718076;margin:5px 0 0}
+.cpam-aih-status{display:inline-flex;margin-left:8px;padding:4px 7px;border-radius:20px;font-size:9px;font-weight:850}
+.cpam-aih-status.done{background:#e8f4eb;color:#21613b}.cpam-aih-status.draft{background:#fff4df;color:#8b5a16}
+.cpam-aih-actions{display:flex;flex-wrap:wrap;gap:6px}.cpam-aih-actions button{min-height:34px;padding:6px 10px;font-size:10px}
+.cpam-aih-section{margin:12px 0;padding:14px;background:#fff;border:1px solid #dfe9e2;border-radius:12px}
+.cpam-aih-section h4{margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #e6eee8;color:#28563a;font-size:12px;font-weight:850;letter-spacing:.025em}
+.cpam-aih-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cpam-aih-field{display:flex;min-width:0;flex-direction:column;gap:5px;color:#52665a;font-size:10px;font-weight:750}
+.cpam-aih-field input,.cpam-aih-field textarea,.cpam-aih-field select{width:100%;min-width:0;border:1px solid #ccd9d0;border-radius:8px;background:#fff;padding:9px 10px;color:#20382a;font:12px Inter,Arial,sans-serif;outline:none}
+.cpam-aih-field textarea{resize:vertical;min-height:62px;line-height:1.45}
+.cpam-aih-field input:focus,.cpam-aih-field textarea:focus,.cpam-aih-field select:focus{border-color:#4c8962;box-shadow:0 0 0 2px #4c896222}
+.cpam-aih-field input[readonly],.cpam-aih-field textarea[readonly],.cpam-aih-field select:disabled{background:#f3f7f4;color:#53675a}
+.cpam-aih-wide{grid-column:1/-1}.cpam-aih-phone{display:grid;grid-template-columns:minmax(60px,.55fr) minmax(0,1.45fr);gap:8px;min-width:0}
+.cpam-aih-footer-actions{display:flex;justify-content:flex-end;gap:9px;margin:14px 0;flex-wrap:wrap}
+.cpam-aih-empty{padding:34px 16px;text-align:center;border:1px dashed #cbd9ce;border-radius:12px;color:#718076}.cpam-aih-empty i{display:block;font-size:24px;color:#6c9278;margin-bottom:10px}.cpam-aih-empty strong{display:block;color:#294b35;font-size:13px}.cpam-aih-empty p,.cpam-aih-muted{font-size:11px;color:#718076}
+.cpam-aih-loading{padding:22px;text-align:center;color:#617568;font-size:12px}.cpam-aih-error{padding:14px;border:1px solid #f1caca;background:#fff7f7;color:#9a3434;border-radius:10px;font-size:12px}
+.cpam-aih-adendo{margin:8px 0;padding:13px;border:1px solid #e0e9e2;border-radius:10px;background:#fbfdfb}
+.cpam-aih-adendo>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.cpam-aih-adendo strong{font-size:12px;color:#234b32}.cpam-aih-adendo span{font-size:10px;color:#718076}.cpam-aih-adendo p{font-size:12px;white-space:pre-wrap;color:#43564a;margin:8px 0}
+.cpam-aih-adendo-create{align-items:flex-end}.cpam-aih-adendo-create>div{flex:1;min-width:0}.cpam-aih-adendo-create .cpam-aih-field{margin-top:10px}
+@media(max-width:760px){.cpam-aih-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cpam-aih-toolbar,.cpam-aih-document{align-items:flex-start;flex-direction:column}.cpam-aih-actions{width:100%}.cpam-aih-actions button{flex:1}}
+@media(max-width:440px){.cpam-aih-grid{grid-template-columns:minmax(0,1fr)}.cpam-aih-wide{grid-column:auto}.cpam-aih-intro{padding:13px}.cpam-aih-intro h3{font-size:16px}.cpam-aih-document{padding:11px}.cpam-aih-footer-actions>*{flex:1}}
