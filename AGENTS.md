@@ -353,3 +353,56 @@ Não esconda erros, limitações ou incertezas. Se o pedido puder afetar dados, 
 - A validação de OPME deve existir tanto na interface quanto na função de banco `public.regulacao_agendamento_criar` / `private.regulacao_agendamento_criar`; não confiar somente na validação do navegador.
 - **Turno** e **local da cirurgia** são opcionais na Regulação. Não preencher valores presumidos nem impedir o salvamento quando estiverem vazios. A programação específica da equipe Gastro continua respeitando a agenda configurada para o profissional.
 - O Bloco Cirúrgico deve receber e visualizar as orientações, a resposta de OPME e sua descrição, além do turno e local quando definidos. Não remover esses campos das consultas, telas, histórico ou impressões relacionadas ao agendamento.
+
+## 4.11. Laudos clínicos baseados em formulário oficial/original (AIH, APAC e documentos equivalentes)
+
+Estas regras são obrigatórias para qualquer laudo cujo modelo oficial, formulário de origem ou arquivo HTML/PDF tenha sido fornecido pelo responsável pelo sistema.
+
+### Fidelidade absoluta ao modelo
+- O arquivo original fornecido é a fonte visual e estrutural de verdade. A tela de preenchimento deve reproduzir o formulário original, permitindo digitação diretamente nos campos correspondentes.
+- A impressão/PDF deve reproduzir o mesmo formulário original, com a mesma geometria, proporções, cabeçalho oficial, logomarcas, cores, bordas, tipografia, rótulos, numeração, campos, opções, caixas de seleção, pentes de dígitos e paginação.
+- Não redesenhar, simplificar, modernizar, substituir ou adaptar o formulário para o padrão de cabeçalho institucional CPAM quando isso descaracterizar o modelo oficial. A regra de fidelidade ao formulário original prevalece para esses documentos específicos.
+- Não trocar logomarcas, títulos, identificação SUS, nomes oficiais ou conteúdo fixo que faça parte do formulário de origem.
+- Isolar o CSS original do restante da aplicação para evitar conflitos, sem alterar a aparência interna do formulário.
+- Preservar todas as páginas e a paginação existentes no arquivo de origem. Não presumir que um modelo com indicação “pg. 1/2” está completo se o arquivo recebido não contiver a segunda página; nesse caso, registrar a limitação e solicitar a página ausente antes de afirmar que o documento está completo.
+- O formulário precisa funcionar na tela e na impressão. Eventos, caixas de seleção, campos de dígitos, valores preenchidos, áreas de texto e demais controles devem continuar funcionais após carregamento, salvamento, reabertura e impressão.
+
+### Preenchimento e dados do paciente
+- Preencher automaticamente somente os campos para os quais exista dado confiável no cadastro do paciente ou em fonte explicitamente autorizada.
+- Não inferir raça/cor, etnia, responsável, telefones de terceiros, códigos IBGE, UF, dados clínicos, CID, procedimento, quantidades, profissionais, autorização ou qualquer outro dado ausente.
+- Separar os dados permanentes do paciente dos dados próprios de cada solicitação/procedimento.
+- Manter os campos fixos institucionais apenas quando seus valores tiverem sido confirmados pelo responsável pelo sistema.
+- Não preencher automaticamente campos clínicos ou de autorização com exemplos, valores fictícios ou conteúdo demonstrativo do modelo original.
+
+### Ciclo de vida do documento
+- A criação inicia um documento em estado **rascunho**.
+- O usuário com permissão de edição pode abrir, preencher, salvar e reabrir um rascunho.
+- Ao salvar um rascunho, persistir os dados, retornar automaticamente à listagem de rascunhos e documentos finalizados e apresentar um modal institucional de confirmação. Não deixar o usuário no formulário após o salvamento.
+- A exclusão é permitida somente para documentos em estado **rascunho**, mediante modal explícito de confirmação.
+- A ação de excluir rascunho deve estar visível somente nos itens em rascunho e para perfis com permissão de edição.
+- Documentos finalizados são imutáveis: não podem ser editados, sobrescritos, rebaixados para rascunho ou excluídos, nem pela interface nem por chamadas diretas ao banco.
+- Qualquer correção posterior à finalização deve ser registrada como **adendo**, preservando integralmente o documento original e mantendo autoria e data/hora do adendo.
+- A interface deve exibir claramente o estado RASCUNHO ou FINALIZADO e preservar a listagem/histórico por paciente.
+
+### Segurança, autorização e auditoria
+- A regra não pode existir apenas no frontend. Aplicar e testar permissões, RLS e, quando necessário, restrições no banco que impeçam exclusão/alteração indevida de documentos finalizados.
+- Restringir leitura e escrita aos pacientes e perfis autorizados conforme o modelo de permissões já adotado no módulo.
+- Nunca confiar somente no identificador enviado pelo navegador; validar paciente, estado do documento e permissão no banco em cada operação.
+- Registrar autor da criação, última atualização, finalização e adendos, com datas/horários.
+- Não reutilizar o registro de AIH para armazenar APAC nem misturar os históricos. Cada tipo de documento deve manter identificação e persistência próprias, salvo decisão explícita em contrário.
+
+### Modais e retorno à listagem
+- Usar modal institucional do sistema, e não alertas nativos do navegador, para confirmar salvamento, finalização e exclusão.
+- Após salvar rascunho, atualizar a listagem e exibir a confirmação de sucesso.
+- Antes de excluir rascunho, solicitar confirmação explícita; após a exclusão, atualizar a listagem e confirmar o resultado.
+- Erros de persistência devem ser apresentados sem apagar o conteúdo que o usuário ainda não conseguiu salvar.
+
+### Verificação obrigatória
+1. Comparar a tela com o arquivo original, incluindo todos os campos e todas as páginas recebidas.
+2. Testar digitação, seleção, caixas de dígitos, salvamento e reabertura de rascunho.
+3. Testar impressão/PDF e confirmar que os valores aparecem sobre o formulário original.
+4. Confirmar que o botão de exclusão só aparece para rascunhos e perfis autorizados.
+5. Tentar excluir documento finalizado pela interface e diretamente no banco; ambas as tentativas devem ser bloqueadas.
+6. Confirmar que a finalização bloqueia edição e que o adendo não altera o original.
+7. Confirmar modal e retorno automático à listagem após salvar rascunho.
+8. Se a validação visual real não for possível, declarar explicitamente a limitação; nunca afirmar teste visual ou de impressão que não foi executado.
