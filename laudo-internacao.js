@@ -40,7 +40,7 @@ function parseModel(){
   else if(/^37\s*-/.test(t)){el.dataset.optionGroup='37';el.dataset.optionValue='X';}
   else if(/^38\s*-/.test(t)){el.dataset.optionGroup='38';el.dataset.optionValue='X';}
  });
- const style=doc.createElement('style');style.textContent='@media screen{body{min-width:0}.sheet{transform-origin:top center;margin:10px auto 0}.inp:focus,.cell-inp:focus,.ta:focus{background:rgba(254,240,138,.55)}}';doc.head.appendChild(style);return doc;
+ const style=doc.createElement('style');style.textContent='.sheet .inp,.sheet .ta,.sheet .cell-inp{text-transform:uppercase}@media screen{body{min-width:0}.sheet{transform-origin:top center;margin:10px auto 0}.inp:focus,.cell-inp:focus,.ta:focus{background:rgba(254,240,138,.55)}}';doc.head.appendChild(style);return doc;
 }
 function buildCells(doc){
  const sheet=doc.querySelector('#sheet');
