@@ -3826,6 +3826,41 @@
   cursor:pointer;
 }
 
+
+        /* Login: centralização sem corte vertical em telas baixas ou com zoom. */
+        #authScreen.login-screen{
+          box-sizing:border-box!important;
+          height:100vh!important;height:100dvh!important;
+          min-height:100vh!important;min-height:100dvh!important;
+          overflow-x:hidden!important;overflow-y:auto!important;
+          align-items:flex-start!important;justify-content:center!important;
+          padding:clamp(10px,2.5vh,28px) clamp(10px,2.5vw,28px)!important;
+          -webkit-overflow-scrolling:touch;
+        }
+        #authScreen .login-card{
+          flex:0 0 auto!important;
+          margin:auto 0!important;
+          max-height:none!important;
+        }
+        @media(max-height:760px){
+          #authScreen .login-brand{padding-top:clamp(18px,3vh,34px)!important;padding-bottom:clamp(18px,3vh,28px)!important}
+          #authScreen .login-brand-footer{margin-top:clamp(14px,2.5vh,26px)!important}
+          #authScreen .login-form-wrap{padding-top:clamp(16px,2.5vh,30px)!important;padding-bottom:clamp(16px,2.5vh,25px)!important}
+          #authScreen .login-card-logo{margin-bottom:clamp(8px,1.8vh,18px)!important}
+          #authScreen .login-card-logo img{max-height:clamp(54px,11vh,90px)!important}
+          #authScreen .login-title{margin-top:clamp(10px,1.8vh,17px)!important}
+          #authScreen .login-status{margin-top:clamp(10px,1.8vh,20px)!important}
+          #authScreen .login-form{gap:clamp(10px,1.8vh,16px)!important;margin-top:clamp(12px,2vh,22px)!important}
+          #authScreen .login-panel-footer{padding-top:clamp(9px,1.8vh,15px)!important;padding-bottom:clamp(9px,1.8vh,15px)!important}
+        }
+        @media(max-width:850px){
+          #authScreen.login-screen{justify-content:center!important}
+          #authScreen .login-card{width:100%!important;margin:auto 0!important}
+        }
+        @media(max-width:480px){
+          #authScreen.login-screen{padding:8px!important}
+          #authScreen .login-card{margin:auto 0!important}
+        }
 </style>
 
 <style>
@@ -6273,9 +6308,9 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         const CPAM_IDLE_TIMEOUT_MS=30*60*1000;
         const CPAM_MAX_SESSION_MS=8*60*60*1000;
         let cpamSessionTimer=null,cpamLastActivityWrite=0;
-        function cpamReadSessionControl(){try{return JSON.parse(sessionStorage.getItem(CPAM_SESSION_CONTROL_KEY)||'null');}catch(_){return null;}}
-        function cpamWriteSessionControl(value){try{sessionStorage.setItem(CPAM_SESSION_CONTROL_KEY,JSON.stringify(value));}catch(_){ }}
-        function cpamClearSessionControl(){if(cpamSessionTimer)clearTimeout(cpamSessionTimer);cpamSessionTimer=null;try{sessionStorage.removeItem(CPAM_SESSION_CONTROL_KEY);}catch(_){}}
+        function cpamReadSessionControl(){try{const salvo=localStorage.getItem(CPAM_SESSION_CONTROL_KEY);if(salvo)return JSON.parse(salvo);const legado=sessionStorage.getItem(CPAM_SESSION_CONTROL_KEY);if(legado){localStorage.setItem(CPAM_SESSION_CONTROL_KEY,legado);sessionStorage.removeItem(CPAM_SESSION_CONTROL_KEY);return JSON.parse(legado);}return null;}catch(_){return null;}}
+        function cpamWriteSessionControl(value){try{localStorage.setItem(CPAM_SESSION_CONTROL_KEY,JSON.stringify(value));}catch(_){ }}
+        function cpamClearSessionControl(){if(cpamSessionTimer)clearTimeout(cpamSessionTimer);cpamSessionTimer=null;try{localStorage.removeItem(CPAM_SESSION_CONTROL_KEY);sessionStorage.removeItem(CPAM_SESSION_CONTROL_KEY);}catch(_){}}
         function cpamSessionExpired(control){const now=Date.now();return !control||!Number.isFinite(control.startedAt)||!Number.isFinite(control.lastActivityAt)||now-control.startedAt>=CPAM_MAX_SESSION_MS||now-control.lastActivityAt>=CPAM_IDLE_TIMEOUT_MS;}
         function cpamScheduleSessionExpiry(){
             if(cpamSessionTimer)clearTimeout(cpamSessionTimer);
@@ -6460,7 +6495,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             if(!cpamStartSessionControl(usuario.id,false)){
                 await supabaseClient.auth.signOut({scope:'local'});
                 mostrarLogin();
-                mostrarMensagemAuth('Sua sessão expirou ou foi encerrada ao fechar o navegador. Entre novamente para continuar.');
+                mostrarMensagemAuth('Sua sessão expirou. Entre novamente para continuar.');
                 return;
             }
             carregandoPerfil=true;
