@@ -338,8 +338,9 @@
 
   /* Telefone: manter o número em uma única linha e com largura útil. */
   .campo input[type="text"] { min-width: 0; }
-  .campo:has(> label small) input[type="text"] { font-size: 10.5px; letter-spacing: 0; white-space: nowrap; }
-  .campo:has(> label small) { padding-left: 5px; padding-right: 5px; }
+  .campo-telefone { padding-left: 5px; padding-right: 5px; }
+  .campo-telefone > label { white-space: nowrap; font-size: 7px; }
+  .campo-telefone input { font-size: 15px !important; letter-spacing: .35px; white-space: nowrap; font-weight: 700; }
 
   /* ================= IMPRESSÃO ================= */
   @media print {
@@ -443,13 +444,9 @@
       <label>Nome da Mãe</label>
       <input type="text">
     </div>
-    <div class="campo" style="width: 7%;">
-      <label>DDD</label>
-      <input type="text" maxlength="2" style="text-align: center;">
-    </div>
-    <div class="campo" style="width: 25%;">
-      <label>Telefone Celular <small>Nº DO TELEFONE</small></label>
-      <input type="text" style="text-align: center;">
+    <div class="campo campo-telefone" style="width: 32%;">
+      <label>N° Telefone (Celular)</label>
+      <input type="text" class="telefone-mask" inputmode="numeric" maxlength="13" placeholder="00-00000-0000">
     </div>
   </div>
 
@@ -458,13 +455,9 @@
       <label>Nome do Responsável</label>
       <input type="text">
     </div>
-    <div class="campo" style="width: 7%;">
-      <label>DDD</label>
-      <input type="text" maxlength="2" style="text-align: center;">
-    </div>
-    <div class="campo" style="width: 25%;">
-      <label>Telefone de Contato <small>Nº DO TELEFONE</small></label>
-      <input type="text" style="text-align: center;">
+    <div class="campo campo-telefone" style="width: 32%;">
+      <label>N° Telefone (Contato)</label>
+      <input type="text" class="telefone-mask" inputmode="numeric" maxlength="13" placeholder="00-00000-0000">
     </div>
   </div>
 
@@ -723,6 +716,21 @@
 
     input.addEventListener('input', atualizarCelulas);
     atualizarCelulas();
+  });
+
+  // Telefone com 11 dígitos, incluindo DDD: 00-00000-0000
+  document.querySelectorAll('.telefone-mask').forEach(input => {
+    const formatar = () => {
+      const digits = input.value.replace(/\\D/g, '').slice(0, 11);
+      const formatted = digits.length > 7
+        ? digits.slice(0, 2) + '-' + digits.slice(2, 7) + '-' + digits.slice(7)
+        : digits.length > 2
+          ? digits.slice(0, 2) + '-' + digits.slice(2)
+          : digits;
+      input.value = formatted;
+    };
+    input.addEventListener('input', formatar);
+    formatar();
   });
 
   // Permite marcar uma opção de Sexo por vez (com ✓) ou desmarcar clicando novamente
