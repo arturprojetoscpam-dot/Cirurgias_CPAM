@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Laudo APAC - CPAM</title>
+<style>
+  :root {
+    --azul-apac: #153d6e;
+    --azul-borda: #1e4b82;
+    --cinza-fundo: #e5e7eb;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 5mm;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    margin: 0;
+    padding: 12px;
+    background: var(--cinza-fundo);
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Área útil A4 (210x297mm - 10mm margens = 200x287mm) */
+  .folha-a4 {
+    width: 200mm;
+    height: 287mm;
+    background: #ffffff;
+    padding: 1.5mm 2mm;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* ================= CABEÇALHO ================= */
+  .cabecalho {
+    display: flex;
+    gap: 4px;
+    height: 15.5mm;
+    margin-bottom: 1mm;
+  }
+
+  .box-sus {
+    width: 31%;
+    border: 1.5px solid var(--azul-borda);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 6px;
+    color: var(--azul-apac);
+    gap: 4px;
+  }
+
+  .ms-texto {
+    font-size: 10.5px;
+    font-weight: bold;
+    line-height: 1.1;
+    text-align: right;
+  }
+
+  .sus-img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .sus-sigla {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 0.92;
+  }
+
+  .sus-sigla strong {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+
+  .sus-sigla span {
+    font-size: 6.5px;
+    font-weight: bold;
+  }
+
+  .box-titulo {
+    width: 69%;
+    border: 1.5px solid var(--azul-borda);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    padding: 2px 8px;
+    color: var(--azul-apac);
+  }
+
+  .apac-sigla {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    margin-right: 8px;
+    color: var(--azul-apac);
+  }
+
+  .apac-desc {
+    flex: 1;
+    text-align: center;
+    line-height: 1.12;
+  }
+
+  .apac-desc .linha1 {
+    font-size: 15.5px;
+    font-weight: bold;
+  }
+
+  .apac-desc .linha2 {
+    font-size: 13.5px;
+    font-weight: bold;
+    margin-top: 1px;
+  }
+
+  .pg-num {
+    font-size: 9px;
+    font-weight: bold;
+    align-self: flex-end;
+    margin-bottom: 1px;
+  }
+
+  /* ================= BARRAS DE SEÇÃO AZUIS ================= */
+  .secao-barra {
+    background-color: var(--azul-apac);
+    color: #ffffff;
+    font-size: 10.8px;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    padding: 2.5px 4px;
+    border-radius: 3px;
+    letter-spacing: 0.3px;
+    margin-top: 0.8mm;
+    margin-bottom: 1.4mm;
+    line-height: 1.15;
+  }
+
+  .secao-barra.destaque-solicitante {
+    min-height: 6.4mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.2px;
+    padding: 3.5px 6px;
+  }
+
+  /* ================= GRIDS E CAMPOS ================= */
+  .linha {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+    margin-bottom: 1.3mm;
+  }
+
+  .campo {
+    border: 1.2px solid var(--azul-borda);
+    border-radius: 4px;
+    position: relative;
+    height: 7.2mm;
+    display: flex;
+    align-items: center;
+    padding: 2px 4px 0 4px;
+    background: #fff;
+  }
+
+  .campo > label {
+    position: absolute;
+    top: -4.5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ffffff;
+    padding: 0 3px;
+    font-size: 6.4px;
+    font-weight: bold;
+    color: var(--azul-apac);
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .campo > label small {
+    font-size: 5.4px;
+    display: block;
+    text-align: center;
+  }
+
+  .campo input[type="text"],
+  .campo textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #000;
+    text-transform: uppercase;
+    padding: 0;
+    line-height: 1.1;
+  }
+
+  /* ================= CAIXAS DE DÍGITOS (PENTES) ================= */
+  .pente-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    align-items: flex-end;
+  }
+
+  .pente-wrapper input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: text;
+    z-index: 2;
+  }
+
+  .pente-celulas {
+    display: flex;
+    width: 100%;
+    height: 78%;
+  }
+
+  .pente-celulas span {
+    flex: 1;
+    border-right: 1px solid var(--azul-borda);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #000;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .pente-celulas span:last-child {
+    border-right: none;
+  }
+
+  /* ================= CAMPOS ESPECÍFICOS ================= */
+  .campo-data {
+    justify-content: center;
+    gap: 2px;
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--azul-apac);
+  }
+  .campo-data input {
+    width: 21px !important;
+    text-align: center;
+    font-size: 12.5px !important;
+  }
+  .campo-data input.ano {
+    width: 34px !important;
+  }
+
+  /* Sexo com duas caixas de escolha: [] MAS [] FEM */
+  .campo-sexo {
+    justify-content: space-evenly;
+    gap: 4px;
+    font-size: 8.5px;
+    font-weight: bold;
+    color: var(--azul-apac);
+    padding-top: 3px;
+  }
+  .sexo-opcao {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .sexo-opcao input {
+    display: none;
+  }
+  .sexo-box {
+    width: 12px;
+    height: 12px;
+    border: 1.3px solid #000;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 900;
+    color: #000;
+    line-height: 1;
+  }
+  .sexo-opcao input:checked + .sexo-box::after {
+    content: "✓";
+  }
+
+  /* Área de Observações sem aumentar altura total da folha */
+  .campo-obs {
+    height: 16.5mm;
+    align-items: flex-start;
+    padding-top: 5px;
+  }
+  .campo-obs textarea {
+    height: 100%;
+    resize: none;
+    line-height: 1.2;
+    font-size: 12.5px;
+  }
+
+  .texto-periodo {
+    font-size: 9.5px;
+    font-weight: bold;
+    color: var(--azul-apac);
+    margin: 0 2px;
+  }
+
+  /* ================= IMPRESSÃO ================= */
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .folha-a4 {
+      box-shadow: none;
+      width: 200mm;
+      height: 287mm;
+      padding: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="folha-a4">
+  <!-- CABEÇALHO -->
+  <div class="cabecalho">
+    <div class="box-sus">
+      <div class="ms-texto">Ministério<br>da Saúde</div>
+      <img src="/suscruz.png" alt="SUS" class="sus-img">
+      <div class="sus-sigla">
+        <strong>SUS</strong>
+        <span>Sistema Único<br>de Saúde</span>
+      </div>
+    </div>
+
+    <div class="box-titulo">
+      <div class="apac-sigla">APAC</div>
+      <div class="apac-desc">
+        <div class="linha1">Autorização de Procedimentos Ambulatoriais</div>
+        <div class="linha2">Laudo de Solicitação / Autorização</div>
+      </div>
+      <div class="pg-num">pg. 1/1</div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 1: ESTABELECIMENTO SOLICITANTE -->
+  <div class="secao-barra destaque-solicitante">Identificação do Estabelecimento de Saúde (Solicitante)</div>
+  <div class="linha">
+    <div class="campo" style="width: 76%;">
+      <label>Nome do Estabelecimento de Saúde Solicitante</label>
+      <input type="text" value="COMPLEXO DE PEDIATRIA ARLINDA MARQUES">
+    </div>
+    <div class="campo" style="width: 24%;">
+      <label>CNES</label>
+      <div class="pente-wrapper" data-max="7">
+        <input type="text" maxlength="7">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 2: IDENTIFICAÇÃO DO PACIENTE -->
+  <div class="secao-barra">Identificação do Paciente</div>
+  <div class="linha">
+    <div class="campo" style="width: 76%;">
+      <label>Nome do Paciente</label>
+      <input type="text">
+    </div>
+    <div class="campo" style="width: 24%;">
+      <label>Nº do Prontuário</label>
+      <input type="text" style="text-align: center;">
+    </div>
+  </div>
+
+  <div class="linha">
+    <div class="campo" style="width: 47%;">
+      <label>Cartão Nacional de Saúde (CNS)</label>
+      <div class="pente-wrapper" data-max="15">
+        <input type="text" maxlength="15">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+    <div class="campo campo-data" style="width: 18%;">
+      <label>Data de Nascimento</label>
+      <input type="text" maxlength="2" placeholder="  ">/
+      <input type="text" maxlength="2" placeholder="  ">/
+      <input type="text" maxlength="4" class="ano" placeholder="    ">
+    </div>
+    <div class="campo campo-sexo" style="width: 14%;">
+      <label>Sexo</label>
+      <label class="sexo-opcao"><input type="checkbox" class="sexo-chk" value="M"><span class="sexo-box"></span>MAS</label>
+      <label class="sexo-opcao"><input type="checkbox" class="sexo-chk" value="F"><span class="sexo-box"></span>FEM</label>
+    </div>
+    <div class="campo" style="width: 9%;">
+      <label>Raça/Cor</label>
+      <input type="text" style="text-align: center;">
+    </div>
+    <div class="campo" style="width: 12%;">
+      <label>Etnia</label>
+      <input type="text" style="text-align: center;">
+    </div>
+  </div>
+
+  <div class="linha">
+    <div class="campo" style="width: 68%;">
+      <label>Nome da Mãe</label>
+      <input type="text">
+    </div>
+    <div class="campo" style="width: 7%;">
+      <label>DDD</label>
+      <input type="text" maxlength="2" style="text-align: center;">
+    </div>
+    <div class="campo" style="width: 25%;">
+      <label>Telefone Celular <small>Nº DO TELEFONE</small></label>
+      <input type="text" style="text-align: center;">
+    </div>
+  </div>
+
+  <div class="linha">
+    <div class="campo" style="width: 68%;">
+      <label>Nome do Responsável</label>
+      <input type="text">
+    </div>
+    <div class="campo" style="width: 7%;">
+      <label>DDD</label>
+      <input type="text" maxlength="2" style="text-align: center;">
+    </div>
+    <div class="campo" style="width: 25%;">
+      <label>Telefone de Contato <small>Nº DO TELEFONE</small></label>
+      <input type="text" style="text-align: center;">
+    </div>
+  </div>
+
+  <div class="linha">
+    <div class="campo" style="width: 100%;">
+      <label>Endereço (Rua, Nº, Bairro)</label>
+      <input type="text">
+    </div>
+  </div>
+
+  <div class="linha">
+    <div class="campo" style="width: 59%;">
+      <label>Município de Residência</label>
+      <input type="text">
+    </div>
+    <div class="campo" style="width: 16%;">
+      <label>Cód. IBGE Município</label>
+      <input type="text" maxlength="7" style="text-align: center;">
+    </div>
+    <div class="campo" style="width: 7%;">
+      <label>UF</label>
+      <div class="pente-wrapper" data-max="2">
+        <input type="text" maxlength="2">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+    <div class="campo" style="width: 18%;">
+      <label>CEP</label>
+      <div class="pente-wrapper" data-max="8">
+        <input type="text" maxlength="8">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 3: PROCEDIMENTO SOLICITADO -->
+  <div class="secao-barra">Procedimento Solicitado</div>
+  <div class="linha">
+    <div class="campo" style="width: 32%;">
+      <label>Código do Procedimento Principal</label>
+      <div class="pente-wrapper" data-max="10">
+        <input type="text" maxlength="10">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+    <div class="campo" style="width: 9%;">
+      <label>Serviço</label>
+      <div class="pente-wrapper" data-max="3">
+        <input type="text" maxlength="3">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+    <div class="campo" style="width: 9%;">
+      <label>Class.</label>
+      <div class="pente-wrapper" data-max="3">
+        <input type="text" maxlength="3">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+    <div class="campo" style="width: 41%;">
+      <label>Nome do Procedimento Principal</label>
+      <input type="text">
+    </div>
+    <div class="campo" style="width: 9%;">
+      <label>Qtde.</label>
+      <input type="text" style="text-align: center;">
+    </div>
+  </div>
+
+  <!-- SEÇÃO 4: PROCEDIMENTO(S) SECUNDÁRIO(S) -->
+  <div class="secao-barra">Procedimento(s) Secundário(s)</div>
+  <div id="lista-secundarios"></div>
+
+  <!-- SEÇÃO 5: JUSTIFICATIVA -->
+  <div class="secao-barra">Justificativa do(s) Procedimento(s) Solicitado(s)</div>
+  <div class="linha">
+    <div class="campo" style="width: 56%;">
+      <label>Descrição do Diagnóstico</label>
+      <input type="text">
+    </div>
+    <div class="campo" style="width: 12%;">
+      <label>CID10 Principal</label>
+      <div class="pente-wrapper" data-max="4">
+        <input type="text" maxlength="4">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+    <div class="campo" style="width: 13%;">
+      <label>CID10 Secundário</label>
+      <div class="pente-wrapper" data-max="4">
+        <input type="text" maxlength="4">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+    <div class="campo" style="width: 19%;">
+      <label>CID10 Causas Associadas</label>
+      <div class="pente-wrapper" data-max="4">
+        <input type="text" maxlength="4">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="linha">
+    <div class="campo campo-obs" style="width: 100%;">
+      <label>Observações</label>
+      <textarea></textarea>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 6: SOLICITAÇÃO -->
+  <div class="secao-barra">Solicitação</div>
+  <div class="linha">
+    <div class="campo" style="width: 50%;">
+      <label>Nome do Profissional Solicitante</label>
+      <input type="text">
+    </div>
+    <div class="campo campo-data" style="width: 18%;">
+      <label>Data da Solicitação</label>
+      <input type="text" maxlength="2">/
+      <input type="text" maxlength="2">/
+      <input type="text" maxlength="4" class="ano">
+    </div>
+    <div class="campo" style="width: 32%;">
+      <label>Assinatura e Carimbo (Registro do Conselho)</label>
+      <input type="text">
+    </div>
+  </div>
+
+  <div class="linha">
+    <div class="campo" style="width: 68%;">
+      <label>Cartão Nacional de Saúde do Profissional Solicitante</label>
+      <div class="pente-wrapper" data-max="15">
+        <input type="text" maxlength="15">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+    <div style="width: 32%;"></div>
+  </div>
+
+  <!-- SEÇÃO 7: AUTORIZAÇÃO -->
+  <div class="secao-barra">Autorização</div>
+  <div class="linha">
+    <div class="campo" style="width: 48%;">
+      <label>Nome do Profissional Autorizador</label>
+      <input type="text">
+    </div>
+    <div class="campo" style="width: 20%;">
+      <label>Cód. Órgão Emissor</label>
+      <input type="text" style="text-align: center;">
+    </div>
+    <div class="campo" style="width: 32%;">
+      <label>Nº da Autorização (APAC)</label>
+      <div class="pente-wrapper" data-max="13">
+        <input type="text" maxlength="13">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="linha">
+    <div class="campo" style="width: 68%;">
+      <label>Cartão Nacional de Saúde do Profissional Autorizador</label>
+      <div class="pente-wrapper" data-max="15">
+        <input type="text" maxlength="15">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+    <div style="width: 32%;"></div>
+  </div>
+
+  <div class="linha">
+    <div class="campo campo-data" style="width: 22%;">
+      <label>Data da Autorização</label>
+      <input type="text" maxlength="2">/
+      <input type="text" maxlength="2">/
+      <input type="text" maxlength="4" class="ano">
+    </div>
+    <div class="campo" style="width: 46%;">
+      <label>Assinatura e Carimbo (Nº do Registro do Conselho)</label>
+      <input type="text">
+    </div>
+    <div class="campo campo-data" style="width: 32%;">
+      <label>Período de Validade da APAC</label>
+      <input type="text" maxlength="2">/
+      <input type="text" maxlength="2">/
+      <input type="text" maxlength="2">
+      <span class="texto-periodo">a</span>
+      <input type="text" maxlength="2">/
+      <input type="text" maxlength="2">/
+      <input type="text" maxlength="2">
+    </div>
+  </div>
+
+  <!-- SEÇÃO 8: EXECUTANTE -->
+  <div class="secao-barra">Identificação do Estabelecimento de Saúde (Executante)</div>
+  <div class="linha" style="margin-bottom: 0;">
+    <div class="campo" style="width: 76%;">
+      <label>Nome Fantasia do Estabelecimento de Saúde Executante</label>
+      <input type="text">
+    </div>
+    <div class="campo" style="width: 24%;">
+      <label>CNES</label>
+      <div class="pente-wrapper" data-max="7">
+        <input type="text" maxlength="7">
+        <div class="pente-celulas"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Gera as 5 linhas de Procedimentos Secundários
+  const containerSec = document.getElementById('lista-secundarios');
+  for (let i = 0; i < 5; i++) {
+    containerSec.innerHTML += `
+      <div class="linha">
+        <div class="campo" style="width: 32%;">
+          <label>Código do Procedimento Secundário</label>
+          <div class="pente-wrapper" data-max="10">
+            <input type="text" maxlength="10">
+            <div class="pente-celulas"></div>
+          </div>
+        </div>
+        <div class="campo" style="width: 59%;">
+          <label>Nome do Procedimento Secundário</label>
+          <input type="text">
+        </div>
+        <div class="campo" style="width: 9%;">
+          <label>Qtde.</label>
+          <input type="text" style="text-align: center;">
+        </div>
+      </div>
+    `;
+  }
+
+  // Inicializa caixas quadriculadas (pentes)
+  document.querySelectorAll('.pente-wrapper').forEach(wrapper => {
+    const max = parseInt(wrapper.dataset.max, 10);
+    const input = wrapper.querySelector('input');
+    const celulasDiv = wrapper.querySelector('.pente-celulas');
+
+    for (let i = 0; i < max; i++) {
+      const span = document.createElement('span');
+      celulasDiv.appendChild(span);
+    }
+
+    const spans = celulasDiv.querySelectorAll('span');
+
+    const atualizarCelulas = () => {
+      const val = input.value.toUpperCase();
+      spans.forEach((span, idx) => {
+        span.textContent = val[idx] || '';
+      });
+    };
+
+    input.addEventListener('input', atualizarCelulas);
+    atualizarCelulas();
+  });
+
+  // Permite marcar uma opção de Sexo por vez (com ✓) ou desmarcar clicando novamente
+  const sexoChecks = document.querySelectorAll('.sexo-chk');
+  sexoChecks.forEach(chk => {
+    chk.addEventListener('change', () => {
+      if (chk.checked) {
+        sexoChecks.forEach(outro => {
+          if (outro !== chk) outro.checked = false;
+        });
+      }
+    });
+  });
+
+  // Enter avança para o próximo campo
+  const inputs = Array.from(document.querySelectorAll('input[type="text"], textarea'));
+  inputs.forEach((el, index) => {
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && el.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        const proximo = inputs[index + 1];
+        if (proximo) proximo.focus();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
