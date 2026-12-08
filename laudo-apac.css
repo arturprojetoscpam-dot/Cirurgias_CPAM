@@ -2,3 +2,7 @@
 .cpam-apac-intro{background:#fff;border:1px solid #dce8df;border-radius:14px;padding:14px 16px;margin-bottom:12px}.cpam-apac-intro>span{font-size:9px;font-weight:850;letter-spacing:.13em;color:#668071}.cpam-apac-intro h3{font-size:18px;line-height:1.3;font-weight:850;color:#173b2b;margin:4px 0}.cpam-apac-intro p{font-size:12px;color:#64756a;margin:0}
 .cpam-apac-model-frame{display:block;width:100%;border:0;min-height:300px;background:#e5e7eb}.cpam-aih-adendo-create{display:grid;grid-template-columns:1fr;gap:8px}.cpam-aih-adendo-create label{font-size:11px;font-weight:700;color:#475569}.cpam-aih-adendo-create input,.cpam-aih-adendo-create textarea{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:9px;font-size:12px}.cpam-aih-adendo-create button{justify-self:end}
 @media(max-width:640px){.cpam-apac-intro{padding:12px}.cpam-apac-intro h3{font-size:16px}.cpam-aih-document{align-items:flex-start;flex-direction:column}.cpam-aih-actions{width:100%}.cpam-aih-actions button{flex:1}}
+
+/* APAC responsivo: em celulares, manter a folha legível com rolagem horizontal. */
+#cpamApacFrameHost{width:100%;max-width:100%;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.cpam-apac-model-frame{width:790px!important;max-width:none!important}.cpam-apac-intro{padding:11px}.cpam-aih-toolbar{align-items:flex-start}.cpam-aih-footer-actions{display:grid;grid-template-columns:1fr;gap:8px}.cpam-aih-footer-actions button{width:100%}}
