@@ -51,7 +51,7 @@
   }
 
   .box-sus {
-    width: 31%;
+    width: 36%;
     border: 1.5px solid var(--azul-borda);
     border-radius: 5px;
     display: flex;
@@ -63,17 +63,19 @@
   }
 
   .ms-texto {
-    font-size: 10.5px;
+    font-size: 12.5px;
     font-weight: bold;
-    line-height: 1.1;
+    line-height: 1.12;
     text-align: right;
+    flex: 0 0 28%;
   }
 
   .sus-img {
-    width: 26px;
-    height: 26px;
+    width: 68%;
+    height: 13mm;
     object-fit: contain;
-    flex-shrink: 0;
+    flex: 0 1 68%;
+    min-width: 0;
   }
 
   .sus-sigla {
@@ -95,7 +97,7 @@
   }
 
   .box-titulo {
-    width: 69%;
+    width: 64%;
     border: 1.5px solid var(--azul-borda);
     border-radius: 5px;
     display: flex;
@@ -353,11 +355,7 @@
   <div class="cabecalho">
     <div class="box-sus">
       <div class="ms-texto">Ministério<br>da Saúde</div>
-      <img src="/suscruz.png" alt="SUS" class="sus-img">
-      <div class="sus-sigla">
-        <strong>SUS</strong>
-        <span>Sistema Único<br>de Saúde</span>
-      </div>
+      <img src="/SUS.png" alt="SUS — Sistema Único de Saúde" class="sus-img">
     </div>
 
     <div class="box-titulo">
