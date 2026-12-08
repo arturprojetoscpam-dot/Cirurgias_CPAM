@@ -5288,6 +5288,40 @@ body #toastContainer>*{pointer-events:auto!important}
 
 
 
+
+<style id="cpam-cirurgias-vinculadas-mobile">
+/* Refatoração isolada dos cards do histórico: somente celulares. */
+.cpam-mobile-data,.cpam-mobile-procedure,.cpam-mobile-doctor,.cpam-mobile-status-field,.cpam-mobile-actions{display:none}
+@media(max-width:767px){
+  #gridCirurgias{display:block!important;padding:12px!important;background:#f8fafc}
+  #gridCirurgias tr.cpam-cirurgia-historico-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"procedure procedure" "date date" "doctor doctor" "character status" "actions actions";gap:0 12px;margin:0 0 12px;padding:14px!important;border:1px solid #dce7e1!important;border-radius:16px;background:#fff!important;box-shadow:0 2px 7px rgba(15,45,32,.06);cursor:default}
+  #gridCirurgias tr.cpam-cirurgia-historico-row>td{display:block!important;min-width:0;padding:0!important;border:0!important;white-space:normal!important;font-family:"Segoe UI",sans-serif!important}
+  #gridCirurgias .cpam-desktop-cell{display:none!important}
+  #gridCirurgias .cpam-cirurgia-procedimento{grid-area:procedure;padding-bottom:12px!important}
+  #gridCirurgias .cpam-mobile-procedure{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  #gridCirurgias .cpam-mobile-specialty{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:#e8f3ee;color:#176b43;font-size:10px;font-weight:700;letter-spacing:.035em;text-transform:uppercase}
+  #gridCirurgias .cpam-mobile-procedure>strong{display:block;color:#1f2937;font-size:16px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+  #gridCirurgias .cpam-mobile-procedure-extra{font-size:12px;color:#64748b}
+  #gridCirurgias .cpam-cirurgia-data{grid-area:date;padding:10px 0 12px!important;border-bottom:1px solid #e5e7eb!important;color:#475569;font-size:13px;font-weight:500}
+  #gridCirurgias .cpam-mobile-data{display:flex;align-items:center;gap:6px;font-family:"Segoe UI",sans-serif!important;font-size:13px}
+  #gridCirurgias .cpam-mobile-data>i{color:#176b43}
+  #gridCirurgias .cpam-mobile-data strong{font:700 13px "Segoe UI",sans-serif;color:#334155}
+  #gridCirurgias .cpam-cirurgia-medico{grid-area:doctor;padding:12px 0!important;border-bottom:1px solid #e5e7eb!important}
+  #gridCirurgias .cpam-mobile-doctor{display:flex;flex-direction:column;gap:6px}
+  #gridCirurgias .cpam-mobile-field-label{display:block;color:#64748b;font-size:10px;font-weight:700;letter-spacing:.07em}
+  #gridCirurgias .cpam-mobile-doctor strong{display:flex;align-items:flex-start;gap:8px;color:#334155;font-size:13px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+  #gridCirurgias .cpam-mobile-doctor strong i{margin-top:2px;color:#176b43}
+  #gridCirurgias .cpam-cirurgia-carater{grid-area:character;padding:12px 0!important}
+  #gridCirurgias .cpam-cirurgia-status{grid-area:status;padding:12px 0!important}
+  #gridCirurgias .cpam-mobile-status-field{display:flex;flex-direction:column;align-items:stretch;gap:7px;height:100%}
+  #gridCirurgias .cpam-mobile-status-field .cpam-status-badge{display:flex!important;justify-content:center!important;width:100%!important;min-height:38px;padding:8px 9px!important;white-space:normal!important;text-align:center;font-family:"Segoe UI",sans-serif!important;font-size:11px!important;line-height:1.2!important;border-radius:9px!important}
+  #gridCirurgias .cpam-cirurgia-acoes{grid-area:actions;padding-top:10px!important;border-top:1px solid #e5e7eb!important}
+  #gridCirurgias .cpam-mobile-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  #gridCirurgias .cpam-mobile-actions>div{display:flex;align-items:center;gap:7px}
+  #gridCirurgias .cpam-mobile-actions button{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid #dbe5df;border-radius:9px;background:#fff;font-size:15px}
+}
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -8029,10 +8063,17 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 const status=(reg.Situaçao||'').toUpperCase(),realizada=status==='REALIZADA',andamento=status==='EM ANDAMENTO',urgencia=['URGENCIA','EMERGENCIA'].includes((reg.Carater_Atendimento||'').toUpperCase()),i=inicio+idx;
                 const sit=realizada?'<span class="cpam-status-badge cpam-badge-realizada"><i class="fa-solid fa-circle-check"></i> REALIZADA</span>':andamento?'<span class="cpam-status-badge cpam-badge-andamento"><i class="fa-solid fa-clock"></i> EM ANDAMENTO</span>':'<span class="cpam-status-badge cpam-badge-cancelada"><i class="fa-solid fa-circle-xmark"></i> CANCELADA</span>';
                 const car=urgencia?'<span class="cpam-status-badge cpam-badge-urgencia"><i class="fa-solid fa-triangle-exclamation"></i> '+((reg.Carater_Atendimento||'').toUpperCase()==='EMERGENCIA'?'EMERGÊNCIA':'URGÊNCIA')+'</span>':'<span class="cpam-status-badge cpam-badge-eletiva"><i class="fa-solid fa-calendar-check"></i> ELETIVA</span>';
-                return '<tr class="group cursor-pointer transition hover:bg-slate-50" onclick="abrirDetalhesIndex('+i+')"><td class="whitespace-nowrap p-3.5 font-mono text-sm font-bold text-slate-900">'+escaparHtml(formatarData(reg.Data_da_Cirurgia))+'</td>'+
-                    '<td class="p-3.5"><div class="font-semibold text-slate-800">'+escaparHtml(reg.Procedimento1||'Procedimento não informado')+'</div><div class="mt-1 text-[10px] text-slate-500">'+escaparHtml(reg.Especialidade||'')+(reg.Procedimento2?' · '+escaparHtml(reg.Procedimento2):'')+'</div></td>'+
-                    '<td class="p-3.5">'+escaparHtml(reg.Medico||'-')+'</td><td class="p-3.5">'+car+'</td><td class="p-3.5">'+sit+'</td>'+
-                    '<td class="p-3.5 text-center" onclick="event.stopPropagation()"><div class="flex justify-center gap-1"><button onclick="abrirDetalhesIndex('+i+')" class="rounded-lg p-1.5 text-slate-500 hover:bg-teal-50 hover:text-teal-700" title="Ver cirurgia"><i class="fa-solid fa-eye"></i></button>'+(['administrador','coordenacao','cadastro'].includes(perfilAtual.role)?'<button onclick="abrirModalCirurgia(registrosFiltrados['+i+'])" class="rounded-lg p-1.5 text-teal-700 hover:bg-teal-50" title="Editar cirurgia"><i class="fa-solid fa-pen-to-square"></i></button>':'')+'</div></td></tr>';
+                const especialidade=escaparHtml(reg.Especialidade||'Especialidade não informada');
+                const procedimento=escaparHtml(reg.Procedimento1||'Procedimento não informado');
+                const dataCirurgia=escaparHtml(formatarData(reg.Data_da_Cirurgia));
+                const medico=escaparHtml(reg.Medico||'-');
+                return '<tr class="group cursor-pointer transition hover:bg-slate-50 cpam-cirurgia-historico-row" onclick="abrirDetalhesIndex('+i+')">'+
+                    '<td class="whitespace-nowrap p-3.5 font-mono text-sm font-bold text-slate-900 cpam-cirurgia-data"><span class="cpam-mobile-data"><i class="fa-regular fa-calendar-days"></i><span>Data da cirurgia:</span> <strong>'+dataCirurgia+'</strong></span><span class="cpam-desktop-cell">'+dataCirurgia+'</span></td>'+
+                    '<td class="p-3.5 cpam-cirurgia-procedimento"><div class="cpam-desktop-cell"><div class="font-semibold text-slate-800">'+procedimento+'</div><div class="mt-1 text-[10px] text-slate-500">'+especialidade+(reg.Procedimento2?' · '+escaparHtml(reg.Procedimento2):'')+'</div></div><div class="cpam-mobile-procedure"><span class="cpam-mobile-specialty"><i class="fa-solid fa-stethoscope"></i>'+especialidade+'</span><strong>'+procedimento+'</strong>'+(reg.Procedimento2?'<span class="cpam-mobile-procedure-extra">'+escaparHtml(reg.Procedimento2)+'</span>':'')+'</div></td>'+
+                    '<td class="p-3.5 cpam-cirurgia-medico"><span class="cpam-desktop-cell">'+medico+'</span><div class="cpam-mobile-doctor"><span class="cpam-mobile-field-label">MÉDICO CIRURGIÃO</span><strong><i class="fa-solid fa-user-doctor"></i>'+medico+'</strong></div></td>'+
+                    '<td class="p-3.5 cpam-cirurgia-carater"><span class="cpam-desktop-cell">'+car+'</span><div class="cpam-mobile-status-field"><span class="cpam-mobile-field-label">CARÁTER</span>'+car+'</div></td>'+
+                    '<td class="p-3.5 cpam-cirurgia-status"><span class="cpam-desktop-cell">'+sit+'</span><div class="cpam-mobile-status-field"><span class="cpam-mobile-field-label">STATUS</span>'+sit+'</div></td>'+
+                    '<td class="p-3.5 text-center cpam-cirurgia-acoes" onclick="event.stopPropagation()"><div class="cpam-desktop-cell"><div class="flex justify-center gap-1"><button onclick="abrirDetalhesIndex('+i+')" class="rounded-lg p-1.5 text-slate-500 hover:bg-teal-50 hover:text-teal-700" title="Ver cirurgia"><i class="fa-solid fa-eye"></i></button>'+(['administrador','coordenacao','cadastro'].includes(perfilAtual.role)?'<button onclick="abrirModalCirurgia(registrosFiltrados['+i+'])" class="rounded-lg p-1.5 text-teal-700 hover:bg-teal-50" title="Editar cirurgia"><i class="fa-solid fa-pen-to-square"></i></button>':'')+'</div></div><div class="cpam-mobile-actions"><span class="cpam-mobile-field-label">AÇÕES</span><div><button onclick="abrirDetalhesIndex('+i+')" class="rounded-lg p-2 text-slate-500 hover:bg-teal-50 hover:text-teal-700" title="Visualizar cirurgia" aria-label="Visualizar cirurgia"><i class="fa-solid fa-eye"></i></button>'+(['administrador','coordenacao','cadastro'].includes(perfilAtual.role)?'<button onclick="abrirModalCirurgia(registrosFiltrados['+i+'])" class="rounded-lg p-2 text-teal-700 hover:bg-teal-50" title="Editar cirurgia" aria-label="Editar cirurgia"><i class="fa-solid fa-pen-to-square"></i></button>':'')+'</div></div></td></tr>';
             }).join('');atualizarBotoesPaginacao(paginas);
         }
         function atualizarBotoesPaginacao(paginas){
