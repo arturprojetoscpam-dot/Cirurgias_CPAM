@@ -167,13 +167,14 @@
         ['cirurgias','Cirurgias','fa-list-check'],
         ['agendadas','Cirurgias agendadas','fa-calendar-check'],
         ['dados','Dados pessoais','fa-user'],
+        ['descricao','Descrição Cirúrgica','fa-file-lines'],
         ['apac','Laudo APAC','fa-file-medical'],
         ['gastro','Laudos Gastro','fa-file-waveform'],
         ['evolucao','Evolução','fa-notes-medical'],
-        ['atestado','Atestado','fa-file-signature'],
         ['receituario','Receituário','fa-prescription'],
-        ['biopsias','Biópsias','fa-microscope'],
-        ['descricao','Descrição Cirúrgica','fa-file-lines']
+        ['resumoAlta','Resumo de alta','fa-file-circle-check'],
+        ['atestado','Atestado','fa-file-signature'],
+        ['biopsias','Biópsias','fa-microscope']
     ];
     async function cpamProntuarioRenderizarAgendadas(){
         const alvo=document.getElementById('cpamProntuarioPaneAgendadas'),paciente=cpamEvoPaciente();
@@ -316,9 +317,9 @@
         if(valido==='gastro')cpamProntuarioRenderizarGastro();
         if(valido==='biopsias')cpamProntuarioRenderizarBiopsias();
         if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
-        if(['apac','atestado','receituario'].includes(valido)){
-            const nomes={apac:'Laudo APAC',atestado:'Atestado',receituario:'Receituário'};
-            const textos={apac:'A área do Laudo APAC está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',atestado:'A área de Atestado está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',receituario:'A área de Receituário está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.'};
+        if(['apac','atestado','receituario','resumoAlta'].includes(valido)){
+            const nomes={apac:'Laudo APAC',atestado:'Atestado',receituario:'Receituário',resumoAlta:'Resumo de alta'};
+            const textos={apac:'A área do Laudo APAC está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',atestado:'A área de Atestado está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',receituario:'A área de Receituário está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',resumoAlta:'Área exclusiva para reunir as informações clínicas essenciais da internação e da alta do paciente.'};
             const alvo=document.getElementById('cpamProntuarioPane'+valido.charAt(0).toUpperCase()+valido.slice(1));
             if(alvo&&!alvo.dataset.ready){alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · DOCUMENTOS CLÍNICOS</span><h3>'+nomes[valido]+'</h3><p>'+textos[valido]+'</p></div><div class="cpam-prontuario-empty"><i class="fa-regular fa-folder-open"></i><strong>Tela específica preparada</strong><p>Esta seção já possui navegação própria. A elaboração e o armazenamento do documento serão adicionados sem misturar com as demais áreas.</p></div>';alvo.dataset.ready='1';}
         }
