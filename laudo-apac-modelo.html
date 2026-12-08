@@ -721,7 +721,7 @@
   // Telefone com 11 dígitos, incluindo DDD: 00-00000-0000
   document.querySelectorAll('.telefone-mask').forEach(input => {
     const formatar = () => {
-      const digits = input.value.replace(/\\D/g, '').slice(0, 11);
+      const digits = input.value.replace(/\D/g, '').slice(0, 11);
       const formatted = digits.length > 7
         ? digits.slice(0, 2) + '-' + digits.slice(2, 7) + '-' + digits.slice(7)
         : digits.length > 2
