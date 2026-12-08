@@ -5098,99 +5098,7 @@ body #toastContainer>*{pointer-events:auto!important}
         @keyframes cpamLoadingIndeterminate{0%{transform:translateX(-110%)}55%{transform:translateX(175%)}100%{transform:translateX(290%)}}
         @media(prefers-reduced-motion:reduce){#cpamLoadingOverlay,#cpamLoadingOverlay .cpam-logo-color-mask{transition:none}#cpamLoadingOverlay .cpam-loading-indicator{animation-duration:2.5s}}
 
-    
-        /* CPAM — Seiva 60-30-10: tema global aplicado ao documento principal */
-        :root{
-          --bg-primary:#D0DDD0; --bg-surface:#F4F7F4;
-          --color-secondary:#16261E; --text-primary:#16261E;
-          --text-muted:rgba(22,38,30,.65); --border-subtle:rgba(22,38,30,.15);
-          --color-accent:#FF4E6B; --color-accent-hover:#E03E59; --text-on-accent:#FFFFFF;
-          --cpam-bg:var(--bg-primary); --cpam-surface:var(--bg-surface);
-          --cpam-green:var(--color-accent); --cpam-green-hover:var(--color-accent-hover);
-          --cpam-ink:var(--color-secondary); --cpam-muted:var(--text-muted);
-        }
-        html,body{background-color:var(--bg-primary)!important;color:var(--text-primary)!important}
-        body.bg-slate-50,#appShell,#appShell>main,#appShell main,#appShell .app-content,
-        #appShell .min-h-screen{background-color:var(--bg-primary)!important;color:var(--text-primary)!important}
-        #appShell>header,#appShell>header.cpam-main-header{
-          background:var(--color-secondary)!important;background-image:none!important;
-          color:#fff!important;border-color:var(--color-secondary)!important
-        }
-        #appShell>header *,#appShell>header.cpam-main-header *{color:inherit}
-        #appShell>header h1,#appShell>header p,#appShell>header i,
-        #appShell>header .header-profile-name,#appShell>header .header-profile-email,
-        #appShell>header .header-profile-role{color:#fff!important}
-        #appShell>header .header-avatar{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important}
-        #appShell>header .header-users-button{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}
-        #appShell>header .header-logout-button{background:var(--color-accent)!important;border-color:var(--color-accent)!important;color:#fff!important}
-        #appShell>header .header-logout-button:hover{background:var(--color-accent-hover)!important}
-        #menuLateral{background:var(--color-secondary)!important;border-color:var(--color-secondary)!important;color:#fff!important}
-        #menuLateral .sidebar-brand p,#menuLateral .sidebar-brand span,
-        #menuLateral nav [data-nav],#menuLateral nav [data-nav] span,
-        #menuLateral nav [data-nav] i,#menuLateral .sidebar-footer-text{color:rgba(255,255,255,.82)!important}
-        #menuLateral nav [data-nav]:hover{background:rgba(255,255,255,.09)!important;color:#fff!important}
-        #menuLateral [data-nav].nav-ativo,#menuLateral [data-nav].nav-ativo:hover,
-        #menuLateral nav [aria-current="page"],#menuLateral nav .active{
-          background:var(--color-accent)!important;color:#fff!important;
-          border-color:var(--color-accent)!important;box-shadow:none!important
-        }
-        #menuLateral [data-nav].nav-ativo *{color:#fff!important}
-        #appShell .bg-white,#appShell .bg-slate-50,#appShell .bg-gray-50,
-        #appShell .bg-neutral-50{background-color:var(--bg-surface)!important}
-        #appShell .bg-slate-100,#appShell .bg-gray-100,#appShell .bg-teal-50,
-        #appShell .bg-emerald-50,#appShell .bg-green-50{background-color:#E7EEE7!important}
-        #appShell h1,#appShell h2,#appShell h3,#appShell h4,
-        #appShell .text-slate-900,#appShell .text-slate-800,#appShell .text-gray-900,
-        #appShell .text-gray-800{color:var(--text-primary)!important}
-        #appShell .text-slate-700,#appShell .text-slate-600,#appShell .text-slate-500,
-        #appShell .text-gray-700,#appShell .text-gray-600,#appShell .text-gray-500{
-          color:var(--text-muted)!important
-        }
-        #appShell .border-slate-100,#appShell .border-slate-200,#appShell .border-slate-300,
-        #appShell .border-gray-100,#appShell .border-gray-200,#appShell .border-gray-300{
-          border-color:var(--border-subtle)!important
-        }
-        #appShell input:not([type=checkbox]):not([type=radio]):not([type=range]),
-        #appShell select,#appShell textarea{
-          background-color:var(--bg-surface)!important;color:var(--text-primary)!important;
-          border-color:var(--border-subtle)!important
-        }
-        #appShell input:focus,#appShell select:focus,#appShell textarea:focus,
-        #appShell button:focus-visible{outline-color:var(--color-accent)!important}
-        #appShell input:focus,#appShell select:focus,#appShell textarea:focus{
-          border-color:var(--color-accent)!important;box-shadow:0 0 0 3px rgba(255,78,107,.18)!important
-        }
-        #appShell input[type=checkbox],#appShell input[type=radio]{accent-color:var(--color-accent)!important}
-        #appShell button.bg-teal-700,#appShell button.bg-teal-800,
-        #appShell button.bg-emerald-700,#appShell button.bg-green-700,
-        #appShell button.bg-green-800,#appShell button.bg-slate-900,
-        #appShell button.bg-gray-900,#appShell .login-submit{
-          background:var(--color-accent)!important;border-color:var(--color-accent)!important;color:#fff!important
-        }
-        #appShell button.bg-teal-700:hover,#appShell button.bg-teal-800:hover,
-        #appShell button.bg-emerald-700:hover,#appShell button.bg-green-700:hover,
-        #appShell button.bg-green-800:hover,#appShell button.bg-slate-900:hover,
-        #appShell button.bg-gray-900:hover,#appShell .login-submit:hover{
-          background:var(--color-accent-hover)!important;border-color:var(--color-accent-hover)!important;color:#fff!important
-        }
-        #appShell button.bg-white,#appShell button.bg-slate-50,#appShell button.bg-slate-100,
-        #appShell button.bg-gray-50,#appShell button.bg-gray-100{
-          background:var(--bg-surface)!important;color:var(--color-secondary)!important;
-          border-color:var(--border-subtle)!important
-        }
-        #appShell .cpam-sticky-context{background-color:#E7EEE7!important}
-        #appShell .cpam-patient-identity{background:var(--bg-surface)!important;border-color:var(--border-subtle)!important;color:var(--color-secondary)!important}
-        #appShell .cpam-patient-identity .cpam-patient-record{background:var(--color-secondary)!important;color:#fff!important}
-        #authScreen.login-screen{background:var(--bg-primary)!important}
-        #authScreen .login-brand,#authScreen .login-brand:before{background:var(--bg-primary)!important;color:var(--color-secondary)!important}
-        #authScreen .login-brand h1,#authScreen .login-institution,#authScreen .login-description,
-        #authScreen .login-features li,#authScreen .login-brand-footer,#authScreen .login-title,
-        #authScreen .login-subtitle{color:var(--color-secondary)!important}
-        #authScreen .login-panel,#authScreen .login-card{background:var(--bg-surface)!important}
-        #authScreen .login-submit{background:var(--color-accent)!important;border-color:var(--color-accent)!important;color:#fff!important}
-        #authScreen .login-submit:hover{background:var(--color-accent-hover)!important}
-
-</style>
+    </style>
 
 
 
@@ -11062,8 +10970,7 @@ body{padding:30px 22px 42px;font-size:13px;line-height:1.55}
           #appShell .header-system-title h1{font-size:10px!important;max-width:165px}
           #appShell .header-system-title p{font-size:8px!important;letter-spacing:.04em}
         }
-
-        </style></head><body>
+</style></head><body>
 <div class="actions"><button type="button" onclick="window.print()">Imprimir resumo</button><button type="button" class="secondary" onclick="window.close()">Fechar</button></div>
 <main class="report">
 <header class="brand"><img src="/logo-cpam.png" alt="Logo CPAM"><div class="brand-center">COMPLEXO PEDIÁTRICO ARLINDA MARQUES<span>CPAM · BLOCO CIRÚRGICO</span></div><img src="/SESPB.png" alt="Secretaria de Estado da Saúde da Paraíba"></header>
