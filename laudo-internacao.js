@@ -65,7 +65,7 @@ function setData(doc,data,locked){
  lockDoc(doc,locked);
 }
 function readData(doc){
- const out={};doc.querySelectorAll('.sheet .inp,.sheet .ta').forEach(el=>out[el.dataset.field]=el.value||'');
+ const out={};doc.querySelectorAll('.sheet .inp,.sheet .ta').forEach(el=>out[el.dataset.field]=(el.value||'').toLocaleUpperCase('pt-BR'));
  doc.querySelectorAll('.digit-group').forEach(g=>{const key=g.dataset.x+'_'+g.dataset.top;out[g.dataset.field]=Array.from(doc.querySelectorAll('.cell-inp[data-grp-id="'+key+'"]')).map(x=>x.value||'').join('');});
  out['9']=doc.querySelector('#sexo-m')?.textContent==='X'?'M':doc.querySelector('#sexo-f')?.textContent==='X'?'F':'';
  doc.querySelectorAll('.paren-click[data-option-group]').forEach(el=>{if(el.querySelector('.pmark')?.textContent==='X')out[el.dataset.optionGroup]=el.dataset.optionValue||'X';});
