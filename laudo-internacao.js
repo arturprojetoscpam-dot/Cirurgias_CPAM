@@ -71,7 +71,7 @@ function readData(doc){
  doc.querySelectorAll('.paren-click[data-option-group]').forEach(el=>{if(el.querySelector('.pmark')?.textContent==='X')out[el.dataset.optionGroup]=el.dataset.optionValue||'X';});
  return out;
 }
-function resizeFrame(){const frame=$('cpamAihFrame'),doc=frame?.contentDocument,sheet=doc?.querySelector('#sheet');if(!frame||!sheet)return;const width=frame.clientWidth||793,scale=Math.min(1,Math.max(.35,(width-16)/sheet.offsetWidth));sheet.style.transform='scale('+scale+')';doc.body.style.height=(sheet.offsetHeight*scale+24)+'px';frame.style.height=(sheet.offsetHeight*scale+24)+'px';}
+function resizeFrame(){const frame=$('cpamAihFrame'),doc=frame?.contentDocument,sheet=doc?.querySelector('#sheet'),host=$('cpamAihFrameHost');if(!frame||!sheet||!host)return;const mobile=window.matchMedia('(max-width:640px)').matches;host.style.overflowX=mobile?'auto':'hidden';frame.style.width=mobile?'793px':'100%';const scale=mobile?1:Math.min(1,Math.max(.5,(frame.clientWidth-16)/sheet.offsetWidth));sheet.style.transform='scale('+scale+')';doc.body.style.height=(sheet.offsetHeight*scale+24)+'px';frame.style.height=(sheet.offsetHeight*scale+24)+'px';}
 function mountFrame(d,locked){
  const host=$('cpamAihFrameHost');if(!host)return;const frame=document.createElement('iframe');frame.id='cpamAihFrame';frame.className='cpam-aih-model-frame';frame.title='Modelo original do Laudo AIH';host.replaceChildren(frame);
  const doc=parseModel();buildCells(doc);setData(doc,d.dados||defaults(pAtual()),locked);frameDoc=doc;
