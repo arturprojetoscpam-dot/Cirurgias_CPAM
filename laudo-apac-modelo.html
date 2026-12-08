@@ -187,8 +187,8 @@
   .campo > label:first-child {
     position: absolute;
     top: -4.5px;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 6px;
+    transform: none;
     background: #ffffff;
     padding: 0 3px;
     font-size: 7px;
@@ -336,6 +336,11 @@
     margin: 0 2px;
   }
 
+  /* Telefone: manter o número em uma única linha e com largura útil. */
+  .campo input[type="text"] { min-width: 0; }
+  .campo:has(> label small) input[type="text"] { font-size: 12.5px; letter-spacing: .1px; white-space: nowrap; }
+  .campo:has(> label small) { padding-left: 5px; padding-right: 5px; }
+
   /* ================= IMPRESSÃO ================= */
   @media print {
     body {
@@ -348,6 +353,10 @@
       height: 287mm;
       padding: 0;
     }
+  }
+  @media screen and (max-width: 640px) {
+    body { justify-content: flex-start; padding: 6px; overflow-x: auto; }
+    .folha-a4 { flex: 0 0 200mm; }
   }
 </style>
 </head>
