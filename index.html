@@ -5193,24 +5193,24 @@ body #toastContainer>*{pointer-events:auto!important}
 
 /* Somente no celular: cada cirurgia vinculada vira um card; desktop permanece inalterado. */
 @media (max-width: 640px){
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"]{
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"]{
     overflow-x:visible!important;
   }
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] table{
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] table{
     display:block;
     width:100%;
     min-width:0!important;
     table-layout:fixed;
   }
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] thead{
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] thead{
     display:none;
   }
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody{
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody{
     display:grid;
     gap:12px;
     width:100%;
   }
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])){
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])){
     display:grid;
     grid-template-columns:minmax(0,1fr);
     width:100%;
@@ -5221,7 +5221,7 @@ body #toastContainer>*{pointer-events:auto!important}
     box-shadow:0 2px 8px rgba(23,55,37,.05);
     cursor:pointer;
   }
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td{
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td{
     display:grid;
     grid-template-columns: minmax(94px, 34%) minmax(0,1fr);
     align-items:start;
@@ -5233,7 +5233,7 @@ body #toastContainer>*{pointer-events:auto!important}
     overflow-wrap:anywhere;
     text-align:left;
   }
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td::before{
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td::before{
     color:#718176;
     font-size:10px;
     font-weight:800;
@@ -5241,12 +5241,12 @@ body #toastContainer>*{pointer-events:auto!important}
     letter-spacing:.025em;
     text-transform:uppercase;
   }
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(1)::before{content:"Data da cirurgia"}
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(2)::before{content:"Procedimento"}
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(3)::before{content:"Médico cirurgião"}
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(4)::before{content:"Caráter"}
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(5)::before{content:"Status"}
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(6){
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(1)::before{content:"Data da cirurgia"}
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(2)::before{content:"Procedimento"}
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(3)::before{content:"Médico cirurgião"}
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(4)::before{content:"Caráter"}
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(5)::before{content:"Status"}
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(6){
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -5255,14 +5255,14 @@ body #toastContainer>*{pointer-events:auto!important}
     border-bottom:0;
     background:#f8fbf8;
   }
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(6)::before{
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(6)::before{
     content:"Ações";
   }
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(6)>div{
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(6)>div{
     justify-content:flex-end;
     gap:8px;
   }
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(6) button{
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:not(:has(td[colspan])) td:nth-child(6) button{
     display:inline-flex;
     align-items:center;
     justify-content:center;
@@ -5271,13 +5271,13 @@ body #toastContainer>*{pointer-events:auto!important}
     border:1px solid #dce8df;
     background:#fff;
   }
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:has(td[colspan]){
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:has(td[colspan]){
     display:block;
     width:100%;
     border:0;
     box-shadow:none;
   }
-  #secHistoricoCirurgias section[aria-label="Tabela do histórico de cirurgias"] tbody tr:has(td[colspan]) td{
+  #secHistoricoCirurgias [aria-label="Tabela do histórico de cirurgias"] tbody tr:has(td[colspan]) td{
     display:block;
     width:100%;
     padding:28px 12px!important;
