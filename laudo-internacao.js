@@ -51,7 +51,7 @@ function buildCells(doc){
 }
 function lockDoc(doc,locked){doc.querySelectorAll('.sheet .inp,.sheet .ta,.sheet .cell-inp').forEach(x=>x.readOnly=!!locked);doc.querySelectorAll('.sheet .chk-box,.sheet .paren-click').forEach(x=>x.style.pointerEvents=locked?'none':'');}
 function setData(doc,data,locked){
- const d=data||{};doc.querySelectorAll('.sheet .inp,.sheet .ta').forEach(el=>{const id=el.dataset.field;el.value=d[id]??(id==='12_ddd'?d['12']:id==='14_ddd'?d['14']:id==='31'?d['31_documento']:id==='48'?d['48_documento']:'');});
+ const d=Object.assign({},data||{});if(d.causa_externa&&!d['36']&&!d['37']&&!d['38']){const c=String(d.causa_externa).toLowerCase();if(c.includes('trânsito'))d['36']='X';else if(c.includes('típico'))d['37']='X';else if(c.includes('trajeto'))d['38']='X';}doc.querySelectorAll('.sheet .inp,.sheet .ta').forEach(el=>{const id=el.dataset.field;el.value=d[id]??(id==='12_ddd'?d['12']:id==='14_ddd'?d['14']:id==='31'?d['31_documento']:id==='48'?d['48_documento']:'');});
  doc.querySelectorAll('.digit-group').forEach(g=>{const key=g.dataset.x+'_'+g.dataset.top,v=String(d[g.dataset.field]||'').replace(/\D/g,'');doc.querySelectorAll('.cell-inp[data-grp-id="'+key+'"]').forEach((c,i)=>c.value=v[i]||'');});
  const sex=String(d['9']||'').toUpperCase();doc.querySelector('#sexo-m').textContent=['M','MASCULINO','1'].includes(sex)?'X':'';doc.querySelector('#sexo-f').textContent=['F','FEMININO','3'].includes(sex)?'X':'';
  doc.querySelectorAll('.paren-click[data-option-group]').forEach(el=>{const g=el.dataset.optionGroup,v=d[g]??(g==='31'?d['31_documento']:g==='48'?d['48_documento']:'');const mark=el.querySelector('.pmark');if(mark)mark.textContent=(String(v||'').toUpperCase()===String(el.dataset.optionValue||'').toUpperCase()||(['36','37','38'].includes(g)&&v==='X'))?'X':'';});
@@ -68,7 +68,7 @@ function resizeFrame(){const frame=$('cpamAihFrame'),doc=frame?.contentDocument,
 function mountFrame(d,locked){
  const host=$('cpamAihFrameHost');if(!host)return;const frame=document.createElement('iframe');frame.id='cpamAihFrame';frame.className='cpam-aih-model-frame';frame.title='Modelo original do Laudo AIH';host.replaceChildren(frame);
  const doc=parseModel();buildCells(doc);setData(doc,d.dados||defaults(pAtual()),locked);frameDoc=doc;
- frame.addEventListener('load',()=>{frameDoc=frame.contentDocument;lockDoc(frameDoc,locked);resizeFrame();});frame.srcdoc='<!DOCTYPE html>'+doc.documentElement.outerHTML;
+ frame.addEventListener('load',()=>{frameDoc=frame.contentDocument;frameDoc.querySelectorAll('.cell-inp,.tick-line').forEach(x=>x.remove());buildCells(frameDoc);setData(frameDoc,d.dados||defaults(pAtual()),locked);resizeFrame();});frame.srcdoc='<!DOCTYPE html>'+doc.documentElement.outerHTML;
  if(window.ResizeObserver){const ro=new ResizeObserver(resizeFrame);ro.observe(host);}
 }
 async function authUser(){const r=await supabaseClient.auth.getUser();if(r.error)throw r.error;return r.data.user;}
