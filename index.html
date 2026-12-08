@@ -5149,7 +5149,46 @@ body #toastContainer>*{pointer-events:auto!important}
         @keyframes cpamLoadingIndeterminate{0%{transform:translateX(-110%)}55%{transform:translateX(175%)}100%{transform:translateX(290%)}}
         @media(prefers-reduced-motion:reduce){#cpamLoadingOverlay,#cpamLoadingOverlay .cpam-logo-color-mask{transition:none}#cpamLoadingOverlay .cpam-loading-indicator{animation-duration:2.5s}}
 
-    </style>
+    
+        /* Ajuste responsivo definitivo do Acesso rápido e das abas do prontuário. */
+        #appShell main{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:hidden!important}
+        #secInicio{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;min-height:calc(100dvh - 7rem)!important}
+        #secInicio>.cpam-home-group{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important}
+        #secInicio .cpam-home-group-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;grid-auto-flow:row!important;width:100%!important;max-width:100%!important;min-width:0!important}
+        #secInicio .cpam-home-card{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-wrap:anywhere!important}
+        #secInicio .cpam-home-title,#secInicio .cpam-home-description{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+        #secHistoricoCirurgias .cpam-prontuario-nav{
+          display:grid!important;
+          grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))!important;
+          grid-auto-flow:row!important;
+          align-items:stretch!important;
+          justify-items:stretch!important;
+          width:100%!important;max-width:100%!important;min-width:0!important;
+          box-sizing:border-box!important;overflow:visible!important;
+        }
+        #secHistoricoCirurgias .cpam-prontuario-tab{
+          display:flex!important;flex:initial!important;
+          width:100%!important;max-width:100%!important;min-width:0!important;
+          min-height:44px!important;height:auto!important;
+          white-space:normal!important;text-align:center!important;
+          justify-content:center!important;overflow-wrap:anywhere!important;
+          word-break:normal!important;line-height:1.25!important;
+          padding:9px 8px!important;
+        }
+        #secHistoricoCirurgias .cpam-prontuario-tab i{flex:0 0 auto!important}
+        @media(max-width:700px){
+          #appShell main{padding-left:clamp(9px,3vw,16px)!important;padding-right:clamp(9px,3vw,16px)!important}
+          #secInicio{min-height:calc(100dvh - 5.5rem)!important;gap:14px!important}
+          #secInicio .cpam-home-group-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))!important;gap:8px!important}
+          #secInicio .cpam-home-card{min-height:96px!important}
+          #secHistoricoCirurgias .cpam-prontuario-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;padding:8px!important}
+          #secHistoricoCirurgias .cpam-prontuario-tab{min-height:44px!important;padding:9px 6px!important;font-size:11px!important}
+        }
+        @media(max-width:360px){
+          #secHistoricoCirurgias .cpam-prontuario-nav{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:6px!important}
+          #secHistoricoCirurgias .cpam-prontuario-tab{font-size:10px!important;padding:8px 4px!important}
+        }
+</style>
 
 
 
