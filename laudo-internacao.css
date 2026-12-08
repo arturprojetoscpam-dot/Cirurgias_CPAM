@@ -6,3 +6,18 @@
 .cpam-aih-form{width:100%;overflow:hidden;border:1px solid #dce6df;border-radius:12px;background:#e5e5e5}.cpam-aih-model-frame{display:block;width:100%;border:0;min-height:320px;background:#dcdcdc}.cpam-aih-footer-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:12px}.cpam-aih-empty,.cpam-aih-error,.cpam-aih-loading{padding:24px;text-align:center;border:1px dashed #d7e2da;border-radius:12px;background:#fff;color:#607268;font-size:12px}.cpam-aih-empty strong{display:block;margin:8px 0 3px;color:#284b37}.cpam-aih-muted{font-size:11px;color:#718076;padding:10px}
 .cpam-aih-adendos{margin-top:14px}.cpam-aih-adendo{padding:13px;margin:8px 0;background:#fff;border:1px solid #e1e9e3;border-radius:10px}.cpam-aih-adendo>div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.cpam-aih-adendo strong{font-size:12px;color:#203b2b}.cpam-aih-adendo span,.cpam-aih-adendo p{font-size:11px;color:#64756a}.cpam-aih-adendo p{white-space:pre-wrap;margin:8px 0}.cpam-aih-adendo-create{display:block}.cpam-aih-adendo-create label{display:block;margin:10px 0 5px;font-size:11px;font-weight:700;color:#315b40}.cpam-aih-adendo-create input,.cpam-aih-adendo-create textarea{display:block;width:100%;border:1px solid #d6e3d9;border-radius:8px;padding:9px;font-size:12px}
 @media(max-width:640px){.cpam-aih-document{align-items:flex-start;flex-direction:column}.cpam-aih-toolbar{align-items:flex-start}.cpam-aih-footer-actions>*{flex:1}}
+
+/* Modais institucionais do Laudo AIH */
+.cpam-aih-modal-overlay{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,31,23,.48);backdrop-filter:blur(3px)}
+.cpam-aih-modal{width:min(100%,420px);padding:25px 24px 20px;background:#fff;border:1px solid #e0e9e2;border-radius:16px;box-shadow:0 22px 70px rgba(12,35,22,.24);text-align:center;animation:cpamAihModalIn .16s ease-out}
+.cpam-aih-modal-icon{width:42px;height:42px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#e8f3eb;color:#245b39;font-size:21px;font-weight:900}
+.cpam-aih-modal-icon.danger{background:#fff0ed;color:#a33c2e}
+.cpam-aih-modal h3{margin:0 0 8px;color:#183d2c;font-size:17px;font-weight:850}
+.cpam-aih-modal p{margin:0;color:#64756a;font-size:12px;line-height:1.6}
+.cpam-aih-modal-actions{display:flex;justify-content:center;gap:8px;margin-top:20px;flex-wrap:wrap}
+.cpam-aih-modal-actions button{min-height:38px;padding:8px 15px;border-radius:9px;font-size:11px;font-weight:800;cursor:pointer}
+.cpam-aih-danger{background:#a33c2e;color:#fff;border:1px solid #a33c2e}
+.cpam-aih-danger:hover{background:#852f24}
+.cpam-aih-delete{background:#fff;color:#a33c2e;border:1px solid #efcfca}
+.cpam-aih-delete:hover{background:#fff5f3}
+@keyframes cpamAihModalIn{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
