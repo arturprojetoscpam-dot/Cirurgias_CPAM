@@ -318,7 +318,8 @@
         if(valido==='gastro')cpamProntuarioRenderizarGastro();
         if(valido==='biopsias')cpamProntuarioRenderizarBiopsias();
         if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
-        if(valido==='internacao'&&typeof window.cpamLaudoInternacaoAbrir==='function')window.cpamLaudoInternacaoAbrir();\n        if(valido==='apac'&&typeof window.cpamLaudoApacAbrir==='function')window.cpamLaudoApacAbrir();
+        if(valido==='internacao'&&typeof window.cpamLaudoInternacaoAbrir==='function')window.cpamLaudoInternacaoAbrir();
+        if(valido==='apac'&&typeof window.cpamLaudoApacAbrir==='function')window.cpamLaudoApacAbrir();
         if(['atestado','receituario','resumoAlta'].includes(valido)){
             const nomes={apac:'Laudo APAC',atestado:'Atestado',receituario:'Receituário',resumoAlta:'Resumo de alta'};
             const textos={apac:'A área do Laudo APAC está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',atestado:'A área de Atestado está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',receituario:'A área de Receituário está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',resumoAlta:'Área exclusiva para reunir as informações clínicas essenciais da internação e da alta do paciente.'};
