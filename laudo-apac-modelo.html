@@ -340,7 +340,12 @@
   .campo input[type="text"] { min-width: 0; }
   .campo-telefone { padding-left: 5px; padding-right: 5px; }
   .campo-telefone > label { white-space: nowrap; font-size: 7px; }
-  .campo-telefone input { font-size: 15px !important; letter-spacing: .35px; white-space: nowrap; font-weight: 700; }
+  .campo-telefone .pente-wrapper { width: 100%; height: 100%; align-items: flex-end; }
+  .campo-telefone .pente-celulas { height: 78%; }
+  .campo-telefone .pente-celulas span { font-size: 14px; }
+  /* Separadores visuais do telefone: DDD | número | final (2-5-4). */
+  .campo-telefone .pente-celulas span:nth-child(2),
+  .campo-telefone .pente-celulas span:nth-child(7) { margin-right: 5px; border-right: 2px solid var(--azul-borda); }
 
   /* ================= IMPRESSÃO ================= */
   @media print {
@@ -446,7 +451,7 @@
     </div>
     <div class="campo campo-telefone" style="width: 32%;">
       <label>N° Telefone (Celular)</label>
-      <input type="text" class="telefone-mask" inputmode="numeric" maxlength="13" placeholder="00-00000-0000">
+      <div class="pente-wrapper telefone-pente telefone-celular" data-max="11"><input type="text" inputmode="numeric" maxlength="11"><div class="pente-celulas"></div></div>
     </div>
   </div>
 
@@ -457,7 +462,7 @@
     </div>
     <div class="campo campo-telefone" style="width: 32%;">
       <label>N° Telefone (Contato)</label>
-      <input type="text" class="telefone-mask" inputmode="numeric" maxlength="13" placeholder="00-00000-0000">
+      <div class="pente-wrapper telefone-pente telefone-contato" data-max="11"><input type="text" inputmode="numeric" maxlength="11"><div class="pente-celulas"></div></div>
     </div>
   </div>
 
@@ -718,20 +723,7 @@
     atualizarCelulas();
   });
 
-  // Telefone com 11 dígitos, incluindo DDD: 00-00000-0000
-  document.querySelectorAll('.telefone-mask').forEach(input => {
-    const formatar = () => {
-      const digits = input.value.replace(/\D/g, '').slice(0, 11);
-      const formatted = digits.length > 7
-        ? digits.slice(0, 2) + '-' + digits.slice(2, 7) + '-' + digits.slice(7)
-        : digits.length > 2
-          ? digits.slice(0, 2) + '-' + digits.slice(2)
-          : digits;
-      input.value = formatted;
-    };
-    input.addEventListener('input', formatar);
-    formatar();
-  });
+
 
   // Permite marcar uma opção de Sexo por vez (com ✓) ou desmarcar clicando novamente
   const sexoChecks = document.querySelectorAll('.sexo-chk');
