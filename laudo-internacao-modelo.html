@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>ANEXO I - Laudo para Solicitação de Autorização de Internação Hospitalar</title>
+<style>
+  @page {
+    size: 595pt 842pt;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #dcdcdc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: Helvetica, Arial, sans-serif;
+  }
+
+  .toolbar {
+    width: 595pt;
+    background: #1e293b;
+    color: #fff;
+    padding: 8pt 14pt;
+    margin: 10pt 0 8pt 0;
+    border-radius: 5pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10pt;
+    box-shadow: 0 2pt 6pt rgba(0,0,0,0.25);
+  }
+
+  .toolbar-btns {
+    display: flex;
+    gap: 8pt;
+  }
+
+  .btn {
+    border: none;
+    padding: 5pt 12pt;
+    border-radius: 3pt;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 9pt;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .btn-clear { background: #dc2626; color: #fff; }
+  .btn-print { background: #2563eb; color: #fff; }
+
+  /* Folha exata do PDF original: 595pt x 842pt */
+  .sheet {
+    position: relative;
+    width: 595pt;
+    height: 842pt;
+    background: #ffffff;
+    box-shadow: 0 0 12pt rgba(0,0,0,0.25);
+    overflow: hidden;
+  }
+
+  /* Moldura externa retangular presente no PDF */
+  .outer-frame {
+    position: absolute;
+    left: 21.72pt;
+    top: 23.16pt;
+    width: 562.68pt;
+    height: 788.16pt;
+    border: 0.75pt solid #000;
+    pointer-events: none;
+  }
+
+  /* Molduras arredondadas das 5 seções principais */
+  .sec-box {
+    position: absolute;
+    border: 0.75pt solid #000;
+    border-radius: 6pt;
+    pointer-events: none;
+  }
+
+  /* Caixas internas */
+  .box {
+    position: absolute;
+    border: 0.75pt solid #000;
+  }
+
+  /* Rótulos com fundo branco que interrompem a borda exatamente como no PDF */
+  .lbl {
+    position: absolute;
+    background: #ffffff;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 5.97pt;
+    line-height: 1;
+    padding: 0 2pt;
+    color: #000;
+    white-space: nowrap;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .sec-lbl {
+    position: absolute;
+    background: #ffffff;
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    font-size: 8.955pt;
+    line-height: 1;
+    padding: 0 3pt;
+    color: #000;
+    white-space: nowrap;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* Inputs editáveis posicionados exatamente onde os valores do formulário ficam */
+  .inp {
+    position: absolute;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #000;
+    padding: 0 2pt;
+    margin: 0;
+    z-index: 2;
+  }
+
+  .inp:focus, .cell-inp:focus, .ta:focus {
+    background: rgba(254, 240, 138, 0.55);
+  }
+
+  .ta {
+    position: absolute;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #000;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.25;
+    padding: 1pt 3pt;
+    resize: none;
+    overflow: hidden;
+    z-index: 2;
+  }
+
+  /* Divisórias verticais abertas em cima (idênticas ao PDF) */
+  .tick-line {
+    position: absolute;
+    width: 0;
+    border-left: 0.75pt solid #000;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .cell-inp {
+    position: absolute;
+    border: none;
+    outline: none;
+    background: transparent;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+    color: #000;
+    z-index: 3;
+  }
+
+  /* Checkboxes e parênteses clicáveis */
+  .chk-box {
+    position: absolute;
+    border: 0.75pt solid #000;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Helvetica, Arial, sans-serif;
+    font-weight: bold;
+    font-size: 8.5pt;
+    cursor: pointer;
+    user-select: none;
+    z-index: 4;
+  }
+
+  .paren-click {
+    position: absolute;
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 5.97pt;
+    line-height: 1;
+    background: #fff;
+    padding: 0 1pt;
+    cursor: pointer;
+    user-select: none;
+    z-index: 4;
+  }
+
+  .pmark {
+    display: inline-block;
+    width: 9pt;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  @media print {
+    body {
+      background: #fff;
+    }
+    .toolbar {
+      display: none !important;
+    }
+    .sheet {
+      box-shadow: none;
+      margin: 0;
+    }
+    .inp:focus, .cell-inp:focus, .ta:focus {
+      background: transparent;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span><strong>LAUDO AIH — Réplica Exata Editável (1 Página)</strong></span>
+  <div class="toolbar-btns">
+    <button type="button" class="btn btn-clear" onclick="limparTudo()">Limpar Dados</button>
+    <button type="button" class="btn btn-print" onclick="window.print()">Imprimir / PDF</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet">
+  <!-- ANEXO I -->
+  <div style="position:absolute; left:286.20pt; top:7.20pt; font-family:'Times New Roman', Times, serif; font-size:7.986pt;">ANEXO I</div>
+
+  <!-- MOLDURA EXTERNA -->
+  <div class="outer-frame"></div>
+
+  <!-- CABEÇALHO -->
+  <div class="box" style="left:26.16pt; top:30.24pt; width:165.72pt; height:34.80pt;"></div>
+  <img src="data:image/png;base64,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" alt="SUS" style="position:absolute; left:32.04pt; top:33.00pt; width:52.56pt; height:29.04pt;">
+  <div style="position:absolute; left:89.57pt; top:34.20pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:7.128pt; line-height:1.12;">
+    Sistema<br>Único de<br>Saúde
+  </div>
+  <div style="position:absolute; left:126.50pt; top:34.20pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:7.128pt; line-height:1.12;">
+    Ministério<br>&nbsp;&nbsp;da<br>Saúde
+  </div>
+
+  <div class="box" style="left:196.44pt; top:30.24pt; width:383.28pt; height:34.80pt;"></div>
+  <div style="position:absolute; left:222.41pt; top:35.64pt; width:330pt; text-align:center; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-style:italic; font-size:10.971pt; line-height:1.25;">
+    LAUDO PARA SOLICITAÇÃO DE AUTORIZAÇÃO<br>
+    DE INTERNAÇÃO HOSPITALAR
+  </div>
+
+  <!-- SEÇÃO 1: IDENTIFICAÇÃO DO ESTABELECIMENTO DE SAÚDE -->
+  <div class="sec-box" style="left:26.28pt; top:74.64pt; width:553.44pt; height:56.04pt;"></div>
+  <div class="sec-lbl" style="left:51.72pt; top:69.50pt;">Identificação do Estabelecimento de Saúde</div>
+
+  <!-- Campo 1 -->
+  <div class="box" style="left:32.04pt; top:82.44pt; width:429.96pt; height:18.00pt;"></div>
+  <div class="lbl" style="left:60.36pt; top:79.00pt;">1 - NOME DO ESTABELECIMENTO SOLICITANTE</div>
+  <input class="inp" type="text" value="COMPLEXO DE PEDIATRIA ARLINDA MARQUES" style="left:32.64pt; top:87.80pt; width:428pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:9.94pt;">
+
+  <!-- Campo 2 -->
+  <div class="box" style="left:470.04pt; top:82.44pt; width:105.12pt; height:18.00pt;"></div>
+  <div class="lbl" style="left:479.28pt; top:79.00pt;">2 - CNES</div>
+  <div class="digit-group" data-x="470.04" data-top="88.08" data-h="12.36" data-w="105.12" data-len="7" data-val="2399318" data-font="Helvetica, Arial, sans-serif" data-weight="bold" data-size="10.31pt"></div>
+
+  <!-- Campo 3 -->
+  <div class="box" style="left:32.04pt; top:105.84pt; width:429.96pt; height:18.12pt;"></div>
+  <div class="lbl" style="left:60.36pt; top:102.50pt;">3 - NOME DO ESTABELECIMENTO EXECUTANTE</div>
+  <input class="inp" type="text" value="COMPLEXO DE PEDIATRIA ARLINDA MARQUES" style="left:32.64pt; top:111.30pt; width:428pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:9.94pt;">
+
+  <!-- Campo 4 -->
+  <div class="box" style="left:470.04pt; top:105.84pt; width:105.12pt; height:18.12pt;"></div>
+  <div class="lbl" style="left:479.28pt; top:102.50pt;">4 - CNES</div>
+  <div class="digit-group" data-x="470.04" data-top="111.60" data-h="12.36" data-w="105.12" data-len="7" data-val="2399318" data-font="Helvetica, Arial, sans-serif" data-weight="bold" data-size="10.31pt"></div>
+
+  <!-- SEÇÃO 2: IDENTIFICAÇÃO DO PACIENTE -->
+  <div class="sec-box" style="left:26.28pt; top:139.68pt; width:554.04pt; height:143.28pt;"></div>
+  <div class="sec-lbl" style="left:51.72pt; top:133.20pt;">Identificação do Paciente</div>
+
+  <!-- Campo 5 -->
+  <div class="box" style="left:32.04pt; top:148.56pt; width:423.24pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:60.36pt; top:145.20pt;">5 - NOME DO PACIENTE</div>
+  <input class="inp" type="text" value="HENRY LUCCA SOUSA CAMPOS" style="left:32.64pt; top:154.00pt; width:421pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:9.77pt;">
+
+  <!-- Campo 6 -->
+  <div class="box" style="left:464.52pt; top:148.56pt; width:110.64pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:485.28pt; top:145.20pt;">6 - Nº DO PRONTUÁRIO</div>
+  <input class="inp" type="text" value="" style="left:465.12pt; top:154.00pt; width:109pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:9.77pt;">
+
+  <!-- Campo 7 -->
+  <div class="box" style="left:32.04pt; top:172.08pt; width:273.00pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:60.36pt; top:168.80pt;">7 - CARTÃO NACIONAL DE SAÚDE (CNS)</div>
+  <div class="digit-group" data-x="32.04" data-top="177.72" data-h="12.24" data-w="273.00" data-len="15" data-val="705007650065559" data-font="Helvetica, Arial, sans-serif" data-weight="bold" data-size="11.03pt"></div>
+
+  <!-- Campo 8 -->
+  <div class="box" style="left:313.32pt; top:172.08pt; width:77.40pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:316.20pt; top:168.80pt; font-size:5.448pt;">8 - DATA DE NASCIMENTO</div>
+  <input class="inp" type="text" value="25/11/2021" style="left:313.92pt; top:177.50pt; width:76pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:10.52pt; text-align:center;">
+
+  <!-- Campo 9 -->
+  <div class="box" style="left:395.28pt; top:172.08pt; width:106.20pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:426.24pt; top:168.80pt;">9 - SEXO</div>
+  <div style="position:absolute; left:399.96pt; top:179.00pt; font-size:5.97pt;">Masc.</div>
+  <div class="chk-box" id="sexo-m" onclick="setSexo('M')" style="left:418.08pt; top:176.52pt; width:10.36pt; height:10.44pt;">X</div>
+  <div style="position:absolute; left:429.96pt; top:177.50pt; font-size:8.209pt;">1</div>
+
+  <div style="position:absolute; left:453.84pt; top:179.00pt; font-size:5.97pt;">Fem.</div>
+  <div class="chk-box" id="sexo-f" onclick="setSexo('F')" style="left:470.04pt; top:176.52pt; width:10.36pt; height:10.44pt;"></div>
+  <div style="position:absolute; left:481.80pt; top:177.50pt; font-size:8.209pt;">3</div>
+
+  <!-- Campo 10 -->
+  <div class="box" style="left:506.04pt; top:172.20pt; width:69.12pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:519.12pt; top:168.80pt;">10 - RAÇA/COR</div>
+  <input class="inp" type="text" value="" style="left:506.64pt; top:177.60pt; width:67pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:9.85pt; text-align:center;">
+
+  <!-- Campo 11 -->
+  <div class="box" style="left:32.04pt; top:195.48pt; width:376.92pt; height:18.00pt;"></div>
+  <div class="lbl" style="left:60.36pt; top:192.00pt;">11 - NOME DA MÃE</div>
+  <input class="inp" type="text" value="MARIA JOSE DE LEITE SOUSA" style="left:32.64pt; top:201.00pt; width:375pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:10.1pt;">
+
+  <!-- Campo 12 -->
+  <div class="box" style="left:413.52pt; top:195.60pt; width:32.28pt; height:17.88pt;"></div>
+  <div class="box" style="left:445.80pt; top:195.60pt; width:129.36pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:453.24pt; top:191.50pt;">12 - TELEFONE DE CONTATO</div>
+  <div class="lbl" style="left:424.08pt; top:198.20pt; font-size:5pt;">DDD</div>
+  <div class="lbl" style="left:488.88pt; top:198.20pt; font-size:5pt;">Nº DO TELEFONE</div>
+  <div class="digit-group" data-x="413.52" data-top="203.52" data-h="9.96" data-w="32.28" data-len="2" data-val="" data-font="Helvetica, Arial, sans-serif" data-weight="bold" data-size="9pt"></div>
+  <div class="digit-group" data-x="445.80" data-top="203.52" data-h="9.96" data-w="129.36" data-len="9" data-val="" data-font="Helvetica, Arial, sans-serif" data-weight="bold" data-size="9pt"></div>
+
+  <!-- Campo 13 -->
+  <div class="box" style="left:32.04pt; top:217.92pt; width:376.92pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:60.60pt; top:216.80pt;">13 - NOME DO RESPONSÁVEL</div>
+  <input class="inp" type="text" value="O MESMO" style="left:33.36pt; top:224.20pt; width:374pt; height:11pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:7.2pt;">
+
+  <!-- Campo 14 -->
+  <div class="box" style="left:413.76pt; top:217.92pt; width:32.28pt; height:17.88pt;"></div>
+  <div class="box" style="left:446.04pt; top:217.92pt; width:129.24pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:453.60pt; top:213.80pt;">14 - TELEFONE DE CONTATO</div>
+  <div class="lbl" style="left:424.44pt; top:220.40pt; font-size:5pt;">DDD</div>
+  <div class="lbl" style="left:489.12pt; top:220.40pt; font-size:5pt;">Nº DO TELEFONE</div>
+  <div class="digit-group" data-x="413.76" data-top="225.84" data-h="9.96" data-w="32.28" data-len="2" data-val="" data-font="Helvetica, Arial, sans-serif" data-weight="bold" data-size="9pt"></div>
+  <div class="digit-group" data-x="446.04" data-top="225.84" data-h="9.96" data-w="129.24" data-len="9" data-val="" data-font="Helvetica, Arial, sans-serif" data-weight="bold" data-size="9pt"></div>
+
+  <!-- Campo 15 -->
+  <div class="box" style="left:32.04pt; top:237.72pt; width:543.12pt; height:17.76pt;"></div>
+  <div class="lbl" style="left:60.36pt; top:234.40pt;">15 - ENDEREÇO (RUA, Nº, BAIRRO)</div>
+  <input class="inp" type="text" value="RUA CIRILO DE FREITAS" style="left:32.64pt; top:243.00pt; width:540pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:9.77pt;">
+
+  <!-- Campos 16, 17, 18, 19 -->
+  <div class="box" style="left:32.04pt; top:261.84pt; width:330.72pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:60.36pt; top:259.00pt;">16 - MUNICÍPIO DE RESIDÊNCIA</div>
+  <input class="inp" type="text" value="JERICÓ" style="left:32.64pt; top:267.20pt; width:328pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:9.52pt;">
+
+  <div class="box" style="left:362.76pt; top:261.84pt; width:83.28pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:365.28pt; top:259.00pt;">17 - CÓD. IBGE MUNICÍPIO</div>
+  <input class="inp" type="text" value="" style="left:363.36pt; top:267.20pt; width:81pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:9.52pt; text-align:center;">
+
+  <div class="box" style="left:446.04pt; top:261.84pt; width:34.56pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:453.12pt; top:259.00pt;">18 - UF</div>
+  <input class="inp" type="text" value="PB" maxlength="2" style="left:446.50pt; top:266.00pt; width:33.5pt; height:13pt; font-family:Helvetica, Arial, sans-serif; font-weight:bold; font-size:11.5pt; text-align:center;">
+
+  <div class="box" style="left:480.60pt; top:261.84pt; width:94.56pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:515.40pt; top:259.00pt;">19 - CEP</div>
+  <div class="digit-group" data-x="480.60" data-top="270.72" data-h="9.00" data-w="94.56" data-len="8" data-val="" data-font="Helvetica, Arial, sans-serif" data-weight="bold" data-size="8pt"></div>
+
+  <!-- SEÇÃO 3: JUSTIFICATIVA DA INTERNAÇÃO -->
+  <div class="sec-box" style="left:26.16pt; top:291.84pt; width:553.56pt; height:241.80pt;"></div>
+  <div class="sec-lbl" style="left:228.60pt; top:286.60pt;">JUSTIFICATIVA DA INTERNAÇÃO</div>
+
+  <!-- Campo 20 -->
+  <div class="box" style="left:32.04pt; top:298.32pt; width:543.12pt; height:101.04pt;"></div>
+  <div class="lbl" style="left:60.36pt; top:295.00pt;">20 - PRINCIPAIS SINAIS E SINTOMAS CLÍNICOS</div>
+  <textarea class="ta" style="left:33.24pt; top:305.00pt; width:540pt; height:92pt;">TESTICULO ESQUERDO PALPAVEL EM REGIÃO DE HEMIBOLSA ESCROTAL ESQUERDA (TESTICULO RETRÁTIL) COM PRESENÇA DE LIQUIDO EM HEMIBOLSDA ESCROTAL ASSOCIADO</textarea>
+
+  <!-- Campo 21 -->
+  <div class="box" style="left:32.04pt; top:406.32pt; width:543.12pt; height:48.96pt;"></div>
+  <div class="lbl" style="left:60.36pt; top:402.50pt;">21 - CONDIÇÕES QUE JUSTIFICAM A INTERNAÇÃO</div>
+  <textarea class="ta" style="left:33.24pt; top:412.00pt; width:540pt; height:41pt;">CIRURGIA</textarea>
+
+  <!-- Campo 22 -->
+  <div class="box" style="left:32.04pt; top:462.00pt; width:543.12pt; height:44.76pt;"></div>
+  <div class="lbl" style="left:60.36pt; top:459.00pt;">22 - PRINCIPAIS RESULTADOS DE PROVAS DIAGNÓSTICAS (RESULTADOS DE EXAMES REALIZADOS)</div>
+  <textarea class="ta" style="left:33.24pt; top:468.00pt; width:540pt; height:37pt;">EXAME FISICO</textarea>
+
+  <!-- Campos 23, 24, 25, 26 -->
+  <div class="box" style="left:32.04pt; top:511.20pt; width:238.32pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:111.96pt; top:508.50pt;">23 - DIAGNÓSTICO INICIAL</div>
+  <input class="inp" type="text" value="TESTICULO NÃO DESCIDO UNILATERAL" style="left:32.64pt; top:516.80pt; width:236pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-size:9.52pt;">
+
+  <div class="box" style="left:270.36pt; top:511.20pt; width:96.96pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:286.08pt; top:508.50pt;">24 - CID 10 PRINCIPAL</div>
+  <input class="inp" type="text" value="Q531" style="left:270.96pt; top:516.80pt; width:95pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-size:9.52pt;">
+
+  <div class="box" style="left:367.32pt; top:511.20pt; width:96.96pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:378.72pt; top:508.50pt;">25 - CID 10 SECUNDÁRIO</div>
+  <input class="inp" type="text" value="" style="left:367.92pt; top:516.80pt; width:95pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-size:9.52pt;">
+
+  <div class="box" style="left:464.28pt; top:511.20pt; width:110.88pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:469.56pt; top:508.50pt;">26 - CID 10 CAUSAS ASSOCIADAS</div>
+  <input class="inp" type="text" value="" style="left:464.88pt; top:516.80pt; width:109pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-size:9.52pt;">
+
+  <!-- SEÇÃO 4: PROCEDIMENTO SOLICITADO -->
+  <div class="sec-box" style="left:26.28pt; top:542.64pt; width:553.44pt; height:78.36pt;"></div>
+  <div class="sec-lbl" style="left:235.32pt; top:537.40pt;">PROCEDIMENTO SOLICITADO</div>
+
+  <!-- Campo 27 -->
+  <div class="box" style="left:32.04pt; top:553.20pt; width:349.44pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:41.76pt; top:549.80pt;">27 - DESCRIÇÃO DO PROCEDIMENTO SOLICITADO</div>
+  <input class="inp" type="text" value="ORQUIDOPEXIA UNILATERAL" style="left:32.64pt; top:558.60pt; width:347pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-size:9.856pt;">
+
+  <!-- Campo 28 -->
+  <div class="box" style="left:399.96pt; top:553.20pt; width:175.20pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:449.16pt; top:549.80pt;">28 - CÓDIGO DO PROCEDIMENTO</div>
+  <div class="digit-group" data-x="399.96" data-top="558.72" data-h="12.36" data-w="175.20" data-len="10" data-val="0409040134" data-font="'Courier New', Courier, monospace" data-weight="normal" data-size="11.03pt"></div>
+
+  <!-- Campos 29, 30, 31, 32 -->
+  <div class="box" style="left:32.04pt; top:576.24pt; width:99.84pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:63.72pt; top:572.80pt;">29 - CLÍNICA</div>
+  <input class="inp" type="text" value="CIPE" style="left:32.64pt; top:581.60pt; width:98pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-size:9.856pt;">
+
+  <div class="box" style="left:131.88pt; top:576.24pt; width:108.48pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:139.08pt; top:572.80pt;">30 - CARÁTER DA INTERNAÇÃO</div>
+  <input class="inp" type="text" value="Eletiva" style="left:132.48pt; top:581.20pt; width:107pt; height:12pt; font-family:Helvetica, Arial, sans-serif; font-size:9.856pt;">
+
+  <div class="box" style="left:245.04pt; top:576.24pt; width:87.72pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:262.56pt; top:572.80pt;">31 - DOCUMENTO</div>
+  <div class="paren-click" style="left:250.68pt; top:583.00pt;" onclick="toggleGroup(this, 'doc1')">(<span class="pmark" data-grp="doc1"></span>) CNS</div>
+  <div class="paren-click" style="left:293.40pt; top:583.00pt;" onclick="toggleGroup(this, 'doc1')">(<span class="pmark" data-grp="doc1"></span>) CPF</div>
+
+  <div class="box" style="left:332.76pt; top:576.24pt; width:242.40pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:335.16pt; top:572.80pt;">32 - Nº DOCUMENTO (CNS/CPF) DO PROFISSIONAL SOLICITANTE/ASSISTENTE</div>
+  <div class="digit-group" data-x="332.76" data-top="581.88" data-h="12.24" data-w="242.40" data-len="15" data-val="07995963459" data-font="'Courier New', Courier, monospace" data-weight="normal" data-size="11.03pt"></div>
+
+  <!-- Campos 33, 34, 35 -->
+  <div class="box" style="left:32.40pt; top:600.00pt; width:261.12pt; height:16.56pt;"></div>
+  <div class="lbl" style="left:41.76pt; top:596.60pt;">33 - NOME DO PROFISSIONAL SOLICITANTE/ASSISTENTE</div>
+  <input class="inp" type="text" value="DIEGO FERNANDES QUEIROGA PITA" style="left:33.00pt; top:604.60pt; width:259pt; height:11.5pt; font-family:Helvetica, Arial, sans-serif; font-size:9.016pt;">
+
+  <div class="box" style="left:293.52pt; top:600.00pt; width:87.72pt; height:16.56pt;"></div>
+  <div class="lbl" style="left:295.92pt; top:596.60pt;">34 - DATA DA SOLICITAÇÃO</div>
+  <input class="inp" type="text" value="10/06/2026" style="left:294.12pt; top:604.60pt; width:86pt; height:11.5pt; font-family:Helvetica, Arial, sans-serif; font-size:9.016pt;">
+
+  <div class="box" style="left:381.24pt; top:600.00pt; width:193.92pt; height:16.56pt;"></div>
+  <div class="lbl" style="left:383.64pt; top:596.60pt;">35-ASSINATURA E CARIMBO (Nº DO REGISTRO DO CONSELHO)</div>
+  <input class="inp" type="text" value="" style="left:382.00pt; top:604.60pt; width:192pt; height:11.5pt; font-family:Helvetica, Arial, sans-serif; font-size:9pt;">
+
+  <!-- SEÇÃO 5: PREENCHER EM CASO DE CAUSAS EXTERNAS -->
+  <div class="sec-box" style="left:26.28pt; top:627.60pt; width:553.44pt; height:82.44pt;"></div>
+  <div class="sec-lbl" style="left:127.56pt; top:622.80pt;">PREENCHER EM CASO DE CAUSAS EXTERNAS (ACIDENTES OU VIOLÊNCIAS)</div>
+
+  <!-- Caixa esquerda 36, 37, 38 -->
+  <div class="box" style="left:32.04pt; top:637.80pt; width:134.52pt; height:43.68pt;"></div>
+  <div class="paren-click" style="left:35.04pt; top:642.50pt; font-weight:bold;" onclick="toggleOne(this)">36 - (<span class="pmark"></span>) &nbsp;ACIDENTE DE TRÂNSITO</div>
+  <div class="paren-click" style="left:35.04pt; top:656.40pt; font-weight:bold;" onclick="toggleOne(this)">37 - (<span class="pmark"></span>) &nbsp;ACIDENTE TRABALHO TÍPICO</div>
+  <div class="paren-click" style="left:35.04pt; top:670.40pt; font-weight:bold;" onclick="toggleOne(this)">38 - (<span class="pmark"></span>) &nbsp;ACIDENTE TRABALHO TRAJETO</div>
+
+  <!-- Campos 39, 40, 41 -->
+  <div class="box" style="left:169.44pt; top:637.68pt; width:254.52pt; height:18.00pt;"></div>
+  <div class="lbl" style="left:197.64pt; top:634.40pt;">39 - CNPJ DA SEGURADORA</div>
+  <div class="digit-group" data-x="169.44" data-top="643.32" data-h="12.36" data-w="254.52" data-len="14" data-val="" data-font="Helvetica, Arial, sans-serif" data-weight="normal" data-size="9pt"></div>
+
+  <div class="box" style="left:423.96pt; top:637.68pt; width:90.00pt; height:18.00pt;"></div>
+  <div class="lbl" style="left:438.84pt; top:634.40pt;">40 - Nº DO BILHETE</div>
+  <input class="inp" type="text" value="" style="left:425pt; top:643pt; width:88pt; height:12pt; font-size:9pt;">
+
+  <div class="box" style="left:513.96pt; top:637.68pt; width:61.20pt; height:18.00pt;"></div>
+  <div class="lbl" style="left:529.20pt; top:634.40pt;">41 - SÉRIE</div>
+  <input class="inp" type="text" value="" style="left:515pt; top:643pt; width:59pt; height:12pt; font-size:9pt;">
+
+  <!-- Campos 42, 43, 44 -->
+  <div class="box" style="left:169.44pt; top:663.60pt; width:254.52pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:197.64pt; top:660.20pt;">42 - CNPJ EMPRESA</div>
+  <div class="digit-group" data-x="169.44" data-top="669.12" data-h="12.36" data-w="254.52" data-len="14" data-val="" data-font="Helvetica, Arial, sans-serif" data-weight="normal" data-size="9pt"></div>
+
+  <div class="box" style="left:423.96pt; top:663.60pt; width:90.00pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:432.00pt; top:660.20pt;">43 - CNAE DA EMPRESA</div>
+  <input class="inp" type="text" value="" style="left:425pt; top:669pt; width:88pt; height:12pt; font-size:9pt;">
+
+  <div class="box" style="left:513.96pt; top:663.60pt; width:61.20pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:529.44pt; top:660.20pt;">44 - CBOR</div>
+  <input class="inp" type="text" value="" style="left:515pt; top:669pt; width:59pt; height:12pt; font-size:9pt;">
+
+  <!-- Campo 45 -->
+  <div class="box" style="left:32.04pt; top:689.52pt; width:543.12pt; height:14.64pt;"></div>
+  <div class="lbl" style="left:51.12pt; top:686.20pt;">45 - VÍNCULO COM A PREVIDÊNCIA</div>
+  <div class="paren-click" style="left:41.52pt; top:693.80pt;" onclick="toggleGroup(this, 'prev')">(<span class="pmark" data-grp="prev"></span>) EMPREGADO</div>
+  <div class="paren-click" style="left:130.56pt; top:693.80pt;" onclick="toggleGroup(this, 'prev')">(<span class="pmark" data-grp="prev"></span>) EMPREGADOR</div>
+  <div class="paren-click" style="left:223.68pt; top:693.80pt;" onclick="toggleGroup(this, 'prev')">(<span class="pmark" data-grp="prev"></span>) AUTÔNOMO</div>
+  <div class="paren-click" style="left:308.28pt; top:693.80pt;" onclick="toggleGroup(this, 'prev')">(<span class="pmark" data-grp="prev"></span>) DESEMPREGADO</div>
+  <div class="paren-click" style="left:408.60pt; top:693.80pt;" onclick="toggleGroup(this, 'prev')">(<span class="pmark" data-grp="prev"></span>) APOSENTADO</div>
+  <div class="paren-click" style="left:498.84pt; top:693.80pt;" onclick="toggleGroup(this, 'prev')">(<span class="pmark" data-grp="prev"></span>) NÃO SEGURADO</div>
+
+  <!-- SEÇÃO 6: AUTORIZAÇÃO -->
+  <div class="sec-box" style="left:26.28pt; top:717.72pt; width:553.44pt; height:90.24pt;"></div>
+  <div class="sec-lbl" style="left:268.92pt; top:712.50pt;">AUTORIZAÇÃO</div>
+
+  <!-- Campos 46, 47, 52 -->
+  <div class="box" style="left:32.04pt; top:726.96pt; width:261.48pt; height:18.00pt;"></div>
+  <div class="lbl" style="left:41.16pt; top:723.60pt;">46 - NOME DO PROFISSIONAL AUTORIZADOR</div>
+  <input class="inp" type="text" value="" style="left:33pt; top:732pt; width:259pt; height:12pt; font-size:9pt;">
+
+  <div class="box" style="left:293.52pt; top:726.96pt; width:96.96pt; height:18.00pt;"></div>
+  <div class="lbl" style="left:300.84pt; top:723.60pt;">47 - CÓD. ÓRGÃO EMISSOR</div>
+  <input class="inp" type="text" value="" style="left:295pt; top:732pt; width:94pt; height:12pt; font-size:9pt;">
+
+  <div class="box" style="left:392.76pt; top:726.72pt; width:182.40pt; height:78.36pt;"></div>
+  <div class="lbl" style="left:399.72pt; top:723.60pt;">52 - Nº DA AUTORIZAÇÃO DE INTERNAÇÃO HOSPITALAR</div>
+  <textarea class="ta" style="left:394pt; top:732pt; width:179pt; height:71pt; font-size:10pt;"></textarea>
+
+  <!-- Campos 48, 49 -->
+  <div class="box" style="left:32.04pt; top:750.48pt; width:116.04pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:63.72pt; top:747.00pt;">48 - DOCUMENTO</div>
+  <div class="paren-click" style="left:48.84pt; top:757.20pt;" onclick="toggleGroup(this, 'doc2')">(<span class="pmark" data-grp="doc2"></span>) CNS</div>
+  <div class="paren-click" style="left:101.88pt; top:757.20pt;" onclick="toggleGroup(this, 'doc2')">(<span class="pmark" data-grp="doc2"></span>) CPF</div>
+
+  <div class="box" style="left:148.08pt; top:750.48pt; width:242.40pt; height:17.88pt;"></div>
+  <div class="lbl" style="left:168.36pt; top:747.00pt;">49 - Nº DOCUMENTO (CNS/CPF) DO PROFISSIONAL AUTORIZADOR</div>
+  <div class="digit-group" data-x="148.08" data-top="756.00" data-h="12.36" data-w="242.40" data-len="15" data-val="" data-font="Helvetica, Arial, sans-serif" data-weight="normal" data-size="9pt"></div>
+
+  <!-- Campos 50, 51 -->
+  <div class="box" style="left:32.04pt; top:774.36pt; width:87.72pt; height:30.72pt;"></div>
+  <div class="lbl" style="left:34.44pt; top:771.00pt;">50-DATA DA AUTORIZAÇÃO</div>
+  <input class="inp" type="text" value="" style="left:33pt; top:782pt; width:85pt; height:16pt; font-size:9pt; text-align:center;">
+
+  <div class="box" style="left:119.76pt; top:774.36pt; width:270.72pt; height:30.72pt;"></div>
+  <div class="lbl" style="left:161.28pt; top:771.00pt;">51 - ASSINATURA E CARIMBO (Nº DO REGISTRO DO CONSELHO)</div>
+  <input class="inp" type="text" value="" style="left:121pt; top:782pt; width:268pt; height:16pt; font-size:9pt;">
+</div>
+
+<script>
+  // Cria exatamente as divisórias verticais e células editáveis nas posições matemáticas do PDF
+  const sheet = document.getElementById('sheet');
+  document.querySelectorAll('.digit-group').forEach(grp => {
+    const x0 = parseFloat(grp.dataset.x);
+    const top = parseFloat(grp.dataset.top);
+    const h = parseFloat(grp.dataset.h);
+    const w = parseFloat(grp.dataset.w);
+    const len = parseInt(grp.dataset.len, 10);
+    const val = grp.dataset.val || '';
+    const font = grp.dataset.font;
+    const weight = grp.dataset.weight;
+    const size = grp.dataset.size;
+    const step = w / len;
+
+    for (let i = 0; i < len; i++) {
+      if (i > 0) {
+        const tick = document.createElement('div');
+        tick.className = 'tick-line';
+        tick.style.left = (x0 + i * step) + 'pt';
+        tick.style.top = top + 'pt';
+        tick.style.height = h + 'pt';
+        sheet.appendChild(tick);
+      }
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.maxLength = 1;
+      inp.className = 'cell-inp';
+      inp.style.left = (x0 + i * step + 0.5) + 'pt';
+      inp.style.top = (top - 0.5) + 'pt';
+      inp.style.width = (step - 1) + 'pt';
+      inp.style.height = (h + 0.5) + 'pt';
+      inp.style.fontFamily = font;
+      inp.style.fontWeight = weight;
+      inp.style.fontSize = size;
+      inp.value = val[i] || '';
+      inp.dataset.grpId = x0 + '_' + top;
+      inp.dataset.idx = i;
+
+      inp.addEventListener('input', (e) => {
+        if (e.target.value.length === 1) {
+          const next = sheet.querySelector(`.cell-inp[data-grp-id="${inp.dataset.grpId}"][data-idx="${i + 1}"]`);
+          if (next) next.focus();
+        }
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !inp.value) {
+          const prev = sheet.querySelector(`.cell-inp[data-grp-id="${inp.dataset.grpId}"][data-idx="${i - 1}"]`);
+          if (prev) prev.focus();
+        }
+      });
+      sheet.appendChild(inp);
+    }
+  });
+
+  function setSexo(s) {
+    document.getElementById('sexo-m').textContent = s === 'M' ? 'X' : '';
+    document.getElementById('sexo-f').textContent = s === 'F' ? 'X' : '';
+  }
+
+  function toggleGroup(el, grp) {
+    const mark = el.querySelector('.pmark');
+    const active = mark.textContent === 'X';
+    document.querySelectorAll(`.pmark[data-grp="${grp}"]`).forEach(m => m.textContent = '');
+    if (!active) mark.textContent = 'X';
+  }
+
+  function toggleOne(el) {
+    const mark = el.querySelector('.pmark');
+    mark.textContent = mark.textContent === 'X' ? '' : 'X';
+  }
+
+  function limparTudo() {
+    if (!confirm('Deseja limpar todos os campos preenchidos?')) return;
+    document.querySelectorAll('#sheet input, #sheet textarea').forEach(el => el.value = '');
+    document.querySelectorAll('.chk-box, .pmark').forEach(el => el.textContent = '');
+  }
+</script>
+</body>
+</html>
