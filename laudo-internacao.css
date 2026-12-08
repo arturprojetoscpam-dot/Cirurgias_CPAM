@@ -21,3 +21,7 @@
 .cpam-aih-delete{background:#fff;color:#a33c2e;border:1px solid #efcfca}
 .cpam-aih-delete:hover{background:#fff5f3}
 @keyframes cpamAihModalIn{from{opacity:0;transform:translateY(7px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Em telas estreitas, preservar a escala legível do formulário original. */
+#cpamAihFrameHost{width:100%;max-width:100%;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.cpam-aih-model-frame{width:793px!important;max-width:none!important}.cpam-aih-form{overflow-x:auto;overscroll-behavior-x:contain}.cpam-aih-footer-actions{display:grid;grid-template-columns:1fr;gap:8px}.cpam-aih-footer-actions button{width:100%}}
