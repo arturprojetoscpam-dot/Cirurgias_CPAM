@@ -19,8 +19,8 @@ function defaults(p){
 }
 function field(id,label,val,o={}){
  const wide=o.wide?' cpam-aih-wide':'',type=o.type||'text';let c='';
- if(type==='textarea')c='<textarea data-field="'+id+'" rows="'+(o.rows||3)+'">'+esc(val||'')+'</textarea>';
- else if(type==='select')c='<select data-field="'+id+'"><option value="">Selecionar</option>'+(o.options||[]).map(x=>'<option '+(String(val||'')===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>';
+ if(type==='textarea')c='<textarea data-field="'+id+'" rows="'+(o.rows||3)+'" '+(o.readonly?'readonly':'')+'>'+esc(val||'')+'</textarea>';
+ else if(type==='select')c='<select data-field="'+id+'" '+(o.readonly?'disabled':'')+'><option value="">Selecionar</option>'+(o.options||[]).map(x=>'<option '+(String(val||'')===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select>';
  else c='<input data-field="'+id+'" type="'+type+'" value="'+esc(val||'')+'">';
  return '<label class="cpam-aih-field'+wide+'"><span>'+esc(label)+'</span>'+c+'</label>';
 }
@@ -28,7 +28,7 @@ function phone(n,v){return '<div class="cpam-aih-phone">'+field(n,n+' · DDD',v[
 function section(t,c){return '<section class="cpam-aih-section"><h4>'+esc(t)+'</h4><div class="cpam-aih-grid">'+c+'</div></section>';}
 function formHtml(d,ro){
  const v=d.dados||{},g=k=>v[String(k)]??'',f=(n,o={})=>field(n,n+' · '+labels[n],g(n),o);
- const s1=[1,2,3,4].map(n=>field(n,n+' · '+labels[n],g(n))).join('');
+ const s1=[1,2,3,4].map(n=>field(n,n+' · '+labels[n],g(n),{readonly:true})).join('');
  const s2=f(5)+f(6)+f(7)+f(8)+f(9,{type:'select',options:['Masculino','Feminino','Não informado']})+f(10)+f(11)+phone(12,v)+f(13)+phone(14,v)+f(15,{wide:true})+f(16)+f(17)+f(18)+f(19);
  const s3=f(20,{type:'textarea',rows:4,wide:true})+f(21,{type:'textarea',rows:3,wide:true})+f(22,{type:'textarea',rows:3,wide:true})+f(23)+f(24)+f(25)+f(26);
  const s4=f(27)+f(28)+f(29)+f(30,{type:'select',options:['Eletiva','Urgência']})+field('31_documento','31 · Documento',g('31_documento'),{type:'select',options:['CNS','CPF']})+f(32)+f(33)+f(34)+f(35);
@@ -36,7 +36,7 @@ function formHtml(d,ro){
  const s5=field('causa_externa','36–38 · Causa externa',causa,{type:'select',options:['Acidente de trânsito','Acidente de trabalho típico','Acidente de trabalho trajeto','Não se aplica']})+[39,40,41,42,43,44].map(f).join('')+field(45,'45 · Vínculo com a previdência',g(45),{type:'select',options:['Empregado','Empregador','Autônomo','Desempregado','Aposentado','Não segurado']});
  const s6=f(46)+f(47)+field('48_documento','48 · Documento',g('48_documento'),{type:'select',options:['CNS','CPF']})+f(49)+f(50)+f(51)+f(52,{type:'textarea',rows:2,wide:true});
  let html=section('1 · Identificação do estabelecimento de saúde',s1)+section('2 · Identificação do paciente',s2)+section('3 · Justificativa da internação',s3)+section('4 · Procedimento solicitado',s4)+section('5 · Causas externas (acidentes ou violências)',s5)+section('6 · Autorização',s6);
- if(ro)html=html.replace(/<input data-field/g,'<input readonly data-field').replace(/<textarea data-field/g,'<textarea readonly data-field').replace(/<select data-field/g,'<select disabled data-field');
+ if(ro)html=html.replace(/<input (?!readonly)(data-field)/g,'<input readonly $1').replace(/<textarea (?!readonly)(data-field)/g,'<textarea readonly $1').replace(/<select (?!disabled)(data-field)/g,'<select disabled $1');
  return html;
 }
 async function user(){const r=await supabaseClient.auth.getUser();if(r.error)throw r.error;return r.data.user;}
