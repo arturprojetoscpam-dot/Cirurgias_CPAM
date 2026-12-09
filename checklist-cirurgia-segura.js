@@ -53,7 +53,7 @@ async function save(finish,body){
  try{
   const q=ck?await supabaseClient.from('cpam_checklists_cirurgia_segura').update(payload).eq('id',ck.id).eq('status','rascunho').select().single():await supabaseClient.from('cpam_checklists_cirurgia_segura').insert(payload).select().single();
   if(q.error)throw q.error;ck=q.data;
-  const u=await supabaseClient.from('cirurgias').update({checklist_cirurgia_segura:true}).eq('id',cir.id);if(u.error)throw u.error;
+  if(finish){const u=await supabaseClient.from('cirurgias').update({checklist_cirurgia_segura:true}).eq('id',cir.id);if(u.error)throw u.error;}
   if(typeof exibirToast==='function')exibirToast(finish?'Checklist finalizado com sucesso.':'Rascunho do checklist salvo.','sucesso');
   if(finish){readOnly=true;render(body);}else if(typeof window.cpamChecklistRenderizarHistorico==='function')window.cpamChecklistRenderizarHistorico();
  }catch(e){console.error(e);if(typeof exibirToast==='function')exibirToast('Não foi possível salvar o checklist: '+(e.message||''),'erro');else alert(e.message||'Falha ao salvar.');}
