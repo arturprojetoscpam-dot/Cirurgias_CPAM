@@ -5355,6 +5355,54 @@ body #toastContainer>*{pointer-events:auto!important}
 
 
 
+<style id="cpam-detalhes-header-fix">
+#secDetalhesCirurgia .detalhe-cirurgia-page-header{
+  position:relative!important;top:auto!important;z-index:1!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-areas:"heading actions" "patient patient"!important;
+  align-items:center!important;gap:14px 22px!important;
+  width:100%!important;min-width:0!important;min-height:0!important;
+  margin:0!important;padding:16px 18px!important;overflow:visible!important;
+}
+#secDetalhesCirurgia .detalhe-cirurgia-page-header .cpam-page-heading{
+  grid-area:heading!important;min-width:0!important;width:100%!important;
+  margin:0!important;padding:0!important;
+}
+#secDetalhesCirurgia .detalhe-cirurgia-page-header .cpam-page-heading h1{color:#fff!important}
+#secDetalhesCirurgia .detalhe-cirurgia-page-header .cpam-page-heading p{overflow-wrap:anywhere!important}
+#secDetalhesCirurgia .detalhe-cirurgia-page-header .detalhe-header-procedure{
+  display:block!important;max-width:100%!important;overflow-wrap:anywhere!important;
+}
+#secDetalhesCirurgia .detalhe-cirurgia-page-header .detalhe-header-actions{
+  grid-area:actions!important;display:flex!important;flex-wrap:wrap!important;
+  justify-content:flex-end!important;align-items:center!important;gap:7px!important;
+  min-width:0!important;margin:0!important;
+}
+#secDetalhesCirurgia .detalhe-cirurgia-page-header .cpam-patient-summary-card{
+  grid-area:patient!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(180px,auto)!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;gap:10px 22px!important;
+}
+@media(max-width:767px){
+  #secDetalhesCirurgia .detalhe-cirurgia-page-header{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"heading" "patient" "actions"!important;
+    gap:11px!important;padding:12px!important;
+  }
+  #secDetalhesCirurgia .detalhe-cirurgia-page-header .cpam-patient-summary-card{
+    grid-template-columns:minmax(0,1fr) minmax(0,auto)!important;
+    gap:8px 10px!important;padding:10px!important;
+  }
+  #secDetalhesCirurgia .detalhe-cirurgia-page-header .detalhe-header-actions{
+    justify-content:flex-start!important;justify-self:stretch!important;
+    width:100%!important;gap:6px!important;
+  }
+  #secDetalhesCirurgia .detalhe-cirurgia-page-header .detalhe-header-actions button{
+    min-height:34px!important;padding:7px 9px!important;font-size:11px!important;
+  }
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -8380,7 +8428,20 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para imprimir a descrição cirúrgica.','erro');return;}
             w.document.open();w.document.write(html);w.document.close();
         }
-        function fecharModalDetalhes(){document.getElementById('secDetalhesCirurgia').classList.add('hidden');if(telaAnteriorDetalhes==='cadastroPaciente')document.getElementById('secCadastroPaciente').classList.remove('hidden');else if(telaAnteriorDetalhes==='historico')document.getElementById('secHistoricoCirurgias').classList.remove('hidden');else document.getElementById('secPacientes').classList.remove('hidden');window.scrollTo({top:0,behavior:'auto'});}
+        function fecharModalDetalhes(){
+            const estado=history.state||{};
+            if(estado.cpam===true&&typeof estado.rotaAnterior==='string'&&estado.rotaAnterior.startsWith('/')&&estado.rotaAnterior!=='/login'){
+                history.back();
+                return;
+            }
+            document.getElementById('secDetalhesCirurgia').classList.add('hidden');
+            if(telaAnteriorDetalhes==='cadastroPaciente')document.getElementById('secCadastroPaciente').classList.remove('hidden');
+            else if(telaAnteriorDetalhes==='historico')document.getElementById('secHistoricoCirurgias').classList.remove('hidden');
+            else document.getElementById('secPacientes').classList.remove('hidden');
+            const rotaFallback=telaAnteriorDetalhes==='cadastroPaciente'?'/pacientes':(telaAnteriorDetalhes==='historico'?'/pacientes':'/pesquisar-paciente');
+            history.replaceState({rota:rotaFallback,cpam:true,rotaAnterior:null},'',rotaFallback);
+            window.scrollTo({top:0,behavior:'auto'});
+        }
         function formatarData(d){if(!d)return '-';if(d.includes('/'))return d;const p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d;}
         function idadeNaData(nascimento, referencia){
             const parseData=(valor)=>{
@@ -8583,8 +8644,9 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         function definirRota(caminho,substituir){
             const destino=caminho==='/'?'/login':caminho;
             if(caminhoAtual()===destino)return;
+            const rotaAnterior=(!substituir&&caminhoAtual().startsWith('/')&&caminhoAtual()!=='/login')?caminhoAtual():(history.state?.rotaAnterior||null);
             const metodo=substituir?'replaceState':'pushState';
-            history[metodo]({rota:destino},'',destino);
+            history[metodo]({rota:destino,cpam:true,rotaAnterior},'',destino);
         }
         function resolverRotaAtual(){
             const caminho=caminhoAtual();
