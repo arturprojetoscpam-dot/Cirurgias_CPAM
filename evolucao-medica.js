@@ -165,6 +165,7 @@
     function cpamEvoAbrirJanelaImpressao(d){const w=window.open('','_blank');if(!w){cpamEvoAviso('Permita a abertura de janelas para imprimir o documento.');return;}w.addEventListener('load',async()=>{const imagens=Array.from(w.document.images);await Promise.all(imagens.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.addEventListener('load',resolve,{once:true});img.addEventListener('error',resolve,{once:true});})));w.focus();w.print();},{once:true});w.document.open();w.document.write(cpamEvoHtmlImpressao(d,cpamEvoPaciente()));w.document.close();}
     const cpamProntuarioMenu=[
         ['cirurgias','Cirurgias','fa-list-check'],
+        ['checklists','Checklist Cirurgia Segura','fa-clipboard-check'],
         ['agendadas','Cirurgias agendadas','fa-calendar-check'],
         ['dados','Dados pessoais','fa-user'],
         ['descricao','Descrição Cirúrgica','fa-file-lines'],
@@ -315,6 +316,7 @@
             cpamEvoCarregarLista();
         }
         if(valido==='agendadas')cpamProntuarioRenderizarAgendadas();
+        if(valido==='checklists'&&typeof window.cpamChecklistRenderizarHistorico==='function')window.cpamChecklistRenderizarHistorico();
         if(valido==='gastro')cpamProntuarioRenderizarGastro();
         if(valido==='biopsias')cpamProntuarioRenderizarBiopsias();
         if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
