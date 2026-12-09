@@ -7918,7 +7918,7 @@ async function entrar(evento){
         }
 
         function atualizarBotaoChecklistBloco(){const area=document.getElementById('areaBotaoChecklistBloco'),campo=document.getElementById('cir_checklist_segura');if(area&&campo)area.classList.toggle('hidden',campo.value!=='true');}
-        function solicitarAberturaChecklistBloco(){const campo=document.getElementById('cir_checklist_segura');if(!campo||campo.value!=='true')return;if(cirurgiaModalAtual?.id){window.cpamChecklistAbrir?.(cirurgiaModalAtual.id,pacienteHistoricoAtual?.id);return;}abrirChecklistAoSalvar=true;const form=document.getElementById('formModalCirurgia');if(form?.requestSubmit)form.requestSubmit();else form?.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}
+        function solicitarAberturaChecklistBloco(){const campo=document.getElementById('cir_checklist_segura');if(!campo||campo.value!=='true')return;if(cirurgiaModalAtual?.id){window.cpamChecklistAbrir?.(cirurgiaModalAtual.id,pacienteHistoricoAtual?.id);return;}const form=document.getElementById('formModalCirurgia');if(form?.reportValidity&&!form.reportValidity())return;abrirChecklistAoSalvar=true;if(form?.requestSubmit)form.requestSubmit();else form?.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}
         async function abrirModalCirurgia(registro){
             if(!pacienteHistoricoAtual)return;
             document.querySelector('#secCadastroCirurgia .cpam-sticky-context')?.classList.remove('cpam-resposta-bloco-header');
