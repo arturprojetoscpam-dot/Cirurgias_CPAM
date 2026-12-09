@@ -3861,6 +3861,34 @@
           #authScreen.login-screen{padding:8px!important}
           #authScreen .login-card{margin:auto 0!important}
         }
+
+        /* Correção isolada do cabeçalho da rota /pendenciarespostabloco/:id. */
+        #secCadastroCirurgia .cpam-sticky-context.cpam-resposta-bloco-header{
+          display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;
+          height:auto!important;min-height:max-content!important;max-height:none!important;
+          overflow:visible!important;padding:16px 20px 24px!important;gap:12px!important;
+        }
+        #secCadastroCirurgia .cpam-sticky-context.cpam-resposta-bloco-header #cirPacienteCabecalhoIdentificacao{
+          position:static!important;inset:auto!important;transform:none!important;float:none!important;
+          display:grid!important;grid-template-columns:minmax(0,1fr) minmax(130px,.35fr)!important;
+          align-items:center!important;gap:12px!important;width:100%!important;max-width:none!important;
+          min-width:0!important;height:auto!important;max-height:none!important;margin:0!important;
+          flex:0 0 100%!important;overflow:visible!important;box-sizing:border-box!important;
+        }
+        #secCadastroCirurgia .cpam-sticky-context.cpam-resposta-bloco-header #cirPacienteCabecalhoIdentificacao>*{
+          min-width:0!important;position:static!important;
+        }
+        #secCadastroCirurgia #formModalCirurgia .cpam-resposta-bloco-alerta{
+          position:relative!important;display:block!important;clear:both!important;
+          width:auto!important;margin:16px 0 0!important;box-sizing:border-box!important;
+        }
+        @media(max-width:640px){
+          #secCadastroCirurgia .cpam-sticky-context.cpam-resposta-bloco-header{padding:14px 14px 22px!important}
+          #secCadastroCirurgia .cpam-sticky-context.cpam-resposta-bloco-header #cirPacienteCabecalhoIdentificacao{
+            grid-template-columns:minmax(0,1fr)!important;
+          }
+          #secCadastroCirurgia #formModalCirurgia .cpam-resposta-bloco-alerta{margin-top:16px!important}
+        }
 </style>
 
 <style>
@@ -7890,6 +7918,7 @@ async function entrar(evento){
 
         async function abrirModalCirurgia(registro){
             if(!pacienteHistoricoAtual)return;
+            document.querySelector('#secCadastroCirurgia .cpam-sticky-context')?.classList.remove('cpam-resposta-bloco-header');
             telaAnteriorCirurgia=agendamentoEletivoAtual?'agenda':(!document.getElementById('secCadastroPaciente').classList.contains('hidden')?'cadastroPaciente':(!document.getElementById('secDetalhesCirurgia').classList.contains('hidden')?'detalhes':'historico'));
             cirurgiaModalAtual=registro||null;const form=document.getElementById('formModalCirurgia');form.reset();
             document.getElementById('cir_procedimento_catalogo_codigo').value='';['cir_cirurgiao','cir_auxiliar','cir_anestesista','cir_instrumentador'].forEach(c=>document.getElementById(c+'_profissional_id').value='');ocultarResultadosProcedimentos();ocultarResultadosProfissionais();
@@ -7957,10 +7986,12 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 document.getElementById('cir_opme_descricao').classList.toggle('hidden',registro.opme_necessaria!==true);
                 const profissional=registro.profissional_responsavel_id?agendaEletivaProfissionais[registro.profissional_responsavel_id]:null;
                 if(profissional){preencherCampo('cir_cirurgiao',profissional.nome||profissional.nome_abreviado||'');preencherCampo('cir_cirurgiao_profissional_id',profissional.id);preencherCampo('cir_crm_cir',profissional.crm||'');}
+                const cabecalhoResposta=document.querySelector('#secCadastroCirurgia .cpam-sticky-context');
+                cabecalhoResposta?.classList.add('cpam-resposta-bloco-header');
                 document.getElementById('tituloModalCirurgia').textContent='Responder solicitação cirúrgica';
                 document.getElementById('subtituloModalCirurgia').textContent='Dados do agendamento preenchidos · '+gastroFormatarData(registro.data_prevista);
                 const alerta=document.getElementById('avisoAgendamentoVinculado');if(alerta)alerta.remove();
-                const aviso=document.createElement('div');aviso.id='avisoAgendamentoVinculado';aviso.className='mx-4 mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900';aviso.innerHTML='<strong>Solicitação vinculada à agenda.</strong> Os dados do paciente, procedimento, médico, data, local, turno e OPME foram preenchidos automaticamente. Complete os dados do Bloco e selecione se o procedimento foi realizado ou cancelado.';
+                const aviso=document.createElement('div');aviso.id='avisoAgendamentoVinculado';aviso.className='cpam-resposta-bloco-alerta mx-4 mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs text-emerald-900';aviso.innerHTML='<strong>Solicitação vinculada à agenda.</strong> Os dados do paciente, procedimento, médico, data, local, turno e OPME foram preenchidos automaticamente. Complete os dados do Bloco e selecione se o procedimento foi realizado ou cancelado.';
                 document.getElementById('formModalCirurgia').prepend(aviso);
             }catch(error){agendamentoEletivoAtual=null;console.error(error);exibirToast('Não foi possível abrir a solicitação: '+(error.message||''),'erro');}
         }
