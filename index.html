@@ -5324,52 +5324,7 @@ body #toastContainer>*{pointer-events:auto!important}
 </style>
 
 
-<style id="cpam-home-fluid-grid-final">
-/* Acesso rápido: grade fluida, cards completos e altura uniforme por linha. */
-#appShell main{min-width:0!important;max-width:100%!important;overflow-x:hidden!important}
-#secInicio{
- box-sizing:border-box!important;display:grid!important;
- grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important;
- grid-auto-flow:row!important;grid-auto-rows:1fr!important;
- align-items:stretch!important;align-content:start!important;
- gap:14px!important;width:100%!important;max-width:100%!important;
- min-width:0!important;min-height:0!important;height:auto!important;
- overflow-x:hidden!important;
-}
-#secInicio>div:first-child{grid-column:1/-1!important;min-width:0!important}
-#secInicio>.cpam-home-group{display:contents!important}
-#secInicio .cpam-home-group-heading{display:none!important}
-#secInicio .cpam-home-group-grid{display:contents!important}
-#secInicio .cpam-home-card{
- box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
- align-items:stretch!important;justify-content:flex-start!important;
- float:none!important;position:relative!important;
- width:100%!important;max-width:100%!important;min-width:0!important;
- height:100%!important;min-height:174px!important;align-self:stretch!important;
- gap:10px!important;padding:16px!important;overflow:hidden!important;
-}
-#secInicio .cpam-home-card .cpam-home-top{flex:0 0 auto!important}
-#secInicio .cpam-home-card .cpam-home-title{
- flex:0 0 auto!important;min-height:2.55em!important;
-}
-#secInicio .cpam-home-card .cpam-home-description{flex:1 1 auto!important;min-height:0!important}
-#secInicio .cpam-home-card .cpam-home-badge{margin-top:auto!important}
-@media(max-width:639px){
- #secInicio{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
- #secInicio .cpam-home-card{min-height:0!important;height:100%!important;padding:14px!important;gap:8px!important}
- #secInicio .cpam-home-card .cpam-home-title{min-height:0!important;font-size:15px!important}
- #secInicio .cpam-home-card .cpam-home-description{font-size:11px!important;line-height:1.45!important}
-}
-@media(min-width:640px) and (max-width:1023px){
- #secInicio{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
-}
-@media(min-width:1024px){
- #secInicio{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))!important}
-}
-@media(prefers-reduced-motion:reduce){
- #secInicio .cpam-home-card{transition:none!important}
-}
-</style>
+
 
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
