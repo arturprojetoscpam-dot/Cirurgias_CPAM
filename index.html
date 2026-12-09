@@ -5445,6 +5445,30 @@ body #toastContainer>*{pointer-events:auto!important}
   }
 }
 </style>
+
+<style id="cpam-header-logo-size-improvement">
+  /* Logo CPAM com presença visual maior, mantendo proporção e responsividade */
+  #appShell>header.cpam-main-header .header-brand-logo{
+    display:block!important;
+    flex:0 0 auto!important;
+    width:auto!important;
+    height:48px!important;
+    max-width:150px!important;
+    object-fit:contain!important;
+  }
+  @media(max-width:850px){
+    #appShell>header.cpam-main-header .header-brand-logo{
+      height:42px!important;
+      max-width:112px!important;
+    }
+  }
+  @media(max-width:390px){
+    #appShell>header.cpam-main-header .header-brand-logo{
+      height:38px!important;
+      max-width:88px!important;
+    }
+  }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
