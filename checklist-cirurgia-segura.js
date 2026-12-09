@@ -57,7 +57,10 @@ async function save(finish,body){
   if(typeof exibirToast==='function')exibirToast(finish?'Checklist finalizado com sucesso.':'Rascunho do checklist salvo.','sucesso');
   // Após confirmar a gravação no banco, fecha o painel para devolver o usuário ao prontuário.
   document.getElementById('cpamCseg')?.remove();
-  if(typeof window.cpamChecklistRenderizarHistorico==='function')await window.cpamChecklistRenderizarHistorico();
+  if(typeof window.cpamChecklistRenderizarHistorico==='function'){
+   try{await window.cpamChecklistRenderizarHistorico();}
+   catch(refreshError){console.error('Checklist salvo, mas o histórico não pôde ser atualizado:',refreshError);}
+  }
  }catch(e){console.error(e);if(typeof exibirToast==='function')exibirToast('Não foi possível salvar o checklist: '+(e.message||''),'erro');else alert(e.message||'Falha ao salvar.');}
  finally{if(btn?.isConnected){btn.disabled=false;btn.textContent=finish?'Finalizar checklist':'Salvar rascunho';}}
 }
