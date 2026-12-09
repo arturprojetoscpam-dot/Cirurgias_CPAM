@@ -7480,7 +7480,21 @@ async function entrar(evento){
             if(!perfilAtual||!['administrador','coordenacao','cadastro'].includes(perfilAtual.role)){exibirToast('Seu perfil não permite registrar cirurgias.','erro');return;}
             abrirModalCirurgia(null);
         }
-        function fecharModalCirurgia(){document.getElementById('secCadastroCirurgia').classList.add('hidden');document.getElementById('avisoAgendamentoVinculado')?.remove();agendamentoEletivoAtual=null;document.getElementById('secPacientesAgendadosHoje').classList.remove('hidden');if(typeof carregarDadosAgendaEletiva==='function')carregarDadosAgendaEletiva();if(typeof renderizarPacientesAgendadosHoje==='function')renderizarPacientesAgendadosHoje();window.scrollTo({top:0,behavior:'auto'});}
+        function fecharModalCirurgia(){
+            const estado=history.state||{},rota=caminhoAtual();
+            const podeVoltarHistorico=estado.cpamModalCirurgia===true||
+                (typeof estado.rotaAnterior==='string'&&estado.rotaAnterior.startsWith('/')&&estado.rotaAnterior!=='/login'&&
+                ( /\/cirurgias\/[^/]+\/editar$/.test(rota)||rota.startsWith('/pendenciarespostabloco/') ));
+            if(podeVoltarHistorico){history.back();return;}
+            document.getElementById('secCadastroCirurgia').classList.add('hidden');
+            document.getElementById('avisoAgendamentoVinculado')?.remove();
+            agendamentoEletivoAtual=null;
+            const destinos={detalhes:'secDetalhesCirurgia',cadastroPaciente:'secCadastroPaciente',historico:'secHistoricoCirurgias',pesquisa:'secPacientes',pacientesHoje:'secPacientesAgendadosHoje',secAgendamentosEletivos:'secAgendamentosEletivos',secPacientesRegulados:'secPacientesRegulados',secPendenciasBloco:'secPendenciasBloco'};
+            const secao=document.getElementById(destinos[telaAnteriorCirurgia]||'secHistoricoCirurgias');
+            secao?.classList.remove('hidden');
+            if(telaAnteriorCirurgia==='pacientesHoje'){if(typeof carregarDadosAgendaEletiva==='function')carregarDadosAgendaEletiva();if(typeof renderizarPacientesAgendadosHoje==='function')renderizarPacientesAgendadosHoje();}
+            window.scrollTo({top:0,behavior:'auto'});
+        }
         let cancelamentosCache=[];
         async function carregarCatalogoCancelamentos(){
             if(cancelamentosCache.length)return;
@@ -7969,8 +7983,16 @@ async function entrar(evento){
         function solicitarAberturaChecklistBloco(){const campo=document.getElementById('cir_checklist_segura');if(!campo||campo.value!=='true')return;if(cirurgiaModalAtual?.id){window.cpamChecklistAbrir?.(cirurgiaModalAtual.id,pacienteHistoricoAtual?.id);return;}const form=document.getElementById('formModalCirurgia');if(form?.reportValidity&&!form.reportValidity())return;abrirChecklistAoSalvar=true;if(form?.requestSubmit)form.requestSubmit();else form?.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}
         async function abrirModalCirurgia(registro){
             if(!pacienteHistoricoAtual)return;
+            const secoesOrigem=['secDetalhesCirurgia','secCadastroPaciente','secHistoricoCirurgias','secPacientes','secPacientesAgendadosHoje','secAgendamentosEletivos','secPacientesRegulados','secPendenciasBloco'];
+            const origemVisivel=secoesOrigem.find(id=>{const el=document.getElementById(id);return el&&!el.classList.contains('hidden')&&getComputedStyle(el).display!=='none';})||'secHistoricoCirurgias';
+            telaAnteriorCirurgia=origemVisivel==='secDetalhesCirurgia'?'detalhes':origemVisivel==='secCadastroPaciente'?'cadastroPaciente':origemVisivel==='secHistoricoCirurgias'?'historico':origemVisivel==='secPacientesAgendadosHoje'?'pacientesHoje':origemVisivel;
+            const rotaRegistroAtual=caminhoAtual();
+            const rotaEspecial=rotaRegistroAtual.startsWith('/pendenciarespostabloco/')||/\/cirurgias\/[^/]+\/editar$/.test(rotaRegistroAtual);
+            if(!agendamentoEletivoAtual&&!rotaEspecial){
+                history.pushState({...(history.state||{}),rota:rotaRegistroAtual,cpam:true,cpamModalCirurgia:true,telaAnteriorCirurgia},'',location.href);
+            }
             document.querySelector('#secCadastroCirurgia .cpam-sticky-context')?.classList.remove('cpam-resposta-bloco-header');
-            telaAnteriorCirurgia='pacientesHoje';abrirChecklistAoSalvar=false;
+            abrirChecklistAoSalvar=false;
             cirurgiaModalAtual=registro||null;const form=document.getElementById('formModalCirurgia');form.reset();
             document.getElementById('cir_procedimento_catalogo_codigo').value='';['cir_cirurgiao','cir_auxiliar','cir_anestesista','cir_instrumentador'].forEach(c=>document.getElementById(c+'_profissional_id').value='');ocultarResultadosProcedimentos();ocultarResultadosProfissionais();
             const p=pacienteHistoricoAtual;
