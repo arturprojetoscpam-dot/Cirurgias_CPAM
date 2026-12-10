@@ -6754,7 +6754,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         }
 
         window.addEventListener('DOMContentLoaded',async function(){
-            document.getElementById('Data_da_Cirurgia').valueAsDate=new Date();
+            document.getElementById('Data_da_Cirurgia').value=cpamHojeLocalISO();
             // A sessão é restaurada uma única vez por getSession().
             // O listener fica responsável apenas por recuperação de senha e logout.
             supabaseClient.auth.onAuthStateChange(function(evento,sessao){
@@ -8064,7 +8064,7 @@ async function entrar(evento){
             const p=pacienteHistoricoAtual;
             preencherTexto('cirPacienteNome',p.nome_paciente);preencherTexto('cirPacienteNomeSticky',p.nome_paciente);preencherTexto('cirPacienteCodigo',formatarCodigoPaciente(p.codigo_paciente));preencherTexto('cirPacienteCodigoSticky',formatarCodigoPaciente(p.codigo_paciente));preencherTexto('cirPacienteNascimento',formatarData(p.data_nascimento));preencherTexto('cirPacienteIdade',calcularIdade(p.data_nascimento));preencherTexto('cirPacienteMae',p.nome_mae);preencherTexto('cirPacienteCpf',p.cpf);
             await carregarCatalogoCancelamentos();
-            const r=registro||{};const procedimentoResolvido=registro?await resolverNomeProcedimento(registro):'';if(r.Especialidade&&!Array.from(document.getElementById('cir_especialidade').options).some(o=>o.value===r.Especialidade)){document.getElementById('cir_especialidade').add(new Option(r.Especialidade,r.Especialidade));}preencherCampo('cir_be_vitai',r.NBE||p.numero_be_vitai);preencherCampo('cir_data',normalizarDataParaInput(r.Data_da_Cirurgia)||new Date().toISOString().slice(0,10));preencherCampo('cir_inicio',r.horario_inicio?String(r.horario_inicio).slice(0,5):'');preencherCampo('cir_fim',r.horario_fim?String(r.horario_fim).slice(0,5):'');preencherCampo('cir_sala',r.sala_cirurgica);preencherCampo('cir_especialidade',r.Especialidade);preencherCampo('cir_carater',r.Carater_Atendimento||(agendamentoEletivoAtual?'ELETIVA':''));preencherCampo('cir_status',r.Situaçao||'');preencherCampo('cir_procedimento',procedimentoResolvido||r.Procedimento1);preencherCampo('cir_codigo',r.codigo_tuss_sus);preencherCampo('cir_procedimento_catalogo_codigo',r.procedimento_catalogo_codigo);definirMotivoCancelamento('cir_motivo_cancelamento',r.id_cancelamento,r.Mot_Cancelam,r.responsabilidade_cancelamento);preencherCampo('cir_descricao_cancelamento',r.Obs_Cancelam);preencherCampo('cir_cirurgiao',r.Medico);preencherCampo('cir_auxiliar',r.medico_auxiliar);preencherCampo('cir_cirurgiao_profissional_id',r.cirurgiao_profissional_id);preencherCampo('cir_auxiliar_profissional_id',r.auxiliar_profissional_id);preencherCampo('cir_anestesista',r.Anestesista);preencherCampo('cir_anestesista_profissional_id',r.anestesista_profissional_id);preencherCampo('cir_instrumentador',r.instrumentador_enfermagem);preencherCampo('cir_instrumentador_profissional_id',r.instrumentador_profissional_id);preencherCampo('cir_crm_cir',r.CRM_CIR);preencherCampo('cir_crm_anest',r.CRM_ANEST);preencherCampo('cir_anestesia',r.Anestesia1);preencherCampo('cir_biopsia',r.biopsia_encaminhada==null?'':String(r.biopsia_encaminhada));preencherCampo('cir_uti',r.encaminhado_uti==null?'':String(r.encaminhado_uti));preencherCampo('cir_hemoderivados',r.necessitou_hemoderivados==null?'':String(r.necessitou_hemoderivados));preencherCampo('cir_checklist_segura',r.checklist_cirurgia_segura==null?'':String(r.checklist_cirurgia_segura));
+            const r=registro||{};const procedimentoResolvido=registro?await resolverNomeProcedimento(registro):'';if(r.Especialidade&&!Array.from(document.getElementById('cir_especialidade').options).some(o=>o.value===r.Especialidade)){document.getElementById('cir_especialidade').add(new Option(r.Especialidade,r.Especialidade));}preencherCampo('cir_be_vitai',r.NBE||p.numero_be_vitai);preencherCampo('cir_data',normalizarDataParaInput(r.Data_da_Cirurgia)||cpamHojeLocalISO());preencherCampo('cir_inicio',r.horario_inicio?String(r.horario_inicio).slice(0,5):'');preencherCampo('cir_fim',r.horario_fim?String(r.horario_fim).slice(0,5):'');preencherCampo('cir_sala',r.sala_cirurgica);preencherCampo('cir_especialidade',r.Especialidade);preencherCampo('cir_carater',r.Carater_Atendimento||(agendamentoEletivoAtual?'ELETIVA':''));preencherCampo('cir_status',r.Situaçao||'');preencherCampo('cir_procedimento',procedimentoResolvido||r.Procedimento1);preencherCampo('cir_codigo',r.codigo_tuss_sus);preencherCampo('cir_procedimento_catalogo_codigo',r.procedimento_catalogo_codigo);definirMotivoCancelamento('cir_motivo_cancelamento',r.id_cancelamento,r.Mot_Cancelam,r.responsabilidade_cancelamento);preencherCampo('cir_descricao_cancelamento',r.Obs_Cancelam);preencherCampo('cir_cirurgiao',r.Medico);preencherCampo('cir_auxiliar',r.medico_auxiliar);preencherCampo('cir_cirurgiao_profissional_id',r.cirurgiao_profissional_id);preencherCampo('cir_auxiliar_profissional_id',r.auxiliar_profissional_id);preencherCampo('cir_anestesista',r.Anestesista);preencherCampo('cir_anestesista_profissional_id',r.anestesista_profissional_id);preencherCampo('cir_instrumentador',r.instrumentador_enfermagem);preencherCampo('cir_instrumentador_profissional_id',r.instrumentador_profissional_id);preencherCampo('cir_crm_cir',r.CRM_CIR);preencherCampo('cir_crm_anest',r.CRM_ANEST);preencherCampo('cir_anestesia',r.Anestesia1);preencherCampo('cir_biopsia',r.biopsia_encaminhada==null?'':String(r.biopsia_encaminhada));preencherCampo('cir_uti',r.encaminhado_uti==null?'':String(r.encaminhado_uti));preencherCampo('cir_hemoderivados',r.necessitou_hemoderivados==null?'':String(r.necessitou_hemoderivados));preencherCampo('cir_checklist_segura',r.checklist_cirurgia_segura==null?'':String(r.checklist_cirurgia_segura));
             const nomePacienteContexto=p.nome_paciente||'Paciente não identificado',codigoPacienteContexto=formatarCodigoPaciente(p.codigo_paciente),dataCirurgiaContexto=normalizarDataParaInput(r.Data_da_Cirurgia)||'',dataCirurgiaLegivel=dataCirurgiaContexto?formatarData(dataCirurgiaContexto):'Data não informada',nomeProcedimentoContexto=(procedimentoResolvido||r.Procedimento1||'Procedimento não informado').trim();
             document.getElementById('tituloModalCirurgia').textContent=registro?'Editando Cirurgia: '+nomeProcedimentoContexto:'Registro de Cirurgia';
             document.getElementById('subtituloModalCirurgia').textContent=registro?'Data: '+dataCirurgiaLegivel:'Registro de procedimento realizado';
@@ -8109,7 +8109,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 if(existente.data){exibirToast('Já existe um registro cirúrgico vinculado a esta solicitação. Peça à coordenação para conferir o vínculo.','aviso');return;}
                 pacienteHistoricoAtual=paciente;agendamentoEletivoAtual=registro;
                 await abrirModalCirurgia(null);
-                preencherCampo('cir_data',registro.data_prevista||new Date().toISOString().slice(0,10));
+                preencherCampo('cir_data',registro.data_prevista||cpamHojeLocalISO());
                 preencherCampo('cir_procedimento',registro.procedimento_nome||'');
                 preencherCampo('cir_codigo',registro.procedimento_codigo_origem||registro.procedimento_catalogo_codigo||'');
                 preencherCampo('cir_procedimento_catalogo_codigo',registro.procedimento_catalogo_codigo||'');
@@ -8416,7 +8416,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 exibirToast('Cirurgia gravada e vinculada ao paciente.','sucesso');
                 document.getElementById('formCirurgia').reset();
                 limparPacienteSelecionado();
-                document.getElementById('Data_da_Cirurgia').valueAsDate=new Date();aoMudarSituacao();toggleFormulario();await carregarPacientes();await abrirHistoricoPaciente(pacienteIdSalvo);
+                document.getElementById('Data_da_Cirurgia').value=cpamHojeLocalISO();aoMudarSituacao();toggleFormulario();await carregarPacientes();await abrirHistoricoPaciente(pacienteIdSalvo);
             }catch(error){
                 console.error(error);if(error?.code==='42501'||String(error?.message||'').toLowerCase().includes('permission denied')||String(error?.message||'').toLowerCase().includes('row-level security')){await confirmarDialogo({titulo:'Acesso não autorizado',mensagem:'Seu perfil não possui permissão para realizar esta ação. Se você acredita que deveria ter acesso, entre em contato com a Administração do sistema.',detalhes:'Sua conta permanece protegida pelas regras de segurança do CPAM.',tipo:'erro-formulario'});}else{exibirToast(mensagemErroAmigavel(error,'Não foi possível gravar a cirurgia. Confira os dados e tente novamente.'),'erro');}
             }finally{
@@ -8539,6 +8539,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             history.replaceState({rota:rotaFallback,cpam:true,rotaAnterior:null},'',rotaFallback);
             window.scrollTo({top:0,behavior:'auto'});
         }
+        function cpamHojeLocalISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
         function formatarData(d){if(!d)return '-';if(d.includes('/'))return d;const p=d.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:d;}
         function idadeNaData(nascimento, referencia){
             const parseData=(valor)=>{
@@ -11162,7 +11163,7 @@ let reguladosProfissionais={};
 let reguladosAgendasGastro={};
 let reguladosFiltrados=[];
 let reguladosEdicaoAtual=null;
-function reguladosHojeISO(){return typeof regularAgendaHojeISO==='function'?regularAgendaHojeISO():new Date().toISOString().slice(0,10);}
+function reguladosHojeISO(){return typeof regularAgendaHojeISO==='function'?regularAgendaHojeISO():cpamHojeLocalISO();}
 function reguladosDataBR(valor){if(!valor)return '—';const s=String(valor).trim().slice(0,10);let m=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)return m[3]+'/'+m[2]+'/'+m[1];m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);if(m)return m[1]+'/'+m[2]+'/'+m[3];return '—';}
 function reguladosFoiRespondida(r){return r.situacao!=='aguardando_bloco'||!!r.respondido_em||!!r.respondido_por;}
 function reguladosPodeEditar(r){return r.situacao==='aguardando_bloco'&&!r.respondido_em&&!r.respondido_por&&!!r.data_prevista&&r.data_prevista>reguladosHojeISO();}
