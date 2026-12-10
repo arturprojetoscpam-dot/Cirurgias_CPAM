@@ -3747,7 +3747,11 @@
 
 /* Cards da tela Pacientes Regulados */
 /* Timeline de acompanhamento dos agendamentos regulados */
-.regulados-timeline-modal{background:rgba(15,23,42,.62);backdrop-filter:blur(3px)}\n/* Modal de acompanhamento acima do cabeçalho fixo, centralizado na viewport */\n#reguladosModalTimeline{position:fixed!important;inset:0!important;z-index:99999!important;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vh,20px)!important;overflow-y:auto!important;overscroll-behavior:contain}\n#reguladosModalTimeline>div{width:min(100%,960px)!important;max-height:calc(100dvh - 32px)!important;margin:auto!important}\n@media(max-width:640px){#reguladosModalTimeline{align-items:center;padding:8px!important}#reguladosModalTimeline>div{max-height:calc(100dvh - 16px)!important;border-radius:16px!important}#reguladosModalTimeline>div>div:nth-child(2){padding:12px!important}}
+.regulados-timeline-modal{background:rgba(15,23,42,.62);backdrop-filter:blur(3px)}
+/* Modal de acompanhamento acima do cabeçalho fixo, centralizado na viewport */
+#reguladosModalTimeline{position:fixed!important;inset:0!important;z-index:99999!important;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vh,20px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+#reguladosModalTimeline>div{width:min(100%,960px)!important;max-height:calc(100dvh - 32px)!important;margin:auto!important}
+@media(max-width:640px){#reguladosModalTimeline{align-items:center;padding:8px!important}#reguladosModalTimeline>div{max-height:calc(100dvh - 16px)!important;border-radius:16px!important}#reguladosModalTimeline>div>div:nth-child(2){padding:12px!important}}
 .regulados-timeline-step{display:flex;min-width:0;flex-direction:column;align-items:center;gap:7px;text-align:center}
 .regulados-timeline-step-icon{display:flex;width:34px;height:34px;align-items:center;justify-content:center;border:2px solid #d1d5db;border-radius:999px;background:#fff;color:#94a3b8;font-size:13px}
 .regulados-timeline-step.is-done .regulados-timeline-step-icon{border-color:#176b43;background:#176b43;color:#fff}
@@ -6364,7 +6368,7 @@ body #toastContainer>*{pointer-events:auto!important}
           <div><span class="block text-[10px] font-bold uppercase text-slate-500">Data</span><strong id="confirmacaoCirurgiaData" class="mt-1 block text-sm text-slate-900">-</strong></div>
           <div class="sm:col-span-2"><span class="block text-[10px] font-bold uppercase text-slate-500">Situação</span><strong id="confirmacaoCirurgiaSituacao" class="mt-1 block text-sm text-emerald-800">-</strong></div>
         </div></div>
-        <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row"><button id="btnVerCirurgiaConfirmada" type="button" class="rounded-lg bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800"><i class="fa-solid fa-file-medical mr-2"></i>Visualizar registro</button><button type="button" onclick="definirRota('/agendamentos-eletivos',false);navegarSistema('agendamentos',false)" class="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-calendar-days mr-2"></i>Voltar à programação</button></div>
+        <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row"><button id="btnVerCirurgiaConfirmada" type="button" class="rounded-lg bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800"><i class="fa-solid fa-file-medical mr-2"></i>Visualizar registro</button><button id="btnImprimirCancelamentoConfirmado" type="button" onclick="imprimirCancelamentoDaConfirmacao()" class="hidden rounded-lg border border-rose-300 bg-rose-50 px-5 py-3 text-sm font-bold text-rose-800 hover:bg-rose-100"><i class="fa-solid fa-file-circle-exclamation mr-2"></i>Imprimir cancelamento</button><button id="btnVoltarProgramacaoConfirmada" type="button" class="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-calendar-days mr-2"></i>Voltar à programação do dia</button></div>
       </div>
     </section>
     <!-- PÁGINA DEDICADA DE REGISTRO E EDIÇÃO DE CIRURGIA -->
@@ -8127,6 +8131,41 @@ async function entrar(evento){
             }catch(error){console.error(error);if(error?.code==='42501'||String(error?.message||'').toLowerCase().includes('permission denied')||String(error?.message||'').toLowerCase().includes('row-level security')){await confirmarDialogo({titulo:'Acesso não autorizado',mensagem:'Seu perfil não possui permissão para realizar esta ação. Se você acredita que deveria ter acesso, entre em contato com a Administração do sistema.',detalhes:'Sua conta permanece protegida pelas regras de segurança do CPAM.',tipo:'erro-formulario'});}else{exibirToast(mensagemErroAmigavel(error,'Não foi possível salvar o registro cirúrgico. Confira os dados e tente novamente.'),'erro');}}
             finally{salvamentoCirurgiaEmConfirmacao=false;if(!botao.dataset.cpamSucesso){botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia';}}
         }
+        async function abrirRegistroDaConfirmacao(id){
+            try{
+                const {data:registro,error}=await supabaseClient.from('cirurgias').select('*').eq('id',id).single();
+                if(error||!registro)throw error||new Error('Registro cirúrgico não encontrado.');
+                const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select(CAMPOS_PACIENTE_MODAL).eq('id',registro.paciente_id).single();
+                if(erroPaciente||!paciente)throw erroPaciente||new Error('Paciente não encontrado.');
+                pacienteHistoricoAtual=paciente;pacienteComprovanteAtual=paciente;telaAnteriorDetalhes='historico';
+                await abrirDetalhesIndex(registro,false);
+                definirRota('/cirurgias/'+encodeURIComponent(id),false);
+            }catch(error){console.error('Abertura do registro confirmado:',error);exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o registro do paciente.'),'erro');}
+        }
+        function irParaProgramacaoDoDia(data){
+            const campo=document.getElementById('pacientesHojeData');
+            const iso=normalizarDataParaInput(data)||cpamHojeLocalISO();
+            if(campo)campo.value=iso;
+            definirRota('/pacientes-agendados-hoje',false);resolverRotaAtual();
+        }
+        async function imprimirCancelamentoDaConfirmacao(){
+            try{
+                const id=decodeURIComponent((caminhoAtual().match(/^\\/cirurgias\\/([^/]+)\\/confirmacao$/)||[])[1]||'');
+                if(!id)throw new Error('Não foi possível identificar o registro.');
+                const {data:registro,error}=await supabaseClient.from('cirurgias').select('*').eq('id',id).single();
+                if(error||!registro)throw error||new Error('Registro cirúrgico não encontrado.');
+                if(String(registro.Situaçao||'').toUpperCase()!=='CANCELADA')throw new Error('Este registro não está cancelado.');
+                const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select(CAMPOS_PACIENTE_MODAL).eq('id',registro.paciente_id).single();
+                if(erroPaciente||!paciente)throw erroPaciente||new Error('Paciente não encontrado.');
+                cirurgiaModalAtual=registro;pacienteHistoricoAtual=paciente;pacienteComprovanteAtual=paciente;
+                imprimirComprovanteCancelamento();
+            }catch(error){console.error('Impressão do cancelamento:',error);exibirToast(mensagemErroAmigavel(error,'Não foi possível preparar o comprovante de cancelamento.'),'erro');}
+        }
+        function editarCirurgiaVinculadaAgenda(id){
+            if(!id)return;
+            if(!['administrador','coordenacao','cadastro'].includes(perfilAtual?.role)){exibirToast('Seu perfil não possui permissão para editar este registro cirúrgico.','erro');return;}
+            definirRota('/cirurgias/'+encodeURIComponent(id)+'/editar',false);resolverRotaAtual();
+        }
         function abrirRegistroCirurgiaDoAgendamento(id){
  return cpamExecutarComLoading(()=>abrirRegistroCirurgiaDoAgendamentoInterno(id),500).catch(erro=>console.error('Erro ao abrir resposta da solicitação:',erro));
 }
@@ -8912,7 +8951,13 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                     ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secGastro'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
                     document.getElementById('secConfirmacaoCirurgia').classList.remove('hidden');
                     preencherTexto('confirmacaoCirurgiaPaciente',paciente.nome_paciente||'Paciente');preencherTexto('confirmacaoCirurgiaCodigo',formatarCodigoPaciente(paciente.codigo_paciente));preencherTexto('confirmacaoCirurgiaProcedimento',registro.Procedimento1||'Procedimento não informado');preencherTexto('confirmacaoCirurgiaData',formatarData(normalizarDataParaInput(registro.Data_da_Cirurgia))||'Data não informada');preencherTexto('confirmacaoCirurgiaSituacao',registro.Situaçao||'Registrada');
-                    document.getElementById('btnVerCirurgiaConfirmada').onclick=()=>{definirRota('/cirurgias/'+encodeURIComponent(registro.id),false);resolverRotaAtual();};window.scrollTo({top:0,behavior:'auto'});
+                    const btnVer=document.getElementById('btnVerCirurgiaConfirmada');
+                    if(btnVer)btnVer.onclick=()=>{void abrirRegistroDaConfirmacao(registro.id);};
+                    const btnImprimir=document.getElementById('btnImprimirCancelamentoConfirmado');
+                    if(btnImprimir)btnImprimir.classList.toggle('hidden',String(registro.Situaçao||'').toUpperCase()!=='CANCELADA');
+                    const btnVoltar=document.getElementById('btnVoltarProgramacaoConfirmada');
+                    if(btnVoltar)btnVoltar.onclick=()=>irParaProgramacaoDoDia(registro.Data_da_Cirurgia);
+                    window.scrollTo({top:0,behavior:'auto'});
                 }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível confirmar o registro cirúrgico.'),'erro');definirRota('/agendamentos-eletivos',true);navegarSistema('agendamentos',false);}})();
                 return;
             }
@@ -9602,9 +9647,12 @@ async function renderizarPacientesAgendadosHoje(){
    const nome=paciente.nome_paciente||'Paciente não identificado',procedimento=r.procedimento_nome||'Procedimento não informado';
    const profissional=medico.nome_abreviado||medico.nome||'Não informado',turno=r.turno_cirurgico||r.turno_atend||'A definir',local=r.local||'A definir';
    const status=agendaEletivaStatusInfo(r.situacao),pendente=r.situacao==='aguardando_bloco';
+   const statusHtml='<span class="inline-flex min-h-9 items-center justify-center rounded-lg border '+status[1]+' px-3 py-2 text-[10px] font-bold">'+escaparHtml(status[0])+'</span>';
    const acao=pendente
     ?'<button type="button" onclick="abrirRegistroCirurgiaDoAgendamento(&quot;'+escaparHtml(r.id)+'&quot;)" class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#123C32] border-b-4 border-b-emerald-500 bg-[#123C32] px-3 py-2.5 text-[11px] font-extrabold text-white shadow-sm transition hover:bg-[#1b5948] sm:w-auto sm:min-w-[190px] sm:text-xs"><i class="fa-solid fa-clipboard-check"></i>Responder Solicitação</button>'
-    :'<span class="inline-flex min-h-9 items-center justify-center rounded-lg border '+status[1]+' px-3 py-2 text-[10px] font-bold">'+escaparHtml(status[0])+'</span>';
+    :(r.cirurgia_id&&['administrador','coordenacao','cadastro'].includes(perfilAtual?.role)
+      ?statusHtml+'<button type="button" onclick="editarCirurgiaVinculadaAgenda(&quot;'+escaparHtml(r.cirurgia_id)+'&quot;)" class="mt-2 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-xl border border-emerald-700 bg-emerald-50 px-3 py-2 text-[11px] font-extrabold text-emerald-900 hover:bg-emerald-100 sm:w-auto"><i class="fa-solid fa-pen-to-square"></i>Editar cirurgia</button>'
+      :statusHtml);
    return '<tr class="border-b border-slate-100 last:border-0 hover:bg-slate-50/70"><td class="whitespace-nowrap px-3 py-3 text-[11px] font-bold text-slate-400">'+(index+1)+'</td><td class="min-w-[180px] px-3 py-3"><strong class="block text-xs font-extrabold text-slate-900">'+escaparHtml(nome)+'</strong><span class="mt-1 block text-[10px] font-semibold text-slate-500">Prontuário Bloco: '+escaparHtml(codigo)+'</span></td><td class="min-w-[190px] px-3 py-3 text-xs font-semibold leading-relaxed text-slate-800">'+escaparHtml(procedimento)+'</td><td class="min-w-[145px] px-3 py-3 text-[11px] text-slate-700">'+escaparHtml(profissional)+'</td><td class="min-w-[125px] px-3 py-3"><strong class="block text-[11px] text-slate-800">'+escaparHtml(turno)+'</strong><span class="mt-1 block text-[10px] text-slate-500">'+escaparHtml(local)+'</span></td><td class="whitespace-nowrap px-3 py-3"><span class="inline-flex rounded-full border px-2.5 py-1 text-[10px] font-bold '+status[1]+'">'+escaparHtml(status[0])+'</span></td><td class="min-w-[190px] px-3 py-3">'+acao+'</td></tr>';
   }).join('');
   html+='<div class="mb-3 flex flex-wrap items-center justify-between gap-2"><span class="text-xs font-bold text-slate-700">'+registros.length+' procedimento(s) na programação</span><span class="text-[10px] text-slate-500">Solicitações e respostas do Bloco</span></div><div class="w-full overflow-x-auto rounded-xl border border-slate-200"><table class="w-full min-w-[980px] border-collapse text-left"><thead class="bg-slate-50"><tr><th class="px-3 py-3 text-[9px] font-extrabold uppercase tracking-wide text-slate-500">Nº</th><th class="px-3 py-3 text-[9px] font-extrabold uppercase tracking-wide text-slate-500">Paciente / prontuário</th><th class="px-3 py-3 text-[9px] font-extrabold uppercase tracking-wide text-slate-500">Procedimento</th><th class="px-3 py-3 text-[9px] font-extrabold uppercase tracking-wide text-slate-500">Médico</th><th class="px-3 py-3 text-[9px] font-extrabold uppercase tracking-wide text-slate-500">Turno / local</th><th class="px-3 py-3 text-[9px] font-extrabold uppercase tracking-wide text-slate-500">Situação</th><th class="px-3 py-3 text-[9px] font-extrabold uppercase tracking-wide text-slate-500">Ação</th></tr></thead><tbody>'+linhas+'</tbody></table></div>';
