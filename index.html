@@ -8203,19 +8203,15 @@ async function entrar(evento){
                 if(resposta.error)throw resposta.error;
                 const statusCirurgia=String(lerCampo('cir_status')||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase();
                 const situacaoAgenda=statusCirurgia.includes('CANCEL')?'cancelada':statusCirurgia.includes('REALIZ')?'realizada':null;
-                let agendamentosVinculados=[];
-                // Prioriza o vínculo efetivamente gravado na programação; o campo espelhado
-                // na cirurgia pode estar ausente ou desatualizado em registros antigos.
+                // Sincroniza todos os vínculos encontrados: a programação pode apontar
+                // para a cirurgia e a cirurgia também pode guardar o ID da programação.
+                // Não descartamos o vínculo direto quando existe outro vínculo antigo/incorreto.
                 const vinculosPorCirurgia=await supabaseClient.from('agendamentos_eletivos').select('id').eq('cirurgia_id',resposta.data.id);
                 if(vinculosPorCirurgia.error)throw vinculosPorCirurgia.error;
-                agendamentosVinculados=vinculosPorCirurgia.data||[];
                 const idAgendamentoDireto=agendamentoEletivoAtual?.id||cirurgiaModalAtual?.agendamento_eletivo_id||null;
-                if(!agendamentosVinculados.length&&idAgendamentoDireto)agendamentosVinculados=[{id:idAgendamentoDireto}];
-                if(!agendamentosVinculados.length&&idAgendamentoDireto===null){
-                    const vinculoAlternativo=await supabaseClient.from('agendamentos_eletivos').select('id').eq('cirurgia_id',resposta.data.id).maybeSingle();
-                    if(vinculoAlternativo.error)throw vinculoAlternativo.error;
-                    if(vinculoAlternativo.data)agendamentosVinculados=[vinculoAlternativo.data];
-                }
+                const idsAgendamentos=new Set((vinculosPorCirurgia.data||[]).map(x=>String(x.id)));
+                if(idAgendamentoDireto)idsAgendamentos.add(String(idAgendamentoDireto));
+                let agendamentosVinculados=[...idsAgendamentos].map(id=>({id}));
                 if(situacaoAgenda&&agendamentosVinculados.length){
                     const auth=await supabaseClient.auth.getUser();
                     const agoraISO=new Date().toISOString();
