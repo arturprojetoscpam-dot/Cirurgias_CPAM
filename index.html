@@ -8150,7 +8150,7 @@ async function entrar(evento){
         }
         async function imprimirCancelamentoDaConfirmacao(){
             try{
-                const id=decodeURIComponent((caminhoAtual().match(/^\\/cirurgias\\/([^/]+)\\/confirmacao$/)||[])[1]||'');
+                const id=decodeURIComponent((caminhoAtual().match(/^\/cirurgias\/([^/]+)\/confirmacao$/)||[])[1]||'');
                 if(!id)throw new Error('Não foi possível identificar o registro.');
                 const {data:registro,error}=await supabaseClient.from('cirurgias').select('*').eq('id',id).single();
                 if(error||!registro)throw error||new Error('Registro cirúrgico não encontrado.');
@@ -11744,7 +11744,9 @@ function reguladosTimelineRenderizar(payload,id){
 async function reguladosAbrirTimeline(id){
  const r=reguladosRegistros.find(x=>String(x.id)===String(id));if(!r)return;
  const modal=document.getElementById('reguladosModalTimeline');if(!modal)return;
- if(modal.parentElement!==document.body)document.body.appendChild(modal);\n modal.style.position='fixed';modal.style.inset='0';modal.style.zIndex='99999';\n modal.classList.remove('hidden');document.body.classList.add('overflow-hidden');
+ if(modal.parentElement!==document.body)document.body.appendChild(modal);
+ modal.style.position='fixed';modal.style.inset='0';modal.style.zIndex='99999';
+ modal.classList.remove('hidden');document.body.classList.add('overflow-hidden');
  const resumo=document.getElementById('reguladosTimelineResumo'),stepper=document.getElementById('reguladosTimelineStepper'),lista=document.getElementById('reguladosTimelineEventos');
  if(resumo)resumo.innerHTML='<div class="py-2 text-sm font-semibold text-slate-600"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando acompanhamento...</div>';
  if(stepper)stepper.innerHTML='';if(lista)lista.innerHTML='';
