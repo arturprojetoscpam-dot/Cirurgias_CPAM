@@ -8224,7 +8224,7 @@ async function entrar(evento){
                     }
                 }
                 const idAgendamentoVinculado=agendamentosVinculados[0]?.id||idAgendamentoDireto||null;
-                const abrirChecklistAposSalvar=abrirChecklistAoSalvar||(!cirurgiaModalAtual&&lerCampo('cir_checklist_segura')==='true');abrirChecklistAoSalvar=false;cpamBotaoMostrarSucesso(botao,cirurgiaModalAtual?'Atualizada':'Salva','<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia');const veioDaAgenda=!!agendamentoEletivoAtual;if(veioDaAgenda){agendamentoEletivoAtual=null;definirRota('/cirurgias/'+encodeURIComponent(resposta.data.id)+'/confirmacao',false);resolverRotaAtual();}else{fecharModalCirurgia(abrirChecklistAposSalvar);if(telaAnteriorCirurgia==='detalhes'&&!abrirChecklistAposSalvar)fecharModalDetalhes();exibirToast(cirurgiaModalAtual?'Cirurgia atualizada com sucesso.':'Cirurgia registrada e vinculada ao paciente.','sucesso');if(!abrirChecklistAposSalvar){if(telaAnteriorCirurgia==='cadastroPaciente'||(telaAnteriorCirurgia==='detalhes'&&telaAnteriorDetalhes==='cadastroPaciente')){await carregarHistoricoPacienteModal(p.id);document.getElementById('secCadastroPaciente').classList.remove('hidden');}else{await abrirHistoricoPaciente(p.id);}}}if(idAgendamentoVinculado&&typeof carregarDadosAgendaEletiva==='function'){void carregarDadosAgendaEletiva();}if(abrirChecklistAposSalvar&&typeof window.cpamChecklistAbrir==='function'){void window.cpamChecklistAbrir(resposta.data.id,p.id);}
+                const abrirChecklistAposSalvar=abrirChecklistAoSalvar||(!cirurgiaModalAtual&&lerCampo('cir_checklist_segura')==='true');abrirChecklistAoSalvar=false;cpamBotaoMostrarSucesso(botao,cirurgiaModalAtual?'Atualizada':'Salva','<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia');const veioDaAgenda=!!agendamentoEletivoAtual&&!cirurgiaModalAtual;const editadaNaAgenda=!!agendamentoEletivoAtual&&!!cirurgiaModalAtual;if(veioDaAgenda){agendamentoEletivoAtual=null;definirRota('/cirurgias/'+encodeURIComponent(resposta.data.id)+'/confirmacao',false);resolverRotaAtual();}else{fecharModalCirurgia(abrirChecklistAposSalvar||editadaNaAgenda);if(telaAnteriorCirurgia==='detalhes'&&!abrirChecklistAposSalvar)fecharModalDetalhes();exibirToast(cirurgiaModalAtual?'Cirurgia atualizada com sucesso.':'Cirurgia registrada e vinculada ao paciente.','sucesso');if(!abrirChecklistAposSalvar&&!editadaNaAgenda){if(telaAnteriorCirurgia==='cadastroPaciente'||(telaAnteriorCirurgia==='detalhes'&&telaAnteriorDetalhes==='cadastroPaciente')){await carregarHistoricoPacienteModal(p.id);document.getElementById('secCadastroPaciente').classList.remove('hidden');}else{await abrirHistoricoPaciente(p.id);}}}if(idAgendamentoVinculado&&typeof carregarDadosAgendaEletiva==='function'){void carregarDadosAgendaEletiva();}if(abrirChecklistAposSalvar&&typeof window.cpamChecklistAbrir==='function'){void window.cpamChecklistAbrir(resposta.data.id,p.id);}
             }catch(error){console.error(error);if(error?.code==='42501'||String(error?.message||'').toLowerCase().includes('permission denied')||String(error?.message||'').toLowerCase().includes('row-level security')){await confirmarDialogo({titulo:'Acesso não autorizado',mensagem:'Seu perfil não possui permissão para realizar esta ação. Se você acredita que deveria ter acesso, entre em contato com a Administração do sistema.',detalhes:'Sua conta permanece protegida pelas regras de segurança do CPAM.',tipo:'erro-formulario'});}else{exibirToast(mensagemErroAmigavel(error,'Não foi possível salvar o registro cirúrgico. Confira os dados e tente novamente.'),'erro');}}
             finally{salvamentoCirurgiaEmConfirmacao=false;if(!botao.dataset.cpamSucesso){botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia';}}
         }
@@ -9077,8 +9077,23 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                         if(erroPaciente||!paciente)throw erroPaciente||new Error('Paciente não encontrado.');
                         pacienteHistoricoAtual=paciente;
                         if(rotaCirurgia[2]){
+                            // Recupera a programação vinculada antes de abrir a edição. Isso permite
+                            // sincronizar o status correto e voltar à tela de onde a edição foi iniciada.
+                            let agendaVinculada=null;
+                            const agendaPorCirurgia=await supabaseClient.from('agendamentos_eletivos').select('*').eq('cirurgia_id',registro.id).maybeSingle();
+                            if(agendaPorCirurgia.error)throw agendaPorCirurgia.error;
+                            agendaVinculada=agendaPorCirurgia.data||null;
+                            const idAgendaDireto=registro.agendamento_eletivo_id||null;
+                            if(!agendaVinculada&&idAgendaDireto){
+                                const agendaDireta=await supabaseClient.from('agendamentos_eletivos').select('*').eq('id',idAgendaDireto).maybeSingle();
+                                if(agendaDireta.error)throw agendaDireta.error;
+                                agendaVinculada=agendaDireta.data||null;
+                            }
+                            agendamentoEletivoAtual=agendaVinculada;
                             // A edição é uma tela própria: não abrir antes o modal de detalhes.
                             ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+                            const rotaOrigem=history.state?.rotaAnterior||'';
+                            telaAnteriorCirurgia=rotaOrigem==='/agendamentos-eletivos'?'secAgendamentosEletivos':rotaOrigem==='/pacientes-regulados'?'secPacientesRegulados':rotaOrigem==='/pendencias-bloco'?'secPendenciasBloco':rotaOrigem==='/pacientes-agendados-hoje'?'pacientesHoje':'historico';
                             telaAnteriorDetalhes='historico';
                             await abrirModalCirurgia(registro);
                         }else{
