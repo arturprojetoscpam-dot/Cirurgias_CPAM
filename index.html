@@ -7542,20 +7542,20 @@ async function entrar(evento){
                 @media print{
                   @page{size:A4 portrait;margin:7mm 9mm 12mm}
                   html,body{background:#fff!important;margin:0!important;padding:0!important;width:auto!important}
-                  body{font-size:9pt;line-height:1.25;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+                  body{font-size:9.5pt;line-height:1.3;print-color-adjust:exact;-webkit-print-color-adjust:exact}
                   .acoes{display:none!important}
                   .documento{width:auto;max-width:none;min-height:0;margin:0;padding:0;border:0;box-shadow:none}
                   .cabecalho{grid-template-columns:94px minmax(0,1fr) 92px;gap:8px;padding:4px 8px;margin:0 0 7px;border-top-width:2px;border-radius:6px;position:static;break-inside:avoid;page-break-inside:avoid}
                   .logo{width:94px;height:62px}.logo-sespb{width:104px;height:68px}
                   .instituicao strong{font-size:10px;line-height:1.15}.instituicao span{font-size:8px;margin-top:2px}
-                  h1{font-size:16px;line-height:1.15;margin:0 0 2px}
-                  .sub{font-size:9px;margin:0 0 7px}
+                  h1{font-size:17px;line-height:1.15;margin:0 0 2px}
+                  .sub{font-size:9.5px;margin:0 0 7px}
                   .paciente{gap:5px 9px;padding:7px 9px;margin-bottom:7px;border-radius:5px;border-left-width:3px}
-                  .nome{font-size:13px;line-height:1.2;padding-bottom:4px}
-                  .meta{font-size:9.5pt;line-height:1.25;padding:2px 0 4px}
-                  .meta strong{font-size:7pt;margin-bottom:1px}
+                  .nome{font-size:14px;line-height:1.2;padding-bottom:4px}
+                  .meta{font-size:10pt;line-height:1.25;padding:2px 0 4px}
+                  .meta strong{font-size:7.5pt;margin-bottom:1px}
                   .meta.cns{padding-top:3px}
-                  h2{font-size:9px;line-height:1.15;padding-bottom:3px;margin:8px 0 5px;break-after:avoid;page-break-after:avoid}
+                  h2{font-size:9.5px;line-height:1.15;padding-bottom:3px;margin:8px 0 5px;break-after:avoid;page-break-after:avoid}
                   .identificacao-grid{gap:5px;margin:0 0 7px}
                   .info-card,.campo-card{padding:5px 7px;border-radius:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
                   .paciente,.paciente *,.identificacao-grid,.identificacao-grid *{color:#000!important}
@@ -7563,12 +7563,12 @@ async function entrar(evento){
                   .meta{border-bottom:1px solid #d5d5d5!important}
                   .info-card{background:#fff!important;border:0!important;border-bottom:1px solid #d5d5d5!important}
                   .info-label,.info-value,.info-detail,.info-vinculo{color:#000!important}
-                  .info-label{font-size:7pt;margin-bottom:2px;color:#000}
-                  .info-value{font-size:9pt;line-height:1.15;color:#000}
-                  .info-vinculo{font-size:9pt;line-height:1.15;margin-top:1px;color:#000}
+                  .info-label{font-size:7.5pt;margin-bottom:2px;color:#000}
+                  .info-value{font-size:9.5pt;line-height:1.15;color:#000}
+                  .info-vinculo{font-size:9.5pt;line-height:1.15;margin-top:1px;color:#000}
                   .campo-card{margin:0 0 6px}
-                  .campo-card h2{font-size:9px;margin:0 0 4px;padding-bottom:3px}
-                  .texto{font-size:8.5pt;line-height:1.3;min-height:0;orphans:2;widows:2;color:#000!important}
+                  .campo-card h2{font-size:9.5px;margin:0 0 4px;padding-bottom:3px}
+                  .texto{font-size:9pt;line-height:1.35;min-height:0;orphans:2;widows:2;color:#000!important}
                   .assinatura{margin:17mm auto 0;width:100%;break-inside:avoid;page-break-inside:avoid}
                   .linha{margin:0 auto 4px}
                   .assinatura strong{font-size:10pt;line-height:1.15}
@@ -7615,7 +7615,7 @@ async function entrar(evento){
                   <p class="sub">Documento assistencial do prontuário do paciente</p>
                   <section class="paciente">
                     <div class="nome">${escape(paciente.nome_paciente||'Não informado')}</div>
-                    <div class="meta"><strong>Prontuário VITAI</strong>${escape(paciente.codigo_paciente||'Não informado')}</div>
+                    <div class="meta"><strong>Nº da BE VITAI</strong>${escape(cirurgia?.NBE||paciente.numero_be_vitai||'Não informado')}</div>
                     <div class="meta"><strong>Nascimento</strong>${escape(formatarData(paciente.data_nascimento))}</div>
                     <div class="meta"><strong>Nome da mãe</strong>${escape(paciente.nome_mae||'Não informado')}</div>
                     <div class="meta cns"><strong>Cartão Nacional de Saúde (CNS)</strong>${escape(paciente.cns||'Não informado')}</div>
