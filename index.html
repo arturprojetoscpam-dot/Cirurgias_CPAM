@@ -3749,7 +3749,9 @@
 /* Timeline de acompanhamento dos agendamentos regulados */
 .regulados-timeline-modal{background:rgba(15,23,42,.62);backdrop-filter:blur(3px)}
 /* Modal de acompanhamento acima do cabeçalho fixo, centralizado na viewport */
-#reguladosModalTimeline{position:fixed!important;inset:0!important;z-index:99999!important;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vh,20px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+#reguladosModalTimeline{position:fixed!important;inset:0!important;z-index:99999!important;align-items:center;justify-content:center;padding:clamp(8px,2vh,20px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+#reguladosModalTimeline:not(.hidden){display:flex!important}
+#reguladosModalTimeline.hidden{display:none!important}
 #reguladosModalTimeline>div{width:min(100%,960px)!important;max-height:calc(100dvh - 32px)!important;margin:auto!important}
 @media(max-width:640px){#reguladosModalTimeline{align-items:center;padding:8px!important}#reguladosModalTimeline>div{max-height:calc(100dvh - 16px)!important;border-radius:16px!important}#reguladosModalTimeline>div>div:nth-child(2){padding:12px!important}}
 .regulados-timeline-step{display:flex;min-width:0;flex-direction:column;align-items:center;gap:7px;text-align:center}
