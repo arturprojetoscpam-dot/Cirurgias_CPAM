@@ -8261,6 +8261,8 @@ async function entrar(evento){
         function editarCirurgiaVinculadaAgenda(id){
             if(!id)return;
             if(!['administrador','coordenacao','cadastro'].includes(perfilAtual?.role)){exibirToast('Seu perfil não possui permissão para editar este registro cirúrgico.','erro');return;}
+            // Este atalho é acionado na tabela de Procedimentos Eletivos.
+            telaAnteriorCirurgia='secAgendamentosEletivos';
             definirRota('/cirurgias/'+encodeURIComponent(id)+'/editar',false);resolverRotaAtual();
         }
         function abrirRegistroCirurgiaDoAgendamento(id){
@@ -9093,7 +9095,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                             // A edição é uma tela própria: não abrir antes o modal de detalhes.
                             ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
                             const rotaOrigem=history.state?.rotaAnterior||'';
-                            const destinoEdicao=rotaOrigem==='/agendamentos-eletivos'?'secAgendamentosEletivos':rotaOrigem==='/pacientes-regulados'?'secPacientesRegulados':rotaOrigem==='/pendencias-bloco'?'secPendenciasBloco':rotaOrigem==='/pacientes-agendados-hoje'?'pacientesHoje':'historico';
+                            const destinoEdicao=rotaOrigem==='/agendamentos-eletivos'?'secAgendamentosEletivos':rotaOrigem==='/pacientes-regulados'?'secPacientesRegulados':rotaOrigem==='/pendencias-bloco'?'secPendenciasBloco':rotaOrigem==='/pacientes-agendados-hoje'?'pacientesHoje':(telaAnteriorCirurgia||'secAgendamentosEletivos');
                             telaAnteriorDetalhes='historico';
                             await abrirModalCirurgia(registro);
                             // abrirModalCirurgia detecta a seção visível; como a rota já ocultou
