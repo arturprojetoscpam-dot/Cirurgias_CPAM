@@ -5356,17 +5356,43 @@ body #toastContainer>*{pointer-events:auto!important}
   }
 }
 
-/* Aumenta de forma explícita a tipografia dos botões de navegação do prontuário. */
-#secHistoricoCirurgias #cpamProntuarioNav .cpam-prontuario-tab,
+/* Prontuário: botões mais largos, fonte 1px menor e altura uniforme com no máximo duas linhas. */
+#secHistoricoCirurgias #cpamProntuarioNav .cpam-prontuario-tab{
+  flex:1 1 160px!important;
+  max-width:230px;
+  min-width:145px;
+  height:58px;
+  min-height:58px;
+  max-height:58px;
+  box-sizing:border-box;
+  padding:7px 12px!important;
+  font-size:14px!important;
+  line-height:1.25!important;
+  overflow:hidden;
+}
 #secHistoricoCirurgias #cpamProntuarioNav .cpam-prontuario-tab span{
-  font-size:15px!important;
-  line-height:1.3!important;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  line-clamp:2;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-size:14px!important;
+  line-height:1.25!important;
+  max-height:2.5em;
 }
 @media(max-width:700px){
-  #secHistoricoCirurgias #cpamProntuarioNav .cpam-prontuario-tab,
+  #secHistoricoCirurgias #cpamProntuarioNav .cpam-prontuario-tab{
+    flex-basis:145px!important;
+    min-width:135px;
+    max-width:none;
+    height:54px;
+    min-height:54px;
+    max-height:54px;
+    font-size:13px!important;
+  }
   #secHistoricoCirurgias #cpamProntuarioNav .cpam-prontuario-tab span{
-    font-size:14px!important;
-    line-height:1.3!important;
+    font-size:13px!important;
   }
 }
 </style>
