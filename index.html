@@ -8126,7 +8126,7 @@ async function entrar(evento){
                 const idAgendamentoVinculado=agendamentoEletivoAtual?.id||cirurgiaModalAtual?.agendamento_eletivo_id||null;
                 if(idAgendamentoVinculado){
                     const auth=await supabaseClient.auth.getUser();
-                    const statusCirurgia=String(lerCampo('cir_status')||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase();
+                    const statusCirurgia=String(lerCampo('cir_status')||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
                     const situacaoAgenda=statusCirurgia.includes('CANCEL')?'cancelada':statusCirurgia.includes('REALIZ')?'realizada':null;
                     if(situacaoAgenda){
                         const atualizacaoAgenda={situacao:situacaoAgenda,cirurgia_id:resposta.data.id,atualizado_em:new Date().toISOString(),atualizado_por:auth.data?.user?.id||null,id_cancelamento:situacaoAgenda==='cancelada'?motivoModal.id:null,responsabilidade_cancelamento:situacaoAgenda==='cancelada'?responsabilidadeModal:null,observacao_cancelamento:situacaoAgenda==='cancelada'?motivoModal.texto:null};
