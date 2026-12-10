@@ -125,7 +125,7 @@ window.cpamChecklistAbrir=async function(id,pacienteId,fromRoute){
   cir=a.data;
   const pid=pacienteId||cir.paciente_id;
   if(!pid)throw new Error('Cirurgia sem vínculo com paciente.');
-  const b=pacientePromise?await pacientePromise:await supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente,data_nascimento,cpf,cns,nome_mae').eq('id',pid).single();
+  const b=pacientePromise?await pacientePromise:await supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente,numero_be_vitai,data_nascimento,cpf,cns,nome_mae').eq('id',pid).single();
   if(b.error)throw b.error;
   pac=b.data;ck=q.data||null;readOnly=ck?.status==='finalizado'||!podeEditar();
   render(body);
