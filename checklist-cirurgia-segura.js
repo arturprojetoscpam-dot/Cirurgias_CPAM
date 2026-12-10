@@ -57,7 +57,7 @@ async function save(finish,body){
  if(!podeEditar())return;if(!cir?.id||!pac?.id)return;
  const d=answersRead(body),n=Object.keys(d.answers).length,pct=Math.round(n/20*100);
  if(finish&&n!==20){if(typeof confirmarDialogo==='function')await confirmarDialogo({titulo:'Checklist incompleto',mensagem:'Responda os 20 itens antes de finalizar.',detalhes:'Preenchidos: '+n+' de 20 ('+pct+'%). Você pode salvar como rascunho e continuar depois.',tipo:'atencao'});else alert('Responda os 20 itens antes de finalizar.');return;}let janelaImpressao=null;if(finish){janelaImpressao=window.open('about:blank','_blank');const ok=typeof confirmarDialogo==='function'?await confirmarDialogo({titulo:'Finalizar checklist?',mensagem:'Deseja finalizar o checklist?',tipo:'atencao',textoConfirmar:'Sim, finalizar',textoCancelar:'Não, revisar'}):window.confirm('Deseja finalizar o checklist?');if(!ok){try{janelaImpressao?.close();}catch(_){}return;}}
- const user=await supabaseClient.auth.getUser(),uid=user.data?.user?.id||usuarioAtual?.id;if(!uid){alert('Usuário autenticado não identificado.');return;}
+ const user=await supabaseClient.auth.getUser(),uid=user.data?.user?.id||usuarioAtual?.id;if(!uid){try{janelaImpressao?.close();}catch(_){}alert('Usuário autenticado não identificado.');return;}
  const payload={cirurgia_id:cir.id,paciente_id:pac.id,status:finish?'finalizado':'rascunho',percentual_preenchimento:pct,respostas:d.answers,identificacao:d.identificacao,atualizado_por:uid,finalizado_em:finish?new Date().toISOString():null,finalizado_por:finish?uid:null};if(!ck)payload.criado_por=uid;
  const btn=body.querySelector(finish?'[data-finish]':'[data-save]');if(btn){btn.disabled=true;btn.textContent='Salvando...';}
  try{
@@ -86,7 +86,7 @@ async function save(finish,body){
    try{await window.cpamChecklistRenderizarHistorico();}
    catch(refreshError){console.error('Checklist salvo, mas o histórico não pôde ser atualizado:',refreshError);}
   }
- }catch(e){console.error(e);if(typeof exibirToast==='function')exibirToast('Não foi possível salvar o checklist: '+(e.message||''),'erro');else alert(e.message||'Falha ao salvar.');}
+ }catch(e){try{janelaImpressao?.close();}catch(_){}console.error(e);if(typeof exibirToast==='function')exibirToast('Não foi possível salvar o checklist: '+(e.message||''),'erro');else alert(e.message||'Falha ao salvar.');}
  finally{if(btn?.isConnected){btn.disabled=false;btn.textContent=finish?'Finalizar checklist':'Salvar rascunho';}}
 }
 function print(body,targetWindow){
