@@ -8560,8 +8560,8 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 '</main></body></html>';
             const w=window.open('','_blank');
             if(!w){exibirToast('Permita a abertura de janelas para imprimir.','aviso');return;}
-            w.document.open();w.document.write(html);w.document.close();
             w.onload=function(){w.focus();w.print();};
+            w.document.open();w.document.write(html);w.document.close();
         }
         function imprimirResumoCirurgia(){const nome=(document.getElementById('detalhePacienteCabecalho')?.textContent||'-').trim().toLocaleUpperCase('pt-BR');const prontuario=document.getElementById('detalheProntuarioCabecalho')?.textContent||'-';document.getElementById('printPacienteNome').textContent=nome;document.getElementById('printPacienteProntuario').textContent=prontuario;document.getElementById('printDataEmissao').textContent=new Date().toLocaleString('pt-BR');window.print();}
         function imprimirDescricaoCirurgica(){
