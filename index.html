@@ -8201,20 +8201,33 @@ async function entrar(evento){
                 let resposta;if(cirurgiaModalAtual){resposta=await supabaseClient.from('cirurgias').update(payload).eq('id',cirurgiaModalAtual.id).select('id').single();}
                 else{payload['Identificação']='REG_'+Date.now();resposta=await supabaseClient.from('cirurgias').insert([payload]).select('id').single();}
                 if(resposta.error)throw resposta.error;
-                let idAgendamentoVinculado=agendamentoEletivoAtual?.id||cirurgiaModalAtual?.agendamento_eletivo_id||null;
-                if(!idAgendamentoVinculado){const vinculoExistente=await supabaseClient.from('agendamentos_eletivos').select('id').eq('cirurgia_id',resposta.data.id).maybeSingle();if(vinculoExistente.error)throw vinculoExistente.error;idAgendamentoVinculado=vinculoExistente.data?.id||null;}
-                if(idAgendamentoVinculado){
+                const statusCirurgia=String(lerCampo('cir_status')||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase();
+                const situacaoAgenda=statusCirurgia.includes('CANCEL')?'cancelada':statusCirurgia.includes('REALIZ')?'realizada':null;
+                let agendamentosVinculados=[];
+                // Prioriza o vínculo efetivamente gravado na programação; o campo espelhado
+                // na cirurgia pode estar ausente ou desatualizado em registros antigos.
+                const vinculosPorCirurgia=await supabaseClient.from('agendamentos_eletivos').select('id').eq('cirurgia_id',resposta.data.id);
+                if(vinculosPorCirurgia.error)throw vinculosPorCirurgia.error;
+                agendamentosVinculados=vinculosPorCirurgia.data||[];
+                const idAgendamentoDireto=agendamentoEletivoAtual?.id||cirurgiaModalAtual?.agendamento_eletivo_id||null;
+                if(!agendamentosVinculados.length&&idAgendamentoDireto)agendamentosVinculados=[{id:idAgendamentoDireto}];
+                if(!agendamentosVinculados.length&&idAgendamentoDireto===null){
+                    const vinculoAlternativo=await supabaseClient.from('agendamentos_eletivos').select('id').eq('cirurgia_id',resposta.data.id).maybeSingle();
+                    if(vinculoAlternativo.error)throw vinculoAlternativo.error;
+                    if(vinculoAlternativo.data)agendamentosVinculados=[vinculoAlternativo.data];
+                }
+                if(situacaoAgenda&&agendamentosVinculados.length){
                     const auth=await supabaseClient.auth.getUser();
-                    const statusCirurgia=String(lerCampo('cir_status')||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
-                    const situacaoAgenda=statusCirurgia.includes('CANCEL')?'cancelada':statusCirurgia.includes('REALIZ')?'realizada':null;
-                    if(situacaoAgenda){
-                        const atualizacaoAgenda={situacao:situacaoAgenda,cirurgia_id:resposta.data.id,atualizado_em:new Date().toISOString(),atualizado_por:auth.data?.user?.id||null,id_cancelamento:situacaoAgenda==='cancelada'?motivoModal.id:null,responsabilidade_cancelamento:situacaoAgenda==='cancelada'?responsabilidadeModal:null,observacao_cancelamento:situacaoAgenda==='cancelada'?motivoModal.texto:null};
-                        if(agendamentoEletivoAtual){atualizacaoAgenda.respondido_por=auth.data?.user?.id||null;atualizacaoAgenda.respondido_em=new Date().toISOString();}
-                        const {data:agendaAtualizada,error:erroAgenda}=await supabaseClient.from('agendamentos_eletivos').update(atualizacaoAgenda).eq('id',idAgendamentoVinculado).select('id').maybeSingle();
+                    const agoraISO=new Date().toISOString();
+                    const atualizacaoAgenda={situacao:situacaoAgenda,cirurgia_id:resposta.data.id,atualizado_em:agoraISO,atualizado_por:auth.data?.user?.id||null,id_cancelamento:situacaoAgenda==='cancelada'?motivoModal.id:null,responsabilidade_cancelamento:situacaoAgenda==='cancelada'?responsabilidadeModal:null,observacao_cancelamento:situacaoAgenda==='cancelada'?motivoModal.texto:null};
+                    if(agendamentoEletivoAtual){atualizacaoAgenda.respondido_por=auth.data?.user?.id||null;atualizacaoAgenda.respondido_em=agoraISO;}
+                    for(const vinculo of agendamentosVinculados){
+                        const {data:agendaAtualizada,error:erroAgenda}=await supabaseClient.from('agendamentos_eletivos').update(atualizacaoAgenda).eq('id',vinculo.id).select('id').maybeSingle();
                         if(erroAgenda)throw new Error('Registro cirúrgico salvo, mas a situação da programação não foi atualizada: '+erroAgenda.message);
                         if(!agendaAtualizada)throw new Error('Registro cirúrgico salvo, mas o agendamento vinculado não foi encontrado para atualizar a situação.');
                     }
                 }
+                const idAgendamentoVinculado=agendamentosVinculados[0]?.id||idAgendamentoDireto||null;
                 const abrirChecklistAposSalvar=abrirChecklistAoSalvar||(!cirurgiaModalAtual&&lerCampo('cir_checklist_segura')==='true');abrirChecklistAoSalvar=false;cpamBotaoMostrarSucesso(botao,cirurgiaModalAtual?'Atualizada':'Salva','<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia');const veioDaAgenda=!!agendamentoEletivoAtual;if(veioDaAgenda){agendamentoEletivoAtual=null;definirRota('/cirurgias/'+encodeURIComponent(resposta.data.id)+'/confirmacao',false);resolverRotaAtual();}else{fecharModalCirurgia(abrirChecklistAposSalvar);if(telaAnteriorCirurgia==='detalhes'&&!abrirChecklistAposSalvar)fecharModalDetalhes();exibirToast(cirurgiaModalAtual?'Cirurgia atualizada com sucesso.':'Cirurgia registrada e vinculada ao paciente.','sucesso');if(!abrirChecklistAposSalvar){if(telaAnteriorCirurgia==='cadastroPaciente'||(telaAnteriorCirurgia==='detalhes'&&telaAnteriorDetalhes==='cadastroPaciente')){await carregarHistoricoPacienteModal(p.id);document.getElementById('secCadastroPaciente').classList.remove('hidden');}else{await abrirHistoricoPaciente(p.id);}}}if(idAgendamentoVinculado&&typeof carregarDadosAgendaEletiva==='function'){void carregarDadosAgendaEletiva();}if(abrirChecklistAposSalvar&&typeof window.cpamChecklistAbrir==='function'){void window.cpamChecklistAbrir(resposta.data.id,p.id);}
             }catch(error){console.error(error);if(error?.code==='42501'||String(error?.message||'').toLowerCase().includes('permission denied')||String(error?.message||'').toLowerCase().includes('row-level security')){await confirmarDialogo({titulo:'Acesso não autorizado',mensagem:'Seu perfil não possui permissão para realizar esta ação. Se você acredita que deveria ter acesso, entre em contato com a Administração do sistema.',detalhes:'Sua conta permanece protegida pelas regras de segurança do CPAM.',tipo:'erro-formulario'});}else{exibirToast(mensagemErroAmigavel(error,'Não foi possível salvar o registro cirúrgico. Confira os dados e tente novamente.'),'erro');}}
             finally{salvamentoCirurgiaEmConfirmacao=false;if(!botao.dataset.cpamSucesso){botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia';}}
@@ -9066,9 +9079,16 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                         if(error||!registro)throw error||new Error('Cirurgia não encontrada.');
                         const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select(CAMPOS_PACIENTE_MODAL).eq('id',registro.paciente_id).single();
                         if(erroPaciente||!paciente)throw erroPaciente||new Error('Paciente não encontrado.');
-                        pacienteHistoricoAtual=paciente;telaAnteriorDetalhes='historico';
-                        await abrirDetalhesIndex(registro,false);
-                        if(rotaCirurgia[2])editarCirurgiaDetalhe(false);
+                        pacienteHistoricoAtual=paciente;
+                        if(rotaCirurgia[2]){
+                            // A edição é uma tela própria: não abrir antes o modal de detalhes.
+                            ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+                            telaAnteriorDetalhes='historico';
+                            await abrirModalCirurgia(registro);
+                        }else{
+                            telaAnteriorDetalhes='historico';
+                            await abrirDetalhesIndex(registro,false);
+                        }
                     }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir os dados da cirurgia. Tente novamente.'),'erro');definirRota('/pacientes',true);navegarSistema('pesquisa',false);}
                 })();
                 return;
