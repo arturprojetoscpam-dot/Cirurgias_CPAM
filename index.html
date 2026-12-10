@@ -8516,7 +8516,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 telaAnteriorDetalhes=!document.getElementById('secCadastroPaciente').classList.contains('hidden')?'cadastroPaciente':(!document.getElementById('secHistoricoCirurgias').classList.contains('hidden')?'historico':'pesquisa');
                 if(registroAlvo.id)definirRota('/cirurgias/'+encodeURIComponent(registroAlvo.id),false);
             }
-            ['secPacientes','secHistoricoCirurgias','secCadastroPaciente','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secFormulario','secCancelamentos','secDashboards'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+            ['secPacientes','secHistoricoCirurgias','secCadastroPaciente','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secFormulario','secCancelamentos','secDashboards','secConfirmacaoCirurgia'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
             document.getElementById('secDetalhesCirurgia').classList.remove('hidden');
             window.scrollTo({top:0,behavior:'auto'});
             try{return await abrirDetalhesIndexConteudo(registroAlvo,false);}
