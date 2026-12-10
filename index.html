@@ -3747,7 +3747,7 @@
 
 /* Cards da tela Pacientes Regulados */
 /* Timeline de acompanhamento dos agendamentos regulados */
-.regulados-timeline-modal{background:rgba(15,23,42,.62);backdrop-filter:blur(3px)}
+.regulados-timeline-modal{background:rgba(15,23,42,.62);backdrop-filter:blur(3px)}\n/* Modal de acompanhamento acima do cabeçalho fixo, centralizado na viewport */\n#reguladosModalTimeline{position:fixed!important;inset:0!important;z-index:99999!important;display:flex;align-items:center;justify-content:center;padding:clamp(8px,2vh,20px)!important;overflow-y:auto!important;overscroll-behavior:contain}\n#reguladosModalTimeline>div{width:min(100%,960px)!important;max-height:calc(100dvh - 32px)!important;margin:auto!important}\n@media(max-width:640px){#reguladosModalTimeline{align-items:center;padding:8px!important}#reguladosModalTimeline>div{max-height:calc(100dvh - 16px)!important;border-radius:16px!important}#reguladosModalTimeline>div>div:nth-child(2){padding:12px!important}}
 .regulados-timeline-step{display:flex;min-width:0;flex-direction:column;align-items:center;gap:7px;text-align:center}
 .regulados-timeline-step-icon{display:flex;width:34px;height:34px;align-items:center;justify-content:center;border:2px solid #d1d5db;border-radius:999px;background:#fff;color:#94a3b8;font-size:13px}
 .regulados-timeline-step.is-done .regulados-timeline-step-icon{border-color:#176b43;background:#176b43;color:#fff}
@@ -11696,7 +11696,7 @@ function reguladosTimelineRenderizar(payload,id){
 async function reguladosAbrirTimeline(id){
  const r=reguladosRegistros.find(x=>String(x.id)===String(id));if(!r)return;
  const modal=document.getElementById('reguladosModalTimeline');if(!modal)return;
- modal.classList.remove('hidden');document.body.classList.add('overflow-hidden');
+ if(modal.parentElement!==document.body)document.body.appendChild(modal);\n modal.style.position='fixed';modal.style.inset='0';modal.style.zIndex='99999';\n modal.classList.remove('hidden');document.body.classList.add('overflow-hidden');
  const resumo=document.getElementById('reguladosTimelineResumo'),stepper=document.getElementById('reguladosTimelineStepper'),lista=document.getElementById('reguladosTimelineEventos');
  if(resumo)resumo.innerHTML='<div class="py-2 text-sm font-semibold text-slate-600"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando acompanhamento...</div>';
  if(stepper)stepper.innerHTML='';if(lista)lista.innerHTML='';
