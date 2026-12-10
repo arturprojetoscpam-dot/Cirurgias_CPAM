@@ -11713,7 +11713,7 @@ function reguladosTimelineSituacao(a){
  const s=String(a?.situacao||'').toLowerCase();
  if(['realizada','realizado'].includes(s))return {final:'realizada',etapa:3,titulo:'Realizado em '+reguladosDataBR(a.data_prevista),rotulo:'Realizado'};
  if(['cancelada','cancelado'].includes(s))return {final:'cancelada',etapa:3,titulo:'Agendamento cancelado',rotulo:'Cancelado'};
- return {final:'pendente',etapa:2,titulo:'Previsão para '+reguladosDataBR(a.data_prevista),rotulo:'Pendente de resposta do Bloco'};
+ return {final:'pendente',etapa:2,titulo:'Previsão para '+reguladosDataBR(a.data_prevista),rotulo:'Resposta do Bloco pendente'};
 }
 function reguladosTimelineRenderizar(payload,id){
  const modal=document.getElementById('reguladosModalTimeline');if(!modal)return;
@@ -11730,8 +11730,8 @@ function reguladosTimelineRenderizar(payload,id){
   const finalClass=situacao.final==='realizada'?'is-done':situacao.final==='cancelada'?'is-cancelled':'';
   const segundoClass=situacao.etapa===2?'is-current':'is-done';
   const primeiro='<div class="regulados-timeline-step is-done"><span class="regulados-timeline-step-icon"><i class="fa-solid fa-check"></i></span><span class="regulados-timeline-step-label">Agendado</span></div>';
-  const segundo='<div class="regulados-timeline-step '+segundoClass+'"><span class="regulados-timeline-step-icon"><i class="fa-solid '+(situacao.etapa===2?'fa-clock':'fa-check')+'"></i></span><span class="regulados-timeline-step-label">Pendente de resposta<br>do Bloco</span></div>';
-  const terceiro='<div class="regulados-timeline-step '+finalClass+'"><span class="regulados-timeline-step-icon"><i class="fa-solid '+(situacao.final==='realizada'?'fa-check':situacao.final==='cancelada'?'fa-xmark':'fa-circle')+'"></i></span><span class="regulados-timeline-step-label">'+(situacao.final==='cancelada'?'Cancelado':'Realizado')+'</span></div>';
+  const segundo='<div class="regulados-timeline-step '+segundoClass+'"><span class="regulados-timeline-step-icon"><i class="fa-solid '+(situacao.etapa===2?'fa-clock':'fa-check')+'"></i></span><span class="regulados-timeline-step-label">Resposta do Bloco<br>'+(situacao.etapa===2?'(Pendente)':'Registrada')+'</span></div>';
+  const terceiro='<div class="regulados-timeline-step '+finalClass+'"><span class="regulados-timeline-step-icon"><i class="fa-solid '+(situacao.final==='realizada'?'fa-check':situacao.final==='cancelada'?'fa-xmark':'fa-hourglass-half')+'"></i></span><span class="regulados-timeline-step-label">'+(situacao.final==='cancelada'?'Cancelado':situacao.final==='realizada'?'Realizado':'Status (Pendente)')+'</span></div>';
   progresso.innerHTML=primeiro+'<span class="regulados-timeline-connector is-done"></span>'+segundo+'<span class="regulados-timeline-connector '+(situacao.etapa===3?'is-done':'')+'"></span>'+terceiro;
  }
  const lista=document.getElementById('reguladosTimelineEventos');
