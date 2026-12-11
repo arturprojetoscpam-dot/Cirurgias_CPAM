@@ -183,7 +183,6 @@
         ['receituario','Receituário','fa-prescription'],
         ['resumoAlta','Resumo de alta','fa-file-circle-check'],
         ['atestado','Atestado','fa-file-signature'],
-        ['biopsias','Biópsias','fa-microscope']
     ];
     async function cpamProntuarioRenderizarAgendadas(){
         const alvo=document.getElementById('cpamProntuarioPaneAgendadas'),paciente=cpamEvoPaciente();
