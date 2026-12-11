@@ -393,6 +393,11 @@ Estas regras se aplicam à resposta de cirurgia, à solicitação de material pa
 - O acesso de SAME é liberado pelo administrador por meio da capacidade individual `role:same` e do módulo `menu:biopsias`. Não adicionar o perfil SAME ao conjunto de perfis-base nem alterar a restrição de valores de `user_profiles.role`.
 - O SAME pode consultar o controle e confirmar exclusivamente a entrega de biópsias CEDC já enviadas. A restrição deve existir no banco, além da interface.
 - Bloco, Coordenação e Administração podem atualizar as etapas operacionais conforme as regras acima.
+- O histórico do Controle de Biópsias deve oferecer ao Bloco uma ação explícita **Editar biópsia**. Antes do envio, o Bloco pode corrigir a peça retirada e o laboratório; depois do envio, esses dois campos permanecem bloqueados para preservar a rastreabilidade.
+- O Bloco pode registrar e atualizar uma **Observação do Bloco** livre no histórico, inclusive depois do envio, sem alterar as etapas já concluídas.
+- Para biópsias CEDC, a ação do SAME deve ser identificável como **Recebimento do SAME**. O formulário exige data/hora do recebimento e documento comprobatório (PDF, DOC ou DOCX, até 15 MB); o responsável é identificado automaticamente pela conta autenticada. A observação do SAME é opcional.
+- O documento comprobatório do SAME deve ficar em bucket privado do Supabase Storage. Somente usuários autorizados do SAME podem anexá-lo e confirmar o recebimento; Bloco, Coordenação e Administração autorizados podem consultar/abrir o documento. Não criar links públicos.
+- O banco deve preservar `entregue_same_em`, `entregue_same_por` e `entregue_same_por_nome`, além do caminho privado do documento e da observação do SAME. O SAME não pode alterar dados da solicitação, peça, laboratório, envio ou observação do Bloco.
 - Manter RLS ativo, sem política de exclusão para solicitações de biópsia.
 - Não criar consultas automáticas recorrentes ou polling para atualizar o controle. A atualização ocorre ao abrir a tela ou por ação explícita do usuário.
 
@@ -406,6 +411,8 @@ Estas regras se aplicam à resposta de cirurgia, à solicitação de material pa
 7. Marcar uma pendência documental, verificar sua aparição em Pendências (Bloco) e no Controle de Biópsias, e depois regularizá-la sem apagar o histórico.
 8. Confirmar que o SAME não consegue alterar solicitação, peça, laboratório, envio ou pendências documentais.
 9. Confirmar que não existe exclusão de solicitações concluídas nem polling automático.
+10. Confirmar que o Bloco consegue editar a peça e o laboratório somente antes do envio e registrar observação livre em qualquer etapa.
+11. Confirmar que o SAME consegue registrar o recebimento CEDC somente após o envio, com data/hora, responsável autenticado e documento obrigatório em armazenamento privado; Bloco e Coordenação conseguem consultar o documento, mas não alterar a confirmação do SAME.
 
 ## Regra de ouro
 
