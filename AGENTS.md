@@ -368,7 +368,7 @@ Estas regras se aplicam à resposta de cirurgia, à solicitação de material pa
 - Laboratórios permitidos:
   - **CEDC - CENTRO ESPECIALIZADO DE DIAGNÓSTICO DO CÂNCER**
   - **CEDAPP - Laboratório CEDAPP**
-- A solicitação deve ficar vinculada ao UUID da cirurgia e ao paciente de origem.
+- A solicitação deve ficar vinculada ao UUID da cirurgia e ao paciente de origem. Manter um registro por cirurgia; se houver mais de uma peça/material, descrever todas no campo de texto livre, preservando a informação completa.
 - Não criar solicitação quando a resposta for Não ou não informada.
 - Uma solicitação já existente não pode ser apagada ao editar a cirurgia. Depois do envio, a peça e o laboratório ficam bloqueados para edição.
 - Preservar os campos antigos de biópsia existentes em `public.cirurgias`; não sobrescrever nem migrar automaticamente os dados legados sem autorização e mapeamento confirmado.
