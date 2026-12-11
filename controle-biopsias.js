@@ -52,7 +52,7 @@
   function statusRegistro(r) {
     if (r.documento_pendente) return { label: 'PENDÊNCIA DOCUMENTAL', css: 'border-amber-200 bg-amber-50 text-amber-900' };
     if (!r.enviado_em) return { label: 'AGUARDANDO ENVIO', css: 'border-blue-200 bg-blue-50 text-blue-900' };
-    if (r.laboratorio === 'CEDC' && !r.entregue_same_em) return { label: 'AGUARDANDO SAME', css: 'border-violet-200 bg-violet-50 text-violet-900' };
+    if (r.laboratorio === 'CEDC' && !r.entregue_same_em) return { label: 'AGUARDANDO RECEBIMENTO DO SAME', css: 'border-violet-200 bg-violet-50 text-violet-900' };
     if (r.laboratorio === 'CEDAPP' && !r.entregue_bloco_em) return { label: 'AGUARDANDO ENTREGA DO BLOCO', css: 'border-orange-200 bg-orange-50 text-orange-900' };
     return { label: 'CONCLUÍDA', css: 'border-emerald-200 bg-emerald-50 text-emerald-900' };
   }
