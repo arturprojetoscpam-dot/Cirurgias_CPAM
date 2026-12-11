@@ -282,6 +282,7 @@
     const abrir = window.abrirProntuarioUnico || window.abrirHistoricoPaciente;
     if (typeof abrir !== 'function') { exibirToast('Não foi possível abrir o prontuário. Atualize a página e tente novamente.', 'erro'); return; }
     try {
+      document.getElementById('secControleBiopsias')?.classList.add('hidden');
       await abrir.call(window, r.paciente_id);
       if (typeof window.cpamProntuarioAbrirTela === 'function') {
         window.cpamProntuarioAbrirTela('biopsias');
