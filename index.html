@@ -5765,6 +5765,7 @@ body #toastContainer>*{pointer-events:auto!important}
                     <button id="navPacientesAgendadosHoje" data-nav="pacientesAgendadosHoje" onclick="navegarSistema('pacientesAgendadosHoje')" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-calendar-day w-5 text-center text-base"></i><span>Cirurgias do Dia (Bloco)</span></button>
                     <button id="navMapaCirurgico" data-nav="mapaCirurgico" onclick="navegarSistema('mapaCirurgico')" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-clipboard-list w-5 text-center text-base"></i><span>Mapa Cirúrgico</span></button>
                     <button id="navPendenciasBloco" data-nav="pendenciasBloco" onclick="navegarSistema('pendenciasBloco')" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-hourglass-half w-5 text-center text-base"></i><span>Pendências (Bloco)</span></button>
+                    <button id="navControleBiopsias" data-nav="controleBiopsias" onclick="navegarSistema('controleBiopsias')" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-microscope w-5 text-center text-base"></i><span>Controle de Biópsias</span></button>
                     <button id="navGastro" data-nav="gastro" onclick="navegarSistema('gastro')" class="hidden flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-stethoscope w-5 text-center text-base"></i><span>Gastroenterologia</span></button>
                     <button id="navMedicos" data-nav="medicos" onclick="navegarSistema('medicos')" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-user-doctor w-5 text-center text-base"></i><span>Profissionais</span></button>
                     <button id="navDashboards" data-nav="dashboards" onclick="navegarSistema('dashboards')" class="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-semibold text-slate-600 transition hover:bg-teal-50 hover:text-teal-800"><i class="fa-solid fa-chart-pie w-5 text-center text-base"></i><span>Dashboards</span></button>
@@ -6351,6 +6352,38 @@ body #toastContainer>*{pointer-events:auto!important}
     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 sm:px-5"><div><h3 class="text-sm font-extrabold text-slate-800">Solicitações aguardando resposta</h3><p class="mt-1 text-[10px] text-slate-500">A lista inclui todas as datas, sem limitar às cirurgias anteriores ou ao dia selecionado.</p></div><span id="pendenciasBlocoTotal" class="rounded-full bg-amber-100 px-3 py-1.5 text-xs font-extrabold text-amber-900">— pendências</span></div>
     <div id="pendenciasBlocoTabela" class="p-3 sm:p-4" aria-live="polite"><div class="py-8 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando pendências...</div></div>
   </section>
+  <section class="overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-amber-100 bg-amber-50/60 px-4 py-3 sm:px-5">
+      <div><h3 class="text-sm font-extrabold text-amber-950"><i class="fa-solid fa-file-circle-exclamation mr-2 text-amber-700"></i>Pendências de documentos</h3><p class="mt-1 text-[10px] text-amber-900/70">Documentos pendentes relacionados às solicitações de biópsia.</p></div>
+      <div class="flex items-center gap-2"><span id="cpamBiopsiasPendenciasBlocoTotal" class="rounded-full bg-amber-100 px-3 py-1.5 text-xs font-extrabold text-amber-900">—</span><button type="button" onclick="cpamBiopsiasAbrirPendenciasDocumentos()" class="inline-flex min-h-9 items-center gap-2 rounded-lg border border-amber-300 bg-white px-3 py-2 text-[11px] font-bold text-amber-900 hover:bg-amber-100"><i class="fa-solid fa-list-check"></i>Ver controle</button></div>
+    </div>
+    <div id="cpamBiopsiasPendenciasBloco" class="p-3 sm:p-4"><div class="py-5 text-center text-xs text-slate-500">Abra esta tela para consultar as pendências documentais.</div></div>
+  </section>
+</section>
+<section id="secControleBiopsias" class="hidden w-full space-y-4" aria-labelledby="controleBiopsiasTitulo">
+  <header class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
+    <div class="flex min-w-0 items-center gap-3">
+      <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-xl text-emerald-800"><i class="fa-solid fa-microscope"></i></span>
+      <div class="min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-emerald-800">CPAM · BLOCO CIRÚRGICO</p><h2 id="controleBiopsiasTitulo" class="mt-0.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Controle de Biópsias</h2><p class="mt-1 text-xs text-slate-500 sm:text-sm">Acompanhe a solicitação, o envio ao laboratório e a entrega final.</p></div>
+    </div>
+    <button type="button" onclick="cpamBiopsiasCarregar()" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate"></i>Atualizar</button>
+  </header>
+  <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <article class="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p class="text-[10px] font-bold uppercase text-slate-500">Total de solicitações</p><strong id="cpamBiopsiasTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></article>
+    <article class="rounded-xl border border-blue-200 bg-blue-50/50 p-3"><p class="text-[10px] font-bold uppercase text-blue-800">Aguardando envio</p><strong id="cpamBiopsiasAguardandoEnvio" class="mt-1 block text-2xl font-extrabold text-blue-950">—</strong></article>
+    <article class="rounded-xl border border-orange-200 bg-orange-50/50 p-3"><p class="text-[10px] font-bold uppercase text-orange-800">Aguardando entrega</p><strong id="cpamBiopsiasAguardandoEntrega" class="mt-1 block text-2xl font-extrabold text-orange-950">—</strong></article>
+    <article class="rounded-xl border border-amber-200 bg-amber-50/50 p-3"><p class="text-[10px] font-bold uppercase text-amber-800">Pendências documentais</p><strong id="cpamBiopsiasPendenciasTotal" class="mt-1 block text-2xl font-extrabold text-amber-950">—</strong></article>
+  </div>
+  <section class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div><h3 class="text-sm font-extrabold text-slate-800">Solicitações e acompanhamento</h3><p class="mt-1 text-[10px] text-slate-500">Cada solicitação fica vinculada à cirurgia e ao paciente de origem.</p></div>
+      <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <label class="block"><span class="mb-1 block text-[10px] font-bold text-slate-600">Pesquisar</span><input id="cpamBiopsiasBusca" type="search" oninput="cpamBiopsiasAplicarFiltro()" placeholder="Paciente, peça ou laboratório..." class="min-h-10 w-full rounded-lg border border-slate-300 px-3 text-xs outline-none focus:border-emerald-600"></label>
+        <label class="block"><span class="mb-1 block text-[10px] font-bold text-slate-600">Filtrar situação</span><select id="cpamBiopsiasFiltro" onchange="cpamBiopsiasAplicarFiltro()" class="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs outline-none focus:border-emerald-600"><option value="todas">Todas as biópsias</option><option value="envio">Aguardando envio</option><option value="entrega">Aguardando entrega</option><option value="concluidas">Concluídas</option><option value="documentos">Pendências de documentos</option></select></label>
+      </div>
+    </div>
+  </section>
+  <div id="cpamBiopsiasLista" class="space-y-3" aria-live="polite"><div class="py-10 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando controle de biópsias...</div></div>
 </section>
 <section id="secMapaCirurgico" class="hidden w-full space-y-4" aria-labelledby="mapaCirurgicoTitulo">
 <header class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"><div class="flex flex-col gap-4"><div class="flex flex-col items-stretch gap-3 lg:flex-row lg:items-center lg:justify-between"><div class="flex min-w-0 items-center gap-2"><button type="button" onclick="mapaCirurgicoNavegarData(-1)" class="h-11 w-11 rounded-xl border border-slate-300 bg-white" aria-label="Dia anterior"><i class="fa-solid fa-chevron-left"></i></button><label class="min-w-0 flex-1" for="mapaCirurgicoData"><span class="mb-1 block text-base font-extrabold uppercase tracking-wide text-slate-500">Data do mapa cirúrgico</span><input id="mapaCirurgicoData" type="date" onchange="mapaCirurgicoAlterarData()" style="font-size:30px;font-weight:900;line-height:1.2;color:#0f172a" class="w-full min-h-14 rounded-xl border border-slate-300 px-2 py-2 text-center font-black tracking-tight text-slate-900"></label><button type="button" onclick="mapaCirurgicoNavegarData(1)" class="h-11 w-11 rounded-xl border border-slate-300 bg-white" aria-label="Próximo dia"><i class="fa-solid fa-chevron-right"></i></button></div><button type="button" onclick="mapaCirurgicoImprimir()" class="min-h-12 rounded-xl border-b-4 border-b-emerald-500 bg-[#123C32] px-4 py-3 text-sm font-extrabold text-white"><i class="fa-solid fa-print mr-2"></i>Imprimir mapa cirúrgico</button></div><div class="border-t border-slate-100 pt-3"><p class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-800">CPAM · BLOCO CIRÚRGICO</p><h2 id="mapaCirurgicoTitulo" class="mt-1 text-xl font-extrabold text-slate-900">Preparação do mapa cirúrgico</h2><p id="mapaCirurgicoDiaSemana" class="mt-1 text-sm font-semibold capitalize text-slate-600"></p><p class="mt-2 text-xs text-slate-500">Preencha turno, OPME e observações. As alterações serão utilizadas na impressão do mapa.</p></div></div></header>
@@ -6489,7 +6522,11 @@ body #toastContainer>*{pointer-events:auto!important}
           <section class="mt-7 space-y-4">
             <div class="flex items-center gap-2 border-b border-slate-200 pb-2"><i class="fa-solid fa-heart-pulse text-teal-700"></i><h3 class="text-sm font-bold text-slate-800">3. Parâmetros e Indicadores Clínicos</h3></div>
             <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
-              <div class="md:col-span-4"><label for="cir_biopsia" class="label-cirurgia">Biópsia / Anatomopatológico encaminhado?</label><select id="cir_biopsia" class="campo-cirurgia"><option value="">Não informado</option><option value="true">Sim</option><option value="false">Não</option></select></div>
+              <div class="md:col-span-4"><label for="cir_biopsia" class="label-cirurgia">Houve retirada de peça para biópsia?</label><select id="cir_biopsia" class="campo-cirurgia" onchange="cpamAtualizarCamposBiopsiaResposta()"><option value="">Não informado</option><option value="true">Sim</option><option value="false">Não</option></select></div>
+              <div id="areaCamposBiopsiaResposta" class="hidden md:col-span-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div><label for="cir_biopsia_peca" class="label-cirurgia">Peça retirada</label><textarea id="cir_biopsia_peca" rows="2" class="campo-cirurgia resize-y" placeholder="Descreva livremente a peça retirada..."></textarea></div>
+                <div><label for="cir_biopsia_laboratorio" class="label-cirurgia">Laboratório de destino</label><select id="cir_biopsia_laboratorio" class="campo-cirurgia"><option value="">Selecione o laboratório</option><option value="CEDC">CEDC - CENTRO ESPECIALIZADO DE DIAGNÓSTICO DO CÂNCER</option><option value="CEDAPP">CEDAPP - Laboratório CEDAPP</option></select></div>
+              </div>
               <div class="md:col-span-4"><label for="cir_uti" class="label-cirurgia">Encaminhado para UTI?</label><select id="cir_uti" class="campo-cirurgia"><option value="">Não informado</option><option value="true">Sim</option><option value="false">Não</option></select></div>
               <div class="md:col-span-4"><label for="cir_hemoderivados" class="label-cirurgia">Necessitou de Hemoderivados/Sangue?</label><select id="cir_hemoderivados" class="campo-cirurgia"><option value="">Não informado</option><option value="true">Sim</option><option value="false">Não</option></select></div>
               <div class="md:col-span-4"><label for="cir_checklist_segura" class="label-cirurgia">Checklist de cirurgia segura realizado pelo bloco? *</label><select id="cir_checklist_segura" required class="campo-cirurgia" onchange="atualizarBotaoChecklistBloco()"><option value="">Não informado</option><option value="true">Sim</option><option value="false">Não</option></select><p class="mt-1 text-[10px] text-slate-500">Ao salvar a cirurgia com “Sim”, o checklist abrirá em uma tela própria.</p></div>
@@ -8165,6 +8202,17 @@ async function entrar(evento){
             if(el){el.textContent=texto;el.className='text-[10px] font-bold text-emerald-700';}
         }
 
+        function cpamAtualizarCamposBiopsiaResposta(){
+            const campo=document.getElementById('cir_biopsia'),area=document.getElementById('areaCamposBiopsiaResposta'),peca=document.getElementById('cir_biopsia_peca'),laboratorio=document.getElementById('cir_biopsia_laboratorio'),existente=window.cpamBiopsiaRespostaAtual||null;
+            if(!campo||!area||!peca||!laboratorio)return;
+            if(existente)campo.value='true';
+            const sim=campo.value==='true',travada=!!(existente&&existente.enviado_em);
+            area.classList.toggle('hidden',!sim);
+            campo.disabled=!!existente;
+            peca.required=sim&&!travada;laboratorio.required=sim&&!travada;
+            peca.disabled=travada;laboratorio.disabled=travada;
+            if(!sim&&!existente){peca.value='';laboratorio.value='';}
+        }
         function atualizarBotaoChecklistBloco(){const area=document.getElementById('areaBotaoChecklistBloco'),campo=document.getElementById('cir_checklist_segura');if(area&&campo)area.classList.toggle('hidden',campo.value!=='true');}
         function solicitarAberturaChecklistBloco(){const campo=document.getElementById('cir_checklist_segura');if(!campo||campo.value!=='true')return;if(cirurgiaModalAtual?.id){window.cpamChecklistAbrir?.(cirurgiaModalAtual.id,pacienteHistoricoAtual?.id);return;}const form=document.getElementById('formModalCirurgia');if(form?.reportValidity&&!form.reportValidity())return;abrirChecklistAoSalvar=true;if(form?.requestSubmit)form.requestSubmit();else form?.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}
         async function abrirModalCirurgia(registro){
@@ -8179,12 +8227,16 @@ async function entrar(evento){
             }
             document.querySelector('#secCadastroCirurgia .cpam-sticky-context')?.classList.remove('cpam-resposta-bloco-header');
             abrirChecklistAoSalvar=false;
-            cirurgiaModalAtual=registro||null;checklistCirurgiaOriginal=registro?.checklist_cirurgia_segura===true?true:registro?.checklist_cirurgia_segura===false?false:null;const form=document.getElementById('formModalCirurgia');form.reset();
+            cirurgiaModalAtual=registro||null;window.cpamBiopsiaRespostaAtual=null;checklistCirurgiaOriginal=registro?.checklist_cirurgia_segura===true?true:registro?.checklist_cirurgia_segura===false?false:null;const form=document.getElementById('formModalCirurgia');form.reset();
             document.getElementById('cir_procedimento_catalogo_codigo').value='';['cir_cirurgiao','cir_auxiliar','cir_anestesista','cir_instrumentador'].forEach(c=>document.getElementById(c+'_profissional_id').value='');ocultarResultadosProcedimentos();ocultarResultadosProfissionais();
             const p=pacienteHistoricoAtual;
             preencherTexto('cirPacienteNome',p.nome_paciente);preencherTexto('cirPacienteNomeSticky',p.nome_paciente);preencherTexto('cirPacienteCodigo',formatarCodigoPaciente(p.codigo_paciente));preencherTexto('cirPacienteCodigoSticky',formatarCodigoPaciente(p.codigo_paciente));preencherTexto('cirPacienteNascimento',formatarData(p.data_nascimento));preencherTexto('cirPacienteIdade',calcularIdade(p.data_nascimento));preencherTexto('cirPacienteMae',p.nome_mae);preencherTexto('cirPacienteCpf',p.cpf);
             await carregarCatalogoCancelamentos();
-            const r=registro||{};const procedimentoResolvido=registro?await resolverNomeProcedimento(registro):'';if(r.Especialidade&&!Array.from(document.getElementById('cir_especialidade').options).some(o=>o.value===r.Especialidade)){document.getElementById('cir_especialidade').add(new Option(r.Especialidade,r.Especialidade));}preencherCampo('cir_be_vitai',r.NBE||p.numero_be_vitai);preencherCampo('cir_data',normalizarDataParaInput(r.Data_da_Cirurgia)||cpamHojeLocalISO());preencherCampo('cir_inicio',r.horario_inicio?String(r.horario_inicio).slice(0,5):'');preencherCampo('cir_fim',r.horario_fim?String(r.horario_fim).slice(0,5):'');preencherCampo('cir_sala',r.sala_cirurgica);preencherCampo('cir_especialidade',r.Especialidade);preencherCampo('cir_carater',r.Carater_Atendimento||(agendamentoEletivoAtual?'ELETIVA':''));preencherCampo('cir_status',r.Situaçao||'');preencherCampo('cir_procedimento',procedimentoResolvido||r.Procedimento1);preencherCampo('cir_codigo',r.codigo_tuss_sus);preencherCampo('cir_procedimento_catalogo_codigo',r.procedimento_catalogo_codigo);definirMotivoCancelamento('cir_motivo_cancelamento',r.id_cancelamento,r.Mot_Cancelam,r.responsabilidade_cancelamento);preencherCampo('cir_descricao_cancelamento',r.Obs_Cancelam);preencherCampo('cir_cirurgiao',r.Medico);preencherCampo('cir_auxiliar',r.medico_auxiliar);preencherCampo('cir_cirurgiao_profissional_id',r.cirurgiao_profissional_id);preencherCampo('cir_auxiliar_profissional_id',r.auxiliar_profissional_id);preencherCampo('cir_anestesista',r.Anestesista);preencherCampo('cir_anestesista_profissional_id',r.anestesista_profissional_id);preencherCampo('cir_instrumentador',r.instrumentador_enfermagem);preencherCampo('cir_instrumentador_profissional_id',r.instrumentador_profissional_id);preencherCampo('cir_crm_cir',r.CRM_CIR);preencherCampo('cir_crm_anest',r.CRM_ANEST);preencherCampo('cir_anestesia',r.Anestesia1);preencherCampo('cir_biopsia',r.biopsia_encaminhada==null?'':String(r.biopsia_encaminhada));preencherCampo('cir_uti',r.encaminhado_uti==null?'':String(r.encaminhado_uti));preencherCampo('cir_hemoderivados',r.necessitou_hemoderivados==null?'':String(r.necessitou_hemoderivados));preencherCampo('cir_checklist_segura',r.checklist_cirurgia_segura==null?'':String(r.checklist_cirurgia_segura));
+            const r=registro||{};const procedimentoResolvido=registro?await resolverNomeProcedimento(registro):'';
+            if(registro?.id&&typeof window.cpamBiopsiasObterPorCirurgia==='function'){
+                try{window.cpamBiopsiaRespostaAtual=await window.cpamBiopsiasObterPorCirurgia(registro.id);}
+                catch(erroBiopsia){console.error('Falha ao consultar solicitação de biópsia:',erroBiopsia);exibirToast('Não foi possível consultar os dados da biópsia vinculada. Tente novamente antes de alterar essa informação.','erro');}
+            }if(r.Especialidade&&!Array.from(document.getElementById('cir_especialidade').options).some(o=>o.value===r.Especialidade)){document.getElementById('cir_especialidade').add(new Option(r.Especialidade,r.Especialidade));}preencherCampo('cir_be_vitai',r.NBE||p.numero_be_vitai);preencherCampo('cir_data',normalizarDataParaInput(r.Data_da_Cirurgia)||cpamHojeLocalISO());preencherCampo('cir_inicio',r.horario_inicio?String(r.horario_inicio).slice(0,5):'');preencherCampo('cir_fim',r.horario_fim?String(r.horario_fim).slice(0,5):'');preencherCampo('cir_sala',r.sala_cirurgica);preencherCampo('cir_especialidade',r.Especialidade);preencherCampo('cir_carater',r.Carater_Atendimento||(agendamentoEletivoAtual?'ELETIVA':''));preencherCampo('cir_status',r.Situaçao||'');preencherCampo('cir_procedimento',procedimentoResolvido||r.Procedimento1);preencherCampo('cir_codigo',r.codigo_tuss_sus);preencherCampo('cir_procedimento_catalogo_codigo',r.procedimento_catalogo_codigo);definirMotivoCancelamento('cir_motivo_cancelamento',r.id_cancelamento,r.Mot_Cancelam,r.responsabilidade_cancelamento);preencherCampo('cir_descricao_cancelamento',r.Obs_Cancelam);preencherCampo('cir_cirurgiao',r.Medico);preencherCampo('cir_auxiliar',r.medico_auxiliar);preencherCampo('cir_cirurgiao_profissional_id',r.cirurgiao_profissional_id);preencherCampo('cir_auxiliar_profissional_id',r.auxiliar_profissional_id);preencherCampo('cir_anestesista',r.Anestesista);preencherCampo('cir_anestesista_profissional_id',r.anestesista_profissional_id);preencherCampo('cir_instrumentador',r.instrumentador_enfermagem);preencherCampo('cir_instrumentador_profissional_id',r.instrumentador_profissional_id);preencherCampo('cir_crm_cir',r.CRM_CIR);preencherCampo('cir_crm_anest',r.CRM_ANEST);preencherCampo('cir_anestesia',r.Anestesia1);preencherCampo('cir_biopsia',window.cpamBiopsiaRespostaAtual||r.biopsia_encaminhada===true?'true':r.biopsia_encaminhada==null?'':String(r.biopsia_encaminhada));preencherCampo('cir_biopsia_peca',window.cpamBiopsiaRespostaAtual?.peca_retirada||'');preencherCampo('cir_biopsia_laboratorio',window.cpamBiopsiaRespostaAtual?.laboratorio||'');cpamAtualizarCamposBiopsiaResposta();preencherCampo('cir_uti',r.encaminhado_uti==null?'':String(r.encaminhado_uti));preencherCampo('cir_hemoderivados',r.necessitou_hemoderivados==null?'':String(r.necessitou_hemoderivados));preencherCampo('cir_checklist_segura',r.checklist_cirurgia_segura==null?'':String(r.checklist_cirurgia_segura));
             const nomePacienteContexto=p.nome_paciente||'Paciente não identificado',codigoPacienteContexto=formatarCodigoPaciente(p.codigo_paciente),dataCirurgiaContexto=normalizarDataParaInput(r.Data_da_Cirurgia)||'',dataCirurgiaLegivel=dataCirurgiaContexto?formatarData(dataCirurgiaContexto):'Data não informada',nomeProcedimentoContexto=(procedimentoResolvido||r.Procedimento1||'Procedimento não informado').trim();
             document.getElementById('tituloModalCirurgia').textContent=registro?'Editando Cirurgia: '+nomeProcedimentoContexto:'Registro de Cirurgia';
             document.getElementById('subtituloModalCirurgia').textContent=registro?'Data: '+dataCirurgiaLegivel:'Registro de procedimento realizado';
@@ -8201,6 +8253,12 @@ async function entrar(evento){
                 let resposta;if(cirurgiaModalAtual){resposta=await supabaseClient.from('cirurgias').update(payload).eq('id',cirurgiaModalAtual.id).select('id').single();}
                 else{payload['Identificação']='REG_'+Date.now();resposta=await supabaseClient.from('cirurgias').insert([payload]).select('id').single();}
                 if(resposta.error)throw resposta.error;
+                if(lerCampo('cir_biopsia')==='true'){
+                    if(typeof window.cpamBiopsiasSalvarSolicitacao!=='function')throw new Error('O módulo de controle de biópsias não foi carregado. Atualize a página e tente novamente.');
+                    try{
+                        await window.cpamBiopsiasSalvarSolicitacao({cirurgia_id:resposta.data.id,paciente_id:p.id,paciente_nome:p.nome_paciente||'',paciente_codigo:p.codigo_paciente||p.numero_cadastro_ambulatorio||'',data_cirurgia:lerCampo('cir_data'),procedimento:lerCampo('cir_procedimento'),peca_retirada:lerCampo('cir_biopsia_peca'),laboratorio:lerCampo('cir_biopsia_laboratorio')});
+                    }catch(erroSolicitacao){throw new Error('A cirurgia foi salva, mas a solicitação de biópsia não foi registrada: '+(erroSolicitacao.message||erroSolicitacao));}
+                }
                 const statusCirurgia=String(lerCampo('cir_status')||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase();
                 const situacaoAgenda=statusCirurgia.includes('CANCEL')?'cancelada':statusCirurgia.includes('REALIZ')?'realizada':null;
                 // Sincroniza todos os vínculos encontrados: a programação pode apontar
@@ -8974,6 +9032,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             }
             if(caminho==='/pacientes-agendados-hoje'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pacientesAgendadosHoje',false);return;}
             if(caminho==='/pendencias-bloco'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pendenciasBloco',false);return;}
+            if(caminho==='/controle-biopsias'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('controleBiopsias',false);return;}
             if(caminho==='/mapa-cirurgico'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('mapaCirurgico',false);return;}
              if(caminho==='/pacientes-regulados'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pacientesRegulados',false);return;}
             if(caminho==='/pesquisar-paciente'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pesquisa',false);return;}
@@ -8991,7 +9050,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 if(rota.legado){void abrirCadastroPaciente(rota.id,true);return;}
                 // A rota do paciente deve ser restaurada isoladamente: nenhuma outra tela,
                 // inclusive o Acesso Rápido, pode permanecer visível após um F5.
-                ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro'].forEach(id=>{
+                ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>{
                     const tela=document.getElementById(id);if(tela)tela.classList.add('hidden');
                 });
                 const inicio=document.getElementById('secInicio');if(inicio)inicio.style.setProperty('display','none','important');
@@ -10763,7 +10822,7 @@ async function renderizarPacientesAgendadosHoje(){
             if(destino==='medicos'&&!podeEditar){exibirToast('Seu perfil não permite acessar os profissionais.','erro');return;}
             if(destino==='pesquisa'&&atualizarHistorico)definirRota('/pesquisar-paciente',false);
             if(destino==='novoPaciente'&&atualizarHistorico)definirRota('/pacientes/novo',false);
-            const rotasDestino={'vinculosProfissionais':'/vinculos-profissionais','inicio':'/inicio','pacientesAgendadosHoje':'/pacientes-agendados-hoje','pendenciasBloco':'/pendencias-bloco','agendamentos':'/agendamentos-eletivos','regularCirurgia':'/regular-cirurgia','pacientesRegulados':'/pacientes-regulados','agendaProcedimentos':'/agenda-procedimentos','gastro':'/gastroenterologia','gastroPacientes':'/gastroenterologia/pacientes','cancelamentos':'/cancelamentos','dashboards':'/dashboards','auditoria':'/auditoria','usuarios':'/usuarios','medicos':'/profissionais','mapaCirurgico':'/mapa-cirurgico'};
+            const rotasDestino={'vinculosProfissionais':'/vinculos-profissionais','inicio':'/inicio','pacientesAgendadosHoje':'/pacientes-agendados-hoje','pendenciasBloco':'/pendencias-bloco','controleBiopsias':'/controle-biopsias','agendamentos':'/agendamentos-eletivos','regularCirurgia':'/regular-cirurgia','pacientesRegulados':'/pacientes-regulados','agendaProcedimentos':'/agenda-procedimentos','gastro':'/gastroenterologia','gastroPacientes':'/gastroenterologia/pacientes','cancelamentos':'/cancelamentos','dashboards':'/dashboards','auditoria':'/auditoria','usuarios':'/usuarios','medicos':'/profissionais','mapaCirurgico':'/mapa-cirurgico'};
             if(atualizarHistorico&&rotasDestino[destino])definirRota(rotasDestino[destino],false);
             if(destino!=='novoPaciente'&&location.hash.startsWith('#/pacientes/novo'))history.replaceState({tela:'app'},'',location.pathname+location.search);
             if(destino==='registro'&&!(podeEditar||cpamTemCapacidade('bloco'))){exibirToast('Seu usuário não possui permissão para registrar cirurgias.','erro');fecharMenuLateral();return;}
@@ -10773,7 +10832,8 @@ async function renderizarPacientesAgendadosHoje(){
             if(destino==='inicio'){document.getElementById('secInicio').classList.remove('hidden');if(agendaEletivaRegistros.length)atualizarBadgesAcessoRapido();}
             else if(destino==='agendamentos'){document.getElementById('secAgendamentosEletivos').classList.remove('hidden');cpamAcompanharTarefa(()=>inicializarAgendaEletiva());}
             else if(destino==='pacientesAgendadosHoje'){document.getElementById('secPacientesAgendadosHoje').classList.remove('hidden');cpamAcompanharTarefa(()=>inicializarPacientesAgendadosHoje());}
-            else if(destino==='pendenciasBloco'){document.getElementById('secPendenciasBloco').classList.remove('hidden');renderizarPendenciasBloco();if(!agendaEletivaRegistros.length)cpamAcompanharTarefa(()=>carregarDadosAgendaEletiva().then(renderizarPendenciasBloco));}
+            else if(destino==='pendenciasBloco'){document.getElementById('secPendenciasBloco').classList.remove('hidden');renderizarPendenciasBloco();if(!agendaEletivaRegistros.length)cpamAcompanharTarefa(()=>carregarDadosAgendaEletiva().then(renderizarPendenciasBloco));if(typeof window.cpamBiopsiasCarregarPendenciasBloco==='function')void window.cpamBiopsiasCarregarPendenciasBloco();}
+            else if(destino==='controleBiopsias'){document.getElementById('secControleBiopsias').classList.remove('hidden');cpamAcompanharTarefa(()=>window.cpamBiopsiasCarregar?.());}
             else if(destino==='mapaCirurgico'){document.getElementById('secMapaCirurgico').classList.remove('hidden');cpamAcompanharTarefa(()=>mapaCirurgicoInicializar());}
             else if(destino==='regularCirurgia'){document.getElementById('secRegularCirurgia').classList.remove('hidden');cpamTelasExecutarUmaVez('regularCirurgia',()=>{inicializarFormularioRegular();regularAtualizarResumoProcedimento();},0);cpamTelasExecutarUmaVez('regularCirurgiaMedicos',()=>gastroAtualizarMedicoRegular(),0);void verificarStatusSISREG(true);}
             else if(destino==='pacientesRegulados'){document.getElementById('secPacientesRegulados').classList.remove('hidden');cpamAcompanharTarefa(()=>reguladosCarregar());}
@@ -11980,6 +12040,7 @@ window.alternarVisibilidadeSenha = function (campoId, botao) {
     <script src="/laudo-internacao.js?v=20261209-06"></script> 
     <script src="/laudo-apac.js?v=20261209-02"></script>
     <script src="/receituario-medico.js?v=20261204-03"></script>
+<script src="/controle-biopsias.js?v=20261211-01"></script>
 
 <script id="cpam-permissoes-individuais">
 const CPAM_MODULOS_PERMISSAO=[
@@ -11988,6 +12049,7 @@ const CPAM_MODULOS_PERMISSAO=[
  {key:'cirurgias_dia',label:'Cirurgias do Dia (Bloco)',nav:'navPacientesAgendadosHoje',roles:['administrador','bloco','coordenacao']},
  {key:'mapa',label:'Mapa Cirúrgico',nav:'navMapaCirurgico',roles:['administrador','bloco','coordenacao']},
  {key:'pendencias',label:'Pendências (Bloco)',nav:'navPendenciasBloco',roles:['administrador','bloco','coordenacao']},
+ {key:'biopsias',label:'Controle de Biópsias',nav:'navControleBiopsias',roles:['administrador','bloco','coordenacao']},
  {key:'gastro',label:'Gastroenterologia',nav:'navGastro',roles:['administrador']},
  {key:'profissionais',label:'Profissionais',nav:'navMedicos',roles:['administrador','cadastro','coordenacao']},
  {key:'dashboards',label:'Dashboards',nav:'navDashboards',roles:['administrador','coordenacao','cadastro','consulta','regulacao','bloco']},
@@ -12001,7 +12063,8 @@ const CPAM_CAPACIDADES_PERMISSAO=[
  {key:'cadastro',label:'Cadastrar e editar pacientes e registros',desc:'Cadastro e atualização de dados operacionais.'},
  {key:'regulacao',label:'Regular e reagendar cirurgias',desc:'Operações da Regulação e agendamentos.'},
  {key:'bloco',label:'Operações do Bloco Cirúrgico',desc:'Atualizações operacionais do Bloco e documentos relacionados.'},
- {key:'coordenacao',label:'Ações de coordenação',desc:'Permissões adicionais previstas para Coordenação.'}
+ {key:'coordenacao',label:'Ações de coordenação',desc:'Permissões adicionais previstas para Coordenação.'},
+ {key:'same',label:'SAME — Entrega de biópsias CEDC',desc:'Permite confirmar somente a entrega de biópsias CEDC já enviadas. Para liberar o acesso, ative também o menu Controle de Biópsias.'}
 ];
 let cpamPermissoesAtuais=[],cpamUsuariosPermissoesCache=[],cpamPermissoesSelecionado=null;
 function cpamOverride(key,lista=cpamPermissoesAtuais){return lista.find(x=>x.permission_key===key)||null;}
@@ -12012,7 +12075,7 @@ function cpamTemCapacidade(role){
  return override?override.enabled===true:perfilAtual.role===role;
 }
 function cpamModuloPorDestino(destino){
- const mapa={pesquisa:'pesquisa',pacientesRegulados:'regulacao',regularCirurgia:'regulacao',pacientesAgendadosHoje:'cirurgias_dia',mapaCirurgico:'mapa',pendenciasBloco:'pendencias',gastro:'gastro',gastroPacientes:'gastro',medicos:'profissionais',dashboards:'dashboards',agendaProcedimentos:'agenda',usuarios:'usuarios',auditoria:'auditoria',vinculosProfissionais:'vinculos',agendamentos:'regulacao'};
+ const mapa={pesquisa:'pesquisa',pacientesRegulados:'regulacao',regularCirurgia:'regulacao',pacientesAgendadosHoje:'cirurgias_dia',mapaCirurgico:'mapa',pendenciasBloco:'pendencias',controleBiopsias:'biopsias',gastro:'gastro',gastroPacientes:'gastro',medicos:'profissionais',dashboards:'dashboards',agendaProcedimentos:'agenda',usuarios:'usuarios',auditoria:'auditoria',vinculosProfissionais:'vinculos',agendamentos:'regulacao'};
  return mapa[destino]||null;
 }
 function cpamModuloPadrao(modulo,perfil){
