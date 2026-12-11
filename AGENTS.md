@@ -396,6 +396,17 @@ Estas regras se aplicam à resposta de cirurgia, à solicitação de material pa
 - Manter RLS ativo, sem política de exclusão para solicitações de biópsia.
 - Não criar consultas automáticas recorrentes ou polling para atualizar o controle. A atualização ocorre ao abrir a tela ou por ação explícita do usuário.
 
+### Validação obrigatória do fluxo de biópsias
+1. Registrar uma cirurgia com biópsia e confirmar que peça, laboratório, paciente e cirurgia aparecem vinculados no Controle de Biópsias.
+2. Confirmar que a solicitação registra data/hora e responsável automaticamente.
+3. Registrar o envio pelo Bloco e confirmar data/hora e responsável.
+4. Para CEDC, confirmar que somente o SAME autorizado consegue registrar a entrega; o Bloco não deve concluir essa etapa.
+5. Para CEDAPP, confirmar que somente o Bloco consegue registrar a entrega; o SAME não deve concluir essa etapa.
+6. Confirmar que não é possível entregar antes do envio nem alterar peça/laboratório depois do envio.
+7. Marcar uma pendência documental, verificar sua aparição em Pendências (Bloco) e no Controle de Biópsias, e depois regularizá-la sem apagar o histórico.
+8. Confirmar que o SAME não consegue alterar solicitação, peça, laboratório, envio ou pendências documentais.
+9. Confirmar que não existe exclusão de solicitações concluídas nem polling automático.
+
 ## Regra de ouro
 
 **Preservar o que funciona, alterar somente o necessário e validar antes de publicar.**
