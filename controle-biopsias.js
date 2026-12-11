@@ -308,14 +308,26 @@
     document.getElementById('cpamBiopsiasSAMEPaciente').textContent = r.paciente_nome || 'Paciente não identificado';
     document.getElementById('cpamBiopsiasSAMEDetalhe').textContent = (r.peca_retirada || '') + ' · ' + laboratorioLabel(r.laboratorio) + (!r.enviado_em ? ' · ATENÇÃO: envio ao laboratório não registrado no sistema; a entrega pode ser confirmada normalmente.' : '');
     document.getElementById('cpamBiopsiasSAMEResponsavel').value = 'Identificado automaticamente pela conta conectada';
+    const modal = document.getElementById('cpamBiopsiasModalSAME');
+    if (!modal) {
+      exibirToast('A janela de recebimento do SAME não foi encontrada nesta tela. Atualize o sistema e tente novamente.', 'erro');
+      return;
+    }
+    // Exibe o modal imediatamente; a consulta do perfil não deve bloquear a abertura.
+    modal.classList.remove('hidden');
     try {
       const { data } = await supabaseClient.auth.getUser();
       if (data?.user?.id) {
-        const { data: perfil } = await supabaseClient.from('user_profiles').select('full_name,email').eq('user_id', data.user.id).maybeSingle();
-        if (perfil) document.getElementById('cpamBiopsiasSAMEResponsavel').value = perfil.full_name || perfil.email || 'Usuário conectado';
+        const { data: perfil, error } = await supabaseClient.from('user_profiles').select('full_name,email').eq('user_id', data.user.id).maybeSingle();
+        if (error) throw error;
+        const campoResponsavel = document.getElementById('cpamBiopsiasSAMEResponsavel');
+        if (campoResponsavel && perfil) campoResponsavel.value = perfil.full_name || perfil.email || 'Usuário conectado';
       }
-    } catch (e) { console.warn('Não foi possível carregar o nome do responsável SAME:', e); }
-    document.getElementById('cpamBiopsiasModalSAME').classList.remove('hidden');
+    } catch (e) {
+      console.warn('Não foi possível carregar o nome do responsável SAME:', e);
+      const campoResponsavel = document.getElementById('cpamBiopsiasSAMEResponsavel');
+      if (campoResponsavel && !campoResponsavel.value) campoResponsavel.value = 'Usuário conectado';
+    }
   }
 
   function fecharRecebimentoSame() {
