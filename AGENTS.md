@@ -377,9 +377,9 @@ Estas regras se aplicam à resposta de cirurgia, à solicitação de material pa
 - Manter um registro próprio em `public.cpam_biopsias`, separado dos campos históricos da tabela de cirurgias.
 - Registrar automaticamente a etapa **Solicitado pelo Bloco**, com data/hora e usuário responsável, no momento em que a solicitação é criada.
 - A equipe do Bloco registra a etapa **Enviado para o laboratório**, também com data/hora e usuário responsável.
-- Para o laboratório **CEDC**, a etapa final é **Entregue pelo SAME**. Somente usuários com a permissão individual SAME podem confirmar essa entrega, e apenas depois do envio.
+- Para o laboratório **CEDC**, a etapa final é **Entregue pelo SAME**. Somente usuários com a permissão individual SAME podem confirmar essa entrega. O SAME pode registrar a entrega mesmo quando o envio ao laboratório não tiver sido lançado pelo Bloco; nesse caso, o sistema deve preservar a ausência do registro de envio e sinalizar essa ocorrência no histórico.
 - Para o laboratório **CEDAPP**, a etapa final é **Entregue pelo Bloco**. O Bloco registra a entrega depois do envio.
-- Não permitir entrega antes do envio nem permitir que o SAME confirme entregas do CEDAPP.
+- Para o laboratório **CEDAPP**, o Bloco só pode registrar a entrega depois do envio. O SAME nunca confirma entregas do CEDAPP.
 - Preservar o histórico das etapas e seus responsáveis. Não excluir solicitações concluídas.
 
 ### Pendências de documentos
@@ -391,7 +391,7 @@ Estas regras se aplicam à resposta de cirurgia, à solicitação de material pa
 ### Permissões e segurança
 - O acesso ao Controle de Biópsias é controlado pelo módulo individual `menu:biopsias`.
 - O acesso de SAME é liberado pelo administrador por meio da capacidade individual `role:same` e do módulo `menu:biopsias`. Não adicionar o perfil SAME ao conjunto de perfis-base nem alterar a restrição de valores de `user_profiles.role`.
-- O SAME pode consultar o controle e confirmar exclusivamente a entrega de biópsias CEDC já enviadas. A restrição deve existir no banco, além da interface.
+- O SAME pode consultar o controle e confirmar exclusivamente a entrega de biópsias CEDC ainda não recebidas, independentemente de existir lançamento prévio do envio. A permissão deve existir no banco, além da interface; a falta do lançamento de envio não pode bloquear uma entrega real.
 - Bloco, Coordenação e Administração podem atualizar as etapas operacionais conforme as regras acima.
 - O histórico do Controle de Biópsias deve oferecer ao Bloco uma ação explícita **Editar biópsia**. Antes do envio, o Bloco pode corrigir a peça retirada e o laboratório; depois do envio, esses dois campos permanecem bloqueados para preservar a rastreabilidade.
 - O Bloco pode registrar e atualizar uma **Observação do Bloco** livre no histórico, inclusive depois do envio, sem alterar as etapas já concluídas.
@@ -412,7 +412,7 @@ Estas regras se aplicam à resposta de cirurgia, à solicitação de material pa
 8. Confirmar que o SAME não consegue alterar solicitação, peça, laboratório, envio ou pendências documentais.
 9. Confirmar que não existe exclusão de solicitações concluídas nem polling automático.
 10. Confirmar que o Bloco consegue editar a peça e o laboratório somente antes do envio e registrar observação livre em qualquer etapa.
-11. Confirmar que o SAME consegue registrar o recebimento CEDC somente após o envio, com data/hora, responsável autenticado e documento obrigatório em armazenamento privado; Bloco e Coordenação conseguem consultar o documento, mas não alterar a confirmação do SAME.
+11. Confirmar que o SAME consegue registrar o recebimento CEDC mesmo sem lançamento prévio do envio, com data/hora, responsável autenticado e documento obrigatório em armazenamento privado; o histórico deve sinalizar a ausência do registro de envio sem inventar essa etapa. Bloco e Coordenação conseguem consultar o documento, mas não alterar a confirmação do SAME.
 
 ## Regra de ouro
 
@@ -489,7 +489,7 @@ Estas regras são obrigatórias para qualquer laudo cujo modelo oficial, formul�
 
 - A edição operacional da biópsia pertence exclusivamente à aba **Histórico de biópsias** dentro do prontuário do paciente. O módulo **Controle de Biópsias** não deve manter um formulário de edição paralelo; sua ação de edição deve abrir o prontuário do paciente diretamente nessa aba.
 - Antes do envio ao laboratório, Bloco/Coordenação/Admin podem editar a peça retirada e o laboratório de destino. Depois do envio, esses dois campos ficam bloqueados para preservar a rastreabilidade. A observação do Bloco permanece editável pelo prontuário.
-- O SAME registra a entrega pelo **Controle de Biópsias**, apenas para biópsias CEDC já enviadas e ainda não recebidas. O formulário deve exigir data/hora, destinatário (pessoa a quem a peça foi entregue) e documento PDF/DOC/DOCX; a observação é livre e opcional. O sistema registra separadamente o usuário autenticado que realizou o lançamento. Não ampliar a leitura da tabela `pacientes` para o SAME apenas para permitir esse fluxo.
+- O SAME registra a entrega pelo **Controle de Biópsias**, para biópsias CEDC ainda não recebidas, mesmo que o Bloco não tenha lançado previamente o envio. O formulário deve exigir data/hora, destinatário (pessoa a quem a peça foi entregue) e documento PDF/DOC/DOCX; a observação é livre e opcional. Quando não houver registro de envio, o sistema deve registrar automaticamente essa ressalva no histórico/observação, sem preencher falsamente a data de envio. O sistema registra separadamente o usuário autenticado que realizou o lançamento. Não ampliar a leitura da tabela `pacientes` para o SAME apenas para permitir esse fluxo.
 - O documento comprobatório deve permanecer em bucket privado e ser aberto somente por URL assinada temporária. Não expor links públicos.
 - O banco deve validar o escopo de atualização do SAME sem bloquear os campos próprios do recebimento; os campos de auditoria e destinatário devem ser imutáveis para Bloco após a confirmação.
 - Ao abrir o prontuário a partir do Controle de Biópsias, selecionar automaticamente a aba Histórico de biópsias.
