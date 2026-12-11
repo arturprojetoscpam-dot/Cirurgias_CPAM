@@ -358,6 +358,44 @@ Não esconda erros, limitações ou incertezas. Se o pedido puder afetar dados, 
 
 ---
 
+## 11. Solicitação e controle de biópsias
+
+Estas regras se aplicam à resposta de cirurgia, à solicitação de material para anatomopatológico e ao acompanhamento operacional da biópsia.
+
+### Solicitação na resposta da cirurgia
+- Na resposta/registro da cirurgia, perguntar se houve retirada de peça para biópsia.
+- Quando a resposta for **Sim**, exigir a descrição livre da peça retirada e a seleção do laboratório de destino.
+- Laboratórios permitidos:
+  - **CEDC - CENTRO ESPECIALIZADO DE DIAGNÓSTICO DO CÂNCER**
+  - **CEDAPP - Laboratório CEDAPP**
+- A solicitação deve ficar vinculada ao UUID da cirurgia e ao paciente de origem.
+- Não criar solicitação quando a resposta for Não ou não informada.
+- Uma solicitação já existente não pode ser apagada ao editar a cirurgia. Depois do envio, a peça e o laboratório ficam bloqueados para edição.
+- Preservar os campos antigos de biópsia existentes em `public.cirurgias`; não sobrescrever nem migrar automaticamente os dados legados sem autorização e mapeamento confirmado.
+
+### Controle e etapas
+- Manter um registro próprio em `public.cpam_biopsias`, separado dos campos históricos da tabela de cirurgias.
+- Registrar automaticamente a etapa **Solicitado pelo Bloco**, com data/hora e usuário responsável, no momento em que a solicitação é criada.
+- A equipe do Bloco registra a etapa **Enviado para o laboratório**, também com data/hora e usuário responsável.
+- Para o laboratório **CEDC**, a etapa final é **Entregue pelo SAME**. Somente usuários com a permissão individual SAME podem confirmar essa entrega, e apenas depois do envio.
+- Para o laboratório **CEDAPP**, a etapa final é **Entregue pelo Bloco**. O Bloco registra a entrega depois do envio.
+- Não permitir entrega antes do envio nem permitir que o SAME confirme entregas do CEDAPP.
+- Preservar o histórico das etapas e seus responsáveis. Não excluir solicitações concluídas.
+
+### Pendências de documentos
+- O Bloco pode marcar uma solicitação com **Pendência documental**, informando obrigatoriamente qual documento está faltando.
+- A pendência deve aparecer na área **Pendências de documentos** dentro de **Pendências (Bloco)** e também no **Controle de Biópsias**.
+- O Bloco pode regularizar/encerrar a pendência; registrar data/hora e usuário da regularização, preservando a descrição anterior para histórico.
+- Pendência documental é independente das etapas de envio e entrega; não alterar automaticamente o status de envio ou entrega por causa dela.
+
+### Permissões e segurança
+- O acesso ao Controle de Biópsias é controlado pelo módulo individual `menu:biopsias`.
+- O acesso de SAME é liberado pelo administrador por meio da capacidade individual `role:same` e do módulo `menu:biopsias`. Não adicionar o perfil SAME ao conjunto de perfis-base nem alterar a restrição de valores de `user_profiles.role`.
+- O SAME pode consultar o controle e confirmar exclusivamente a entrega de biópsias CEDC já enviadas. A restrição deve existir no banco, além da interface.
+- Bloco, Coordenação e Administração podem atualizar as etapas operacionais conforme as regras acima.
+- Manter RLS ativo, sem política de exclusão para solicitações de biópsia.
+- Não criar consultas automáticas recorrentes ou polling para atualizar o controle. A atualização ocorre ao abrir a tela ou por ação explícita do usuário.
+
 ## Regra de ouro
 
 **Preservar o que funciona, alterar somente o necessário e validar antes de publicar.**
