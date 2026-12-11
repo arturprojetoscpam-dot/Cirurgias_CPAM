@@ -172,6 +172,16 @@ As cores são referências aproximadas extraídas do documento institucional de 
 - Não usar cinzas claros ou tons suaves para textos comuns, pois podem perder contraste na impressão.
 - Ao criar ou alterar CSS de impressão, conferir especificamente as regras `color` e garantir que estilos herdados, variáveis ou seletores mais específicos não deixem o texto comum em cinza ou em cores de baixa legibilidade.
 
+### 4.6.2. Espaço mínimo para assinaturas
+
+- Todo relatório ou documento impresso que contenha campo ou linha de assinatura deve reservar espaço físico suficiente para a assinatura manual.
+- Como referência mínima, reservar **2,0 cm de altura livre** para cada assinatura, medidos entre a linha de assinatura e qualquer texto, borda ou elemento imediatamente abaixo. Quando o tipo de assinatura ou o documento exigir mais espaço, ampliar essa área.
+- A linha deve ter largura adequada ao nome/cargo do assinante e não pode ficar encostada em textos, rodapés, bordas ou outros campos.
+- Quando houver mais de uma assinatura, reservar o espaço individualmente para cada uma, mantendo alinhamento e espaçamento consistentes.
+- Identificação do profissional, nome, cargo, CRM/registro e data devem ficar posicionados de modo que não ocupem nem reduzam a área livre destinada à assinatura.
+- Não reduzir essa área para fazer o relatório caber em uma página; se necessário, permitir que o documento utilize página adicional.
+- Conferir na pré-visualização e na impressão que a área reservada permaneça livre, sem cortes ou sobreposição.
+
 ### 4.7. Formato de página e impressão
 
 - **A4 é o formato padrão obrigatório** para documentos impressos.
