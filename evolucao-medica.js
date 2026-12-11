@@ -2,6 +2,7 @@
 (function(){
     'use strict';
     let cpamEvoDocumentoAtual=null;
+    let cpamProntuarioBiopsiasCache=[];
     let cpamEvoDocumentosCache=[];
     const cpamEvoPodeEditar=()=>!!perfilAtual&&['administrador','coordenacao','bloco'].includes(String(perfilAtual.role||'').trim().toLowerCase());
     const cpamEvoEsc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -210,10 +211,79 @@
         }
     }
     window.cpamProntuarioRenderizarAgendadasPublico=cpamProntuarioRenderizarAgendadas;
-    function cpamProntuarioRenderizarBiopsias(){
-        const alvo=document.getElementById('cpamProntuarioPaneBiopsias');if(!alvo)return;
-        const itens=(Array.isArray(todosRegistros)?todosRegistros:[]).filter(r=>r.biopsia_encaminhada===true||r.NEC_BIOPSIA===true||['SIM','TRUE','1','S'].includes(String(r.biopsia_encaminhada??r.NEC_BIOPSIA??'').trim().toUpperCase()));
-        alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · EXAMES E PROCEDIMENTOS</span><h3>Biópsias</h3><p>Registros de procedimentos com encaminhamento de biópsia identificado no histórico cirúrgico.</p></div>'+(itens.length?'<div class="grid grid-cols-1 gap-3 lg:grid-cols-2">'+itens.map(r=>'<article class="cpam-prontuario-document-card"><div class="flex flex-wrap items-center justify-between gap-2"><strong>'+cpamEvoEsc(r.Procedimento1||'Procedimento cirúrgico')+'</strong><span class="cpam-prontuario-tag">Encaminhada</span></div><p class="mt-2 text-xs text-slate-500">'+cpamEvoEsc(cpamEvoDataBR(r.Data_da_Cirurgia))+' · '+cpamEvoEsc(r.Medico||'Médico não informado')+'</p><p class="mt-3 text-sm text-slate-700">'+cpamEvoEsc(r.ESP_PEÇA_BIOP||'Descrição da peça não informada no registro.')+'</p><button type="button" class="mt-3 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50" onclick="abrirDetalhesIndex(\''+r.id+'\')"><i class="fa-solid fa-folder-open mr-1"></i>Ver cirurgia</button></article>').join('')+'</div>':'<div class="cpam-prontuario-empty"><i class="fa-solid fa-microscope"></i><strong>Nenhuma biópsia identificada</strong><p>Quando houver cirurgia com encaminhamento de biópsia registrado, ela aparecerá nesta tela.</p></div>');
+    function cpamProntuarioPodeEditarBiopsia(){
+        return !!(typeof cpamTemCapacidade==='function'&&(cpamTemCapacidade('bloco')||cpamTemCapacidade('coordenacao')));
+    }
+    function cpamProntuarioFecharModalBiopsia(){
+        const modal=document.getElementById('cpamProntuarioModalEditarBiopsia');
+        if(modal)modal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+    }
+    function cpamProntuarioAbrirEdicaoBiopsia(id){
+        const registro=cpamProntuarioBiopsiasCache.find(x=>String(x.id)===String(id));
+        if(!registro||!cpamProntuarioPodeEditarBiopsia())return;
+        if(registro.enviado_em){cpamEvoAviso('Esta biópsia já foi enviada ao laboratório e não pode mais ter seus dados de identificação alterados.');return;}
+        const modal=document.getElementById('cpamProntuarioModalEditarBiopsia');
+        if(!modal)return;
+        document.getElementById('cpamProntuarioBiopsiaId').value=registro.id;
+        document.getElementById('cpamProntuarioBiopsiaPeca').value=registro.peca_retirada||'';
+        document.getElementById('cpamProntuarioBiopsiaLaboratorio').value=registro.laboratorio||'';
+        modal.classList.remove('hidden');document.body.classList.add('overflow-hidden');
+        document.getElementById('cpamProntuarioBiopsiaPeca').focus();
+    }
+    async function cpamProntuarioSalvarEdicaoBiopsia(evento){
+        if(evento)evento.preventDefault();
+        if(!cpamProntuarioPodeEditarBiopsia())return;
+        const id=document.getElementById('cpamProntuarioBiopsiaId')?.value;
+        const peca=String(document.getElementById('cpamProntuarioBiopsiaPeca')?.value||'').trim();
+        const laboratorio=document.getElementById('cpamProntuarioBiopsiaLaboratorio')?.value||'';
+        if(!id||!peca){cpamEvoAviso('Informe a descrição da peça retirada.');return;}
+        if(!['CEDC','CEDAPP'].includes(laboratorio)){cpamEvoAviso('Selecione o laboratório de destino.');return;}
+        const botao=document.getElementById('cpamProntuarioBiopsiaSalvar');
+        if(botao){botao.disabled=true;botao.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Salvando...';}
+        try{
+            const resposta=await supabaseClient.from('cpam_biopsias').update({peca_retirada:peca,laboratorio}).eq('id',id).is('enviado_em',null).select('id,peca_retirada,laboratorio,enviado_em').maybeSingle();
+            if(resposta.error)throw resposta.error;
+            if(!resposta.data)throw new Error('O registro não foi atualizado. Ele pode já ter sido enviado ou você não possui permissão para editá-lo.');
+            const indice=cpamProntuarioBiopsiasCache.findIndex(x=>String(x.id)===String(id));
+            if(indice>=0)cpamProntuarioBiopsiasCache[indice]={...cpamProntuarioBiopsiasCache[indice],...resposta.data};
+            cpamProntuarioFecharModalBiopsia();
+            cpamEvoAviso('Dados da biópsia atualizados com sucesso.');
+            await cpamProntuarioRenderizarBiopsias();
+        }catch(error){
+            console.error('Falha ao editar biópsia no prontuário:',error);
+            cpamEvoAviso('Não foi possível salvar as alterações: '+(error.message||'Verifique sua conexão e tente novamente.'));
+        }finally{
+            if(botao){botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Salvar alterações';}
+        }
+    }
+    window.cpamProntuarioEditarBiopsia=cpamProntuarioAbrirEdicaoBiopsia;
+    window.cpamProntuarioFecharModalBiopsia=cpamProntuarioFecharModalBiopsia;
+    window.cpamProntuarioSalvarEdicaoBiopsia=cpamProntuarioSalvarEdicaoBiopsia;
+    async function cpamProntuarioRenderizarBiopsias(){
+        const alvo=document.getElementById('cpamProntuarioPaneBiopsias'),paciente=cpamEvoPaciente();if(!alvo)return;
+        if(!paciente?.id){alvo.innerHTML='<div class="cpam-prontuario-empty"><strong>Paciente não identificado</strong></div>';return;}
+        alvo.innerHTML='<div class="cpam-evo-list-loading"><i class="fa-solid fa-spinner fa-spin"></i><span>Carregando registros de biópsia...</span></div>';
+        try{
+            const resposta=await supabaseClient.from('cpam_biopsias').select('id,cirurgia_id,paciente_id,peca_retirada,laboratorio,solicitado_em,enviado_em,entregue_same_em,entregue_bloco_em,documento_pendente').eq('paciente_id',paciente.id).order('solicitado_em',{ascending:false});
+            if(resposta.error)throw resposta.error;
+            cpamProntuarioBiopsiasCache=resposta.data||[];
+            const porCirurgia=new Map(cpamProntuarioBiopsiasCache.map(x=>[String(x.cirurgia_id),x]));
+            const itens=(Array.isArray(todosRegistros)?todosRegistros:[]).filter(r=>r.biopsia_encaminhada===true||r.NEC_BIOPSIA===true||['SIM','TRUE','1','S'].includes(String(r.biopsia_encaminhada??r.NEC_BIOPSIA??'').trim().toUpperCase()));
+            const cards=itens.map(r=>{
+                const b=porCirurgia.get(String(r.id));
+                const peca=b?.peca_retirada||r.ESP_PEÇA_BIOP||'Descrição da peça não informada no registro.';
+                const laboratorio=b?.laboratorio==='CEDC'?'CEDC · Centro Especializado de Diagnóstico do Câncer':b?.laboratorio==='CEDAPP'?'CEDAPP · Laboratório CEDAPP':'Laboratório não informado';
+                const status=b?.documento_pendente?'Pendência documental':b?.enviado_em?'Encaminhada ao laboratório':'Aguardando envio';
+                const botao=b&&cpamProntuarioPodeEditarBiopsia()&&!b.enviado_em?'<button type="button" class="cpam-evo-action-edit mt-3" onclick="cpamProntuarioEditarBiopsia(\''+cpamEvoEsc(b.id)+'\')"><i class="fa-solid fa-pen-to-square"></i><span>Editar biópsia</span></button>':'';
+                return '<article class="cpam-prontuario-document-card"><div class="flex flex-wrap items-center justify-between gap-2"><strong>'+cpamEvoEsc(r.Procedimento1||'Procedimento cirúrgico')+'</strong><span class="cpam-prontuario-tag">Encaminhada</span></div><p class="mt-2 text-xs text-slate-500">'+cpamEvoEsc(cpamEvoDataBR(r.Data_da_Cirurgia))+' · '+cpamEvoEsc(r.Medico||'Médico não informado')+'</p><div class="mt-3 rounded-lg bg-slate-50 p-3"><span class="block text-[9px] font-extrabold uppercase tracking-wide text-slate-500">Peça retirada</span><p class="mt-1 whitespace-pre-wrap text-sm text-slate-800">'+cpamEvoEsc(peca)+'</p><span class="mt-3 block text-[9px] font-extrabold uppercase tracking-wide text-slate-500">Laboratório de destino</span><p class="mt-1 text-xs font-semibold text-slate-800">'+cpamEvoEsc(laboratorio)+'</p><p class="mt-2 text-[10px] font-bold text-slate-500">'+cpamEvoEsc(status)+'</p></div>'+botao+'</article>';
+            }).join('');
+            alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · EXAMES E PROCEDIMENTOS</span><h3>Biópsias</h3><p>Consulte e edite os dados das biópsias vinculadas aos procedimentos deste paciente.</p></div>'+(cards?'<div class="grid grid-cols-1 gap-3 lg:grid-cols-2">'+cards+'</div>':'<div class="cpam-prontuario-empty"><i class="fa-solid fa-microscope"></i><strong>Nenhuma biópsia identificada</strong><p>Quando houver cirurgia com encaminhamento de biópsia registrado, ela aparecerá nesta tela.</p></div>')+
+            '<div id="cpamProntuarioModalEditarBiopsia" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-3" role="dialog" aria-modal="true" aria-labelledby="cpamProntuarioBiopsiaTitulo"><form class="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl" onsubmit="cpamProntuarioSalvarEdicaoBiopsia(event)"><div class="flex items-start justify-between gap-3"><div><h4 id="cpamProntuarioBiopsiaTitulo" class="text-base font-extrabold text-slate-900">Editar biópsia</h4><p class="mt-1 text-xs text-slate-500">Atualize os dados da solicitação vinculada a esta cirurgia.</p></div><button type="button" onclick="cpamProntuarioFecharModalBiopsia()" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></div><input type="hidden" id="cpamProntuarioBiopsiaId"><label class="mt-4 block"><span class="cpam-evo-label">Descrição da peça retirada</span><textarea id="cpamProntuarioBiopsiaPeca" class="cpam-evo-textarea" rows="3" required placeholder="Descreva a peça retirada"></textarea></label><label class="mt-4 block"><span class="cpam-evo-label">Laboratório de destino</span><select id="cpamProntuarioBiopsiaLaboratorio" class="cpam-evo-input" required><option value="">Selecione o laboratório</option><option value="CEDC">CEDC · Centro Especializado de Diagnóstico do Câncer</option><option value="CEDAPP">CEDAPP · Laboratório CEDAPP</option></select></label><p class="mt-3 text-[10px] leading-relaxed text-slate-500">Após o registro do envio ao laboratório, a identificação da peça e o destino ficam bloqueados para preservar o rastreamento.</p><div class="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button type="button" onclick="cpamProntuarioFecharModalBiopsia()" class="min-h-10 rounded-lg border border-slate-300 px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Cancelar</button><button id="cpamProntuarioBiopsiaSalvar" type="submit" class="min-h-10 rounded-lg bg-[#176B43] px-4 py-2 text-xs font-bold text-white hover:bg-[#125537]"><i class="fa-solid fa-floppy-disk"></i> Salvar alterações</button></div></form></div>';
+        }catch(error){
+            console.error('Falha ao carregar biópsias do prontuário:',error);
+            alvo.innerHTML='<div class="cpam-evo-list-error"><strong>Não foi possível carregar as biópsias.</strong><p>'+cpamEvoEsc(error.message||'Tente novamente mais tarde.')+'</p></div>';
+        }
     }
     function cpamProntuarioRenderizarDescricoes(){
         const alvo=document.getElementById('cpamProntuarioPaneDescricao'),paciente=cpamEvoPaciente();
