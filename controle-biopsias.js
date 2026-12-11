@@ -354,16 +354,17 @@
     if (!r || !campoData?.value) { exibirToast('Informe a data e hora do recebimento.', 'aviso'); return; }
     if (!arquivo) { exibirToast('Anexe o documento comprobatório do recebimento pelo SAME.', 'aviso'); campoArquivo?.focus(); return; }
     const tipos = ['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
-    if (!tipos.includes(arquivo.type)) { exibirToast('Anexe um documento PDF, DOC ou DOCX.', 'aviso'); return; }
+    const extensao = String(arquivo.name || '').split('.').pop().toLowerCase();
+    if (!tipos.includes(arquivo.type) && !['pdf','doc','docx'].includes(extensao)) { exibirToast('Anexe um documento PDF, DOC ou DOCX.', 'aviso'); return; }
     if (arquivo.size > 15 * 1024 * 1024) { exibirToast('O documento deve ter no máximo 15 MB.', 'aviso'); return; }
+    const dataEntrega = new Date(campoData.value);
+    if (Number.isNaN(dataEntrega.getTime())) { exibirToast('A data e hora informadas são inválidas.', 'aviso'); return; }
     const btn = document.getElementById('cpamBiopsiasSAMESalvar');
     if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Registrando...'; }
     const caminho = biopsiaSameAtual + '/' + Date.now() + '-' + arquivo.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100);
     try {
       const { error: erroUpload } = await supabaseClient.storage.from('cpam-biopsias-same').upload(caminho, arquivo, { contentType: arquivo.type, upsert: false });
       if (erroUpload) throw erroUpload;
-      const dataEntrega = new Date(campoData.value);
-      if (Number.isNaN(dataEntrega.getTime())) throw new Error('A data e hora informadas são inválidas.');
       const { error } = await supabaseClient.from('cpam_biopsias').update({
         entregue_same_em: dataEntrega.toISOString(),
         entregue_same_documento_path: caminho,
