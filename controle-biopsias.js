@@ -51,7 +51,8 @@
   function statusRegistro(r) {
     if (r.documento_pendente) return { label: 'PENDÊNCIA DOCUMENTAL', css: 'border-amber-200 bg-amber-50 text-amber-900' };
     if (!r.enviado_em) return { label: 'AGUARDANDO ENVIO', css: 'border-blue-200 bg-blue-50 text-blue-900' };
-    if (r.laboratorio === 'CEDC' && !r.entregue_same_em) return { label: 'AGUARDANDO RECEBIMENTO DO SAME', css: 'border-violet-200 bg-violet-50 text-violet-900' };
+    if (r.laboratorio === 'CEDC' && !r.entregue_same_em) return { label: r.enviado_em ? 'AGUARDANDO RECEBIMENTO DO SAME' : 'AGUARDANDO SAME · ENVIO NÃO REGISTRADO', css: 'border-violet-200 bg-violet-50 text-violet-900' };
+    if (r.laboratorio === 'CEDC' && r.entregue_same_em && !r.enviado_em) return { label: 'ENTREGUE PELO SAME · ENVIO NÃO REGISTRADO', css: 'border-amber-200 bg-amber-50 text-amber-900' };
     if (r.laboratorio === 'CEDAPP' && !r.entregue_bloco_em) return { label: 'AGUARDANDO ENTREGA DO BLOCO', css: 'border-orange-200 bg-orange-50 text-orange-900' };
     return { label: 'CONCLUÍDA', css: 'border-emerald-200 bg-emerald-50 text-emerald-900' };
   }
@@ -71,7 +72,7 @@
     if (podeBloco() && r.enviado_em && r.laboratorio === 'CEDAPP' && !r.entregue_bloco_em) {
       acoes.push('<button type="button" onclick="cpamBiopsiasRegistrarEntrega(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#176B43] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#125537]"><i class="fa-solid fa-circle-check"></i>Confirmar entrega</button>');
     }
-    if (podeSame() && r.enviado_em && r.laboratorio === 'CEDC' && !r.entregue_same_em) {
+    if (podeSame() && r.laboratorio === 'CEDC' && !r.entregue_same_em) {
       acoes.push('<button type="button" onclick="cpamBiopsiasRegistrarEntrega(\'' + r.id + '\')" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-violet-700 px-3 py-2.5 text-[11px] font-extrabold text-white hover:bg-violet-800"><i class="fa-solid fa-file-circle-check"></i>Recebimento do SAME</button>');
     }
     if (podeBloco() && !r.documento_pendente) {
@@ -128,7 +129,7 @@
       const passaFiltro =
         filtro === 'todas' ||
         (filtro === 'envio' && !r.enviado_em) ||
-        (filtro === 'entrega' && !!r.enviado_em && !entregue) ||
+        (filtro === 'entrega' && ((r.laboratorio === 'CEDC' && !entregue) || (r.laboratorio === 'CEDAPP' && !!r.enviado_em && !entregue))) ||
         (filtro === 'concluidas' && !!entregue) ||
         (filtro === 'documentos' && !!r.documento_pendente);
       const texto = [r.paciente_nome, r.paciente_codigo, r.procedimento, r.peca_retirada, r.laboratorio, status.label, r.documento_pendencia_descricao].join(' ').toLocaleLowerCase('pt-BR');
@@ -146,7 +147,7 @@
     const documentos = document.getElementById('cpamBiopsiasPendenciasTotal');
     if (total) total.textContent = String(registros.length);
     if (envio) envio.textContent = String(registros.filter(r => !r.enviado_em).length);
-    if (entrega) entrega.textContent = String(registros.filter(r => r.enviado_em && !dataEntrega(r)).length);
+    if (entrega) entrega.textContent = String(registros.filter(r => (r.laboratorio === 'CEDC' || r.enviado_em) && !dataEntrega(r)).length);
     if (documentos) documentos.textContent = String(registros.filter(r => r.documento_pendente).length);
     if (!lista.length) {
       box.innerHTML = '<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-12 text-center"><i class="fa-solid fa-microscope text-2xl text-slate-400"></i><p class="mt-3 text-sm font-bold text-slate-800">Nenhuma biópsia encontrada</p><p class="mt-1 text-xs text-slate-500">As solicitações aparecem aqui após a resposta da cirurgia com biópsia.</p></div>';
@@ -298,14 +299,14 @@
   async function abrirRecebimentoSame(id) {
     if (!podeSame()) return;
     const r = registros.find(x => x.id === id);
-    if (!r || !r.enviado_em || r.laboratorio !== 'CEDC' || r.entregue_same_em) return;
+    if (!r || r.laboratorio !== 'CEDC' || r.entregue_same_em) return;
     biopsiaSameAtual = id;
     document.getElementById('cpamBiopsiasSAMEData').value = dataHoraLocalInput();
     document.getElementById('cpamBiopsiasSAMEDestinatario').value = '';
     document.getElementById('cpamBiopsiasSAMEObservacao').value = '';
     document.getElementById('cpamBiopsiasSAMEDocumento').value = '';
     document.getElementById('cpamBiopsiasSAMEPaciente').textContent = r.paciente_nome || 'Paciente não identificado';
-    document.getElementById('cpamBiopsiasSAMEDetalhe').textContent = (r.peca_retirada || '') + ' · ' + laboratorioLabel(r.laboratorio);
+    document.getElementById('cpamBiopsiasSAMEDetalhe').textContent = (r.peca_retirada || '') + ' · ' + laboratorioLabel(r.laboratorio) + (!r.enviado_em ? ' · ATENÇÃO: envio ao laboratório não registrado no sistema; a entrega pode ser confirmada normalmente.' : '');
     document.getElementById('cpamBiopsiasSAMEResponsavel').value = 'Identificado automaticamente pela conta conectada';
     try {
       const { data } = await supabaseClient.auth.getUser();
@@ -349,7 +350,7 @@
         entregue_same_em: dataEntrega.toISOString(),
         entregue_same_destinatario: destinatario,
         entregue_same_documento_path: caminho,
-        entregue_same_observacao: String(document.getElementById('cpamBiopsiasSAMEObservacao')?.value || '').trim() || null
+        entregue_same_observacao: [!r.enviado_em ? 'ATENÇÃO: entrega registrada sem lançamento prévio do envio ao laboratório no sistema.' : '', String(document.getElementById('cpamBiopsiasSAMEObservacao')?.value || '').trim()].filter(Boolean).join('\n\n') || null
       }).eq('id', biopsiaSameAtual).select('id').single();
       if (error) {
         await supabaseClient.storage.from('cpam-biopsias-same').remove([caminho]);
