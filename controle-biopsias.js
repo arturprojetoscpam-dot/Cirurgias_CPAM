@@ -6,6 +6,7 @@
 
   let registros = [];
   let carregando = false;
+  let biopsiaPendenciaAtual = null;
 
   function escapeHtml(valor) {
     if (typeof escaparHtml === 'function') return escaparHtml(valor == null ? '' : String(valor));
@@ -59,13 +60,13 @@
       acoes.push('<button type="button" onclick="cpamBiopsiasMarcarEnviada(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#176B43] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#125537]"><i class="fa-solid fa-truck-fast"></i>Registrar envio</button>');
     }
     if (podeBloco() && r.enviado_em && r.laboratorio === 'CEDAPP' && !r.entregue_bloco_em) {
-      acoes.push('<button type="button" onclick="cpamBiopsiasRegistrarEntrega(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#176B43] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#125537]"><i class="fa-solid fa-box-check"></i>Confirmar entrega</button>');
+      acoes.push('<button type="button" onclick="cpamBiopsiasRegistrarEntrega(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#176B43] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#125537]"><i class="fa-solid fa-circle-check"></i>Confirmar entrega</button>');
     }
     if (podeSame() && r.enviado_em && r.laboratorio === 'CEDC' && !r.entregue_same_em) {
       acoes.push('<button type="button" onclick="cpamBiopsiasRegistrarEntrega(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-violet-700 px-3 py-2 text-[11px] font-bold text-white hover:bg-violet-800"><i class="fa-solid fa-handshake"></i>Registrar entrega SAME</button>');
     }
     if (podeBloco() && !r.documento_pendente) {
-      acoes.push('<button type="button" onclick="cpamBiopsiasAlternarPendencia(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-amber-300 bg-white px-3 py-2 text-[11px] font-bold text-amber-800 hover:bg-amber-50"><i class="fa-solid fa-file-circle-exclamation"></i>Pendência documental</button>');
+      acoes.push('<button type="button" onclick="cpamBiopsiasAbrirFormularioPendencia(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-amber-300 bg-white px-3 py-2 text-[11px] font-bold text-amber-800 hover:bg-amber-50"><i class="fa-solid fa-file-circle-exclamation"></i>Pendência documental</button>');
     } else if (podeBloco() && r.documento_pendente) {
       acoes.push('<button type="button" onclick="cpamBiopsiasRegularizarDocumento(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100"><i class="fa-solid fa-file-circle-check"></i>Regularizar documento</button>');
     }
@@ -78,7 +79,6 @@
     const docBox = r.documento_pendente
       ? '<div class="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-950"><strong><i class="fa-solid fa-file-circle-exclamation mr-1"></i>Documento pendente</strong><p class="mt-1 whitespace-pre-wrap">' + escapeHtml(r.documento_pendencia_descricao) + '</p></div>'
       : '';
-    const areaEdicaoDoc = '<div id="cpamBiopsiaPendenciaForm-' + r.id + '" class="mt-3 hidden rounded-xl border border-amber-200 bg-amber-50 p-3"><label class="mb-1.5 block text-[11px] font-bold text-amber-950" for="cpamBiopsiaDoc-' + r.id + '">Qual documento está pendente?</label><textarea id="cpamBiopsiaDoc-' + r.id + '" rows="2" class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs text-slate-800" placeholder="Descreva o documento necessário..."></textarea><div class="mt-2 flex justify-end gap-2"><button type="button" onclick="cpamBiopsiasAlternarPendencia(\'' + r.id + '\')" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold text-slate-600">Cancelar</button><button type="button" onclick="cpamBiopsiasSalvarPendencia(\'' + r.id + '\')" class="rounded-lg bg-amber-700 px-3 py-2 text-[11px] font-bold text-white">Salvar pendência</button></div></div>';
     return '<article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">' +
       '<div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">' +
       '<div class="min-w-0"><div class="flex flex-wrap items-center gap-2"><h3 class="text-sm font-extrabold text-slate-900">' + escapeHtml(r.paciente_nome || 'Paciente não identificado') + '</h3><span class="rounded-md bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600">' + escapeHtml(r.paciente_codigo ? 'Prontuário #' + r.paciente_codigo : 'Sem prontuário') + '</span></div>' +
@@ -91,7 +91,7 @@
       '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">1. Solicitado pelo Bloco</strong><span class="mt-1 block text-slate-500">' + escapeHtml(formatarData(r.solicitado_em)) + '</span></div>' +
       '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">2. Enviado ao laboratório</strong><span class="mt-1 block text-slate-500">' + escapeHtml(formatarData(r.enviado_em)) + '</span></div>' +
       '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">' + (r.laboratorio === 'CEDC' ? '3. Entregue pelo SAME' : '3. Entregue pelo Bloco') + '</strong><span class="mt-1 block text-slate-500">' + escapeHtml(formatarData(entrega)) + '</span></div></div>' +
-      docBox + '<div class="mt-3 flex flex-wrap gap-2">' + botoesAcoes(r) + '</div>' + areaEdicaoDoc + '</article>';
+      docBox + '<div class="mt-3 flex flex-wrap gap-2">' + botoesAcoes(r) + '</div>' + '</article>';
   }
 
   function linhaTabela(r, i) {
@@ -100,7 +100,7 @@
     return '<tr class="border-b border-slate-100 last:border-0 align-top hover:bg-slate-50/70">' +
       '<td class="px-3 py-3"><strong class="block text-xs text-slate-900">' + escapeHtml(r.paciente_nome || 'Paciente não identificado') + '</strong><span class="mt-1 block text-[10px] text-slate-500">' + escapeHtml(r.paciente_codigo ? '#' + r.paciente_codigo : 'Sem prontuário') + '</span><span class="mt-1 block text-[10px] text-slate-500">' + escapeHtml(r.procedimento || '—') + '</span></td>' +
       '<td class="min-w-[170px] px-3 py-3 text-xs text-slate-800 whitespace-pre-wrap">' + escapeHtml(r.peca_retirada) + '</td>' +
-      '<td class="min-w-[190px] px-3 py-3 text-[11px] font-semibold text-slate-700">' + escapeHtml(r.laboratorio) + '</td>' +
+      '<td class="min-w-[240px] px-3 py-3 text-[11px] font-semibold text-slate-700">' + escapeHtml(laboratorioLabel(r.laboratorio)) + '</td>' +
       '<td class="whitespace-nowrap px-3 py-3 text-[10px] text-slate-600">' + escapeHtml(formatarData(r.solicitado_em)) + '</td>' +
       '<td class="whitespace-nowrap px-3 py-3 text-[10px] text-slate-600">' + escapeHtml(formatarData(r.enviado_em)) + '</td>' +
       '<td class="whitespace-nowrap px-3 py-3 text-[10px] text-slate-600">' + escapeHtml(formatarData(entrega)) + '</td>' +
@@ -257,20 +257,33 @@
     await carregarPendenciasBloco();
   }
 
-  function alternarPendencia(id) {
-    const box = document.getElementById('cpamBiopsiaPendenciaForm-' + id);
-    if (box) box.classList.toggle('hidden');
+  function abrirFormularioPendencia(id) {
+    if (!podeBloco()) return;
+    biopsiaPendenciaAtual = id;
+    const registro = registros.find(x => x.id === id);
+    const campo = document.getElementById('cpamBiopsiasModalDocumento');
+    const modal = document.getElementById('cpamBiopsiasModalPendencia');
+    if (campo) campo.value = registro?.documento_pendencia_descricao || '';
+    if (modal) modal.classList.remove('hidden');
+    if (campo) campo.focus();
   }
 
-  async function salvarPendencia(id) {
-    if (!podeBloco()) return;
-    const campo = document.getElementById('cpamBiopsiaDoc-' + id);
+  function fecharFormularioPendencia() {
+    const modal = document.getElementById('cpamBiopsiasModalPendencia');
+    if (modal) modal.classList.add('hidden');
+    biopsiaPendenciaAtual = null;
+  }
+
+  async function salvarPendenciaModal() {
+    if (!podeBloco() || !biopsiaPendenciaAtual) return;
+    const campo = document.getElementById('cpamBiopsiasModalDocumento');
     const descricao = String(campo?.value || '').trim();
     if (!descricao) { exibirToast('Descreva qual documento está pendente.', 'aviso'); campo?.focus(); return; }
     const { error } = await supabaseClient.from('cpam_biopsias')
-      .update({ documento_pendente: true, documento_pendencia_descricao: descricao }).eq('id', id);
+      .update({ documento_pendente: true, documento_pendencia_descricao: descricao }).eq('id', biopsiaPendenciaAtual);
     if (error) { exibirToast('Não foi possível registrar a pendência: ' + error.message, 'erro'); return; }
     exibirToast('Pendência documental registrada.', 'sucesso');
+    fecharFormularioPendencia();
     await carregar();
     await carregarPendenciasBloco();
   }
@@ -300,8 +313,9 @@
   window.cpamBiopsiasAplicarFiltro = renderizar;
   window.cpamBiopsiasMarcarEnviada = marcarEnviada;
   window.cpamBiopsiasRegistrarEntrega = registrarEntrega;
-  window.cpamBiopsiasAlternarPendencia = alternarPendencia;
-  window.cpamBiopsiasSalvarPendencia = salvarPendencia;
+  window.cpamBiopsiasAbrirFormularioPendencia = abrirFormularioPendencia;
+  window.cpamBiopsiasFecharFormularioPendencia = fecharFormularioPendencia;
+  window.cpamBiopsiasSalvarPendenciaModal = salvarPendenciaModal;
   window.cpamBiopsiasRegularizarDocumento = regularizarDocumento;
   window.cpamBiopsiasAbrirPendenciasDocumentos = abrirPendenciasDocumentos;
 })();
