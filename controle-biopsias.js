@@ -7,6 +7,8 @@
   let registros = [];
   let carregando = false;
   let biopsiaPendenciaAtual = null;
+  let biopsiaEdicaoAtual = null;
+  let biopsiaSameAtual = null;
 
   function escapeHtml(valor) {
     if (typeof escaparHtml === 'function') return escaparHtml(valor == null ? '' : String(valor));
@@ -61,6 +63,9 @@
 
   function botoesAcoes(r) {
     const acoes = [];
+    if (podeBloco()) {
+      acoes.push('<button type="button" onclick="cpamBiopsiasAbrirEdicao(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100"><i class="fa-solid fa-pen-to-square"></i>Editar biópsia</button>');
+    }
     if (podeBloco() && !r.enviado_em) {
       acoes.push('<button type="button" onclick="cpamBiopsiasMarcarEnviada(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#176B43] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#125537]"><i class="fa-solid fa-truck-fast"></i>Registrar envio</button>');
     }
@@ -68,7 +73,7 @@
       acoes.push('<button type="button" onclick="cpamBiopsiasRegistrarEntrega(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#176B43] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#125537]"><i class="fa-solid fa-circle-check"></i>Confirmar entrega</button>');
     }
     if (podeSame() && r.enviado_em && r.laboratorio === 'CEDC' && !r.entregue_same_em) {
-      acoes.push('<button type="button" onclick="cpamBiopsiasRegistrarEntrega(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-violet-700 px-3 py-2 text-[11px] font-bold text-white hover:bg-violet-800"><i class="fa-solid fa-handshake"></i>Registrar entrega SAME</button>');
+      acoes.push('<button type="button" onclick="cpamBiopsiasRegistrarEntrega(\'' + r.id + '\')" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-violet-700 px-3 py-2.5 text-[11px] font-extrabold text-white hover:bg-violet-800"><i class="fa-solid fa-file-circle-check"></i>Recebimento do SAME</button>');
     }
     if (podeBloco() && !r.documento_pendente) {
       acoes.push('<button type="button" onclick="cpamBiopsiasAbrirFormularioPendencia(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-amber-300 bg-white px-3 py-2 text-[11px] font-bold text-amber-800 hover:bg-amber-50"><i class="fa-solid fa-file-circle-exclamation"></i>Pendência documental</button>');
@@ -96,6 +101,8 @@
       '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">1. Solicitado pelo Bloco</strong>' + etapaInfo(r.solicitado_em,r.solicitado_por_nome) + '</div>' +
       '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">2. Enviado ao laboratório</strong>' + etapaInfo(r.enviado_em,r.enviado_por_nome) + '</div>' +
       '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">' + (r.laboratorio === 'CEDC' ? '3. Entregue pelo SAME' : '3. Entregue pelo Bloco') + '</strong>' + etapaInfo(entrega,r.laboratorio === 'CEDC' ? r.entregue_same_por_nome : r.entregue_bloco_por_nome) + '</div></div>' +
+      (r.observacao_bloco ? '<div class="mt-3 rounded-lg border border-emerald-100 bg-emerald-50/60 p-3"><strong class="block text-[9px] font-extrabold uppercase tracking-wide text-emerald-900">Observação do Bloco</strong><p class="mt-1 whitespace-pre-wrap text-xs text-slate-800">' + escapeHtml(r.observacao_bloco) + '</p></div>' : '') +
+      (r.entregue_same_em ? '<div class="mt-3 rounded-lg border border-violet-200 bg-violet-50/60 p-3"><strong class="block text-[10px] font-extrabold text-violet-950"><i class="fa-solid fa-file-circle-check mr-1"></i>Recebimento registrado pelo SAME</strong>' + etapaInfo(r.entregue_same_em,r.entregue_same_por_nome) + (r.entregue_same_documento_path ? '<button type="button" onclick="cpamBiopsiasAbrirDocumento(\'' + r.id + '\')" class="mt-2 inline-flex min-h-8 items-center gap-2 rounded-lg border border-violet-300 bg-white px-3 py-1.5 text-[10px] font-bold text-violet-900"><i class="fa-solid fa-file-pdf"></i>Ver documento</button>' : '') + (r.entregue_same_observacao ? '<p class="mt-2 border-t border-violet-200 pt-2 text-[11px] text-slate-700"><strong>Observação:</strong> ' + escapeHtml(r.entregue_same_observacao) + '</p>' : '') + '</div>' : '') +
       docBox + '<div class="mt-3 flex flex-wrap gap-2">' + botoesAcoes(r) + '</div>' + '</article>';
   }
 
@@ -109,7 +116,7 @@
       '<td class="whitespace-nowrap px-3 py-3 text-[10px] text-slate-600">' + etapaInfo(r.solicitado_em,r.solicitado_por_nome) + '</td>' +
       '<td class="whitespace-nowrap px-3 py-3 text-[10px] text-slate-600">' + etapaInfo(r.enviado_em,r.enviado_por_nome) + '</td>' +
       '<td class="whitespace-nowrap px-3 py-3 text-[10px] text-slate-600">' + etapaInfo(entrega,r.laboratorio === 'CEDC' ? r.entregue_same_por_nome : r.entregue_bloco_por_nome) + '</td>' +
-      '<td class="px-3 py-3"><span class="inline-flex rounded-full border px-2 py-1 text-[9px] font-extrabold ' + status.css + '">' + status.label + '</span></td>' +
+      '<td class="px-3 py-3"><span class="inline-flex rounded-full border px-2 py-1 text-[9px] font-extrabold ' + status.css + '">' + status.label + '</span>' + (r.observacao_bloco ? '<p class="mt-2 max-w-[220px] whitespace-pre-wrap text-[10px] text-slate-600">Bloco: ' + escapeHtml(r.observacao_bloco) + '</p>' : '') + (r.entregue_same_em ? '<p class="mt-2 text-[10px] font-semibold text-violet-800">Recebido pelo SAME</p>' + (r.entregue_same_documento_path ? '<button type="button" onclick="cpamBiopsiasAbrirDocumento(\'' + r.id + '\')" class="mt-1 text-[10px] font-bold text-violet-800 underline">Ver documento</button>' : '') : '') + '</td>' +
       '<td class="min-w-[220px] px-3 py-3"><div class="flex flex-wrap gap-1.5">' + botoesAcoes(r) + '</div></td></tr>';
   }
 
@@ -153,7 +160,7 @@
   async function buscar(filtroDocumentos) {
     let consulta = supabaseClient
       .from('cpam_biopsias')
-      .select('id,cirurgia_id,paciente_id,paciente_nome,paciente_codigo,data_cirurgia,procedimento,peca_retirada,laboratorio,solicitado_em,solicitado_por,solicitado_por_nome,enviado_em,enviado_por,enviado_por_nome,entregue_same_em,entregue_same_por,entregue_same_por_nome,entregue_bloco_em,entregue_bloco_por,entregue_bloco_por_nome,documento_pendente,documento_pendencia_descricao,documento_pendencia_em,documento_pendencia_por,documento_pendencia_por_nome,documento_regularizado_em,documento_regularizado_por,documento_regularizado_por_nome,created_at,updated_at')
+      .select('id,cirurgia_id,paciente_id,paciente_nome,paciente_codigo,data_cirurgia,procedimento,peca_retirada,laboratorio,observacao_bloco,solicitado_em,solicitado_por,solicitado_por_nome,enviado_em,enviado_por,enviado_por_nome,entregue_same_em,entregue_same_por,entregue_same_por_nome,entregue_same_documento_path,entregue_same_observacao,entregue_bloco_em,entregue_bloco_por,entregue_bloco_por_nome,documento_pendente,documento_pendencia_descricao,documento_pendencia_em,documento_pendencia_por,documento_pendencia_por_nome,documento_regularizado_em,documento_regularizado_por,documento_regularizado_por_nome,created_at,updated_at')
       .order('solicitado_em', { ascending: false });
     if (filtroDocumentos) consulta = consulta.eq('documento_pendente', true);
     const { data, error } = await consulta;
@@ -251,7 +258,8 @@
     const r = registros.find(x => x.id === id);
     if (!r) return;
     const same = r.laboratorio === 'CEDC';
-    if (same ? (!podeSame() || !r.enviado_em || r.entregue_same_em) : (!podeBloco() || !r.enviado_em || r.entregue_bloco_em)) return;
+    if (same) { abrirRecebimentoSame(id); return; }
+    if (!podeBloco() || !r.enviado_em || r.entregue_bloco_em) return;
     const responsavel = same ? 'SAME' : 'Bloco Cirúrgico';
     if (!await confirmar('Confirmar entrega', 'Confirma que a biópsia foi entregue ao destino responsável?', responsavel + ' · ' + laboratorioLabel(r.laboratorio))) return;
     const campo = same ? 'entregue_same_em' : 'entregue_bloco_em';
@@ -260,6 +268,129 @@
     exibirToast('Entrega registrada com sucesso.', 'sucesso');
     await carregar();
     await carregarPendenciasBloco();
+  }
+
+
+  function dataHoraLocalInput(valor) {
+    const d = valor ? new Date(valor) : new Date();
+    const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+    return local.toISOString().slice(0,16);
+  }
+
+  function abrirEdicao(id) {
+    if (!podeBloco()) return;
+    const r = registros.find(x => x.id === id);
+    if (!r) return;
+    biopsiaEdicaoAtual = id;
+    const enviado = !!r.enviado_em;
+    document.getElementById('cpamBiopsiasEdicaoPeca').value = r.peca_retirada || '';
+    document.getElementById('cpamBiopsiasEdicaoLaboratorio').value = r.laboratorio || 'CEDC';
+    document.getElementById('cpamBiopsiasEdicaoObservacao').value = r.observacao_bloco || '';
+    document.getElementById('cpamBiopsiasEdicaoPeca').disabled = enviado;
+    document.getElementById('cpamBiopsiasEdicaoLaboratorio').disabled = enviado;
+    document.getElementById('cpamBiopsiasEdicaoAviso').classList.toggle('hidden', !enviado);
+    document.getElementById('cpamBiopsiasModalEdicao').classList.remove('hidden');
+  }
+
+  function fecharEdicao() {
+    document.getElementById('cpamBiopsiasModalEdicao')?.classList.add('hidden');
+    biopsiaEdicaoAtual = null;
+  }
+
+  async function salvarEdicao() {
+    if (!podeBloco() || !biopsiaEdicaoAtual) return;
+    const r = registros.find(x => x.id === biopsiaEdicaoAtual);
+    if (!r) return;
+    const observacao = String(document.getElementById('cpamBiopsiasEdicaoObservacao')?.value || '').trim();
+    const payload = { observacao_bloco: observacao || null };
+    if (!r.enviado_em) {
+      const peca = String(document.getElementById('cpamBiopsiasEdicaoPeca')?.value || '').trim();
+      const laboratorio = document.getElementById('cpamBiopsiasEdicaoLaboratorio')?.value;
+      if (!peca) { exibirToast('Informe a peça retirada.', 'aviso'); return; }
+      if (!['CEDC','CEDAPP'].includes(laboratorio)) { exibirToast('Selecione o laboratório de destino.', 'aviso'); return; }
+      payload.peca_retirada = peca;
+      payload.laboratorio = laboratorio;
+    }
+    const { error } = await supabaseClient.from('cpam_biopsias').update(payload).eq('id', biopsiaEdicaoAtual);
+    if (error) { exibirToast('Não foi possível atualizar a biópsia: ' + error.message, 'erro'); return; }
+    exibirToast('Registro da biópsia atualizado.', 'sucesso');
+    fecharEdicao();
+    await carregar();
+    await carregarPendenciasBloco();
+  }
+
+  async function abrirRecebimentoSame(id) {
+    if (!podeSame()) return;
+    const r = registros.find(x => x.id === id);
+    if (!r || !r.enviado_em || r.laboratorio !== 'CEDC' || r.entregue_same_em) return;
+    biopsiaSameAtual = id;
+    document.getElementById('cpamBiopsiasSAMEData').value = dataHoraLocalInput();
+    document.getElementById('cpamBiopsiasSAMEObservacao').value = '';
+    document.getElementById('cpamBiopsiasSAMEDocumento').value = '';
+    document.getElementById('cpamBiopsiasSAMEPaciente').textContent = r.paciente_nome || 'Paciente não identificado';
+    document.getElementById('cpamBiopsiasSAMEDetalhe').textContent = (r.peca_retirada || '') + ' · ' + laboratorioLabel(r.laboratorio);
+    document.getElementById('cpamBiopsiasSAMEResponsavel').value = 'Identificado automaticamente pela conta conectada';
+    try {
+      const { data } = await supabaseClient.auth.getUser();
+      if (data?.user?.id) {
+        const { data: perfil } = await supabaseClient.from('user_profiles').select('full_name,email').eq('user_id', data.user.id).maybeSingle();
+        if (perfil) document.getElementById('cpamBiopsiasSAMEResponsavel').value = perfil.full_name || perfil.email || 'Usuário conectado';
+      }
+    } catch (e) { console.warn('Não foi possível carregar o nome do responsável SAME:', e); }
+    document.getElementById('cpamBiopsiasModalSAME').classList.remove('hidden');
+  }
+
+  function fecharRecebimentoSame() {
+    document.getElementById('cpamBiopsiasModalSAME')?.classList.add('hidden');
+    biopsiaSameAtual = null;
+  }
+
+  async function salvarRecebimentoSame() {
+    if (!podeSame() || !biopsiaSameAtual) return;
+    const r = registros.find(x => x.id === biopsiaSameAtual);
+    const campoData = document.getElementById('cpamBiopsiasSAMEData');
+    const campoArquivo = document.getElementById('cpamBiopsiasSAMEDocumento');
+    const arquivo = campoArquivo?.files?.[0];
+    if (!r || !campoData?.value) { exibirToast('Informe a data e hora do recebimento.', 'aviso'); return; }
+    if (!arquivo) { exibirToast('Anexe o documento comprobatório do recebimento pelo SAME.', 'aviso'); campoArquivo?.focus(); return; }
+    const tipos = ['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    if (!tipos.includes(arquivo.type)) { exibirToast('Anexe um documento PDF, DOC ou DOCX.', 'aviso'); return; }
+    if (arquivo.size > 15 * 1024 * 1024) { exibirToast('O documento deve ter no máximo 15 MB.', 'aviso'); return; }
+    const btn = document.getElementById('cpamBiopsiasSAMESalvar');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Registrando...'; }
+    const caminho = biopsiaSameAtual + '/' + Date.now() + '-' + arquivo.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100);
+    try {
+      const { error: erroUpload } = await supabaseClient.storage.from('cpam-biopsias-same').upload(caminho, arquivo, { contentType: arquivo.type, upsert: false });
+      if (erroUpload) throw erroUpload;
+      const dataEntrega = new Date(campoData.value);
+      if (Number.isNaN(dataEntrega.getTime())) throw new Error('A data e hora informadas são inválidas.');
+      const { error } = await supabaseClient.from('cpam_biopsias').update({
+        entregue_same_em: dataEntrega.toISOString(),
+        entregue_same_documento_path: caminho,
+        entregue_same_observacao: String(document.getElementById('cpamBiopsiasSAMEObservacao')?.value || '').trim() || null
+      }).eq('id', biopsiaSameAtual).select('id').single();
+      if (error) {
+        await supabaseClient.storage.from('cpam-biopsias-same').remove([caminho]);
+        throw error;
+      }
+      exibirToast('Recebimento pelo SAME registrado com documento.', 'sucesso');
+      fecharRecebimentoSame();
+      await carregar();
+      await carregarPendenciasBloco();
+    } catch (error) {
+      console.error('Falha ao registrar recebimento SAME:', error);
+      exibirToast('Não foi possível registrar o recebimento: ' + (error.message || 'Erro inesperado'), 'erro');
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-file-circle-check mr-2"></i>Confirmar recebimento'; }
+    }
+  }
+
+  async function abrirDocumento(id) {
+    const r = registros.find(x => x.id === id);
+    if (!r?.entregue_same_documento_path) return;
+    const { data, error } = await supabaseClient.storage.from('cpam-biopsias-same').createSignedUrl(r.entregue_same_documento_path, 300);
+    if (error) { exibirToast('Não foi possível abrir o documento: ' + error.message, 'erro'); return; }
+    window.open(data.signedUrl, '_blank', 'noopener');
   }
 
   function abrirFormularioPendencia(id) {
@@ -319,7 +450,13 @@
   window.cpamBiopsiasAplicarFiltro = renderizar;
   window.cpamBiopsiasMarcarEnviada = marcarEnviada;
   window.cpamBiopsiasRegistrarEntrega = registrarEntrega;
+  window.cpamBiopsiasFecharRecebimentoSame = fecharRecebimentoSame;
+  window.cpamBiopsiasSalvarRecebimentoSame = salvarRecebimentoSame;
   window.cpamBiopsiasAbrirFormularioPendencia = abrirFormularioPendencia;
+  window.cpamBiopsiasAbrirEdicao = abrirEdicao;
+  window.cpamBiopsiasFecharEdicao = fecharEdicao;
+  window.cpamBiopsiasSalvarEdicao = salvarEdicao;
+  window.cpamBiopsiasAbrirDocumento = abrirDocumento;
   window.cpamBiopsiasFecharFormularioPendencia = fecharFormularioPendencia;
   window.cpamBiopsiasSalvarPendenciaModal = salvarPendenciaModal;
   window.cpamBiopsiasRegularizarDocumento = regularizarDocumento;
