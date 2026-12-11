@@ -8291,8 +8291,8 @@ async function entrar(evento){
                 if(agendamentosVinculados.length){
                     const auth=await supabaseClient.auth.getUser();
                     const agoraISO=new Date().toISOString();
-                    const atualizacaoAgenda={...(situacaoAgenda?{situacao:situacaoAgenda}:{}),cirurgia_id:resposta.data.id,atualizado_em:agoraISO,atualizado_por:auth.data?.user?.id||null,id_cancelamento:situacaoAgenda==='cancelada'?motivoModal.id:null,responsabilidade_cancelamento:situacaoAgenda==='cancelada'?responsabilidadeModal:null,observacao_cancelamento:situacaoAgenda==='cancelada'?motivoModal.texto:null};
-                    if(agendamentoEletivoAtual){atualizacaoAgenda.respondido_por=auth.data?.user?.id||null;atualizacaoAgenda.respondido_em=agoraISO;}
+                    const atualizacaoAgenda={...(situacaoAgenda?{situacao:situacaoAgenda}:{}),cirurgia_id:resposta.data.id,atualizado_em:agoraISO,atualizado_por:auth.data?.user?.id||null,...(situacaoAgenda==='cancelada'?{id_cancelamento:motivoModal.id,responsabilidade_cancelamento:responsabilidadeModal,observacao_cancelamento:motivoModal.texto}:{})};
+                    if(idAgendamentoDireto){atualizacaoAgenda.respondido_por=auth.data?.user?.id||null;atualizacaoAgenda.respondido_em=agoraISO;}
                     for(const vinculo of agendamentosVinculados){
                         const {data:agendaAtualizada,error:erroAgenda}=await supabaseClient.from('agendamentos_eletivos').update(atualizacaoAgenda).eq('id',vinculo.id).select('id').maybeSingle();
                         if(erroAgenda)throw new Error('Registro cirúrgico salvo, mas a situação da programação não foi atualizada: '+erroAgenda.message);
