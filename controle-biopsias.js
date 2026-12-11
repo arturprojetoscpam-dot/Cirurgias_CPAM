@@ -308,7 +308,8 @@
     const filtro = document.getElementById('cpamBiopsiasFiltro');
     if (filtro) filtro.value = 'documentos';
     if (typeof navegarSistema === 'function') navegarSistema('controleBiopsias');
-    else carregar();
+    void carregar();
+    renderizar();
   }
 
   window.cpamBiopsiasObterPorCirurgia = obterPorCirurgia;
