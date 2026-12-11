@@ -25,7 +25,8 @@
 
   function formatarData(valor, apenasData) {
     if (!valor) return '—';
-    const data = new Date(valor);
+    const bruto = String(valor);
+    const data = apenasData && /^\\d{4}-\\d{2}-\\d{2}$/.test(bruto) ? new Date(bruto + 'T12:00:00') : new Date(valor);
     if (Number.isNaN(data.getTime())) return '—';
     return data.toLocaleString('pt-BR', {
       timeZone: 'America/Fortaleza',
@@ -145,13 +146,14 @@
   }
 
   async function buscar(filtroDocumentos) {
-    const { data, error } = await supabaseClient
+    let consulta = supabaseClient
       .from('cpam_biopsias')
       .select('id,cirurgia_id,paciente_id,paciente_nome,paciente_codigo,data_cirurgia,procedimento,peca_retirada,laboratorio,solicitado_em,solicitado_por,enviado_em,enviado_por,entregue_same_em,entregue_same_por,entregue_bloco_em,entregue_bloco_por,documento_pendente,documento_pendencia_descricao,documento_pendencia_em,documento_pendencia_por,documento_regularizado_em,documento_regularizado_por,created_at,updated_at')
       .order('solicitado_em', { ascending: false });
+    if (filtroDocumentos) consulta = consulta.eq('documento_pendente', true);
+    const { data, error } = await consulta;
     if (error) throw error;
-    const lista = data || [];
-    return filtroDocumentos ? lista.filter(r => r.documento_pendente) : lista;
+    return data || [];
   }
 
   async function carregar() {
@@ -216,6 +218,8 @@
     };
     if (!payload.peca_retirada) throw new Error('Descreva a peça retirada para registrar a solicitação.');
     if (!['CEDC', 'CEDAPP'].includes(payload.laboratorio)) throw new Error('Selecione o laboratório de destino.');
+    const existente = await obterPorCirurgia(dados.cirurgia_id);
+    if (existente && !podeBloco()) return existente;
     const { data, error } = await supabaseClient.from('cpam_biopsias')
       .upsert(payload, { onConflict: 'cirurgia_id' }).select('id').single();
     if (error) throw error;
@@ -223,7 +227,7 @@
   }
 
   async function confirmar(titulo, mensagem, detalhes) {
-    if (typeof confirmarDialogo !== 'function') return window.confirm(mensagem);
+    if (typeof confirmarDialogo !== 'function') return false;
     return confirmarDialogo({ titulo, mensagem, detalhes, tipo: 'confirmacao', textoConfirmar: 'Confirmar', textoCancelar: 'Voltar' });
   }
 
