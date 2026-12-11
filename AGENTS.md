@@ -162,6 +162,16 @@ As cores são referências aproximadas extraídas do documento institucional de 
 - Informações secundárias: podem usar fonte menor, desde que permaneçam legíveis.
 - Não reduzir excessivamente a fonte para fazer o conteúdo caber em uma página.
 
+### 4.6.1. Cor das fontes para impressão — regra geral
+
+- **Todo o texto comum do conteúdo dos relatórios e documentos impressos deve ser preto (`#000000`)**, para garantir contraste e facilitar a leitura e a impressão, especialmente em impressoras monocromáticas.
+- Esta regra vale para textos corridos, descrições, orientações, dados de pacientes, rótulos de campos, datas, identificadores, observações e demais informações de conteúdo.
+- **Exceções:** elementos que fazem parte do cabeçalho institucional, cards e títulos podem preservar as cores e os destaques visuais já definidos para a identidade do documento.
+- A exceção não autoriza colorir indiscriminadamente o texto comum do relatório: fora desses elementos de cabeçalho, cards e títulos, usar preto.
+- Cores funcionais de alerta podem ser mantidas quando forem realmente necessárias para comunicar risco ou advertência, desde que a informação continue claramente legível também em impressão monocromática.
+- Não usar cinzas claros ou tons suaves para textos comuns, pois podem perder contraste na impressão.
+- Ao criar ou alterar CSS de impressão, conferir especificamente as regras `color` e garantir que estilos herdados, variáveis ou seletores mais específicos não deixem o texto comum em cinza ou em cores de baixa legibilidade.
+
 ### 4.7. Formato de página e impressão
 
 - **A4 é o formato padrão obrigatório** para documentos impressos.
