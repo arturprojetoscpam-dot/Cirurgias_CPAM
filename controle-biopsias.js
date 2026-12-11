@@ -7,7 +7,6 @@
   let registros = [];
   let carregando = false;
   let biopsiaPendenciaAtual = null;
-  let biopsiaEdicaoAtual = null;
   let biopsiaSameAtual = null;
 
   function escapeHtml(valor) {
@@ -64,7 +63,7 @@
   function botoesAcoes(r) {
     const acoes = [];
     if (podeBloco()) {
-      acoes.push('<button type="button" onclick="cpamBiopsiasAbrirEdicao(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100"><i class="fa-solid fa-pen-to-square"></i>Editar biópsia</button>');
+      acoes.push('<button type="button" onclick="cpamBiopsiasAbrirProntuario(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100"><i class="fa-solid fa-folder-open"></i>Editar no prontuário</button>');
     }
     if (podeBloco() && !r.enviado_em) {
       acoes.push('<button type="button" onclick="cpamBiopsiasMarcarEnviada(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#176B43] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#125537]"><i class="fa-solid fa-truck-fast"></i>Registrar envio</button>');
@@ -277,46 +276,22 @@
     return local.toISOString().slice(0,16);
   }
 
-  function abrirEdicao(id) {
-    if (!podeBloco()) return;
-    const r = registros.find(x => x.id === id);
-    if (!r) return;
-    biopsiaEdicaoAtual = id;
-    const enviado = !!r.enviado_em;
-    document.getElementById('cpamBiopsiasEdicaoPeca').value = r.peca_retirada || '';
-    document.getElementById('cpamBiopsiasEdicaoLaboratorio').value = r.laboratorio || 'CEDC';
-    document.getElementById('cpamBiopsiasEdicaoObservacao').value = r.observacao_bloco || '';
-    document.getElementById('cpamBiopsiasEdicaoPeca').disabled = enviado;
-    document.getElementById('cpamBiopsiasEdicaoLaboratorio').disabled = enviado;
-    document.getElementById('cpamBiopsiasEdicaoAviso').classList.toggle('hidden', !enviado);
-    document.getElementById('cpamBiopsiasModalEdicao').classList.remove('hidden');
-  }
-
-  function fecharEdicao() {
-    document.getElementById('cpamBiopsiasModalEdicao')?.classList.add('hidden');
-    biopsiaEdicaoAtual = null;
-  }
-
-  async function salvarEdicao() {
-    if (!podeBloco() || !biopsiaEdicaoAtual) return;
-    const r = registros.find(x => x.id === biopsiaEdicaoAtual);
-    if (!r) return;
-    const observacao = String(document.getElementById('cpamBiopsiasEdicaoObservacao')?.value || '').trim();
-    const payload = { observacao_bloco: observacao || null };
-    if (!r.enviado_em) {
-      const peca = String(document.getElementById('cpamBiopsiasEdicaoPeca')?.value || '').trim();
-      const laboratorio = document.getElementById('cpamBiopsiasEdicaoLaboratorio')?.value;
-      if (!peca) { exibirToast('Informe a peça retirada.', 'aviso'); return; }
-      if (!['CEDC','CEDAPP'].includes(laboratorio)) { exibirToast('Selecione o laboratório de destino.', 'aviso'); return; }
-      payload.peca_retirada = peca;
-      payload.laboratorio = laboratorio;
+  async function abrirProntuarioBiopsia(id) {
+    const r = registros.find(x => String(x.id) === String(id));
+    if (!r?.paciente_id) { exibirToast('Não foi possível identificar o paciente desta biópsia.', 'erro'); return; }
+    const abrir = window.abrirProntuarioUnico || window.abrirHistoricoPaciente;
+    if (typeof abrir !== 'function') { exibirToast('Não foi possível abrir o prontuário. Atualize a página e tente novamente.', 'erro'); return; }
+    try {
+      await abrir.call(window, r.paciente_id);
+      if (typeof window.cpamProntuarioAbrirTela === 'function') {
+        window.cpamProntuarioAbrirTela('biopsias');
+      } else {
+        exibirToast('O prontuário foi aberto, mas a aba Histórico de biópsias não ficou disponível.', 'aviso');
+      }
+    } catch (error) {
+      console.error('Falha ao abrir prontuário da biópsia:', error);
+      exibirToast('Não foi possível abrir o prontuário: ' + (error.message || ''), 'erro');
     }
-    const { error } = await supabaseClient.from('cpam_biopsias').update(payload).eq('id', biopsiaEdicaoAtual);
-    if (error) { exibirToast('Não foi possível atualizar a biópsia: ' + error.message, 'erro'); return; }
-    exibirToast('Registro da biópsia atualizado.', 'sucesso');
-    fecharEdicao();
-    await carregar();
-    await carregarPendenciasBloco();
   }
 
   async function abrirRecebimentoSame(id) {
@@ -455,9 +430,7 @@
   window.cpamBiopsiasFecharRecebimentoSame = fecharRecebimentoSame;
   window.cpamBiopsiasSalvarRecebimentoSame = salvarRecebimentoSame;
   window.cpamBiopsiasAbrirFormularioPendencia = abrirFormularioPendencia;
-  window.cpamBiopsiasAbrirEdicao = abrirEdicao;
-  window.cpamBiopsiasFecharEdicao = fecharEdicao;
-  window.cpamBiopsiasSalvarEdicao = salvarEdicao;
+  window.cpamBiopsiasAbrirProntuario = abrirProntuarioBiopsia;
   window.cpamBiopsiasAbrirDocumento = abrirDocumento;
   window.cpamBiopsiasFecharFormularioPendencia = fecharFormularioPendencia;
   window.cpamBiopsiasSalvarPendenciaModal = salvarPendenciaModal;
