@@ -6401,18 +6401,18 @@ body #toastContainer>*{pointer-events:auto!important}
       </div>
     </div>
 
-  <div id="cpamBiopsiasModalSAME" class="hidden fixed inset-0 z-[96] flex items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="cpamBiopsiasSAMETitulo">
-    <div class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-violet-200 bg-white shadow-2xl">
+  <div id="cpamBiopsiasModalSAME" class="hidden fixed inset-0 z-[999999] flex items-start justify-center overflow-y-auto overscroll-contain bg-slate-950/70 p-3 pt-[max(1rem,env(safe-area-inset-top))] sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-labelledby="cpamBiopsiasSAMETitulo">
+    <div class="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-xl overflow-y-auto overscroll-contain rounded-2xl border border-violet-200 bg-white shadow-2xl shadow-black/30">
       <div class="flex items-start gap-3 border-b border-violet-100 bg-violet-50/70 p-4">
         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-200 bg-white text-lg text-violet-800"><i class="fa-solid fa-file-circle-check"></i></span>
         <div class="min-w-0 flex-1"><h3 id="cpamBiopsiasSAMETitulo" class="text-sm font-extrabold text-slate-900">Recebimento pelo SAME</h3><p id="cpamBiopsiasSAMEPaciente" class="mt-1 text-xs font-bold text-violet-900"></p><p id="cpamBiopsiasSAMEDetalhe" class="mt-0.5 text-[10px] text-slate-600"></p></div>
         <button type="button" onclick="cpamBiopsiasFecharRecebimentoSame()" aria-label="Fechar" class="rounded-lg p-2 text-slate-500 hover:bg-white hover:text-slate-800"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div class="space-y-3 p-4">
-        <p class="rounded-lg border border-violet-100 bg-violet-50/50 p-3 text-[11px] leading-relaxed text-violet-950">Registre o recebimento da peça encaminhada ao CEDC. A data informada, o usuário conectado e o documento ficarão vinculados a esta biópsia.</p>
+        <p class="rounded-lg border border-violet-100 bg-violet-50/50 p-3 text-[11px] leading-relaxed text-violet-950">Registre o recebimento da peça encaminhada ao CEDC. A data, o responsável, o destinatário e a observação ficarão vinculados a esta biópsia.</p>
         <label class="block"><span class="mb-1 block text-xs font-bold text-slate-700">Data e hora da entrega *</span><input id="cpamBiopsiasSAMEData" type="datetime-local" required class="min-h-11 w-full rounded-xl border border-slate-300 px-3 text-xs outline-none focus:border-violet-600"></label>
         <label class="block"><span class="mb-1 block text-xs font-bold text-slate-700">Entregue a *</span><input id="cpamBiopsiasSAMEDestinatario" type="text" required maxlength="180" class="min-h-11 w-full rounded-xl border border-slate-300 px-3 text-xs" placeholder="Nome da pessoa que recebeu a peça"></label><label class="block"><span class="mb-1 block text-xs font-bold text-slate-700">Registrado por</span><input id="cpamBiopsiasSAMEResponsavel" type="text" readonly class="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700"></label>
-        <label class="block"><span class="mb-1 block text-xs font-bold text-slate-700">Documento comprobatório *</span><input id="cpamBiopsiasSAMEDocumento" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required class="block min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-violet-100 file:px-3 file:py-1.5 file:text-[10px] file:font-bold file:text-violet-900"><span class="mt-1 block text-[10px] text-slate-500">PDF, DOC ou DOCX · máximo de 15 MB.</span></label>
+        
         <label class="block"><span class="mb-1 block text-xs font-bold text-slate-700">Observação do SAME</span><textarea id="cpamBiopsiasSAMEObservacao" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs outline-none focus:border-violet-600" placeholder="Informação complementar sobre o recebimento..."></textarea></label>
       </div>
       <div class="flex flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50 px-4 py-3 sm:flex-row sm:justify-end">
@@ -12114,7 +12114,7 @@ window.alternarVisibilidadeSenha = function (campoId, botao) {
     <script src="/laudo-internacao.js?v=20261209-06"></script> 
     <script src="/laudo-apac.js?v=20261209-02"></script>
     <script src="/receituario-medico.js?v=20261204-03"></script>
-<script src="/controle-biopsias.js?v=20261211-08"></script>
+<script src="/controle-biopsias.js?v=20261211-09"></script>
 
 <script id="cpam-permissoes-individuais">
 const CPAM_MODULOS_PERMISSAO=[
