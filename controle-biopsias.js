@@ -101,7 +101,7 @@
       '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">2. Enviado ao laboratório</strong>' + etapaInfo(r.enviado_em,r.enviado_por_nome) + '</div>' +
       '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">' + (r.laboratorio === 'CEDC' ? '3. Entregue pelo SAME' : '3. Entregue pelo Bloco') + '</strong>' + etapaInfo(entrega,r.laboratorio === 'CEDC' ? r.entregue_same_por_nome : r.entregue_bloco_por_nome) + '</div></div>' +
       (r.observacao_bloco ? '<div class="mt-3 rounded-lg border border-emerald-100 bg-emerald-50/60 p-3"><strong class="block text-[9px] font-extrabold uppercase tracking-wide text-emerald-900">Observação do Bloco</strong><p class="mt-1 whitespace-pre-wrap text-xs text-slate-800">' + escapeHtml(r.observacao_bloco) + '</p></div>' : '') +
-      (r.entregue_same_em ? '<div class="mt-3 rounded-lg border border-violet-200 bg-violet-50/60 p-3"><strong class="block text-[10px] font-extrabold text-violet-950"><i class="fa-solid fa-file-circle-check mr-1"></i>Recebimento registrado pelo SAME</strong>' + etapaInfo(r.entregue_same_em,r.entregue_same_por_nome) + (r.entregue_same_documento_path ? '<button type="button" onclick="cpamBiopsiasAbrirDocumento(\'' + r.id + '\')" class="mt-2 inline-flex min-h-8 items-center gap-2 rounded-lg border border-violet-300 bg-white px-3 py-1.5 text-[10px] font-bold text-violet-900"><i class="fa-solid fa-file-pdf"></i>Ver documento</button>' : '') + (r.entregue_same_observacao ? '<p class="mt-2 border-t border-violet-200 pt-2 text-[11px] text-slate-700"><strong>Observação:</strong> ' + escapeHtml(r.entregue_same_observacao) + '</p>' : '') + '</div>' : '') +
+      (r.entregue_same_em ? '<div class="mt-3 rounded-lg border border-violet-200 bg-violet-50/60 p-3"><strong class="block text-[10px] font-extrabold text-violet-950"><i class="fa-solid fa-file-circle-check mr-1"></i>Recebimento registrado pelo SAME</strong>' + etapaInfo(r.entregue_same_em,r.entregue_same_por_nome) + '<p class="mt-1 text-[10px] text-slate-700">Entregue a: <strong>' + escapeHtml(r.entregue_same_destinatario || 'Não informado') + '</strong></p>' + (r.entregue_same_documento_path ? '<button type="button" onclick="cpamBiopsiasAbrirDocumento(\'' + r.id + '\')" class="mt-2 inline-flex min-h-8 items-center gap-2 rounded-lg border border-violet-300 bg-white px-3 py-1.5 text-[10px] font-bold text-violet-900"><i class="fa-solid fa-file-pdf"></i>Ver documento</button>' : '') + (r.entregue_same_observacao ? '<p class="mt-2 border-t border-violet-200 pt-2 text-[11px] text-slate-700"><strong>Observação:</strong> ' + escapeHtml(r.entregue_same_observacao) + '</p>' : '') + '</div>' : '') +
       docBox + '<div class="mt-3 flex flex-wrap gap-2">' + botoesAcoes(r) + '</div>' + '</article>';
   }
 
@@ -159,7 +159,7 @@
   async function buscar(filtroDocumentos) {
     let consulta = supabaseClient
       .from('cpam_biopsias')
-      .select('id,cirurgia_id,paciente_id,paciente_nome,paciente_codigo,data_cirurgia,procedimento,peca_retirada,laboratorio,observacao_bloco,solicitado_em,solicitado_por,solicitado_por_nome,enviado_em,enviado_por,enviado_por_nome,entregue_same_em,entregue_same_por,entregue_same_por_nome,entregue_same_documento_path,entregue_same_observacao,entregue_bloco_em,entregue_bloco_por,entregue_bloco_por_nome,documento_pendente,documento_pendencia_descricao,documento_pendencia_em,documento_pendencia_por,documento_pendencia_por_nome,documento_regularizado_em,documento_regularizado_por,documento_regularizado_por_nome,created_at,updated_at')
+      .select('id,cirurgia_id,paciente_id,paciente_nome,paciente_codigo,data_cirurgia,procedimento,peca_retirada,laboratorio,observacao_bloco,solicitado_em,solicitado_por,solicitado_por_nome,enviado_em,enviado_por,enviado_por_nome,entregue_same_em,entregue_same_por,entregue_same_por_nome,entregue_same_destinatario,entregue_same_documento_path,entregue_same_observacao,entregue_bloco_em,entregue_bloco_por,entregue_bloco_por_nome,documento_pendente,documento_pendencia_descricao,documento_pendencia_em,documento_pendencia_por,documento_pendencia_por_nome,documento_regularizado_em,documento_regularizado_por,documento_regularizado_por_nome,created_at,updated_at')
       .order('solicitado_em', { ascending: false });
     if (filtroDocumentos) consulta = consulta.eq('documento_pendente', true);
     const { data, error } = await consulta;
@@ -300,6 +300,7 @@
     if (!r || !r.enviado_em || r.laboratorio !== 'CEDC' || r.entregue_same_em) return;
     biopsiaSameAtual = id;
     document.getElementById('cpamBiopsiasSAMEData').value = dataHoraLocalInput();
+    document.getElementById('cpamBiopsiasSAMEDestinatario').value = '';
     document.getElementById('cpamBiopsiasSAMEObservacao').value = '';
     document.getElementById('cpamBiopsiasSAMEDocumento').value = '';
     document.getElementById('cpamBiopsiasSAMEPaciente').textContent = r.paciente_nome || 'Paciente não identificado';
@@ -324,9 +325,11 @@
     if (!podeSame() || !biopsiaSameAtual) return;
     const r = registros.find(x => x.id === biopsiaSameAtual);
     const campoData = document.getElementById('cpamBiopsiasSAMEData');
+    const destinatario = String(document.getElementById('cpamBiopsiasSAMEDestinatario')?.value || '').trim();
     const campoArquivo = document.getElementById('cpamBiopsiasSAMEDocumento');
     const arquivo = campoArquivo?.files?.[0];
     if (!r || !campoData?.value) { exibirToast('Informe a data e hora do recebimento.', 'aviso'); return; }
+    if (!destinatario) { exibirToast('Informe a quem a peça foi entregue.', 'aviso'); document.getElementById('cpamBiopsiasSAMEDestinatario')?.focus(); return; }
     if (!arquivo) { exibirToast('Anexe o documento comprobatório do recebimento pelo SAME.', 'aviso'); campoArquivo?.focus(); return; }
     const tipos = ['application/pdf','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
     const extensao = String(arquivo.name || '').split('.').pop().toLowerCase();
@@ -343,6 +346,7 @@
       if (erroUpload) throw erroUpload;
       const { error } = await supabaseClient.from('cpam_biopsias').update({
         entregue_same_em: dataEntrega.toISOString(),
+        entregue_same_destinatario: destinatario,
         entregue_same_documento_path: caminho,
         entregue_same_observacao: String(document.getElementById('cpamBiopsiasSAMEObservacao')?.value || '').trim() || null
       }).eq('id', biopsiaSameAtual).select('id').single();
