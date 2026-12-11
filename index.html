@@ -12114,7 +12114,7 @@ window.alternarVisibilidadeSenha = function (campoId, botao) {
     <script src="/laudo-internacao.js?v=20261209-06"></script> 
     <script src="/laudo-apac.js?v=20261209-02"></script>
     <script src="/receituario-medico.js?v=20261204-03"></script>
-<script src="/controle-biopsias.js?v=20261211-05"></script>
+<script src="/controle-biopsias.js?v=20261211-06"></script>
 
 <script id="cpam-permissoes-individuais">
 const CPAM_MODULOS_PERMISSAO=[
@@ -12123,7 +12123,7 @@ const CPAM_MODULOS_PERMISSAO=[
  {key:'cirurgias_dia',label:'Cirurgias do Dia (Bloco)',nav:'navPacientesAgendadosHoje',roles:['administrador','bloco','coordenacao']},
  {key:'mapa',label:'Mapa Cirúrgico',nav:'navMapaCirurgico',roles:['administrador','bloco','coordenacao']},
  {key:'pendencias',label:'Pendências (Bloco)',nav:'navPendenciasBloco',roles:['administrador','bloco','coordenacao']},
- {key:'biopsias',label:'Controle de Biópsias',nav:'navControleBiopsias',roles:['administrador','bloco','coordenacao']},
+ {key:'biopsias',label:'Controle de Biópsias',nav:'navControleBiopsias',roles:['administrador','bloco','coordenacao','same']},
  {key:'gastro',label:'Gastroenterologia',nav:'navGastro',roles:['administrador']},
  {key:'profissionais',label:'Profissionais',nav:'navMedicos',roles:['administrador','cadastro','coordenacao']},
  {key:'dashboards',label:'Dashboards',nav:'navDashboards',roles:['administrador','coordenacao','cadastro','consulta','regulacao','bloco']},
@@ -12138,7 +12138,7 @@ const CPAM_CAPACIDADES_PERMISSAO=[
  {key:'regulacao',label:'Regular e reagendar cirurgias',desc:'Operações da Regulação e agendamentos.'},
  {key:'bloco',label:'Operações do Bloco Cirúrgico',desc:'Atualizações operacionais do Bloco e documentos relacionados.'},
  {key:'coordenacao',label:'Ações de coordenação',desc:'Permissões adicionais previstas para Coordenação.'},
- {key:'same',label:'SAME — Entrega de biópsias CEDC',desc:'Permite confirmar somente a entrega de biópsias CEDC já enviadas. Para liberar o acesso, ative também o menu Controle de Biópsias.'}
+ {key:'same',label:'SAME — Entrega de biópsias CEDC',desc:'Permite acessar o Controle de Biópsias e registrar a entrega de peças CEDC, mesmo quando o envio não tiver sido lançado previamente pelo Bloco. Ative também o menu Controle de Biópsias.'}
 ];
 let cpamPermissoesAtuais=[],cpamUsuariosPermissoesCache=[],cpamPermissoesSelecionado=null;
 function cpamOverride(key,lista=cpamPermissoesAtuais){return lista.find(x=>x.permission_key===key)||null;}
