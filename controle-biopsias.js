@@ -22,7 +22,7 @@
   }
 
   function podeSame() {
-    return !!(typeof cpamTemCapacidade === 'function' && cpamTemCapacidade('same') && !podeBloco());
+    return !!(typeof cpamTemCapacidade === 'function' && cpamTemCapacidade('same'));
   }
 
   function formatarData(valor, apenasData) {
