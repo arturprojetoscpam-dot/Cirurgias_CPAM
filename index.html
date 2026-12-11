@@ -8206,7 +8206,7 @@ async function entrar(evento){
             const campo=document.getElementById('cir_biopsia'),area=document.getElementById('areaCamposBiopsiaResposta'),peca=document.getElementById('cir_biopsia_peca'),laboratorio=document.getElementById('cir_biopsia_laboratorio'),existente=window.cpamBiopsiaRespostaAtual||null;
             if(!campo||!area||!peca||!laboratorio)return;
             if(existente)campo.value='true';
-            const sim=campo.value==='true',travada=!!(existente&&existente.enviado_em);
+            const sim=campo.value==='true',travada=!!(existente&&(existente.enviado_em||!(typeof cpamTemCapacidade==='function'&&(cpamTemCapacidade('bloco')||cpamTemCapacidade('coordenacao')))));
             area.classList.toggle('hidden',!sim);
             campo.disabled=!!existente;
             peca.required=sim&&!travada;laboratorio.required=sim&&!travada;
