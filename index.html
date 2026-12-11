@@ -6364,7 +6364,7 @@ body #toastContainer>*{pointer-events:auto!important}
   <header class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
     <div class="flex min-w-0 items-center gap-3">
       <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-xl text-emerald-800"><i class="fa-solid fa-microscope"></i></span>
-      <div class="min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-emerald-800">CPAM · BLOCO CIRÚRGICO</p><h2 id="controleBiopsiasTitulo" class="mt-0.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Controle de Biópsias</h2><p class="mt-1 text-xs text-slate-500 sm:text-sm">Acompanhe a solicitação e o envio. CEDC: entrega pelo SAME · CEDAPP: entrega pelo Bloco.</p></div>
+      <div class="min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-emerald-800">CPAM · BLOCO CIRÚRGICO</p><h2 id="controleBiopsiasTitulo" class="mt-0.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Controle de Biópsias</h2><p class="mt-1 text-xs text-slate-500 sm:text-sm">Acompanhe a solicitação, o envio e a entrega. Para biópsias CEDC, o SAME registra o recebimento com data, responsável, documento e observação.</p></div>
     </div>
     <button type="button" onclick="cpamBiopsiasCarregar()" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate"></i>Atualizar</button>
   </header>
@@ -6400,6 +6400,46 @@ body #toastContainer>*{pointer-events:auto!important}
         <button type="button" onclick="cpamBiopsiasSalvarPendenciaModal()" class="min-h-10 rounded-xl bg-amber-700 px-4 py-2 text-xs font-extrabold text-white hover:bg-amber-800"><i class="fa-solid fa-floppy-disk mr-2"></i>Salvar pendência</button>
       </div>
     </div>
+
+  <div id="cpamBiopsiasModalEdicao" class="hidden fixed inset-0 z-[95] flex items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="cpamBiopsiasEdicaoTitulo">
+    <div class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+      <div class="flex items-start gap-3 border-b border-emerald-100 bg-emerald-50/70 p-4">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-white text-lg text-emerald-800"><i class="fa-solid fa-pen-to-square"></i></span>
+        <div class="min-w-0 flex-1"><h3 id="cpamBiopsiasEdicaoTitulo" class="text-sm font-extrabold text-slate-900">Editar biópsia</h3><p class="mt-1 text-[11px] text-slate-600">Atualize os dados da peça e registre informações complementares do Bloco.</p></div>
+        <button type="button" onclick="cpamBiopsiasFecharEdicao()" aria-label="Fechar" class="rounded-lg p-2 text-slate-500 hover:bg-white hover:text-slate-800"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-3 p-4">
+        <div id="cpamBiopsiasEdicaoAviso" class="hidden rounded-lg border border-amber-200 bg-amber-50 p-3 text-[11px] text-amber-900"><i class="fa-solid fa-lock mr-1"></i>A peça e o laboratório já foram enviados e permanecem bloqueados para preservar a rastreabilidade. A observação do Bloco continua editável.</div>
+        <label class="block"><span class="mb-1 block text-xs font-bold text-slate-700">Peça retirada *</span><textarea id="cpamBiopsiasEdicaoPeca" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs outline-none focus:border-emerald-600"></textarea></label>
+        <label class="block"><span class="mb-1 block text-xs font-bold text-slate-700">Laboratório de destino *</span><select id="cpamBiopsiasEdicaoLaboratorio" class="min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-xs outline-none focus:border-emerald-600"><option value="CEDC">CEDC - CENTRO ESPECIALIZADO DE DIAGNÓSTICO DO CÂNCER</option><option value="CEDAPP">CEDAPP - Laboratório CEDAPP</option></select></label>
+        <label class="block"><span class="mb-1 block text-xs font-bold text-slate-700">Observação do Bloco</span><textarea id="cpamBiopsiasEdicaoObservacao" rows="4" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs outline-none focus:border-emerald-600" placeholder="Campo livre para informações complementares do Bloco..."></textarea></label>
+      </div>
+      <div class="flex flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50 px-4 py-3 sm:flex-row sm:justify-end">
+        <button type="button" onclick="cpamBiopsiasFecharEdicao()" class="min-h-10 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">Cancelar</button>
+        <button type="button" onclick="cpamBiopsiasSalvarEdicao()" class="min-h-10 rounded-xl bg-[#176B43] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#125537]"><i class="fa-solid fa-floppy-disk mr-2"></i>Salvar alterações</button>
+      </div>
+    </div>
+  </div>
+  <div id="cpamBiopsiasModalSAME" class="hidden fixed inset-0 z-[96] flex items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="cpamBiopsiasSAMETitulo">
+    <div class="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-violet-200 bg-white shadow-2xl">
+      <div class="flex items-start gap-3 border-b border-violet-100 bg-violet-50/70 p-4">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-200 bg-white text-lg text-violet-800"><i class="fa-solid fa-file-circle-check"></i></span>
+        <div class="min-w-0 flex-1"><h3 id="cpamBiopsiasSAMETitulo" class="text-sm font-extrabold text-slate-900">Recebimento pelo SAME</h3><p id="cpamBiopsiasSAMEPaciente" class="mt-1 text-xs font-bold text-violet-900"></p><p id="cpamBiopsiasSAMEDetalhe" class="mt-0.5 text-[10px] text-slate-600"></p></div>
+        <button type="button" onclick="cpamBiopsiasFecharRecebimentoSame()" aria-label="Fechar" class="rounded-lg p-2 text-slate-500 hover:bg-white hover:text-slate-800"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="space-y-3 p-4">
+        <p class="rounded-lg border border-violet-100 bg-violet-50/50 p-3 text-[11px] leading-relaxed text-violet-950">Registre o recebimento da peça encaminhada ao CEDC. A data informada, o usuário conectado e o documento ficarão vinculados a esta biópsia.</p>
+        <label class="block"><span class="mb-1 block text-xs font-bold text-slate-700">Data e hora do recebimento *</span><input id="cpamBiopsiasSAMEData" type="datetime-local" required class="min-h-11 w-full rounded-xl border border-slate-300 px-3 text-xs outline-none focus:border-violet-600"></label>
+        <label class="block"><span class="mb-1 block text-xs font-bold text-slate-700">Recebido por *</span><input id="cpamBiopsiasSAMEResponsavel" type="text" readonly class="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-xs font-semibold text-slate-700"></label>
+        <label class="block"><span class="mb-1 block text-xs font-bold text-slate-700">Documento comprobatório *</span><input id="cpamBiopsiasSAMEDocumento" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required class="block min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-violet-100 file:px-3 file:py-1.5 file:text-[10px] file:font-bold file:text-violet-900"><span class="mt-1 block text-[10px] text-slate-500">PDF, DOC ou DOCX · máximo de 15 MB.</span></label>
+        <label class="block"><span class="mb-1 block text-xs font-bold text-slate-700">Observação do SAME</span><textarea id="cpamBiopsiasSAMEObservacao" rows="3" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-xs outline-none focus:border-violet-600" placeholder="Informação complementar sobre o recebimento..."></textarea></label>
+      </div>
+      <div class="flex flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50 px-4 py-3 sm:flex-row sm:justify-end">
+        <button type="button" onclick="cpamBiopsiasFecharRecebimentoSame()" class="min-h-10 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-100">Cancelar</button>
+        <button id="cpamBiopsiasSAMESalvar" type="button" onclick="cpamBiopsiasSalvarRecebimentoSame()" class="min-h-10 rounded-xl bg-violet-700 px-4 py-2 text-xs font-extrabold text-white hover:bg-violet-800"><i class="fa-solid fa-file-circle-check mr-2"></i>Confirmar recebimento</button>
+      </div>
+    </div>
+  </div>
   </div>
 </section>
 <section id="secMapaCirurgico" class="hidden w-full space-y-4" aria-labelledby="mapaCirurgicoTitulo">
@@ -12093,7 +12133,7 @@ window.alternarVisibilidadeSenha = function (campoId, botao) {
     <script src="/laudo-internacao.js?v=20261209-06"></script> 
     <script src="/laudo-apac.js?v=20261209-02"></script>
     <script src="/receituario-medico.js?v=20261204-03"></script>
-<script src="/controle-biopsias.js?v=20261211-01"></script>
+<script src="/controle-biopsias.js?v=20261211-02"></script>
 
 <script id="cpam-permissoes-individuais">
 const CPAM_MODULOS_PERMISSAO=[
