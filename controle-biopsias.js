@@ -50,9 +50,9 @@
 
   function statusRegistro(r) {
     if (r.documento_pendente) return { label: 'PENDÊNCIA DOCUMENTAL', css: 'border-amber-200 bg-amber-50 text-amber-900' };
-    if (!r.enviado_em) return { label: 'AGUARDANDO ENVIO', css: 'border-blue-200 bg-blue-50 text-blue-900' };
     if (r.laboratorio === 'CEDC' && !r.entregue_same_em) return { label: r.enviado_em ? 'AGUARDANDO RECEBIMENTO DO SAME' : 'AGUARDANDO SAME · ENVIO NÃO REGISTRADO', css: 'border-violet-200 bg-violet-50 text-violet-900' };
     if (r.laboratorio === 'CEDC' && r.entregue_same_em && !r.enviado_em) return { label: 'ENTREGUE PELO SAME · ENVIO NÃO REGISTRADO', css: 'border-amber-200 bg-amber-50 text-amber-900' };
+    if (!r.enviado_em) return { label: 'AGUARDANDO ENVIO', css: 'border-blue-200 bg-blue-50 text-blue-900' };
     if (r.laboratorio === 'CEDAPP' && !r.entregue_bloco_em) return { label: 'AGUARDANDO ENTREGA DO BLOCO', css: 'border-orange-200 bg-orange-50 text-orange-900' };
     return { label: 'CONCLUÍDA', css: 'border-emerald-200 bg-emerald-50 text-emerald-900' };
   }
@@ -128,7 +128,7 @@
       const entregue = !!dataEntrega(r);
       const passaFiltro =
         filtro === 'todas' ||
-        (filtro === 'envio' && !r.enviado_em) ||
+        (filtro === 'envio' && !r.enviado_em && !(r.laboratorio === 'CEDC' && r.entregue_same_em)) ||
         (filtro === 'entrega' && ((r.laboratorio === 'CEDC' && !entregue) || (r.laboratorio === 'CEDAPP' && !!r.enviado_em && !entregue))) ||
         (filtro === 'concluidas' && !!entregue) ||
         (filtro === 'documentos' && !!r.documento_pendente);
@@ -146,7 +146,7 @@
     const entrega = document.getElementById('cpamBiopsiasAguardandoEntrega');
     const documentos = document.getElementById('cpamBiopsiasPendenciasTotal');
     if (total) total.textContent = String(registros.length);
-    if (envio) envio.textContent = String(registros.filter(r => !r.enviado_em).length);
+    if (envio) envio.textContent = String(registros.filter(r => !r.enviado_em && !(r.laboratorio === 'CEDC' && r.entregue_same_em)).length);
     if (entrega) entrega.textContent = String(registros.filter(r => (r.laboratorio === 'CEDC' || r.enviado_em) && !dataEntrega(r)).length);
     if (documentos) documentos.textContent = String(registros.filter(r => r.documento_pendente).length);
     if (!lista.length) {
