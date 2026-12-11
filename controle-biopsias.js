@@ -73,7 +73,7 @@
       acoes.push('<button type="button" onclick="cpamBiopsiasRegistrarEntrega(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#176B43] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#125537]"><i class="fa-solid fa-circle-check"></i>Confirmar entrega</button>');
     }
     if (podeSame() && r.laboratorio === 'CEDC' && !r.entregue_same_em) {
-      acoes.push('<button type="button" onclick="cpamBiopsiasRegistrarEntrega(\'' + r.id + '\')" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-violet-700 px-3 py-2.5 text-[11px] font-extrabold text-white hover:bg-violet-800"><i class="fa-solid fa-file-circle-check"></i>Recebimento do SAME</button>');
+      acoes.push('<button type="button" onclick="cpamBiopsiasAbrirRecebimentoSame(\'' + r.id + '\')" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-violet-700 px-3 py-2.5 text-[11px] font-extrabold text-white hover:bg-violet-800"><i class="fa-solid fa-file-circle-check"></i>Recebimento do SAME</button>');
     }
     if (podeBloco() && !r.documento_pendente) {
       acoes.push('<button type="button" onclick="cpamBiopsiasAbrirFormularioPendencia(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-amber-300 bg-white px-3 py-2 text-[11px] font-bold text-amber-800 hover:bg-amber-50"><i class="fa-solid fa-file-circle-exclamation"></i>Pendência documental</button>');
@@ -297,36 +297,54 @@
   }
 
   async function abrirRecebimentoSame(id) {
-    if (!podeSame()) return;
-    const r = registros.find(x => x.id === id);
-    if (!r || r.laboratorio !== 'CEDC' || r.entregue_same_em) return;
-    biopsiaSameAtual = id;
-    document.getElementById('cpamBiopsiasSAMEData').value = dataHoraLocalInput();
-    document.getElementById('cpamBiopsiasSAMEDestinatario').value = '';
-    document.getElementById('cpamBiopsiasSAMEObservacao').value = '';
-    document.getElementById('cpamBiopsiasSAMEDocumento').value = '';
-    document.getElementById('cpamBiopsiasSAMEPaciente').textContent = r.paciente_nome || 'Paciente não identificado';
-    document.getElementById('cpamBiopsiasSAMEDetalhe').textContent = (r.peca_retirada || '') + ' · ' + laboratorioLabel(r.laboratorio) + (!r.enviado_em ? ' · ATENÇÃO: envio ao laboratório não registrado no sistema; a entrega pode ser confirmada normalmente.' : '');
-    document.getElementById('cpamBiopsiasSAMEResponsavel').value = 'Identificado automaticamente pela conta conectada';
-    const modal = document.getElementById('cpamBiopsiasModalSAME');
-    if (!modal) {
-      exibirToast('A janela de recebimento do SAME não foi encontrada nesta tela. Atualize o sistema e tente novamente.', 'erro');
-      return;
-    }
-    // Exibe o modal imediatamente; a consulta do perfil não deve bloquear a abertura.
-    modal.classList.remove('hidden');
     try {
-      const { data } = await supabaseClient.auth.getUser();
-      if (data?.user?.id) {
-        const { data: perfil, error } = await supabaseClient.from('user_profiles').select('full_name,email').eq('user_id', data.user.id).maybeSingle();
-        if (error) throw error;
-        const campoResponsavel = document.getElementById('cpamBiopsiasSAMEResponsavel');
-        if (campoResponsavel && perfil) campoResponsavel.value = perfil.full_name || perfil.email || 'Usuário conectado';
+      if (!podeSame()) {
+        exibirToast('Seu usuário não possui a permissão SAME para registrar recebimentos.', 'erro');
+        return;
       }
-    } catch (e) {
-      console.warn('Não foi possível carregar o nome do responsável SAME:', e);
-      const campoResponsavel = document.getElementById('cpamBiopsiasSAMEResponsavel');
-      if (campoResponsavel && !campoResponsavel.value) campoResponsavel.value = 'Usuário conectado';
+      const r = registros.find(x => String(x.id) === String(id));
+      if (!r || r.laboratorio !== 'CEDC' || r.entregue_same_em) {
+        exibirToast('Esta biópsia não está disponível para recebimento pelo SAME.', 'aviso');
+        return;
+      }
+      const modal = document.getElementById('cpamBiopsiasModalSAME');
+      if (!modal) {
+        exibirToast('Não foi possível localizar o formulário de recebimento do SAME. Atualize a página.', 'erro');
+        return;
+      }
+      // Retira o modal de qualquer contêiner oculto/recortado da tela e o coloca no nível do documento.
+      if (modal.parentElement !== document.body) document.body.appendChild(modal);
+      biopsiaSameAtual = r.id;
+      const preencher = (idCampo, valor) => {
+        const campo = document.getElementById(idCampo);
+        if (campo) campo.value = valor;
+        return campo;
+      };
+      preencher('cpamBiopsiasSAMEData', dataHoraLocalInput());
+      preencher('cpamBiopsiasSAMEDestinatario', '');
+      preencher('cpamBiopsiasSAMEObservacao', '');
+      preencher('cpamBiopsiasSAMEDocumento', '');
+      const paciente = document.getElementById('cpamBiopsiasSAMEPaciente');
+      const detalhe = document.getElementById('cpamBiopsiasSAMEDetalhe');
+      if (paciente) paciente.textContent = r.paciente_nome || 'Paciente não identificado';
+      if (detalhe) detalhe.textContent = (r.peca_retirada || '') + ' · ' + laboratorioLabel(r.laboratorio) + (!r.enviado_em ? ' · ATENÇÃO: envio ao laboratório não registrado no sistema; a entrega pode ser confirmada normalmente.' : '');
+      preencher('cpamBiopsiasSAMEResponsavel', 'Usuário conectado');
+      modal.classList.remove('hidden');
+      modal.setAttribute('aria-hidden', 'false');
+      try {
+        const { data } = await supabaseClient.auth.getUser();
+        if (data?.user?.id) {
+          const { data: perfil, error } = await supabaseClient.from('user_profiles').select('full_name,email').eq('user_id', data.user.id).maybeSingle();
+          if (error) throw error;
+          const campoResponsavel = document.getElementById('cpamBiopsiasSAMEResponsavel');
+          if (campoResponsavel && perfil) campoResponsavel.value = perfil.full_name || perfil.email || 'Usuário conectado';
+        }
+      } catch (e) {
+        console.warn('Não foi possível carregar o nome do responsável SAME:', e);
+      }
+    } catch (error) {
+      console.error('Falha ao abrir formulário de recebimento SAME:', error);
+      exibirToast('Não foi possível abrir o formulário do SAME: ' + (error.message || 'erro inesperado'), 'erro');
     }
   }
 
@@ -445,6 +463,7 @@
   window.cpamBiopsiasAplicarFiltro = renderizar;
   window.cpamBiopsiasMarcarEnviada = marcarEnviada;
   window.cpamBiopsiasRegistrarEntrega = registrarEntrega;
+  window.cpamBiopsiasAbrirRecebimentoSame = abrirRecebimentoSame;
   window.cpamBiopsiasFecharRecebimentoSame = fecharRecebimentoSame;
   window.cpamBiopsiasSalvarRecebimentoSame = salvarRecebimentoSame;
   window.cpamBiopsiasAbrirFormularioPendencia = abrirFormularioPendencia;
