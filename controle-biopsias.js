@@ -36,7 +36,12 @@
     });
   }
 
-  function laboratorioLabel(valor) {
+  function etapaInfo(data, responsavel) {
+    const pessoa = responsavel ? '<span class="mt-0.5 block text-[9px] text-slate-500">por ' + escapeHtml(responsavel) + '</span>' : '';
+    return '<span class="mt-1 block text-[10px] text-slate-500">' + escapeHtml(formatarData(data)) + '</span>' + pessoa;
+  }
+
+    function laboratorioLabel(valor) {
     return valor === 'CEDC'
       ? 'CEDC · Centro Especializado de Diagnóstico do Câncer'
       : 'CEDAPP · Laboratório CEDAPP';
@@ -88,9 +93,9 @@
       '<div class="rounded-xl bg-slate-50 p-3"><span class="block text-[9px] font-extrabold uppercase tracking-wide text-slate-500">Peça retirada</span><p class="mt-1 whitespace-pre-wrap text-xs font-semibold text-slate-900">' + escapeHtml(r.peca_retirada) + '</p></div>' +
       '<div class="rounded-xl bg-slate-50 p-3"><span class="block text-[9px] font-extrabold uppercase tracking-wide text-slate-500">Laboratório de destino</span><p class="mt-1 text-xs font-semibold text-slate-900">' + escapeHtml(laboratorioLabel(r.laboratorio)) + '</p></div></div>' +
       '<div class="mt-3 grid grid-cols-1 gap-2 text-[10px] sm:grid-cols-3">' +
-      '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">1. Solicitado pelo Bloco</strong><span class="mt-1 block text-slate-500">' + escapeHtml(formatarData(r.solicitado_em)) + '</span></div>' +
-      '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">2. Enviado ao laboratório</strong><span class="mt-1 block text-slate-500">' + escapeHtml(formatarData(r.enviado_em)) + '</span></div>' +
-      '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">' + (r.laboratorio === 'CEDC' ? '3. Entregue pelo SAME' : '3. Entregue pelo Bloco') + '</strong><span class="mt-1 block text-slate-500">' + escapeHtml(formatarData(entrega)) + '</span></div></div>' +
+      '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">1. Solicitado pelo Bloco</strong>' + etapaInfo(r.solicitado_em,r.solicitado_por_nome) + '</div>' +
+      '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">2. Enviado ao laboratório</strong>' + etapaInfo(r.enviado_em,r.enviado_por_nome) + '</div>' +
+      '<div class="rounded-lg border border-slate-100 px-3 py-2"><strong class="block text-slate-700">' + (r.laboratorio === 'CEDC' ? '3. Entregue pelo SAME' : '3. Entregue pelo Bloco') + '</strong>' + etapaInfo(entrega,r.laboratorio === 'CEDC' ? r.entregue_same_por_nome : r.entregue_bloco_por_nome) + '</div></div>' +
       docBox + '<div class="mt-3 flex flex-wrap gap-2">' + botoesAcoes(r) + '</div>' + '</article>';
   }
 
@@ -101,9 +106,9 @@
       '<td class="px-3 py-3"><strong class="block text-xs text-slate-900">' + escapeHtml(r.paciente_nome || 'Paciente não identificado') + '</strong><span class="mt-1 block text-[10px] text-slate-500">' + escapeHtml(r.paciente_codigo ? '#' + r.paciente_codigo : 'Sem prontuário') + '</span><span class="mt-1 block text-[10px] text-slate-500">' + escapeHtml(r.procedimento || '—') + '</span></td>' +
       '<td class="min-w-[170px] px-3 py-3 text-xs text-slate-800 whitespace-pre-wrap">' + escapeHtml(r.peca_retirada) + '</td>' +
       '<td class="min-w-[240px] px-3 py-3 text-[11px] font-semibold text-slate-700">' + escapeHtml(laboratorioLabel(r.laboratorio)) + '</td>' +
-      '<td class="whitespace-nowrap px-3 py-3 text-[10px] text-slate-600">' + escapeHtml(formatarData(r.solicitado_em)) + '</td>' +
-      '<td class="whitespace-nowrap px-3 py-3 text-[10px] text-slate-600">' + escapeHtml(formatarData(r.enviado_em)) + '</td>' +
-      '<td class="whitespace-nowrap px-3 py-3 text-[10px] text-slate-600">' + escapeHtml(formatarData(entrega)) + '</td>' +
+      '<td class="whitespace-nowrap px-3 py-3 text-[10px] text-slate-600">' + etapaInfo(r.solicitado_em,r.solicitado_por_nome) + '</td>' +
+      '<td class="whitespace-nowrap px-3 py-3 text-[10px] text-slate-600">' + etapaInfo(r.enviado_em,r.enviado_por_nome) + '</td>' +
+      '<td class="whitespace-nowrap px-3 py-3 text-[10px] text-slate-600">' + etapaInfo(entrega,r.laboratorio === 'CEDC' ? r.entregue_same_por_nome : r.entregue_bloco_por_nome) + '</td>' +
       '<td class="px-3 py-3"><span class="inline-flex rounded-full border px-2 py-1 text-[9px] font-extrabold ' + status.css + '">' + status.label + '</span></td>' +
       '<td class="min-w-[220px] px-3 py-3"><div class="flex flex-wrap gap-1.5">' + botoesAcoes(r) + '</div></td></tr>';
   }
@@ -148,7 +153,7 @@
   async function buscar(filtroDocumentos) {
     let consulta = supabaseClient
       .from('cpam_biopsias')
-      .select('id,cirurgia_id,paciente_id,paciente_nome,paciente_codigo,data_cirurgia,procedimento,peca_retirada,laboratorio,solicitado_em,solicitado_por,enviado_em,enviado_por,entregue_same_em,entregue_same_por,entregue_bloco_em,entregue_bloco_por,documento_pendente,documento_pendencia_descricao,documento_pendencia_em,documento_pendencia_por,documento_regularizado_em,documento_regularizado_por,created_at,updated_at')
+      .select('id,cirurgia_id,paciente_id,paciente_nome,paciente_codigo,data_cirurgia,procedimento,peca_retirada,laboratorio,solicitado_em,solicitado_por,solicitado_por_nome,enviado_em,enviado_por,enviado_por_nome,entregue_same_em,entregue_same_por,entregue_same_por_nome,entregue_bloco_em,entregue_bloco_por,entregue_bloco_por_nome,documento_pendente,documento_pendencia_descricao,documento_pendencia_em,documento_pendencia_por,documento_pendencia_por_nome,documento_regularizado_em,documento_regularizado_por,documento_regularizado_por_nome,created_at,updated_at')
       .order('solicitado_em', { ascending: false });
     if (filtroDocumentos) consulta = consulta.eq('documento_pendente', true);
     const { data, error } = await consulta;
@@ -263,7 +268,7 @@
     const registro = registros.find(x => x.id === id);
     const campo = document.getElementById('cpamBiopsiasModalDocumento');
     const modal = document.getElementById('cpamBiopsiasModalPendencia');
-    if (campo) campo.value = registro?.documento_pendencia_descricao || '';
+    if (campo) campo.value = registro?.documento_pendente ? (registro.documento_pendencia_descricao || '') : '';
     if (modal) modal.classList.remove('hidden');
     if (campo) campo.focus();
   }
