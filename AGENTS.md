@@ -483,3 +483,13 @@ Estas regras são obrigatórias para qualquer laudo cujo modelo oficial, formul�
 6. Confirmar que a finalização bloqueia edição e que o adendo não altera o original.
 7. Confirmar modal e retorno automático à listagem após salvar rascunho.
 8. Se a validação visual real não for possível, declarar explicitamente a limitação; nunca afirmar teste visual ou de impressão que não foi executado.
+
+
+## 14. Histórico de biópsias e entrega do SAME
+
+- A edição operacional da biópsia pertence exclusivamente à aba **Histórico de biópsias** dentro do prontuário do paciente. O módulo **Controle de Biópsias** não deve manter um formulário de edição paralelo; sua ação de edição deve abrir o prontuário do paciente diretamente nessa aba.
+- Antes do envio ao laboratório, Bloco/Coordenação/Admin podem editar a peça retirada e o laboratório de destino. Depois do envio, esses dois campos ficam bloqueados para preservar a rastreabilidade. A observação do Bloco permanece editável pelo prontuário.
+- O SAME registra a entrega apenas para biópsias CEDC já enviadas e ainda não recebidas. O formulário deve exigir data/hora, destinatário (pessoa a quem a peça foi entregue) e documento PDF/DOC/DOCX; a observação é livre e opcional. O sistema registra separadamente o usuário autenticado que realizou o lançamento.
+- O documento comprobatório deve permanecer em bucket privado e ser aberto somente por URL assinada temporária. Não expor links públicos.
+- O banco deve validar o escopo de atualização do SAME sem bloquear os campos próprios do recebimento; os campos de auditoria e destinatário devem ser imutáveis para Bloco após a confirmação.
+- Ao abrir o prontuário a partir do Controle de Biópsias, selecionar automaticamente a aba Histórico de biópsias.
