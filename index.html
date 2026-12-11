@@ -9541,11 +9541,20 @@ function buscarProcedimentosRegular(){
         }
 
         async function agendaEletivaCarregarCirurgiasVinculadas(registros){
- const ids=[...new Set((registros||[]).map(r=>r.cirurgia_id).filter(Boolean))];
- if(!ids.length)return {};
- const {data,error}=await supabaseClient.from('cirurgias').select('id,paciente_id,Data_da_Cirurgia,Procedimento1,Procedimento2,Procedimento3,Medico,turno_cirurgico,sala_cirurgica,Situaçao').in('id',ids);
- if(error)throw error;
- const mapa={};for(const c of data||[])mapa[String(c.id)]=c;
+ const lista=Array.isArray(registros)?registros:[];
+ const ids=[...new Set(lista.map(r=>r.cirurgia_id).filter(Boolean))];
+ const agendas=[...new Set(lista.map(r=>r.id).filter(Boolean))];
+ const mapa={};
+ if(ids.length){
+  const {data,error}=await supabaseClient.from('cirurgias').select('id,agendamento_eletivo_id,paciente_id,Data_da_Cirurgia,Procedimento1,Procedimento2,Procedimento3,Medico,turno_cirurgico,sala_cirurgica,Situaçao').in('id',ids);
+  if(error)throw error;
+  for(const c of data||[]){mapa[String(c.id)]=c;if(c.agendamento_eletivo_id)mapa[String(c.agendamento_eletivo_id)]=c;}
+ }
+ if(agendas.length){
+  const {data,error}=await supabaseClient.from('cirurgias').select('id,agendamento_eletivo_id,paciente_id,Data_da_Cirurgia,Procedimento1,Procedimento2,Procedimento3,Medico,turno_cirurgico,sala_cirurgica,Situaçao').in('agendamento_eletivo_id',agendas);
+  if(error)throw error;
+  for(const c of data||[]){mapa[String(c.id)]=c;if(c.agendamento_eletivo_id)mapa[String(c.agendamento_eletivo_id)]=c;}
+ }
  return mapa;
 }
 function agendaEletivaSituacaoDaCirurgia(c){
@@ -9566,7 +9575,14 @@ async function carregarDadosAgendaEletiva(){
                 cpamLoadingAtualizar(48,'Carregando pacientes','Consultando os dados dos pacientes agendados');
                 const registros=data||[];
                 const cirurgiasVinculadas=await agendaEletivaCarregarCirurgiasVinculadas(registros);
-                for(const registro of registros)registro.cirurgia_vinculada=cirurgiasVinculadas[String(registro.cirurgia_id)]||null;
+                for(const registro of registros){
+                    registro.cirurgia_vinculada=cirurgiasVinculadas[String(registro.cirurgia_id)]||cirurgiasVinculadas[String(registro.id)]||null;
+                    if(registro.cirurgia_vinculada){
+                        registro.cirurgia_id=registro.cirurgia_vinculada.id;
+                        const situacaoSincronizada=agendaEletivaSituacaoDaCirurgia(registro.cirurgia_vinculada);
+                        if(situacaoSincronizada)registro.situacao=situacaoSincronizada;
+                    }
+                }
                 const ids=[...new Set(registros.map(x=>x.paciente_id).filter(Boolean))];
                 const pacientes={};
                 if(ids.length){
