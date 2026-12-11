@@ -8288,10 +8288,10 @@ async function entrar(evento){
                 const idsAgendamentos=new Set((vinculosPorCirurgia.data||[]).map(x=>String(x.id)));
                 if(idAgendamentoDireto)idsAgendamentos.add(String(idAgendamentoDireto));
                 let agendamentosVinculados=[...idsAgendamentos].map(id=>({id}));
-                if(situacaoAgenda&&agendamentosVinculados.length){
+                if(agendamentosVinculados.length){
                     const auth=await supabaseClient.auth.getUser();
                     const agoraISO=new Date().toISOString();
-                    const atualizacaoAgenda={situacao:situacaoAgenda,cirurgia_id:resposta.data.id,atualizado_em:agoraISO,atualizado_por:auth.data?.user?.id||null,id_cancelamento:situacaoAgenda==='cancelada'?motivoModal.id:null,responsabilidade_cancelamento:situacaoAgenda==='cancelada'?responsabilidadeModal:null,observacao_cancelamento:situacaoAgenda==='cancelada'?motivoModal.texto:null};
+                    const atualizacaoAgenda={...(situacaoAgenda?{situacao:situacaoAgenda}:{}),cirurgia_id:resposta.data.id,atualizado_em:agoraISO,atualizado_por:auth.data?.user?.id||null,id_cancelamento:situacaoAgenda==='cancelada'?motivoModal.id:null,responsabilidade_cancelamento:situacaoAgenda==='cancelada'?responsabilidadeModal:null,observacao_cancelamento:situacaoAgenda==='cancelada'?motivoModal.texto:null};
                     if(agendamentoEletivoAtual){atualizacaoAgenda.respondido_por=auth.data?.user?.id||null;atualizacaoAgenda.respondido_em=agoraISO;}
                     for(const vinculo of agendamentosVinculados){
                         const {data:agendaAtualizada,error:erroAgenda}=await supabaseClient.from('agendamentos_eletivos').update(atualizacaoAgenda).eq('id',vinculo.id).select('id').maybeSingle();
@@ -9491,6 +9491,7 @@ function buscarProcedimentosRegular(){
                 aguardando_bloco:['Aguardando Bloco','bg-amber-50 text-amber-800 border-amber-200'],
                 realizada:['Realizada','bg-emerald-50 text-emerald-800 border-emerald-200'],
                 cancelada:['Cancelada','bg-rose-50 text-rose-800 border-rose-200'],
+                respondida:['Respondida pelo Bloco','bg-sky-50 text-sky-800 border-sky-200'],
                 remarcada:['Remarcada','bg-sky-50 text-sky-800 border-sky-200']
             };
             return mapa[status]||[status||'Não informado','bg-slate-100 text-slate-700 border-slate-200'];
@@ -9568,7 +9569,7 @@ async function carregarDadosAgendaEletiva(){
             renderizarDadosAgendaEletiva();
             try{
                 const {data,error}=await supabaseClient.from('agendamentos_eletivos')
-                    .select('id,paciente_id,profissional_responsavel_id,procedimento_nome,procedimento_catalogo_codigo,procedimento_codigo_origem,data_prevista,turno_atend,turno_cirurgico,local,situacao,prontuario_legado,identificacao_origem,nova_data_sugerida,dados_origem,opme_necessaria,opme_descricao,observacao_bloco,classificacao_bloco,agendamento_anterior_id,cirurgia_id,orientacoes_preparo')
+                    .select('id,paciente_id,profissional_responsavel_id,procedimento_nome,procedimento_catalogo_codigo,procedimento_codigo_origem,data_prevista,turno_atend,turno_cirurgico,local,situacao,respondido_por,respondido_em,prontuario_legado,identificacao_origem,nova_data_sugerida,dados_origem,opme_necessaria,opme_descricao,observacao_bloco,classificacao_bloco,agendamento_anterior_id,cirurgia_id,orientacoes_preparo')
                     .order('data_prevista',{ascending:true}).limit(2000);
                 if(error)throw error;
                 if(token!==agendaEletivaRequestToken)return;
@@ -9581,6 +9582,7 @@ async function carregarDadosAgendaEletiva(){
                         registro.cirurgia_id=registro.cirurgia_vinculada.id;
                         const situacaoSincronizada=agendaEletivaSituacaoDaCirurgia(registro.cirurgia_vinculada);
                         if(situacaoSincronizada)registro.situacao=situacaoSincronizada;
+                        else if(registro.respondido_em||registro.respondido_por||registro.cirurgia_vinculada)registro.situacao='respondida';
                     }
                 }
                 const ids=[...new Set(registros.map(x=>x.paciente_id).filter(Boolean))];
@@ -9895,7 +9897,7 @@ async function renderizarPacientesAgendadosHoje(){
    const codigo=paciente.codigo_paciente!==null&&paciente.codigo_paciente!==undefined&&String(paciente.codigo_paciente).trim()!==''?'#'+String(paciente.codigo_paciente).padStart(7,'0'):'—';
    const nome=paciente.nome_paciente||'Paciente não identificado',procedimento=cirurgia?[cirurgia.Procedimento1,cirurgia.Procedimento2,cirurgia.Procedimento3].filter(Boolean).join(' · '):r.procedimento_nome||'Procedimento não informado';
    const profissional=cirurgia?.Medico||medico.nome_abreviado||medico.nome||'Não informado',turno=cirurgia?.turno_cirurgico||r.turno_cirurgico||r.turno_atend||'A definir',local=cirurgia?.sala_cirurgica||r.local||'A definir';
-   const situacaoExibida=agendaEletivaSituacaoDaCirurgia(cirurgia)||r.situacao,status=agendaEletivaStatusInfo(situacaoExibida),pendente=!cirurgia&&r.situacao==='aguardando_bloco';
+   const situacaoExibida=agendaEletivaSituacaoDaCirurgia(cirurgia)||(cirurgia||r.respondido_em||r.respondido_por?'respondida':r.situacao),status=agendaEletivaStatusInfo(situacaoExibida),pendente=!cirurgia&&!r.respondido_em&&!r.respondido_por&&r.situacao==='aguardando_bloco';
    const statusHtml='<span class="inline-flex min-h-9 items-center justify-center rounded-lg border '+status[1]+' px-3 py-2 text-[10px] font-bold">'+escaparHtml(status[0])+'</span>';
    const acao=pendente
     ?'<button type="button" onclick="abrirRegistroCirurgiaDoAgendamento(&quot;'+escaparHtml(r.id)+'&quot;)" class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#123C32] border-b-4 border-b-emerald-500 bg-[#123C32] px-3 py-2.5 text-[11px] font-extrabold text-white shadow-sm transition hover:bg-[#1b5948] sm:w-auto sm:min-w-[190px] sm:text-xs"><i class="fa-solid fa-clipboard-check"></i>Responder</button>'
@@ -9909,7 +9911,7 @@ async function renderizarPacientesAgendadosHoje(){
    const codigo=paciente.codigo_paciente!==null&&paciente.codigo_paciente!==undefined&&String(paciente.codigo_paciente).trim()!==''?'#'+String(paciente.codigo_paciente).padStart(7,'0'):'—';
    const nome=paciente.nome_paciente||'Paciente não identificado',procedimento=cirurgia?[cirurgia.Procedimento1,cirurgia.Procedimento2,cirurgia.Procedimento3].filter(Boolean).join(' · '):r.procedimento_nome||'Procedimento não informado';
    const profissional=cirurgia?.Medico||medico.nome_abreviado||medico.nome||'Não informado',turno=cirurgia?.turno_cirurgico||r.turno_cirurgico||r.turno_atend||'A definir',local=cirurgia?.sala_cirurgica||r.local||'A definir';
-   const situacaoExibida=agendaEletivaSituacaoDaCirurgia(cirurgia)||r.situacao,status=agendaEletivaStatusInfo(situacaoExibida),pendente=!cirurgia&&r.situacao==='aguardando_bloco';
+   const situacaoExibida=agendaEletivaSituacaoDaCirurgia(cirurgia)||(cirurgia||r.respondido_em||r.respondido_por?'respondida':r.situacao),status=agendaEletivaStatusInfo(situacaoExibida),pendente=!cirurgia&&!r.respondido_em&&!r.respondido_por&&r.situacao==='aguardando_bloco';
    const statusHtml='<span class="inline-flex min-h-8 items-center justify-center rounded-lg border '+status[1]+' px-2.5 py-1.5 text-[10px] font-bold">'+escaparHtml(status[0])+'</span>';
    const acao=pendente
     ?'<button type="button" onclick="abrirRegistroCirurgiaDoAgendamento(&quot;'+escaparHtml(r.id)+'&quot;)" class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-[#123C32] border-b-4 border-b-emerald-500 bg-[#123C32] px-3 py-2.5 text-xs font-extrabold text-white shadow-sm"><i class="fa-solid fa-clipboard-check"></i>Responder</button>'
