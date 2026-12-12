@@ -11931,7 +11931,7 @@ function reguladosContatoPendente(r){const dias=reguladosDiasAteCirurgia(r.data_
 function reguladosAbrirWhatsApp(id){
  const r=reguladosRegistros.find(x=>String(x.id)===String(id));if(!r)return;
  const p=reguladosPacientes[r.paciente_id]||{};
- const normalizarTelefone=v=>String(v||'').replace(/\\D/g,'');
+ const normalizarTelefone=v=>String(v||'').replace(/\D/g,'');
  const telefone=normalizarTelefone(p.telefone);
  const telefoneValido=v=>{const n=normalizarTelefone(v);return n.length===12||n.length===13? n.startsWith('55'):n.length===10||n.length===11;};
  const abrirConversa=v=>{const n=normalizarTelefone(v),numero=n.startsWith('55')?n:'55'+n,mensagem='Olá, '+(p.nome_paciente||'')+'! Aqui é da equipe do Complexo Pediátrico Arlinda Marques. Estamos entrando em contato para lembrar que seu procedimento está agendado para '+reguladosDataBR(r.data_prevista)+'. Poderia confirmar o recebimento desta mensagem? Em caso de dúvidas, entre em contato com a unidade.';window.open('https://wa.me/'+numero+'?text='+encodeURIComponent(mensagem),'_blank','noopener,noreferrer');};
