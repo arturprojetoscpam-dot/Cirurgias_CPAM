@@ -168,11 +168,27 @@ async function saveSession(userId: string, cookie: string) {
 }
 async function getSession(userId: string) {
   const rows = await dbRequest("sisreg_sessions?user_id=eq." + encodeURIComponent(userId) + "&select=nonce,encrypted_payload,expires_at,last_activity_at&limit=1");
-  if (!Array.isArray(rows) || !rows[0]) return null;
+  if (!Array.isArray(rows) || !rows[0]) {
+    console.info("sisreg-direct: SESSION_READ", JSON.stringify({ found: false, reason: "row_not_found" }));
+    return null;
+  }
   const row = rows[0], now = Date.now(), expiry = Date.parse(row.expires_at), lastActivity = Date.parse(row.last_activity_at);
-  if (!Number.isFinite(expiry) || !Number.isFinite(lastActivity) || expiry <= now || now - lastActivity > SESSION_IDLE_MS) return null;
-  const value = await decrypt(row.nonce, row.encrypted_payload) as { cookie: string };
-  return value.cookie ? { cookie: value.cookie, lastActivityAt: lastActivity } : null;
+  const expiryValid = Number.isFinite(expiry) && expiry > now;
+  const idleValid = Number.isFinite(lastActivity) && now - lastActivity <= SESSION_IDLE_MS;
+  if (!expiryValid || !idleValid) {
+    console.info("sisreg-direct: SESSION_READ", JSON.stringify({ found: true, expiryValid, idleValid, reason: !expiryValid ? "expired" : "idle_timeout" }));
+    return null;
+  }
+  let value: { cookie: string };
+  try {
+    value = await decrypt(row.nonce, row.encrypted_payload) as { cookie: string };
+  } catch (error) {
+    console.warn("sisreg-direct: SESSION_READ", JSON.stringify({ found: true, expiryValid, idleValid, decrypted: false, reason: "decrypt_failed" }));
+    throw error;
+  }
+  const hasCookie = Boolean(value.cookie);
+  console.info("sisreg-direct: SESSION_READ", JSON.stringify({ found: true, expiryValid, idleValid, decrypted: true, hasCookie, reason: hasCookie ? "recovered" : "empty_cookie" }));
+  return hasCookie ? { cookie: value.cookie, lastActivityAt: lastActivity } : null;
 }
 async function persistSessionAfterSearch(userId: string, cookie: string, previous: { cookie: string; lastActivityAt: number } | null) {
   const started = performance.now();
@@ -783,6 +799,7 @@ async function handle(req: Request) {
         throw new Error("O login foi aceito, mas não foi possível validar o acesso à consulta CADWEB do SISREG.");
       }
       await saveSession(userId, validCookie);
+      console.info("sisreg-direct: STATUS_SESSION_SAVED", JSON.stringify({ saved: true }));
       return json(req, { configured: true, connected: true, sessionReused: false, reconnected: true });
     }
     if (action === "configure") {
