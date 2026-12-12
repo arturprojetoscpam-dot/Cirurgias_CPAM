@@ -4,6 +4,7 @@ create table if not exists private.agendamentos_eletivos_contatos (
   contato_por uuid not null references auth.users(id),
   contato_em timestamptz not null default now(),
   telefone text,
+  email_responsavel text,
   canal text not null default 'whatsapp' check (canal = 'whatsapp')
 );
 revoke all on table private.agendamentos_eletivos_contatos from public, anon, authenticated;
@@ -56,8 +57,8 @@ begin
     raise exception using errcode = '22023', message = 'Telefone/WhatsApp inválido.';
   end if;
   insert into private.agendamentos_eletivos_contatos
-    (agendamento_id, contato_por, telefone, canal)
-  values (p_agendamento_id, auth.uid(), v_telefone, 'whatsapp')
+    (agendamento_id, contato_por, telefone, email_responsavel, canal)
+  values (p_agendamento_id, auth.uid(), v_telefone, auth.jwt() ->> 'email', 'whatsapp')
   returning * into v_contato;
   return jsonb_build_object('id',v_contato.id,'contato_em',v_contato.contato_em,
     'contato_por',v_contato.contato_por,'telefone',v_contato.telefone,
