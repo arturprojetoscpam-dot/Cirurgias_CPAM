@@ -10901,6 +10901,26 @@ async function renderizarPacientesAgendadosHoje(){
             if(destino!=='novoPaciente'&&location.hash.startsWith('#/pacientes/novo'))history.replaceState({tela:'app'},'',location.pathname+location.search);
             if(destino==='registro'&&!(podeEditar||cpamTemCapacidade('bloco'))){exibirToast('Seu usuário não possui permissão para registrar cirurgias.','erro');fecharMenuLateral();return;}
             if(['medicos','novoPaciente'].includes(destino)&&!podeEditar){exibirToast('Seu perfil não permite acessar esta função.','erro');fecharMenuLateral();return;}
+            if(cpamUltimoDestinoVisivel==='regularCirurgia'&&destino!=='regularCirurgia'){
+                // Ao sair da Regulação, limpar somente a busca por CPF/CNS.
+                // Os dados do paciente já preenchidos no formulário permanecem intactos.
+                const campoBuscaSISREG=document.getElementById('regularBuscaPaciente');
+                if(sisregConsultaController){
+                    const controllerBusca=sisregConsultaController;
+                    sisregConsultaController=null;
+                    if(sisregConsultaProgressTimer){clearInterval(sisregConsultaProgressTimer);sisregConsultaProgressTimer=null;}
+                    if(!controllerBusca.signal.aborted)controllerBusca.abort();
+                    const botaoBusca=document.getElementById('btnConsultarSISREG');
+                    if(botaoBusca){botaoBusca.disabled=false;botaoBusca.innerHTML='<i class="fa-solid fa-magnifying-glass mr-2"></i>Buscar paciente';}
+                }
+                if(campoBuscaSISREG){campoBuscaSISREG.value='';campoBuscaSISREG.disabled=false;campoBuscaSISREG.classList.remove('border-rose-500','ring-1','ring-rose-300');campoBuscaSISREG.classList.add('border-emerald-300');campoBuscaSISREG.removeAttribute('aria-invalid');}
+                const erroBuscaSISREG=document.getElementById('regularBuscaErro');
+                if(erroBuscaSISREG){erroBuscaSISREG.textContent='';erroBuscaSISREG.classList.add('hidden');}
+                const resultadoLocalSISREG=document.getElementById('sisregLocalResultado');
+                if(resultadoLocalSISREG){resultadoLocalSISREG.innerHTML='';resultadoLocalSISREG.classList.add('hidden');}
+                const resultadoSISREG=document.getElementById('regularResultadosSISREG');
+                if(resultadoSISREG)resultadoSISREG.classList.add('hidden');
+            }
             if(cpamUltimoDestinoVisivel&&cpamUltimoDestinoVisivel!==destino)cpamScrollTelas.set(cpamUsuarioCache+':'+cpamUltimoDestinoVisivel,window.scrollY);
             ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(function(id){const el=document.getElementById(id);if(el)el.classList.add('hidden');});
             if(destino==='inicio'){document.getElementById('secInicio').classList.remove('hidden');if(agendaEletivaRegistros.length)atualizarBadgesAcessoRapido();}
