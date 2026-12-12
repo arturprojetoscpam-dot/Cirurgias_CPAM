@@ -166,28 +166,28 @@ async function saveSession(userId: string, cookie: string) {
     body: JSON.stringify({ user_id: userId, nonce: encrypted.nonce, encrypted_payload: encrypted.ciphertext, expires_at: expiresAt.toISOString(), last_activity_at: now.toISOString(), updated_at: now.toISOString() }),
   });
 }
-async function getSession(userId: string) {
+async function getSession(userId: string, route: string) {
   const rows = await dbRequest("sisreg_sessions?user_id=eq." + encodeURIComponent(userId) + "&select=nonce,encrypted_payload,expires_at,last_activity_at&limit=1");
   if (!Array.isArray(rows) || !rows[0]) {
-    console.info("sisreg-direct: SESSION_READ", JSON.stringify({ found: false, reason: "row_not_found" }));
+    console.info("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: false, reason: "row_not_found" }));
     return null;
   }
   const row = rows[0], now = Date.now(), expiry = Date.parse(row.expires_at), lastActivity = Date.parse(row.last_activity_at);
   const expiryValid = Number.isFinite(expiry) && expiry > now;
   const idleValid = Number.isFinite(lastActivity) && now - lastActivity <= SESSION_IDLE_MS;
   if (!expiryValid || !idleValid) {
-    console.info("sisreg-direct: SESSION_READ", JSON.stringify({ found: true, expiryValid, idleValid, reason: !expiryValid ? "expired" : "idle_timeout" }));
+    console.info("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: true, expiryValid, idleValid, reason: !expiryValid ? "expired" : "idle_timeout" }));
     return null;
   }
   let value: { cookie: string };
   try {
     value = await decrypt(row.nonce, row.encrypted_payload) as { cookie: string };
   } catch (error) {
-    console.warn("sisreg-direct: SESSION_READ", JSON.stringify({ found: true, expiryValid, idleValid, decrypted: false, reason: "decrypt_failed" }));
+    console.warn("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: true, expiryValid, idleValid, decrypted: false, reason: "decrypt_failed" }));
     throw error;
   }
   const hasCookie = Boolean(value.cookie);
-  console.info("sisreg-direct: SESSION_READ", JSON.stringify({ found: true, expiryValid, idleValid, decrypted: true, hasCookie, reason: hasCookie ? "recovered" : "empty_cookie" }));
+  console.info("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: true, expiryValid, idleValid, decrypted: true, hasCookie, reason: hasCookie ? "recovered" : "empty_cookie" }));
   return hasCookie ? { cookie: value.cookie, lastActivityAt: lastActivity } : null;
 }
 async function persistSessionAfterSearch(userId: string, cookie: string, previous: { cookie: string; lastActivityAt: number } | null) {
@@ -776,7 +776,7 @@ async function handle(req: Request) {
           : null;
       };
 
-      const storedSession = await getSession(userId);
+      const storedSession = await getSession(userId, "status");
       let cookie = storedSession?.cookie || null;
       if (cookie) {
         try {
@@ -834,7 +834,7 @@ async function handle(req: Request) {
         })(),
         (async () => {
           const started = performance.now();
-          const value = await getSession(userId);
+          const value = await getSession(userId, "search");
           return { value, elapsedMs: Math.round(performance.now() - started) };
         })(),
       ]);
@@ -844,6 +844,7 @@ async function handle(req: Request) {
       if (!credentials) return json(req, { error: "Configure seu acesso SISREG antes de consultar pacientes." }, 409);
       let storedSession = sessionRead.value;
       let cookie = storedSession?.cookie || null, reused = Boolean(cookie);
+      console.info("sisreg-direct: SEARCH_SESSION_DECISION", JSON.stringify({ hasStoredSession: Boolean(storedSession), hasCookie: Boolean(cookie), reused }));
       let etapaAcessoInicio = 0;
       let tempoLoginMs = 0;
       if (!cookie) {
@@ -858,6 +859,7 @@ async function handle(req: Request) {
         const recoverable = error instanceof Error &&
           (error.message === "SESSION_EXPIRED" || error.message === "SISREG_NAVIGATION_ERROR");
         if (!recoverable) throw error;
+        console.warn("sisreg-direct: SEARCH_SESSION_RETRY", JSON.stringify({ reason: error.message, reusedBeforeRetry: reused }));
         // Se o SISREG devolveu a página interna de erro, renova a autenticação
         // e repete a consulta uma única vez. Não tenta interpretar essa página como paciente.
         etapaAcessoInicio = performance.now();
@@ -874,6 +876,7 @@ async function handle(req: Request) {
           throw retryError;
         }
       }
+      console.info("sisreg-direct: SEARCH_SESSION_RESULT", JSON.stringify({ reused, loginMs: tempoLoginMs, cadwebMs: result.elapsedMs }));
       etapasAcessoMs.loginSISREGMs = tempoLoginMs;
       etapaAcessoInicio = performance.now();
       const persistenciaSessao = await persistSessionAfterSearch(userId, result.cookie, reused ? storedSession : null);
