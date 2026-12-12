@@ -3770,7 +3770,9 @@
 #reguladosModalTimeline>div{display:flex;flex-direction:column}
 #reguladosModalTimeline>div>div:nth-child(2){flex:1 1 auto;min-height:0;overscroll-behavior:contain}
 #reguladosModalTimeline>div>div:last-child{position:relative;z-index:1;flex:0 0 auto}
-#reguladosModalTimeline .regulados-timeline-step-label{max-width:100%;overflow-wrap:anywhere}
+#reguladosModalTimeline .regulados-timeline-step-label{max-width:100%;min-width:max-content;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none;text-align:center}
+#reguladosTimelineStepper .regulados-timeline-step{flex:1 1 0;min-width:0}
+#reguladosTimelineStepper .regulados-timeline-step-label{font-size:10px;letter-spacing:-.01em}
 
 .regulados-timeline-connector.is-done{background:#176b43}
 .regulados-timeline-item{display:grid;grid-template-columns:58px 16px minmax(0,1fr);column-gap:11px;min-width:0}
@@ -12117,78 +12119,83 @@ async function reguladosAbrirTimeline(id){
  }
 }
 function reguladosImprimirTimeline(){
+ const modal=document.getElementById('reguladosModalTimeline');
  const resumo=document.getElementById('reguladosTimelineResumo');
  const stepper=document.getElementById('reguladosTimelineStepper');
  const eventos=document.getElementById('reguladosTimelineEventos');
- if(!resumo||!stepper||!eventos||!resumo.innerHTML.trim()||!eventos.innerHTML.trim()){
+ const historico=eventos?.closest('section');
+ if(!modal||!resumo||!stepper||!eventos||!historico||!resumo.innerHTML.trim()||!eventos.innerHTML.trim()){
   exibirToast('Aguarde o carregamento do acompanhamento antes de imprimir.','aviso');return;
  }
  const janela=window.open('','_blank','width=900,height=700');
  if(!janela){exibirToast('Permita a abertura de janelas para imprimir o acompanhamento.','aviso');return;}
- const resumoHtml=resumo.innerHTML;
- const stepperHtml=stepper.innerHTML;
- const eventosHtml=eventos.innerHTML;
+ // Clona os próprios cards da tela para preservar badge, ícones, cabeçalhos e dados.
+ const cardResumo=modal.querySelector('#reguladosTimelineResumo')?.closest('section');
+ const cardHistorico=historico.cloneNode(true);
+ const cardResumoClone=cardResumo?.cloneNode(true);
+ if(!cardResumoClone){janela.close();exibirToast('Não foi possível preparar o documento para impressão.','erro');return;}
+ const rodape=cardResumoClone.querySelector('#reguladosTimelineStepper');
+ if(rodape){rodape.style.overflow='visible';}
  const css=`
 *{box-sizing:border-box}
 @page{size:A4 portrait;margin:12mm}
-html,body{width:100%;margin:0;padding:0;background:#fff}
-body{font-family:"Segoe UI",Arial,sans-serif;font-size:10pt;line-height:1.4;color:#1e293b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0!important;padding:0!important;width:auto;min-height:0;background:#fff!important}
+body{font-family:"Segoe UI",Arial,sans-serif;font-size:10pt;line-height:1.4;color:#1e293b;-webkit-print-color-adjust:exact;print-color-adjust:exact;color-adjust:exact}
 .print-sheet{width:100%;max-width:186mm;margin:0 auto}
-.print-header{display:flex;align-items:center;gap:5mm;border-bottom:2px solid #176b43;padding:0 0 4mm;margin:0 0 6mm}
-.marca{font-size:13pt;line-height:1.25;font-weight:800;letter-spacing:.01em;color:#173b2a}
+.print-header{display:flex;align-items:center;border-bottom:2px solid #176b43;padding:0 0 4mm;margin:0 0 5mm}
+.marca{font-size:13pt;line-height:1.25;font-weight:800;color:#173b2a}
 .sub{font-size:8.5pt;font-weight:600;color:#526b59;margin-top:1.5mm}
-h1{font-size:16pt;line-height:1.2;margin:0 0 5mm;color:#173b2a;font-weight:800}
-h2{font-size:11pt;margin:0 0 4mm;color:#173b2a}
-h3{font-size:12pt;line-height:1.25;margin:1mm 0;color:#111827}
-p{margin:1.5mm 0;line-height:1.4}
-.print-card{border:1px solid #cbd5e1;border-radius:2mm;padding:5mm;margin:0 0 5mm;background:#fff;box-shadow:none;break-inside:avoid;page-break-inside:avoid}
-.print-card *{box-shadow:none}
-#resumo{display:flex;align-items:flex-start;gap:4mm}
-#resumo>div:first-child{min-width:0;flex:1}
-#resumo>span{flex:0 0 auto;white-space:nowrap;border:1px solid #94a3b8;border-radius:20px;padding:1.2mm 3mm;font-size:8pt;font-weight:800}
-#resumo p{font-size:9pt}
-#resumo p:first-child{font-size:8pt;font-weight:800;letter-spacing:.08em;color:#176b43}
-#stepper{display:flex;align-items:flex-start;gap:3mm;margin-top:6mm;padding-top:4mm;border-top:1px solid #e2e8f0}
-#stepper>*{flex:1 1 0;min-width:0}
-.regulados-timeline-step{text-align:center;min-width:0}
-.regulados-timeline-step-icon{display:flex;width:8mm;height:8mm;align-items:center;justify-content:center;border:1.2px solid #176b43;border-radius:50%;margin:0 auto;color:#176b43;background:#fff}
-.regulados-timeline-step-label{text-align:center;font-weight:700;font-size:8pt;line-height:1.25;margin-top:2mm;color:#334155}
-.regulados-timeline-connector{height:1px;background:#176b43;flex:1 1 0;margin-top:4mm}
-.regulados-timeline-step.is-current .regulados-timeline-step-icon,.regulados-timeline-step.is-done .regulados-timeline-step-icon{background:#eaf2e3}
-.regulados-timeline-step.is-cancelled .regulados-timeline-step-icon{border-color:#b83d42;color:#b83d42;background:#fff}
-.regulados-timeline-step.is-cancelled .regulados-timeline-step-label{color:#b83d42}
-#eventos{list-style:none;padding:0;margin:0}
-.regulados-timeline-item{display:grid;grid-template-columns:25mm 7mm minmax(0,1fr);column-gap:3mm;align-items:start;padding:0 0 4mm;margin:0 0 3mm;border-bottom:1px solid #e2e8f0;break-inside:avoid;page-break-inside:avoid}
-.regulados-timeline-item:last-child{border-bottom:0;margin-bottom:0}
-.regulados-timeline-date{grid-column:1;text-align:right;font-size:8.5pt;line-height:1.35;font-weight:700;color:#475569;white-space:nowrap;padding-top:.5mm}
-.regulados-timeline-time{display:block;font-size:8pt;font-weight:500;color:#64748b}
-.regulados-timeline-axis{grid-column:2;display:flex;justify-content:center;align-self:stretch;min-height:10mm;position:relative;padding-top:1mm}
-.regulados-timeline-dot{display:block;width:3mm;height:3mm;border:1.5px solid #176b43;border-radius:50%;background:#eaf2e3;flex:0 0 auto}
-.regulados-timeline-line{position:absolute;top:5mm;bottom:-4mm;left:50%;width:1px;background:#cbd5e1;transform:translateX(-50%)}
-.regulados-timeline-content{grid-column:3;min-width:0;padding:0}
-.regulados-timeline-content h4{font-size:9.5pt;line-height:1.3;font-weight:800;color:#1e293b;margin:0 0 1mm}
-.regulados-timeline-content p{font-size:9pt;line-height:1.4;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#334155}
-.regulados-timeline-content .print-responsavel{display:block;font-size:8pt;line-height:1.35;color:#64748b;margin-top:1.5mm;overflow-wrap:anywhere}
-@media screen{body{padding:12mm 0;background:#f1f5f9}.print-sheet{background:#fff;padding:12mm;box-shadow:0 2px 12px rgba(15,23,42,.12)}}
+.print-title{font-size:15pt;line-height:1.2;font-weight:800;color:#173b2a;margin:0 0 4mm}
+.print-sheet section{background:#fff!important;border:1px solid #cbd5e1!important;border-radius:3mm!important;padding:5mm!important;margin:0 0 5mm!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+.print-sheet section *{box-shadow:none!important}
+.print-sheet #reguladosTimelineResumo{display:flex;align-items:flex-start;gap:4mm}
+.print-sheet #reguladosTimelineResumo>div:first-child{min-width:0;flex:1}
+.print-sheet #reguladosTimelineResumo>span{flex:0 0 auto;white-space:nowrap;border:1px solid currentColor;border-radius:20px;padding:1.2mm 3mm;font-size:8pt;font-weight:800}
+.print-sheet #reguladosTimelineResumo p{font-size:9pt;line-height:1.4}
+.print-sheet #reguladosTimelineStepper{display:flex!important;align-items:flex-start;width:100%;gap:0;margin-top:5mm;padding-top:4mm;border-top:1px solid #e2e8f0}
+.print-sheet #reguladosTimelineStepper .regulados-timeline-step{display:flex;flex:1 1 0!important;width:auto!important;min-width:0;flex-direction:column;align-items:center;gap:2mm;text-align:center}
+.print-sheet .regulados-timeline-step-icon{display:flex;width:9mm;height:9mm;flex:0 0 9mm;align-items:center;justify-content:center;border:1.5px solid #176b43;border-radius:50%;background:#fff;color:#176b43;font-size:10pt}
+.print-sheet .regulados-timeline-step.is-done .regulados-timeline-step-icon{border-color:#176b43;background:#176b43;color:#fff}
+.print-sheet .regulados-timeline-step.is-current .regulados-timeline-step-icon{border-color:#176b43;background:#eaf2e3;color:#176b43}
+.print-sheet .regulados-timeline-step.is-cancelled .regulados-timeline-step-icon{border-color:#b83d42;background:#b83d42;color:#fff}
+.print-sheet .regulados-timeline-step-label{display:block;max-width:none;min-width:0;font-size:8.5pt;font-weight:800;line-height:1.25;text-align:center;color:#334155;white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none}
+.print-sheet .regulados-timeline-step.is-done .regulados-timeline-step-label,.print-sheet .regulados-timeline-step.is-current .regulados-timeline-step-label{color:#176b43}
+.print-sheet .regulados-timeline-step.is-cancelled .regulados-timeline-step-label{color:#b83d42}
+.print-sheet .regulados-timeline-connector{display:block;flex:3 1 0!important;min-width:4mm;height:1mm;margin:4mm 1mm 0;border-radius:10px;background:#176b43}
+.print-sheet .regulados-timeline-connector:not(.is-done){background:#e5e7eb}
+.print-sheet #reguladosTimelineEventos{list-style:none;padding:0;margin:0}
+.print-sheet .regulados-timeline-item{display:grid;grid-template-columns:24mm 7mm minmax(0,1fr);column-gap:3mm;align-items:start;min-width:0;padding:0 0 4mm;margin:0 0 3mm;border-bottom:1px solid #e2e8f0;break-inside:avoid;page-break-inside:avoid}
+.print-sheet .regulados-timeline-item:last-child{border-bottom:0;margin-bottom:0}
+.print-sheet .regulados-timeline-date{grid-column:1;text-align:right;font-size:8.5pt;line-height:1.35;font-weight:700;color:#475569;white-space:nowrap}
+.print-sheet .regulados-timeline-time{display:block;font-size:8pt;color:#64748b}
+.print-sheet .regulados-timeline-axis{grid-column:2;display:flex;justify-content:center;align-self:stretch;min-height:10mm;position:relative}
+.print-sheet .regulados-timeline-dot{display:block;width:3mm;height:3mm;border:1.5px solid #176b43;border-radius:50%;background:#eaf2e3;flex:0 0 auto}
+.print-sheet .regulados-timeline-line{position:absolute;top:4mm;bottom:-4mm;left:50%;width:.4mm;background:#cbd5e1;transform:translateX(-50%)}
+.print-sheet .regulados-timeline-content{grid-column:3;min-width:0;padding:0 0 1mm}
+.print-sheet .regulados-timeline-content h4{font-size:9.5pt;line-height:1.3;font-weight:800;color:#1e293b;margin:0 0 1mm}
+.print-sheet .regulados-timeline-content p{font-size:9pt;line-height:1.4;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#334155}
+.print-sheet .regulados-timeline-content span{display:block;font-size:8pt;line-height:1.35;color:#64748b;margin-top:1.5mm;overflow-wrap:anywhere}
+.print-sheet button,.print-sheet .no-print{display:none!important}
+@media screen{body{padding:12mm 0;background:#f1f5f9!important}.print-sheet{background:#fff;padding:10mm;box-shadow:0 2px 12px rgba(15,23,42,.12)}}
 @media print{
- html,body{width:auto;min-height:0;margin:0!important;padding:0!important;background:#fff!important}
+ html,body{margin:0!important;padding:0!important;background:#fff!important}
  .print-sheet{width:100%;max-width:none;margin:0;padding:0;box-shadow:none}
- .print-card{box-shadow:none;border-color:#cbd5e1}
- .regulados-timeline-item,.print-card{break-inside:avoid;page-break-inside:avoid}
- button,.no-print,.modal,.modal-backdrop,.action-bar{display:none!important}
+ .print-sheet section{break-inside:avoid;page-break-inside:avoid}
+ .print-sheet .regulados-timeline-item{break-inside:avoid;page-break-inside:avoid}
+ button,.no-print{display:none!important}
 }
 `;
  janela.document.open();
- janela.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acompanhamento do agendamento</title><style>'+css+'</style></head><body><main class="print-sheet"><header class="print-header"><div class="marca">COMPLEXO PEDIÁTRICO ARLINDA MARQUES<div class="sub">Bloco Cirúrgico | CPAM · REGULAÇÃO DE CIRURGIAS</div></div></header><h1>ACOMPANHAMENTO DO AGENDAMENTO</h1><section class="print-card"><div id="resumo">'+resumoHtml+'</div><div id="stepper">'+stepperHtml+'</div></section><section class="print-card"><h2>Histórico do agendamento</h2><ol id="eventos">'+eventosHtml+'</ol></section></main></body></html>');
+ janela.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acompanhamento do agendamento</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>'+css+'</style></head><body><main class="print-sheet"><header class="print-header"><div class="marca">COMPLEXO PEDIÁTRICO ARLINDA MARQUES<div class="sub">Bloco Cirúrgico | CPAM · REGULAÇÃO DE CIRURGIAS</div></div></header><h1 class="print-title">Acompanhamento do agendamento</h1><div id="printCards"></div></main></body></html>');
  janela.document.close();
  janela.onload=()=>{
-  janela.document.querySelectorAll('.regulados-timeline-content span').forEach(el=>{
-   if(/^Responsável:/i.test(el.textContent.trim())){
-    const valor=el.textContent.replace(/^Responsável:\s*/i,'').split(' · ')[0];
-    el.className='print-responsavel';el.textContent='Responsável: '+valor;
-   }
-  });
-  janela.focus();janela.print();
+  const destino=janela.document.getElementById('printCards');
+  destino.appendChild(cardResumoClone);
+  destino.appendChild(cardHistorico);
+  // Mantém os cabeçalhos e o badge Auditoria do card histórico; remove só controles.
+  destino.querySelectorAll('button,[data-no-print],.no-print').forEach(el=>el.remove());
+  janela.focus();
+  janela.print();
  };
 }
 function reguladosFecharTimeline(){
