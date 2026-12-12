@@ -6,6 +6,27 @@ const SESSION_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 20000;
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "";
 
+ // Cache efêmero por isolate: reduz leituras repetidas do cookie criptografado
+ // durante pesquisas consecutivas do mesmo usuário. O banco continua sendo a
+ // fonte persistente e o fallback para qualquer isolate sem cache.
+const SESSION_MEMORY_CACHE_TTL_MS = 30 * 1000;
+const SESSION_MEMORY_CACHE_MAX = 100;
+type CachedSisregSession = { cookie: string; lastActivityAt: number; cachedAt: number };
+const sessionMemoryCache = new Map<string, CachedSisregSession>();
+
+function cacheSession(userId: string, session: { cookie: string; lastActivityAt: number }) {
+  sessionMemoryCache.delete(userId);
+  sessionMemoryCache.set(userId, { ...session, cachedAt: Date.now() });
+  while (sessionMemoryCache.size > SESSION_MEMORY_CACHE_MAX) {
+    const oldestUserId = sessionMemoryCache.keys().next().value;
+    if (!oldestUserId) break;
+    sessionMemoryCache.delete(oldestUserId);
+  }
+}
+function clearCachedSession(userId: string) {
+  sessionMemoryCache.delete(userId);
+}
+
 const SUPABASE_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || Deno.env.get("SUPABASE_SECRET_KEY") || "";
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
@@ -165,29 +186,42 @@ async function saveSession(userId: string, cookie: string) {
     method: "POST", headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
     body: JSON.stringify({ user_id: userId, nonce: encrypted.nonce, encrypted_payload: encrypted.ciphertext, expires_at: expiresAt.toISOString(), last_activity_at: now.toISOString(), updated_at: now.toISOString() }),
   });
+  cacheSession(userId, { cookie, lastActivityAt: now.getTime() });
 }
 async function getSession(userId: string, route: string) {
+  const now = Date.now();
+  const cached = sessionMemoryCache.get(userId);
+  if (cached && now - cached.cachedAt <= SESSION_MEMORY_CACHE_TTL_MS &&
+      now - cached.lastActivityAt <= SESSION_IDLE_MS) {
+    // Atualiza a ordem LRU sem estender artificialmente a atividade no SISREG.
+    cacheSession(userId, { cookie: cached.cookie, lastActivityAt: cached.lastActivityAt });
+    console.info("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: true, source: "memory_cache", reason: "reused" }));
+    return { cookie: cached.cookie, lastActivityAt: cached.lastActivityAt };
+  }
+  if (cached) clearCachedSession(userId);
+
   const rows = await dbRequest("sisreg_sessions?user_id=eq." + encodeURIComponent(userId) + "&select=nonce,encrypted_payload,expires_at,last_activity_at&limit=1");
   if (!Array.isArray(rows) || !rows[0]) {
-    console.info("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: false, reason: "row_not_found" }));
+    console.info("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: false, source: "database", reason: "row_not_found" }));
     return null;
   }
-  const row = rows[0], now = Date.now(), expiry = Date.parse(row.expires_at), lastActivity = Date.parse(row.last_activity_at);
+  const row = rows[0], expiry = Date.parse(row.expires_at), lastActivity = Date.parse(row.last_activity_at);
   const expiryValid = Number.isFinite(expiry) && expiry > now;
   const idleValid = Number.isFinite(lastActivity) && now - lastActivity <= SESSION_IDLE_MS;
   if (!expiryValid || !idleValid) {
-    console.info("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: true, expiryValid, idleValid, reason: !expiryValid ? "expired" : "idle_timeout" }));
+    console.info("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: true, source: "database", expiryValid, idleValid, reason: !expiryValid ? "expired" : "idle_timeout" }));
     return null;
   }
   let value: { cookie: string };
   try {
     value = await decrypt(row.nonce, row.encrypted_payload) as { cookie: string };
   } catch (error) {
-    console.warn("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: true, expiryValid, idleValid, decrypted: false, reason: "decrypt_failed" }));
+    console.warn("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: true, source: "database", expiryValid, idleValid, decrypted: false, reason: "decrypt_failed" }));
     throw error;
   }
   const hasCookie = Boolean(value.cookie);
-  console.info("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: true, expiryValid, idleValid, decrypted: true, hasCookie, reason: hasCookie ? "recovered" : "empty_cookie" }));
+  if (hasCookie) cacheSession(userId, { cookie: value.cookie, lastActivityAt: lastActivity });
+  console.info("sisreg-direct: SESSION_READ", JSON.stringify({ route, found: true, source: "database", expiryValid, idleValid, decrypted: true, hasCookie, reason: hasCookie ? "recovered" : "empty_cookie" }));
   return hasCookie ? { cookie: value.cookie, lastActivityAt: lastActivity } : null;
 }
 async function persistSessionAfterSearch(userId: string, cookie: string, previous: { cookie: string; lastActivityAt: number } | null) {
@@ -195,6 +229,7 @@ async function persistSessionAfterSearch(userId: string, cookie: string, previou
   const now = new Date(), expiresAt = new Date(now.getTime() + SESSION_IDLE_MS);
   if (previous && previous.cookie === cookie) {
     if (now.getTime() - previous.lastActivityAt < SESSION_REFRESH_INTERVAL_MS) {
+      cacheSession(userId, { cookie, lastActivityAt: previous.lastActivityAt });
       return { totalMs: Math.round(performance.now() - started), encryptionMs: 0, databaseMs: 0, persisted: false, reason: "sessao_inalterada" };
     }
     const databaseStarted = performance.now();
@@ -202,6 +237,7 @@ async function persistSessionAfterSearch(userId: string, cookie: string, previou
       method: "PATCH", headers: { "Prefer": "return=minimal" },
       body: JSON.stringify({ expires_at: expiresAt.toISOString(), last_activity_at: now.toISOString(), updated_at: now.toISOString() }),
     });
+    cacheSession(userId, { cookie, lastActivityAt: now.getTime() });
     return { totalMs: Math.round(performance.now() - started), encryptionMs: 0, databaseMs: Math.round(performance.now() - databaseStarted), persisted: true, reason: "renovacao_periodica" };
   }
   const encryptionStarted = performance.now();
@@ -212,6 +248,7 @@ async function persistSessionAfterSearch(userId: string, cookie: string, previou
     method: "POST", headers: { "Prefer": "resolution=merge-duplicates,return=minimal" },
     body: JSON.stringify({ user_id: userId, nonce: encrypted.nonce, encrypted_payload: encrypted.ciphertext, expires_at: expiresAt.toISOString(), last_activity_at: now.toISOString(), updated_at: now.toISOString() }),
   });
+  cacheSession(userId, { cookie, lastActivityAt: now.getTime() });
   return { totalMs: Math.round(performance.now() - started), encryptionMs, databaseMs: Math.round(performance.now() - databaseStarted), persisted: true, reason: previous ? "cookie_alterado" : "nova_sessao" };
 }
 function decodeEntities(value: string) {
@@ -917,6 +954,7 @@ async function handle(req: Request) {
           (error.message === "SESSION_EXPIRED" || error.message === "SISREG_NAVIGATION_ERROR");
         if (!recoverable) throw error;
         console.warn("sisreg-direct: SEARCH_SESSION_RETRY", JSON.stringify({ reason: error.message, reusedBeforeRetry: reused }));
+        clearCachedSession(userId);
         // Se o SISREG devolveu a página interna de erro, renova a autenticação
         // e repete a consulta uma única vez. Não tenta interpretar essa página como paciente.
         const loaded = await loadCredentials();
