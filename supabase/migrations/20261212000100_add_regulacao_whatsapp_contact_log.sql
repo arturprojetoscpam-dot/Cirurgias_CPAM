@@ -13,11 +13,15 @@ create index if not exists agendamentos_eletivos_contatos_agendamento_idx
 
 create or replace function public.regulacao_contatos_whatsapp_status(p_agendamento_ids uuid[])
 returns jsonb
-language sql
+language plpgsql
 security definer
 set search_path = ''
 as $function$
-  select coalesce(jsonb_object_agg(x.agendamento_id::text,
+begin
+  if auth.uid() is null or not private.has_any_role(array['administrador','regulacao','coordenacao']) then
+    raise exception using errcode = '42501', message = 'Acesso restrito à Regulação, Coordenação ou Administração.';
+  end if;
+  return (select coalesce(jsonb_object_agg(x.agendamento_id::text,
     jsonb_build_object('contato_em',x.contato_em,'contato_por',x.contato_por,'email',x.email_responsavel)), '{}'::jsonb)
   from (
     select distinct on (c.agendamento_id)
@@ -25,7 +29,8 @@ as $function$
     from private.agendamentos_eletivos_contatos c
     where c.agendamento_id = any(coalesce(p_agendamento_ids, '{}'::uuid[]))
     order by c.agendamento_id, c.contato_em desc
-  ) x;
+  ) x);
+end;
 $function$;
 
 create or replace function public.regulacao_registrar_contato_whatsapp(
