@@ -8039,7 +8039,7 @@ async function entrar(evento){
             }finally{
                 btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-magnifying-glass mr-2"></i>Buscar paciente';campo.disabled=false;
             }
-            if(sisregStatusPromise)await sisregStatusPromise;
+            // A verificação de conexão roda em segundo plano e nunca bloqueia a pesquisa.
             btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando SISREG...';campo.disabled=true;
             const controller=new AbortController();
             sisregConsultaController=controller;btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando...';campo.disabled=true;
