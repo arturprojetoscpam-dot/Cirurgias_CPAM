@@ -753,9 +753,59 @@ async function handle(req: Request) {
   const userId = auth.userId, action = new URL(req.url).pathname.split("/").filter(Boolean).at(-1) || "";
   try {
     if (action === "status") {
-      const credentials = await readCredentials(userId);
+      const statusStarted = performance.now();
+      const statusBody = await readJsonObject(req) || {};
+      const verifyRemote = statusBody.verificarRemoto === true;
+      const [credentialRead, sessionRead] = await Promise.all([
+        readCredentials(userId),
+        getSession(userId, "status"),
+      ]);
+      const credentials = credentialRead;
+      const storedSession = sessionRead;
       if (!credentials) return json(req, { configured: false, connected: false });
 
+      // Na abertura da tela, prioriza uma verificação rápida da sessão armazenada.
+      // A validade remota será confirmada pela própria pesquisa CADWEB, evitando
+      // navegar duas vezes no mesmo serviço e disputar a sessão em paralelo.
+      if (!verifyRemote && storedSession?.cookie) {
+        console.info("sisreg-direct: STATUS_SESSION_READY", JSON.stringify({
+          sessionAvailable: true,
+          remoteValidationDeferred: true,
+          totalMs: Math.round(performance.now() - statusStarted),
+        }));
+        return json(req, {
+          configured: true,
+          connected: true,
+          sessionReused: true,
+          remoteValidationDeferred: true,
+        });
+      }
+
+      // Se ainda não há sessão salva, faz o login uma vez e guarda o cookie.
+      // A pesquisa seguinte reaproveita essa sessão e valida o CADWEB.
+      if (!verifyRemote && !storedSession?.cookie) {
+        const loginStarted = performance.now();
+        const cookie = await loginSisreg(credentials.usuario, credentials.senha);
+        const loginMs = Math.round(performance.now() - loginStarted);
+        const saveStarted = performance.now();
+        await saveSession(userId, cookie);
+        console.info("sisreg-direct: STATUS_SESSION_READY", JSON.stringify({
+          sessionAvailable: true,
+          remoteValidationDeferred: true,
+          loginMs,
+          saveMs: Math.round(performance.now() - saveStarted),
+          totalMs: Math.round(performance.now() - statusStarted),
+        }));
+        return json(req, {
+          configured: true,
+          connected: true,
+          sessionReused: false,
+          reconnected: true,
+          remoteValidationDeferred: true,
+        });
+      }
+
+      // Verificação remota explícita (botão manual): mantém a validação completa.
       const headers = {
         "User-Agent": USER_AGENT,
         "Accept": "text/html,application/xhtml+xml,*/*",
@@ -776,31 +826,33 @@ async function handle(req: Request) {
           : null;
       };
 
-      const storedSession = await getSession(userId, "status");
       let cookie = storedSession?.cookie || null;
       if (cookie) {
         try {
           const validCookie = await validarCookie(cookie);
           if (validCookie) {
-            // Reaproveita a sessão existente e só persiste se os cookies mudaram
-            // ou se chegou o intervalo de renovação periódica.
             await persistSessionAfterSearch(userId, validCookie, storedSession);
-            return json(req, { configured: true, connected: true, sessionReused: true });
+            console.info("sisreg-direct: STATUS_REMOTE_VALID", JSON.stringify({
+              sessionReused: true,
+              totalMs: Math.round(performance.now() - statusStarted),
+            }));
+            return json(req, { configured: true, connected: true, sessionReused: true, remoteValidated: true });
           }
         } catch (error) {
           if (!(error instanceof Error) || error.message !== "SESSION_EXPIRED") throw error;
         }
       }
 
-      // Sessão ausente/expirada: refaz o login com as credenciais já criptografadas.
       cookie = await loginSisreg(credentials.usuario, credentials.senha);
       const validCookie = await validarCookie(cookie);
       if (!validCookie) {
         throw new Error("O login foi aceito, mas não foi possível validar o acesso à consulta CADWEB do SISREG.");
       }
       await saveSession(userId, validCookie);
-      console.info("sisreg-direct: STATUS_SESSION_SAVED", JSON.stringify({ saved: true }));
-      return json(req, { configured: true, connected: true, sessionReused: false, reconnected: true });
+      console.info("sisreg-direct: STATUS_REMOTE_RECONNECTED", JSON.stringify({
+        totalMs: Math.round(performance.now() - statusStarted),
+      }));
+      return json(req, { configured: true, connected: true, sessionReused: false, reconnected: true, remoteValidated: true });
     }
     if (action === "configure") {
       const body = await readJsonObject(req);
@@ -826,30 +878,35 @@ async function handle(req: Request) {
       if ((tipo === "cns" && identifier.length !== 15) || (tipo === "cpf" && identifier.length !== 11) || !["cns", "cpf"].includes(tipo)) {
         return json(req, { error: tipo === "cns" ? "Informe um CNS com 15 números." : "Informe um CPF com 11 números." }, 400);
       }
-      const [credentialRead, sessionRead] = await Promise.all([
-        (async () => {
+      const sessionStarted = performance.now();
+      let storedSession = await getSession(userId, "search");
+      etapasAcessoMs.recuperarSessaoMs = Math.round(performance.now() - sessionStarted);
+
+      // Credenciais são consultadas sob demanda: quando a sessão armazenada
+      // funciona, evitamos uma leitura/descriptografia adicional no banco.
+      let credentials: { usuario: string; senha: string } | null = null;
+      let credentialReadMs = 0;
+      let credentialsLoaded = false;
+      const loadCredentials = async () => {
+        if (!credentialsLoaded) {
           const started = performance.now();
-          const value = await readCredentials(userId);
-          return { value, elapsedMs: Math.round(performance.now() - started) };
-        })(),
-        (async () => {
-          const started = performance.now();
-          const value = await getSession(userId, "search");
-          return { value, elapsedMs: Math.round(performance.now() - started) };
-        })(),
-      ]);
-      const credentials = credentialRead.value;
-      etapasAcessoMs.carregarCredenciaisMs = credentialRead.elapsedMs;
-      etapasAcessoMs.recuperarSessaoMs = sessionRead.elapsedMs;
-      if (!credentials) return json(req, { error: "Configure seu acesso SISREG antes de consultar pacientes." }, 409);
-      let storedSession = sessionRead.value;
+          credentials = await readCredentials(userId);
+          credentialReadMs = Math.round(performance.now() - started);
+          credentialsLoaded = true;
+          etapasAcessoMs.carregarCredenciaisMs = credentialReadMs;
+        }
+        return credentials;
+      };
+
       let cookie = storedSession?.cookie || null, reused = Boolean(cookie);
       console.info("sisreg-direct: SEARCH_SESSION_DECISION", JSON.stringify({ hasStoredSession: Boolean(storedSession), hasCookie: Boolean(cookie), reused }));
       let etapaAcessoInicio = 0;
       let tempoLoginMs = 0;
       if (!cookie) {
+        const loaded = await loadCredentials();
+        if (!loaded) return json(req, { error: "Configure seu acesso SISREG antes de consultar pacientes." }, 409);
         etapaAcessoInicio = performance.now();
-        cookie = await loginSisreg(credentials.usuario, credentials.senha);
+        cookie = await loginSisreg(loaded.usuario, loaded.senha);
         tempoLoginMs += Math.round(performance.now() - etapaAcessoInicio);
       }
       let result;
@@ -862,8 +919,10 @@ async function handle(req: Request) {
         console.warn("sisreg-direct: SEARCH_SESSION_RETRY", JSON.stringify({ reason: error.message, reusedBeforeRetry: reused }));
         // Se o SISREG devolveu a página interna de erro, renova a autenticação
         // e repete a consulta uma única vez. Não tenta interpretar essa página como paciente.
+        const loaded = await loadCredentials();
+        if (!loaded) return json(req, { error: "Configure seu acesso SISREG antes de consultar pacientes." }, 409);
         etapaAcessoInicio = performance.now();
-        cookie = await loginSisreg(credentials.usuario, credentials.senha);
+        cookie = await loginSisreg(loaded.usuario, loaded.senha);
         tempoLoginMs += Math.round(performance.now() - etapaAcessoInicio);
         reused = false;
         storedSession = null;
