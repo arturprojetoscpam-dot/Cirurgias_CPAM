@@ -827,6 +827,7 @@ async function handle(req: Request) {
       if (!credentials) return json(req, { error: "Configure seu acesso SISREG antes de consultar pacientes." }, 409);
       let storedSession = sessionRead.value;
       let cookie = storedSession?.cookie || null, reused = Boolean(cookie);
+      let etapaAcessoInicio = 0;
       let tempoLoginMs = 0;
       if (!cookie) {
         etapaAcessoInicio = performance.now();
