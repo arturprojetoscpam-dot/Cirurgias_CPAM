@@ -7928,7 +7928,7 @@ async function entrar(evento){
             return dados;
         }
 
-        let sisregConfigurado=false,sisregVerificacaoEmAndamento=false,sisregEstado='nao_solicitada',sisregConsultaController=null,sisregConsultaProgressTimer=null;
+        let sisregConfigurado=false,sisregVerificacaoEmAndamento=false,sisregStatusPromise=null,sisregEstado='nao_solicitada',sisregConsultaController=null,sisregConsultaProgressTimer=null;
         async function chamarRelaySISREG(rota,corpo={},signal){
             const {data,error}=await supabaseClient.auth.getSession();
             if(error)throw error;
@@ -7964,19 +7964,26 @@ async function entrar(evento){
         }
         function fecharModalSISREG(){document.getElementById('modalConfigSISREG')?.classList.add('hidden');document.getElementById('formConfigSISREG')?.reset();}
         async function verificarStatusSISREG(silencioso=true){
-            if(sisregVerificacaoEmAndamento)return;
+            if(sisregStatusPromise)return sisregStatusPromise;
             if(!usuarioAtual){sisregConfigurado=false;atualizarBadgeSISREG('desconectado');return;}
             sisregVerificacaoEmAndamento=true;atualizarBadgeSISREG('verificando');
-            try{
-                const r=await chamarRelaySISREG('status');
-                sisregConfigurado=!!r.configured;
-                atualizarBadgeSISREG(!sisregConfigurado?'desconectado':(r.connected?'conectado':'aguardando'));
-                if(!sisregConfigurado)abrirModalSISREG();
-                if(!silencioso)exibirToast(r.connected?'Conexão SISREG pronta para uso.':(r.configured?'Acesso salvo. O login será refeito automaticamente na próxima consulta.':'Configure seu acesso SISREG para habilitar a consulta.'),r.connected?'sucesso':'info');
-            }catch(e){
-                atualizarBadgeSISREG(sisregConfigurado?'erro':'desconectado');
-                if(!silencioso)exibirToast(e.message,'erro');else console.warn('Status SISREG:',e.message);
-            }finally{sisregVerificacaoEmAndamento=false;}
+            const tarefa=(async()=>{
+                try{
+                    const r=await chamarRelaySISREG('status');
+                    sisregConfigurado=!!r.configured;
+                    atualizarBadgeSISREG(!sisregConfigurado?'desconectado':(r.connected?'conectado':'aguardando'));
+                    if(!sisregConfigurado)abrirModalSISREG();
+                    if(!silencioso)exibirToast(r.connected?'Conexão SISREG pronta para uso.':(r.configured?'Acesso salvo. O login será refeito automaticamente na próxima consulta.':'Configure seu acesso SISREG para habilitar a consulta.'),r.connected?'sucesso':'info');
+                }catch(e){
+                    atualizarBadgeSISREG(sisregConfigurado?'erro':'desconectado');
+                    if(!silencioso)exibirToast(e.message,'erro');else console.warn('Status SISREG:',e.message);
+                }
+            })();
+            sisregStatusPromise=tarefa;
+            try{await tarefa;}finally{
+                sisregVerificacaoEmAndamento=false;
+                if(sisregStatusPromise===tarefa)sisregStatusPromise=null;
+            }
         }
         async function salvarCredenciaisSISREG(evento){
             evento.preventDefault();const usuario=timedTexto(document.getElementById('sisregUsuario').value),senha=document.getElementById('sisregSenha').value;
@@ -8032,6 +8039,7 @@ async function entrar(evento){
             }finally{
                 btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-magnifying-glass mr-2"></i>Buscar paciente';campo.disabled=false;
             }
+            if(sisregStatusPromise)await sisregStatusPromise;
             btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando SISREG...';campo.disabled=true;
             const controller=new AbortController();
             sisregConsultaController=controller;btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando...';campo.disabled=true;
@@ -10942,7 +10950,7 @@ async function renderizarPacientesAgendadosHoje(){
             else if(destino==='pendenciasBloco'){document.getElementById('secPendenciasBloco').classList.remove('hidden');renderizarPendenciasBloco();if(!agendaEletivaRegistros.length)cpamAcompanharTarefa(()=>carregarDadosAgendaEletiva().then(renderizarPendenciasBloco));if(typeof window.cpamBiopsiasCarregarPendenciasBloco==='function')void window.cpamBiopsiasCarregarPendenciasBloco();}
             else if(destino==='controleBiopsias'){document.getElementById('secControleBiopsias').classList.remove('hidden');cpamAcompanharTarefa(()=>window.cpamBiopsiasCarregar?.());}
             else if(destino==='mapaCirurgico'){document.getElementById('secMapaCirurgico').classList.remove('hidden');cpamAcompanharTarefa(()=>mapaCirurgicoInicializar());}
-            else if(destino==='regularCirurgia'){document.getElementById('secRegularCirurgia').classList.remove('hidden');cpamTelasExecutarUmaVez('regularCirurgia',()=>{inicializarFormularioRegular();regularAtualizarResumoProcedimento();},0);cpamTelasExecutarUmaVez('regularCirurgiaMedicos',()=>gastroAtualizarMedicoRegular(),0);}
+            else if(destino==='regularCirurgia'){document.getElementById('secRegularCirurgia').classList.remove('hidden');cpamTelasExecutarUmaVez('regularCirurgia',()=>{inicializarFormularioRegular();regularAtualizarResumoProcedimento();},0);cpamTelasExecutarUmaVez('regularCirurgiaMedicos',()=>gastroAtualizarMedicoRegular(),0);void verificarStatusSISREG(true);}
             else if(destino==='pacientesRegulados'){document.getElementById('secPacientesRegulados').classList.remove('hidden');cpamAcompanharTarefa(()=>reguladosCarregar());}
             else if(destino==='agendaProcedimentos'){document.getElementById('secAgendaProcedimentos').classList.remove('hidden');cpamAcompanharTarefa(()=>agendaProcedimentosInicializar());}
             else if(destino==='gastro'){document.getElementById('secGastro').classList.remove('hidden');document.getElementById('gastroPainelPrincipal').classList.remove('hidden');document.getElementById('gastroPesquisaPacientes').classList.add('hidden');document.getElementById('gastroProntuarioPaciente').classList.add('hidden');document.getElementById('gastroListaPacientesRoute').classList.remove('hidden');document.getElementById('gastroAdminVinculos').classList.remove('hidden');document.getElementById('gastroFluxoTrabalho').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarGastro());const laudoRota=new URLSearchParams(location.search).get('laudo');if(laudoRota)cpamAcompanharTarefa(()=>gastroAbrirEditorLaudo(laudoRota));}
