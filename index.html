@@ -8055,8 +8055,21 @@ async function entrar(evento){
                 p.cep=p.cep||mapa.cep||'';
                 const aplicarDadosSISREG=async()=>{
                     limparPacienteRegular(false);let existente=null;
-                    if(p.cpf||p.cns){const col=p.cpf?'cpf':'cns',val=String(p.cpf||p.cns).replace(/\\D/g,'');const {data:existentes,error:erroBusca}=await supabaseClient.from('pacientes').select('id,codigo_paciente,nome_paciente,data_nascimento,cpf,cns,numero_cadastro_ambulatorio,nome_mae,telefone,endereco,numero,bairro,cep,municipio').eq(col,val).limit(1);if(erroBusca)throw erroBusca;existente=existentes&&existentes[0]||null;}
-                    if(!existente&&p.nome){const {data:porNome,error:erroNome}=await supabaseClient.from('pacientes').select('id,codigo_paciente,nome_paciente,data_nascimento,cpf,cns,numero_cadastro_ambulatorio,nome_mae,telefone,endereco,numero,bairro,cep,municipio').ilike('nome_paciente',p.nome).limit(5);if(erroNome)throw erroNome;existente=(porNome||[]).find(x=>!p.nascimento||!x.data_nascimento||normalizarDataSISREG(p.nascimento)===String(x.data_nascimento).slice(0,10))||null;}
+                    const colDocumento=p.cpf?'cpf':(p.cns?'cns':'');
+                    const valorDocumento=colDocumento?String(p[colDocumento]).replace(/\\D/g,''):'';
+                    const consultaDocumento=colDocumento
+                        ? supabaseClient.from('pacientes').select('id,codigo_paciente,nome_paciente,data_nascimento,cpf,cns,numero_cadastro_ambulatorio,nome_mae,telefone,endereco,numero,bairro,cep,municipio').eq(colDocumento,valorDocumento).limit(1)
+                        : Promise.resolve({data:[],error:null});
+                    const consultaNome=p.nome
+                        ? supabaseClient.from('pacientes').select('id,codigo_paciente,nome_paciente,data_nascimento,cpf,cns,numero_cadastro_ambulatorio,nome_mae,telefone,endereco,numero,bairro,cep,municipio').ilike('nome_paciente',p.nome).limit(5)
+                        : Promise.resolve({data:[],error:null});
+                    const [resultadoDocumento,resultadoNome]=await Promise.all([consultaDocumento,consultaNome]);
+                    if(resultadoDocumento.error)throw resultadoDocumento.error;
+                    existente=resultadoDocumento.data&&resultadoDocumento.data[0]||null;
+                    if(!existente&&p.nome){
+                        if(resultadoNome.error)throw resultadoNome.error;
+                        existente=(resultadoNome.data||[]).find(x=>!p.nascimento||!x.data_nascimento||normalizarDataSISREG(p.nascimento)===String(x.data_nascimento).slice(0,10))||null;
+                    }
                     if(sisregConsultaController!==controller)return;
                     if(existente){regularPacienteAtual=existente;p.nome=p.nome||existente.nome_paciente;p.nascimento=p.nascimento||existente.data_nascimento;p.cpf=p.cpf||existente.cpf;p.cns=p.cns||existente.cns;p.mae=p.mae||existente.nome_mae;p.telefone=p.telefone||existente.telefone;p.endereco=p.endereco||existente.endereco;p.numero=p.numero||existente.numero;p.bairro=p.bairro||existente.bairro;p.municipio=p.municipio||existente.municipio;p.cep=p.cep||existente.cep;document.getElementById('regularProntuarioAmb').value=existente.numero_cadastro_ambulatorio||'';}
                     document.getElementById('regularNomePaciente').value=p.nome||'';document.getElementById('regularNascimento').value=normalizarDataSISREG(p.nascimento);document.getElementById('regularCPF').value=p.cpf||'';document.getElementById('regularCNS').value=p.cns||'';document.getElementById('regularNomeMae').value=p.mae||'';document.getElementById('regularTelefone').value=p.telefone||'';document.getElementById('regularEndereco').value=p.endereco||'';document.getElementById('regularNumeroEndereco').value=p.numero||'';document.getElementById('regularBairro').value=p.bairro||'';document.getElementById('regularMunicipio').value=p.municipio||'';document.getElementById('regularCEP').value=p.cep||'';
