@@ -3763,6 +3763,15 @@
 .regulados-timeline-step.is-done .regulados-timeline-step-label,.regulados-timeline-step.is-current .regulados-timeline-step-label{color:#176b43}
 .regulados-timeline-step.is-cancelled .regulados-timeline-step-label{color:#b83d42}
 .regulados-timeline-connector{height:3px;min-width:10px;flex:1;margin:0 5px 23px;border-radius:99px;background:#e5e7eb}
+/* Alinhamento simétrico dos três marcos do acompanhamento */
+#reguladosTimelineStepper{display:flex;align-items:flex-start;width:100%;gap:0}
+#reguladosTimelineStepper .regulados-timeline-step{flex:1 1 0;width:0}
+#reguladosTimelineStepper .regulados-timeline-connector{flex:1 1 0;min-width:0;height:3px;margin:15.5px 0 0;align-self:flex-start}
+#reguladosModalTimeline>div{display:flex;flex-direction:column}
+#reguladosModalTimeline>div>div:nth-child(2){flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+#reguladosModalTimeline>div>div:last-child{position:relative;z-index:1;flex:0 0 auto}
+#reguladosModalTimeline .regulados-timeline-step-label{max-width:100%;overflow-wrap:anywhere}
+
 .regulados-timeline-connector.is-done{background:#176b43}
 .regulados-timeline-item{display:grid;grid-template-columns:58px 16px minmax(0,1fr);column-gap:11px;min-width:0}
 .regulados-timeline-axis{position:relative;display:flex;justify-content:center}
@@ -6300,9 +6309,9 @@ body #toastContainer>*{pointer-events:auto!important}
 <div id="reguladosModalTimeline" class="regulados-timeline-modal hidden fixed inset-0 z-[110] flex items-center justify-center overflow-y-auto p-2 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="reguladosTimelineTitulo">
 <div class="my-auto flex max-h-[96vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-2xl">
 <div class="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6"><div class="min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-[.16em] text-emerald-800">CPAM · REGULAÇÃO</p><h3 id="reguladosTimelineTitulo" class="text-base font-extrabold text-slate-900 sm:text-lg">Acompanhamento do agendamento</h3></div><button type="button" onclick="reguladosFecharTimeline()" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50" aria-label="Fechar acompanhamento"><i class="fa-solid fa-xmark"></i></button></div>
-<div class="min-h-0 space-y-4 overflow-y-auto p-3 sm:space-y-5 sm:p-5">
+<div class="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-3 sm:space-y-5 sm:p-5">
 <section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"><div id="reguladosTimelineResumo"></div><div id="reguladosTimelineStepper" class="mt-5 flex items-start"></div></section>
-<section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"><div class="mb-5 flex items-center justify-between gap-3"><div><h4 class="text-sm font-extrabold text-slate-900">Histórico do agendamento</h4><p class="mt-1 text-[10px] text-slate-500">Movimentações registradas automaticamente, da mais recente à mais antiga.</p></div><span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-800"><i class="fa-solid fa-shield-halved mr-1"></i>Auditoria</span></div><ol id="reguladosTimelineEventos" class="space-y-0"></ol></section>
+<section class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"><div class="mb-5 flex items-center justify-between gap-3"><div><h4 class="text-sm font-extrabold text-slate-900">Histórico do agendamento</h4><p class="mt-1 text-[10px] text-slate-500">Movimentações registradas automaticamente, da mais recente à mais antiga.</p></div><span class="pointer-events-none select-none rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-800" aria-label="Registro de auditoria" title="Identificação das movimentações registradas no sistema"><i class="fa-solid fa-shield-halved mr-1"></i>Auditoria</span></div><ol id="reguladosTimelineEventos" class="space-y-0"></ol></section>
 </div>
 <div class="flex justify-end border-t border-slate-200 bg-white px-4 py-3 sm:px-6"><button type="button" onclick="reguladosFecharTimeline()" class="min-h-10 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">Fechar</button></div>
 </div></div>
@@ -12069,14 +12078,14 @@ function reguladosTimelineRenderizar(payload,id){
  const nome=p.nome_paciente||'Paciente não identificado';
  const codigo=p.codigo_paciente!=null?'#'+String(p.codigo_paciente).padStart(7,'0'):'—';
  const resumo=document.getElementById('reguladosTimelineResumo');
- if(resumo)resumo.innerHTML='<div class="flex flex-wrap items-start justify-between gap-3"><div class="min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-[.16em] text-emerald-800">Acompanhamento cirúrgico</p><h3 class="mt-1 break-words text-lg font-extrabold text-slate-900">'+escaparHtml(situacao.titulo)+'</h3><p class="mt-1 text-xs text-slate-600">'+escaparHtml(nome)+' · '+escaparHtml(a.procedimento_nome||r.procedimento_nome||'Procedimento')+'</p><p class="mt-1 text-[10px] text-slate-500">Prontuário Bloco: '+escaparHtml(codigo)+' · '+escaparHtml(prof.nome||prof.nome_abreviado||'Médico não informado')+'</p></div><span class="shrink-0 rounded-full border px-3 py-1.5 text-[10px] font-extrabold '+(situacao.final==='realizada'?'border-emerald-200 bg-emerald-50 text-emerald-800':situacao.final==='cancelada'?'border-rose-200 bg-rose-50 text-rose-800':'border-amber-200 bg-amber-50 text-amber-800')+'">'+escaparHtml(situacao.rotulo)+'</span></div>';
+ if(resumo)resumo.innerHTML='<div class="flex flex-wrap items-start justify-between gap-3"><div class="min-w-0 flex-1"><p class="text-[10px] font-extrabold uppercase tracking-[.16em] text-emerald-800">Acompanhamento cirúrgico</p><p class="mt-1 text-[10px] font-bold uppercase tracking-wide text-slate-500">Data prevista</p><h3 class="break-words text-lg font-extrabold text-slate-900">'+escaparHtml(reguladosDataBR(a.data_prevista))+'</h3><p class="mt-2 break-words text-base font-extrabold leading-snug text-slate-900">'+escaparHtml(nome)+'</p><p class="mt-2 text-[9px] font-bold uppercase tracking-wide text-slate-500">Procedimento</p><p class="mt-0.5 break-words text-xs font-semibold text-slate-700">'+escaparHtml(a.procedimento_nome||r.procedimento_nome||'Procedimento não informado')+'</p><p class="mt-2 text-[10px] text-slate-600">Prontuário Bloco: <strong class="font-extrabold text-slate-900">'+escaparHtml(codigo)+'</strong></p><p class="mt-1 text-[10px] text-slate-600">Cirurgião(ã)/Solicitante: <strong class="font-semibold text-slate-800">'+escaparHtml(prof.nome||prof.nome_abreviado||'Não informado')+'</strong></p></div><span class="shrink-0 rounded-full border px-3 py-1.5 text-[10px] font-extrabold '+(situacao.final==='realizada'?'border-emerald-200 bg-emerald-50 text-emerald-800':situacao.final==='cancelada'?'border-rose-200 bg-rose-50 text-rose-800':'border-amber-200 bg-amber-50 text-amber-800')+'">'+escaparHtml(situacao.rotulo)+'</span></div>';
  const progresso=document.getElementById('reguladosTimelineStepper');
  if(progresso){
   const finalClass=situacao.final==='realizada'?'is-done':situacao.final==='cancelada'?'is-cancelled':'';
   const segundoClass=situacao.etapa===2?'is-current':'is-done';
   const primeiro='<div class="regulados-timeline-step is-done"><span class="regulados-timeline-step-icon"><i class="fa-solid fa-check"></i></span><span class="regulados-timeline-step-label">Agendado</span></div>';
-  const segundo='<div class="regulados-timeline-step '+segundoClass+'"><span class="regulados-timeline-step-icon"><i class="fa-solid '+(situacao.etapa===2?'fa-clock':'fa-check')+'"></i></span><span class="regulados-timeline-step-label">Resposta do Bloco<br>'+(situacao.etapa===2?'(Pendente)':'Registrada')+'</span></div>';
-  const terceiro='<div class="regulados-timeline-step '+finalClass+'"><span class="regulados-timeline-step-icon"><i class="fa-solid '+(situacao.final==='realizada'?'fa-check':situacao.final==='cancelada'?'fa-xmark':'fa-hourglass-half')+'"></i></span><span class="regulados-timeline-step-label">'+(situacao.final==='cancelada'?'Cancelado':situacao.final==='realizada'?'Realizado':'Status (Pendente)')+'</span></div>';
+  const segundo='<div class="regulados-timeline-step '+segundoClass+'"><span class="regulados-timeline-step-icon"><i class="fa-solid '+(situacao.etapa===2?'fa-clock':'fa-check')+'"></i></span><span class="regulados-timeline-step-label">Resposta do Bloco</span></div>';
+  const terceiro='<div class="regulados-timeline-step '+finalClass+'"><span class="regulados-timeline-step-icon"><i class="fa-solid '+(situacao.final==='realizada'?'fa-check':situacao.final==='cancelada'?'fa-xmark':'fa-hourglass-half')+'"></i></span><span class="regulados-timeline-step-label">'+(situacao.final==='cancelada'?'Cancelamento':situacao.final==='realizada'?'Realizado':'Confirmação')+'</span></div>';
   progresso.innerHTML=primeiro+'<span class="regulados-timeline-connector is-done"></span>'+segundo+'<span class="regulados-timeline-connector '+(situacao.etapa===3?'is-done':'')+'"></span>'+terceiro;
  }
  const lista=document.getElementById('reguladosTimelineEventos');
@@ -12084,8 +12093,9 @@ function reguladosTimelineRenderizar(payload,id){
  const itens=eventos.length?eventos:[{evento:'criacao',titulo:'Agendamento registrado',descricao:'Solicitação registrada no sistema.',actor_nome:a.criado_por_nome,ocorrido_em:a.criado_em}];
  lista.innerHTML=itens.map((ev,i)=>{
   const dh=reguladosTimelineDataHora(ev.ocorrido_em);
-  const autor=ev.actor_nome||ev.actor_email||'';
-  return '<li class="regulados-timeline-item '+(i===0?'is-latest':'')+'"><div class="regulados-timeline-date">'+escaparHtml(dh.data)+'<span class="regulados-timeline-time">'+escaparHtml(dh.hora)+'</span></div><div class="regulados-timeline-axis"><span class="regulados-timeline-dot"></span><span class="regulados-timeline-line"></span></div><div class="regulados-timeline-content"><h4>'+escaparHtml(ev.titulo||'Movimentação registrada')+'</h4><p>'+escaparHtml(ev.descricao||'')+'</p>'+(autor?'<span class="mt-1 block text-[10px] font-semibold text-slate-500">Responsável: '+escaparHtml(autor)+'</span>':'')+'</div></li>';
+  const nomeResponsavel=String(ev.actor_nome||'').trim(),identificador=String(ev.actor_email||'').trim();
+  const autor=nomeResponsavel?(identificador&&identificador.toLocaleLowerCase('pt-BR')!==nomeResponsavel.toLocaleLowerCase('pt-BR')?nomeResponsavel+' · '+identificador:nomeResponsavel):(identificador||'');
+  return '<li class="regulados-timeline-item '+(i===0?'is-latest':'')+'"><div class="regulados-timeline-date">'+escaparHtml(dh.data)+'<span class="regulados-timeline-time">'+escaparHtml(dh.hora)+'</span></div><div class="regulados-timeline-axis"><span class="regulados-timeline-dot"></span><span class="regulados-timeline-line"></span></div><div class="regulados-timeline-content"><h4>'+escaparHtml(ev.titulo||'Movimentação registrada')+'</h4><p>'+escaparHtml(ev.descricao||'')+'</p>'+(autor?'<span class="mt-1 block break-words text-[10px] font-semibold leading-relaxed text-slate-500">Responsável: '+escaparHtml(autor)+'</span>':'')+'</div></li>';
  }).join('');
 }
 async function reguladosAbrirTimeline(id){
