@@ -5,22 +5,26 @@ const SESSION_IDLE_MS = 15 * 60 * 1000;
 const SESSION_REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 const FETCH_TIMEOUT_MS = 20000;
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") || "";
-const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") || Deno.env.get("SUPABASE_PUBLISHABLE_KEY") || "";
+
 const SUPABASE_SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || Deno.env.get("SUPABASE_SECRET_KEY") || "";
 const USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
-function corsHeaders(req: Request) {
-  const origin = req.headers.get("Origin") || "";
-  const allowed = origin === "https://cirurgiascpam.vercel.app" ||
+function isAllowedOrigin(origin: string) {
+  return origin === "https://cirurgiascpam.vercel.app" ||
     /^https:\/\/cirurgiascpam-[a-z0-9-]+-arturprojetoscpam-dot\.vercel\.app$/i.test(origin);
-  return {
-    "Access-Control-Allow-Origin": allowed ? origin : "https://cirurgiascpam.vercel.app",
+}
+function corsHeaders(req: Request): Record<string, string> {
+  const origin = req.headers.get("Origin") || "";
+  const headers: Record<string, string> = {
     "Vary": "Origin",
     "Access-Control-Allow-Headers": "authorization, apikey, content-type",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Content-Type": "application/json",
     "Cache-Control": "no-store",
   };
+  // Nunca anuncia um domínio permitido em uma resposta enviada a outra origem.
+  if (origin && isAllowedOrigin(origin)) headers["Access-Control-Allow-Origin"] = origin;
+  return headers;
 }
 function json(req: Request, body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: corsHeaders(req) });
@@ -39,36 +43,50 @@ async function dbRequest(path: string, init: RequestInit = {}) {
   return text ? JSON.parse(text) : null;
 }
 async function authenticate(req: Request) {
+  // O gateway Supabase valida assinatura, emissor, audiência e expiração
+  // antes de executar esta função (verify_jwt=true). Aqui apenas extraímos
+  // o subject do JWT já validado e mantemos a checagem de usuário ativo no CPAM.
   const token = (req.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i)?.[1];
-  if (!token || !SUPABASE_ANON_KEY || !SUPABASE_URL) return null;
-  const response = await fetch(SUPABASE_URL + "/auth/v1/user", {
-    headers: { "apikey": SUPABASE_ANON_KEY, "Authorization": "Bearer " + token },
-    cache: "no-store", signal: AbortSignal.timeout(10000),
-  });
-  if (!response.ok) return null;
-  const user = await response.json();
-  if (!user?.id) return null;
-  const profiles = await dbRequest("user_profiles?user_id=eq." + encodeURIComponent(user.id) + "&select=active&limit=1");
+  if (!token || !SUPABASE_URL) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3 || !parts[1]) return null;
+  let claims: Record<string, unknown>;
+  try {
+    const payload = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    claims = JSON.parse(atob(payload.padEnd(Math.ceil(payload.length / 4) * 4, "=")));
+  } catch {
+    return null;
+  }
+  const userId = String(claims.sub || "");
+  const expiresAt = Number(claims.exp || 0);
+  if (!userId || !Number.isFinite(expiresAt) || expiresAt <= Math.floor(Date.now() / 1000)) return null;
+  const profiles = await dbRequest("user_profiles?user_id=eq." + encodeURIComponent(userId) + "&select=active&limit=1");
   if (!Array.isArray(profiles) || profiles[0]?.active !== true) return null;
-  return { userId: String(user.id) };
+  return { userId };
 }
-function keyBytes() {
+let cachedCryptoKey: { fingerprint: string; key: CryptoKey } | null = null;
+async function getCryptoKey() {
   const hex = Deno.env.get("SISREG_ENCRYPTION_KEY") || "";
   if (!/^[0-9a-f]{64}$/i.test(hex)) throw new Error("A chave de criptografia SISREG ainda não foi configurada no Supabase.");
-  return new Uint8Array(hex.match(/.{2}/g)!.map((v) => parseInt(v, 16)));
+  // A impressão digital permite atualizar o cache automaticamente após rotação da chave.
+  if (cachedCryptoKey?.fingerprint === hex.toLowerCase()) return cachedCryptoKey.key;
+  const bytes = new Uint8Array(hex.match(/.{2}/g)!.map((v) => parseInt(v, 16)));
+  const key = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, ["encrypt", "decrypt"]);
+  cachedCryptoKey = { fingerprint: hex.toLowerCase(), key };
+  return key;
 }
 function toBase64(bytes: Uint8Array) {
   let binary = ""; for (const byte of bytes) binary += String.fromCharCode(byte); return btoa(binary);
 }
 function fromBase64(value: string) { return Uint8Array.from(atob(value), (c) => c.charCodeAt(0)); }
 async function encrypt(value: unknown) {
-  const key = await crypto.subtle.importKey("raw", keyBytes(), "AES-GCM", false, ["encrypt"]);
+  const key = await getCryptoKey();
   const nonce = crypto.getRandomValues(new Uint8Array(12));
   const ciphertext = await crypto.subtle.encrypt({ name: "AES-GCM", iv: nonce }, key, new TextEncoder().encode(JSON.stringify(value)));
   return { nonce: toBase64(nonce), ciphertext: toBase64(new Uint8Array(ciphertext)) };
 }
 async function decrypt(nonce: string, ciphertext: string) {
-  const key = await crypto.subtle.importKey("raw", keyBytes(), "AES-GCM", false, ["decrypt"]);
+  const key = await getCryptoKey();
   const clear = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromBase64(nonce) }, key, fromBase64(ciphertext));
   return JSON.parse(new TextDecoder().decode(clear));
 }
@@ -88,8 +106,8 @@ function mergeCookies(...groups: string[][]) {
   }
   return Array.from(map, ([name, value]) => name + "=" + value).join("; ");
 }
-async function sisregFetch(url: string, options: RequestInit = {}) {
-  return fetch(url, { ...options, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS), cache: "no-store" });
+async function sisregFetch(url: string, options: RequestInit = {}, timeoutMs = FETCH_TIMEOUT_MS) {
+  return fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs), cache: "no-store" });
 }
 function decode(buffer: ArrayBuffer) {
   try { return new TextDecoder("utf-8", { fatal: true }).decode(buffer); }
@@ -241,9 +259,12 @@ function extractCadwebJson(html: string) {
     let valor = attrs.value || "";
     if (tag === "textarea") valor = stripHtml(inputMatch[3] || "");
     if (tag === "select") {
-      const options = inputMatch[3] || "";
-      const selected = options.match(/<option\b([^>]*)>([\s\S]*?)<\/option>/i);
-      if (selected) valor = stripHtml(selected[2]);
+      const optionsHtml = inputMatch[3] || "";
+      const options = [...optionsHtml.matchAll(/<option\b([^>]*)>([\s\S]*?)<\/option\s*>/gi)];
+      const selected = options.find((option) => /\bselected(?:\s|=|>)/i.test(option[1]));
+      const firstEnabled = options.find((option) => !/\bdisabled(?:\s|=|>)/i.test(option[1]));
+      const chosen = selected || firstEnabled;
+      if (chosen) valor = stripHtml(chosen[2]);
     }
     if (rotulo || valor) campos.push({ campo: rotulo, valor: decodeEntities(valor).trim() });
   }
@@ -501,13 +522,19 @@ async function findCadwebPage(startUrl: string, cookie: string, headers: Record<
     if (visited.has(url)) continue;
     visited.add(url);
     let response: Response;
-    try { response = await sisregFetch(url, { headers: { ...headers, "Cookie": cookie } }); }
+    // A URL inicial é a rota principal; páginas descobertas durante a varredura
+    // recebem timeout menor para impedir que um frame secundário trave a consulta.
+    try {
+      response = await sisregFetch(url, { headers: { ...headers, "Cookie": cookie } },
+        visited.size === 1 ? FETCH_TIMEOUT_MS : 8000);
+    } catch { continue; }
+    let html: string;
+    try { html = decode(await response.arrayBuffer()); }
     catch { continue; }
-    if (loginFormVisible(await response.clone().text()) || response.status === 401 || response.status === 403) {
+    if (loginFormVisible(html) || response.status === 401 || response.status === 403) {
       throw new Error("SESSION_EXPIRED");
     }
     if (!response.ok) continue;
-    const html = decode(await response.arrayBuffer());
     pages.push({ url: response.url || url, html });
     if (/<input\b[^>]*\bname\s*=\s*["']nu_cns["']/i.test(html)) {
       return { page: pages[pages.length - 1], pages, cookies: setCookies(response.headers) };
@@ -689,11 +716,21 @@ async function searchSisreg(identifier: string, cookie: string) {
     paginasFramesResultado: resultTree?.pages.length || 0,
   };
 }
+async function readJsonObject(req: Request): Promise<Record<string, unknown> | null> {
+  try {
+    const value: unknown = await req.json();
+    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+    return value as Record<string, unknown>;
+  } catch {
+    return null;
+  }
+}
+
 async function handle(req: Request) {
   const headers = corsHeaders(req);
-  if (req.method === "OPTIONS") return new Response("ok", { headers });
   const origin = req.headers.get("Origin") || "";
-  if (origin && headers["Access-Control-Allow-Origin"] !== origin) return json(req, { error: "Origem não autorizada." }, 403);
+  if (origin && !isAllowedOrigin(origin)) return json(req, { error: "Origem não autorizada." }, 403);
+  if (req.method === "OPTIONS") return new Response("ok", { headers });
   if (req.method !== "POST") return json(req, { error: "Método não permitido." }, 405);
   const auth = await authenticate(req);
   if (!auth) return json(req, { error: "Sessão CPAM inválida ou usuário inativo." }, 401);
@@ -749,7 +786,9 @@ async function handle(req: Request) {
       return json(req, { configured: true, connected: true, sessionReused: false, reconnected: true });
     }
     if (action === "configure") {
-      const body = await req.json(), usuario = String(body.usuario || "").trim(), senha = String(body.senha || "");
+      const body = await readJsonObject(req);
+      if (!body) return json(req, { error: "JSON inválido no corpo da requisição." }, 400);
+      const usuario = String(body.usuario || "").trim(), senha = String(body.senha || "");
       if (!usuario || !senha || usuario.length > 200 || senha.length > 500) return json(req, { error: "Informe usuário e senha SISREG válidos." }, 400);
       const cookie = await loginSisreg(usuario, senha);
       const encrypted = await encrypt({ usuario, senha }), now = new Date().toISOString();
@@ -763,19 +802,31 @@ async function handle(req: Request) {
     if (action === "search") {
       const requestStarted = performance.now();
       const etapasAcessoMs: Record<string, number> = {};
-      const body = await req.json(), identifier = String(body.identificador || "").replace(/\D/g, "");
+      const body = await readJsonObject(req);
+      if (!body) return json(req, { error: "JSON inválido no corpo da requisição." }, 400);
+      const identifier = String(body.identificador || "").replace(/\D/g, "");
       const tipo = String(body.tipo || "");
       if ((tipo === "cns" && identifier.length !== 15) || (tipo === "cpf" && identifier.length !== 11) || !["cns", "cpf"].includes(tipo)) {
         return json(req, { error: tipo === "cns" ? "Informe um CNS com 15 números." : "Informe um CPF com 11 números." }, 400);
       }
-      let etapaAcessoInicio = performance.now();
-      const credentials = await readCredentials(userId);
-      etapasAcessoMs.carregarCredenciaisMs = Math.round(performance.now() - etapaAcessoInicio);
+      const [credentialRead, sessionRead] = await Promise.all([
+        (async () => {
+          const started = performance.now();
+          const value = await readCredentials(userId);
+          return { value, elapsedMs: Math.round(performance.now() - started) };
+        })(),
+        (async () => {
+          const started = performance.now();
+          const value = await getSession(userId);
+          return { value, elapsedMs: Math.round(performance.now() - started) };
+        })(),
+      ]);
+      const credentials = credentialRead.value;
+      etapasAcessoMs.carregarCredenciaisMs = credentialRead.elapsedMs;
+      etapasAcessoMs.recuperarSessaoMs = sessionRead.elapsedMs;
       if (!credentials) return json(req, { error: "Configure seu acesso SISREG antes de consultar pacientes." }, 409);
-      etapaAcessoInicio = performance.now();
-      let storedSession = await getSession(userId);
+      let storedSession = sessionRead.value;
       let cookie = storedSession?.cookie || null, reused = Boolean(cookie);
-      etapasAcessoMs.recuperarSessaoMs = Math.round(performance.now() - etapaAcessoInicio);
       let tempoLoginMs = 0;
       if (!cookie) {
         etapaAcessoInicio = performance.now();
