@@ -7969,7 +7969,7 @@ async function entrar(evento){
             sisregVerificacaoEmAndamento=true;atualizarBadgeSISREG('verificando');
             const tarefa=(async()=>{
                 try{
-                    const r=await chamarRelaySISREG('status');
+                    const r=await chamarRelaySISREG('status',{verificarRemoto:!silencioso});
                     sisregConfigurado=!!r.configured;
                     atualizarBadgeSISREG(!sisregConfigurado?'desconectado':(r.connected?'conectado':'aguardando'));
                     if(!sisregConfigurado)abrirModalSISREG();
