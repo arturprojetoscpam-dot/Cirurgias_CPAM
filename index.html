@@ -8333,7 +8333,7 @@ async function entrar(evento){
                         await window.cpamBiopsiasSalvarSolicitacao({cirurgia_id:resposta.data.id,paciente_id:p.id,paciente_nome:p.nome_paciente||'',paciente_codigo:p.numero_cadastro_ambulatorio||p.prontuario||p.codigo_paciente||'',data_cirurgia:lerCampo('cir_data'),procedimento:lerCampo('cir_procedimento'),peca_retirada:lerCampo('cir_biopsia_peca'),laboratorio:lerCampo('cir_biopsia_laboratorio')});
                     }catch(erroSolicitacao){throw new Error('A cirurgia foi salva, mas a solicitação de biópsia não foi registrada: '+(erroSolicitacao.message||erroSolicitacao));}
                 }
-                const statusCirurgia=String(lerCampo('cir_status')||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase();
+                const statusCirurgia=String(lerCampo('cir_status')||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
                 const situacaoAgenda=statusCirurgia.includes('CANCEL')?'cancelada':statusCirurgia.includes('REALIZ')?'realizada':null;
                 // Sincroniza todos os vínculos encontrados: a programação pode apontar
                 // para a cirurgia e a cirurgia também pode guardar o ID da programação.
