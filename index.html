@@ -6624,7 +6624,7 @@ body #toastContainer>*{pointer-events:auto!important}
                 </div>
               </div>
               <div class="detalhe-header-actions">
-                <button type="button" onclick="imprimirResumoCirurgia()" class="detalhe-header-button"><i class="fa-solid fa-print mr-1"></i>Imprimir</button><button type="button" id="btnImprimirComprovanteCancelamento" onclick="imprimirComprovanteCancelamento()" class="detalhe-header-button hidden"><i class="fa-solid fa-file-circle-exclamation mr-1"></i>Comprovante de cancelamento</button><button type="button" onclick="imprimirDescricaoCirurgica()" class="detalhe-header-button"><i class="fa-solid fa-file-lines mr-1"></i>Descrição cirúrgica</button>
+                <button type="button" onclick="imprimirResumoCirurgia()" class="detalhe-header-button"><i class="fa-solid fa-print mr-1"></i>Imprimir</button><button type="button" id="btnImprimirComprovanteCancelamento" onclick="imprimirComprovanteCancelamento()" class="detalhe-header-button hidden"><i class="fa-solid fa-file-circle-exclamation mr-1"></i>Comprovante de cancelamento</button><button type="button" onclick="window.cpamChecklistAbrir?.(cirurgiaModalAtual?.id,pacienteHistoricoAtual?.id)" class="detalhe-header-button"><i class="fa-solid fa-clipboard-check mr-1"></i>Checklist</button>
                 <button type="button" onclick="editarCirurgiaDetalhe()" id="btnEditarCirurgiaCabecalho" class="detalhe-header-button detalhe-header-edit"><i class="fa-solid fa-pen-to-square mr-1"></i>Editar</button>
                 <button type="button" onclick="fecharModalDetalhes()" class="cpam-header-back"><i class="fa-solid fa-arrow-left mr-1"></i>Voltar</button>
               </div>
