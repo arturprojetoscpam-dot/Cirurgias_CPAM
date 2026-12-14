@@ -14149,7 +14149,48 @@ body{font-family:"Segoe UI",Arial,sans-serif;font-size:10pt;line-height:1.4;colo
 }
 `;
  janela.document.open();
- janela.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acompanhamento do agendamento</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>'+css+'</style><style id="cpam-login-mobile-fit">
+ janela.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acompanhamento do agendamento</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>'+css+'</style></head><body><main class="print-sheet"><header class="print-header"><div class="marca">COMPLEXO PEDIÁTRICO ARLINDA MARQUES<div class="sub">Bloco Cirúrgico | CPAM · REGULAÇÃO DE CIRURGIAS</div></div></header><h1 class="print-title">Acompanhamento do agendamento</h1><div id="printCards"></div></main></body></html>');;
+ janela.document.close();
+ janela.onload=()=>{
+  const destino=janela.document.getElementById('printCards');
+  destino.appendChild(cardResumoClone);
+  destino.appendChild(cardHistorico);
+  // Mantém os cabeçalhos e o badge Auditoria do card histórico; remove só controles.
+  destino.querySelectorAll('button,[data-no-print],.no-print').forEach(el=>el.remove());
+  janela.focus();
+  janela.print();
+ };
+}
+function reguladosFecharTimeline(){
+ const modal=document.getElementById('reguladosModalTimeline');if(modal)modal.classList.add('hidden');
+ if(!document.querySelector('.fixed.inset-0[role="dialog"]:not(.hidden)'))document.body.classList.remove('overflow-hidden');
+}
+function reguladosAbrirEdicao(id){
+ const r=reguladosRegistros.find(x=>String(x.id)===String(id));if(!r)return;
+ if(!reguladosPodeEditar(r)){exibirToast(reguladosMotivoBloqueio(r),'aviso');return;}
+ reguladosEdicaoAtual=r;const p=reguladosPacientes[r.paciente_id]||{};
+ document.getElementById('reguladosModalPaciente').textContent=(p.nome_paciente||'Paciente')+' · '+(r.procedimento_nome||'Procedimento')+' · Data atual: '+reguladosDataBR(r.data_prevista);
+ const data=document.getElementById('reguladosNovaData');data.min=regularAgendaDataAdd(reguladosHojeISO(),1);data.value='';document.getElementById('reguladosMotivo').value='';
+ document.getElementById('reguladosModalEdicao').classList.remove('hidden');setTimeout(()=>data.focus(),50);
+}
+function reguladosFecharEdicao(){document.getElementById('reguladosModalEdicao')?.classList.add('hidden');reguladosEdicaoAtual=null;}
+async function reguladosSalvarEdicao(evento){
+ evento.preventDefault();const r=reguladosEdicaoAtual;if(!r)return;
+ if(!reguladosPodeEditar(r)){reguladosFecharEdicao();exibirToast(reguladosMotivoBloqueio(r),'erro');await reguladosCarregar();return;}
+ const data=document.getElementById('reguladosNovaData').value,motivo=document.getElementById('reguladosMotivo').value.trim();
+ if(!data||data<=reguladosHojeISO()){exibirToast('A nova data da cirurgia deve ser posterior a hoje.','erro');return;}
+ if(data===r.data_prevista){exibirToast('Escolha uma data diferente da data atual.','aviso');return;}
+ if(motivo.length<3){exibirToast('Informe obrigatoriamente o motivo do reagendamento.','erro');document.getElementById('reguladosMotivo').focus();return;}
+ const btn=document.getElementById('reguladosSalvarBtn');btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Salvando...';
+ try{
+  const {data:resultado,error}=await supabaseClient.rpc('regulacao_agendamento_reagendar',{p_agendamento_id:r.id,p_nova_data:data,p_motivo:motivo});
+  if(error)throw error;
+  reguladosFecharEdicao();exibirToast('Reagendamento salvo. Data atualizada de '+reguladosDataBR(resultado?.data_anterior||r.data_prevista)+' para '+reguladosDataBR(resultado?.nova_data||data)+'. Motivo registrado no histórico.','sucesso');await reguladosCarregar();
+ }catch(error){console.error('Reagendamento de cirurgia:',error);exibirToast(mensagemErroAmigavel(error,'Não foi possível reagendar esta cirurgia. Atualize a listagem e tente novamente.'),'erro');}
+ finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-floppy-disk mr-1.5"></i>Salvar reagendamento';}
+}
+</script>
+<style id="cpam-login-mobile-fit">
 /* Login mobile: composição compacta para caber na altura disponível, sem ocultar ações. */
 @media(max-width:850px){
   #authScreen.login-screen{
@@ -14219,47 +14260,7 @@ body{font-family:"Segoe UI",Arial,sans-serif;font-size:10pt;line-height:1.4;colo
   #authScreen .login-register-switch{margin-top:4px!important}
 }
 </style>
-</head><body><main class="print-sheet"><header class="print-header"><div class="marca">COMPLEXO PEDIÁTRICO ARLINDA MARQUES<div class="sub">Bloco Cirúrgico | CPAM · REGULAÇÃO DE CIRURGIAS</div></div></header><h1 class="print-title">Acompanhamento do agendamento</h1><div id="printCards"></div></main></body></html>');
- janela.document.close();
- janela.onload=()=>{
-  const destino=janela.document.getElementById('printCards');
-  destino.appendChild(cardResumoClone);
-  destino.appendChild(cardHistorico);
-  // Mantém os cabeçalhos e o badge Auditoria do card histórico; remove só controles.
-  destino.querySelectorAll('button,[data-no-print],.no-print').forEach(el=>el.remove());
-  janela.focus();
-  janela.print();
- };
-}
-function reguladosFecharTimeline(){
- const modal=document.getElementById('reguladosModalTimeline');if(modal)modal.classList.add('hidden');
- if(!document.querySelector('.fixed.inset-0[role="dialog"]:not(.hidden)'))document.body.classList.remove('overflow-hidden');
-}
-function reguladosAbrirEdicao(id){
- const r=reguladosRegistros.find(x=>String(x.id)===String(id));if(!r)return;
- if(!reguladosPodeEditar(r)){exibirToast(reguladosMotivoBloqueio(r),'aviso');return;}
- reguladosEdicaoAtual=r;const p=reguladosPacientes[r.paciente_id]||{};
- document.getElementById('reguladosModalPaciente').textContent=(p.nome_paciente||'Paciente')+' · '+(r.procedimento_nome||'Procedimento')+' · Data atual: '+reguladosDataBR(r.data_prevista);
- const data=document.getElementById('reguladosNovaData');data.min=regularAgendaDataAdd(reguladosHojeISO(),1);data.value='';document.getElementById('reguladosMotivo').value='';
- document.getElementById('reguladosModalEdicao').classList.remove('hidden');setTimeout(()=>data.focus(),50);
-}
-function reguladosFecharEdicao(){document.getElementById('reguladosModalEdicao')?.classList.add('hidden');reguladosEdicaoAtual=null;}
-async function reguladosSalvarEdicao(evento){
- evento.preventDefault();const r=reguladosEdicaoAtual;if(!r)return;
- if(!reguladosPodeEditar(r)){reguladosFecharEdicao();exibirToast(reguladosMotivoBloqueio(r),'erro');await reguladosCarregar();return;}
- const data=document.getElementById('reguladosNovaData').value,motivo=document.getElementById('reguladosMotivo').value.trim();
- if(!data||data<=reguladosHojeISO()){exibirToast('A nova data da cirurgia deve ser posterior a hoje.','erro');return;}
- if(data===r.data_prevista){exibirToast('Escolha uma data diferente da data atual.','aviso');return;}
- if(motivo.length<3){exibirToast('Informe obrigatoriamente o motivo do reagendamento.','erro');document.getElementById('reguladosMotivo').focus();return;}
- const btn=document.getElementById('reguladosSalvarBtn');btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Salvando...';
- try{
-  const {data:resultado,error}=await supabaseClient.rpc('regulacao_agendamento_reagendar',{p_agendamento_id:r.id,p_nova_data:data,p_motivo:motivo});
-  if(error)throw error;
-  reguladosFecharEdicao();exibirToast('Reagendamento salvo. Data atualizada de '+reguladosDataBR(resultado?.data_anterior||r.data_prevista)+' para '+reguladosDataBR(resultado?.nova_data||data)+'. Motivo registrado no histórico.','sucesso');await reguladosCarregar();
- }catch(error){console.error('Reagendamento de cirurgia:',error);exibirToast(mensagemErroAmigavel(error,'Não foi possível reagendar esta cirurgia. Atualize a listagem e tente novamente.'),'erro');}
- finally{btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-floppy-disk mr-1.5"></i>Salvar reagendamento';}
-}
-</script>
+
 
 <script>
 /* Alternância acessível de visibilidade das senhas nos formulários de autenticação. */
