@@ -6824,6 +6824,143 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   #authScreen #formCadastro .login-submit{height:50px!important;min-height:50px!important}
 }
 </style>
+
+<style id="cpam-home-institutional-refinement">
+/* Topbar CPAM — verde institucional, compacto e com contraste alto. */
+#appShell>header.cpam-main-header{
+  height:56px!important;min-height:56px!important;
+  background:#0F3D2E!important;background-image:none!important;
+  border:0!important;border-bottom:1px solid rgba(255,255,255,.13)!important;
+  box-shadow:0 2px 9px rgba(10,35,25,.16)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#appShell>header.cpam-main-header .header-inner{
+  box-sizing:border-box!important;height:56px!important;min-height:56px!important;
+  max-height:56px!important;flex-wrap:nowrap!important;gap:12px!important;
+  padding:0 18px!important;overflow:visible!important;
+}
+#appShell>header.cpam-main-header .header-brand-group{min-width:0!important;flex:0 1 auto!important;gap:11px!important}
+#appShell>header.cpam-main-header .header-brand-logo{
+  display:block!important;width:auto!important;height:35px!important;max-width:110px!important;
+  object-fit:contain!important;filter:brightness(0) invert(1)!important;
+}
+#appShell>header.cpam-main-header .header-menu-trigger{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:34px!important;height:34px!important;min-width:34px!important;
+  border:1px solid rgba(255,255,255,.22)!important;border-radius:9px!important;
+  background:rgba(255,255,255,.08)!important;color:#fff!important;
+}
+#appShell>header.cpam-main-header .header-menu-trigger:hover,
+#appShell>header.cpam-main-header .header-menu-trigger:focus-visible{
+  background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.38)!important;color:#fff!important;
+}
+#appShell>header.cpam-main-header .header-quick-search{
+  flex:0 1 360px!important;width:min(34vw,360px)!important;min-width:210px!important;
+  height:34px!important;margin:0 0 0 8px!important;padding:0 10px!important;
+  border:1px solid rgba(255,255,255,.2)!important;border-radius:9px!important;
+  background:rgba(255,255,255,.09)!important;box-shadow:none!important;
+}
+#appShell>header.cpam-main-header .header-quick-search>i{color:#e2eee8!important}
+#appShell>header.cpam-main-header .header-quick-search input{color:#fff!important}
+#appShell>header.cpam-main-header .header-quick-search input::placeholder{color:rgba(255,255,255,.7)!important}
+#appShell>header.cpam-main-header .header-quick-search kbd{
+  border-color:rgba(255,255,255,.2)!important;background:rgba(255,255,255,.1)!important;color:#f1f5f3!important;
+}
+#appShell>header.cpam-main-header .header-actions{gap:9px!important}
+#appShell>header.cpam-main-header .header-actions>button[onclick*="navegarSistema('inicio')"]{
+  min-height:34px!important;padding:6px 10px!important;border:1px solid rgba(255,255,255,.24)!important;
+  border-radius:9px!important;background:rgba(255,255,255,.1)!important;color:#fff!important;
+  box-shadow:none!important;font-size:11px!important;
+}
+#appShell>header.cpam-main-header .header-actions>button[onclick*="navegarSistema('inicio')"]:hover{
+  background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.38)!important;
+}
+#appShell>header.cpam-main-header .header-profile-trigger{
+  min-height:36px!important;padding:3px 7px!important;gap:7px!important;
+  border:1px solid transparent!important;border-radius:10px!important;
+  background:transparent!important;color:#fff!important;box-shadow:none!important;
+}
+#appShell>header.cpam-main-header .header-profile-trigger:hover,
+#appShell>header.cpam-main-header .header-profile-trigger[aria-expanded="true"]{
+  border-color:rgba(255,255,255,.2)!important;background:rgba(255,255,255,.11)!important;box-shadow:none!important;
+}
+#appShell>header.cpam-main-header .header-avatar{
+  border:1px solid rgba(255,255,255,.42)!important;background:rgba(255,255,255,.15)!important;
+  color:#fff!important;box-shadow:none!important;
+}
+#appShell>header.cpam-main-header .header-profile-first-name,
+#appShell>header.cpam-main-header .header-profile-chevron{color:#fff!important}
+#appShell>header.cpam-main-header .header-profile-menu{color:#334155!important}
+#appShell>header.cpam-main-header button:focus-visible{outline:2px solid #d7eee1!important;outline-offset:2px!important}
+@media(max-width:767px){
+  #appShell>header.cpam-main-header{height:56px!important;min-height:56px!important}
+  #appShell>header.cpam-main-header .header-inner{
+    display:flex!important;flex-wrap:nowrap!important;height:56px!important;min-height:56px!important;
+    max-height:56px!important;gap:7px!important;padding:0 10px!important;
+  }
+  #appShell>header.cpam-main-header .header-brand-group{order:0!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;gap:7px!important}
+  #appShell>header.cpam-main-header .header-menu-trigger{width:31px!important;height:31px!important;min-width:31px!important}
+  #appShell>header.cpam-main-header .header-brand-logo{height:31px!important;max-width:72px!important}
+  #appShell>header.cpam-main-header .header-quick-search{
+    position:static!important;flex:0 0 32px!important;width:32px!important;min-width:32px!important;
+    height:32px!important;margin:0!important;padding:0!important;border:1px solid transparent!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+  #appShell>header.cpam-main-header .header-quick-search>i{color:#fff!important}
+  #appShell>header.cpam-main-header .header-quick-search.mobile-search-open{
+    position:absolute!important;top:calc(100% + 6px)!important;left:8px!important;right:8px!important;
+    z-index:95!important;width:auto!important;height:42px!important;min-width:0!important;
+    padding:0 11px!important;border:1px solid #cbded2!important;background:#fff!important;
+    box-shadow:0 8px 22px rgba(10,35,25,.18)!important;
+  }
+  #appShell>header.cpam-main-header .header-quick-search.mobile-search-open>i{color:#315f43!important}
+  #appShell>header.cpam-main-header .header-quick-search.mobile-search-open input{
+    display:block!important;color:#24352d!important;
+  }
+  #appShell>header.cpam-main-header .header-quick-search.mobile-search-open input::placeholder{color:#87958c!important}
+  #appShell>header.cpam-main-header .header-actions{display:flex!important;order:1!important;flex:0 0 auto!important;margin-left:auto!important;gap:4px!important}
+  #appShell>header.cpam-main-header .header-actions>button[onclick*="navegarSistema('inicio')"]{display:none!important}
+  #appShell>header.cpam-main-header .header-profile-trigger{padding:2px!important;min-height:32px!important}
+  #appShell>header.cpam-main-header .header-avatar{width:30px!important;height:30px!important;flex-basis:30px!important}
+  #appShell>header.cpam-main-header .header-profile-first-name{display:none!important}
+}
+@media(max-width:370px){
+  #appShell>header.cpam-main-header .header-brand-logo{display:none!important}
+}
+/* Cards do Acesso rápido — branco, contorno leve e acento verde comum. */
+#appShell{background:#F4F6F5!important}
+#secInicio .cpam-home-card{
+  min-height:218px!important;padding:18px!important;
+  border:1px solid #E2E8F0!important;border-left:1px solid #E2E8F0!important;
+  border-radius:10px!important;background:#FFFFFF!important;
+  color:#172b20!important;box-shadow:0 2px 7px rgba(15,61,46,.045)!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+#secInicio .cpam-home-card:hover{
+  transform:translateY(-2px)!important;border-color:#0F3D2E!important;
+  background:#fff!important;box-shadow:0 7px 16px rgba(15,61,46,.09)!important;
+}
+#secInicio .cpam-home-icon,
+#secInicio .cpam-home-card[data-home-tone] .cpam-home-icon{
+  background:#E6F2EE!important;border:1px solid #d5e8df!important;
+  color:#0F3D2E!important;border-radius:10px!important;
+}
+#secInicio .cpam-home-title{color:#163b2e!important;font-weight:800!important}
+#secInicio .cpam-home-description{color:#475569!important}
+#secInicio .cpam-home-open{background:#f1f5f3!important;color:#53675d!important}
+#secInicio .cpam-home-card:hover .cpam-home-open{background:#E6F2EE!important;color:#0F3D2E!important}
+#secInicio .cpam-home-card[data-home-tone="blue"],
+#secInicio .cpam-home-card[data-home-tone="orange"],
+#secInicio .cpam-home-card[data-home-tone="purple"]{border-left-color:#E2E8F0!important}
+#secInicio .cpam-home-card[data-home-tone="blue"] .cpam-home-icon,
+#secInicio .cpam-home-card[data-home-tone="orange"] .cpam-home-icon,
+#secInicio .cpam-home-card[data-home-tone="purple"] .cpam-home-icon{background:#E6F2EE!important;color:#0F3D2E!important}
+#appShell:has(#navControleBiopsias.hidden) #homeCardBiopsias,
+#homeCardBiopsias.hidden{display:none!important}
+@media(max-width:639px){
+  #secInicio .cpam-home-card{min-height:0!important;padding:14px!important;border-radius:10px!important}
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -7128,6 +7265,10 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-file-circle-check"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
     <span class="cpam-home-title">Regulação de Cirurgias</span><span class="cpam-home-description">Pesquise pacientes regulados e acompanhe os agendamentos encaminhados ao Bloco.</span>
     <span id="homeBadgeRegulacao" class="cpam-home-badge" hidden><i class="fa-solid fa-inbox"></i><span></span></span>
+  </a>
+  <a id="homeCardBiopsias" href="#" onclick="event.preventDefault();navegarSistema('controleBiopsias')" class="cpam-home-card group" data-home-tone="green" aria-label="Abrir Controle de Biópsias">
+    <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-microscope" aria-hidden="true"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
+    <span class="cpam-home-title">Controle de Biópsias</span><span class="cpam-home-description">Acompanhe solicitações, envio de amostras e resultados anatomopatológicos.</span>
   </a>
   <a id="homeCardGastro" href="/gastroenterologia" onclick="abrirRotaAcessoRapido(event,'gastro','/gastroenterologia')" class="cpam-home-card group hidden" data-home-tone="purple">
     <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-stethoscope"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
