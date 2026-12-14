@@ -330,7 +330,7 @@
   async function marcarEnviada(id) {
     const r = registros.find(x => x.id === id);
     if (!r || !podeBloco() || r.enviado_em) return;
-    if (!await confirmar('Confirmar envio', 'Confirma que esta peça foi enviada ao laboratório?', laboratorioLabel(r.laboratorio))) return;
+    if (!await confirmar('Confirmar envio', 'Confirma que esta peça foi enviada ao laboratório?', laboratorioLabel(r.laboratorio, r.laboratorio_nome))) return;
     const { error } = await supabaseClient.from('cpam_biopsias').update({ enviado_em: new Date().toISOString() }).eq('id', id);
     if (error) { exibirToast('Não foi possível registrar o envio: ' + error.message, 'erro'); return; }
     exibirToast('Envio registrado com sucesso.', 'sucesso');
@@ -345,7 +345,7 @@
     if (same) { abrirRecebimentoSame(id); return; }
     if (!podeBloco() || !r.enviado_em || r.entregue_bloco_em) return;
     const responsavel = same ? 'SAME' : 'Bloco Cirúrgico';
-    if (!await confirmar('Confirmar entrega', 'Confirma que a biópsia foi entregue ao destino responsável?', responsavel + ' · ' + laboratorioLabel(r.laboratorio))) return;
+    if (!await confirmar('Confirmar entrega', 'Confirma que a biópsia foi entregue ao destino responsável?', responsavel + ' · ' + laboratorioLabel(r.laboratorio, r.laboratorio_nome))) return;
     const campo = same ? 'entregue_same_em' : 'entregue_bloco_em';
     const { error } = await supabaseClient.from('cpam_biopsias').update({ [campo]: new Date().toISOString() }).eq('id', id);
     if (error) { exibirToast('Não foi possível registrar a entrega: ' + error.message, 'erro'); return; }
@@ -410,7 +410,7 @@
       const paciente = document.getElementById('cpamBiopsiasSAMEPaciente');
       const detalhe = document.getElementById('cpamBiopsiasSAMEDetalhe');
       if (paciente) paciente.textContent = r.paciente_nome || 'Paciente não identificado';
-      if (detalhe) detalhe.textContent = (r.peca_retirada || '') + ' · ' + laboratorioLabel(r.laboratorio) + (!r.enviado_em ? ' · ATENÇÃO: envio ao laboratório não registrado no sistema; a entrega pode ser confirmada normalmente.' : '');
+      if (detalhe) detalhe.textContent = (r.peca_retirada || '') + ' · ' + laboratorioLabel(r.laboratorio, r.laboratorio_nome) + (!r.enviado_em ? ' · ATENÇÃO: envio ao laboratório não registrado no sistema; a entrega pode ser confirmada normalmente.' : '');
       preencher('cpamBiopsiasSAMEResponsavel', 'Usuário conectado');
       modal.classList.remove('hidden');
       modal.setAttribute('aria-hidden', 'false');
