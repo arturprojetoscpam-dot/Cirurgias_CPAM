@@ -6237,6 +6237,26 @@ body #toastContainer>*{pointer-events:auto!important}
 
 /* CPAM mobile login — hero institucional responsivo e correção definitiva da marca.
    Escopo exclusivo para viewport móvel; não altera estrutura funcional nem desktop. */
+/* Identificação visual de cada funcionário na gestão de usuários. */
+#secAdmin .cpam-user-email-cell .cpam-user-email-value {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 2px;
+  padding: 7px 10px;
+  border: 1px solid #bbdfc8;
+  border-radius: 9px;
+  background: #eaf6ee;
+  color: #176b43;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+#secAdmin .cpam-user-email-cell .cpam-user-email-value i {
+  flex: 0 0 auto;
+  color: #176b43;
+}
 @media (max-width: 850px) {
   #authScreen.login-screen {
     box-sizing:border-box!important;
@@ -12446,7 +12466,7 @@ async function renderizarPacientesAgendadosHoje(){
             cpamLoadingAtualizar(88,'Organizando usuários','Montando a lista de contas e acessos');
             corpo.innerHTML=(data||[]).map(function(p){
                 const opts=Object.keys(ROTULOS_PERFIL).map(function(role){return '<option value="'+role+'"'+(p.role===role?' selected':'')+'>'+ROTULOS_PERFIL[role]+'</option>';}).join('');
-                return '<tr><td data-label="E-mail" class="p-3 font-medium break-all">'+escaparHtml(p.email)+'</td><td data-label="Nome" class="p-3"><input id="nome-usuario-'+p.user_id+'" value="'+escaparHtml(p.full_name||'')+'" placeholder="Nome completo" class="w-full min-w-0 rounded-lg border border-slate-300 p-2 text-xs" maxlength="120"></td>'+
+                return '<tr><td data-label="E-mail" class="cpam-user-email-cell p-3 font-medium break-all"><span class="cpam-user-email-value"><i class="fa-solid fa-envelope mr-2" aria-hidden="true"></i>'+escaparHtml(p.email||'E-mail não informado')+'</span></td><td data-label="Nome" class="p-3"><input id="nome-usuario-'+p.user_id+'" value="'+escaparHtml(p.full_name||'')+'" placeholder="Nome completo" class="w-full min-w-0 rounded-lg border border-slate-300 p-2 text-xs" maxlength="120"></td>'+
                     '<td data-label="CPF" class="p-3"><input id="cpf-usuario-'+p.user_id+'" value="'+escaparHtml(p.cpf||'')+'" placeholder="CPF" inputmode="numeric" class="w-full min-w-0 rounded-lg border border-slate-300 p-2 text-xs" maxlength="14"></td>'+
                     '<td data-label="Função no Arlinda" class="p-3"><input id="funcao-usuario-'+p.user_id+'" value="'+escaparHtml(p.institutional_function||'')+'" placeholder="Função no Arlinda" class="w-full min-w-0 rounded-lg border border-slate-300 p-2 text-xs" maxlength="120"></td>'+
                     '<td data-label="Perfil" class="p-3"><select id="role-'+p.user_id+'" class="w-full min-w-0 rounded-lg border border-slate-300 p-2 text-xs">'+opts+'</select></td>'+
