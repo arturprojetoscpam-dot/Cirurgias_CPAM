@@ -5734,6 +5734,13 @@ body #toastContainer>*{pointer-events:auto!important}
 }
 
 /* Identidade visual do login CPAM — somente apresentação; não altera fluxos ou controles. */
+
+/* Logo monocromática branca no login: mantém o arquivo original e afeta apenas sua apresentação. */
+#authScreen .login-brand .login-logo img,
+#authScreen .login-card-logo img{
+  filter:brightness(0) invert(1)!important;
+}
+
 #authScreen.login-screen{
   box-sizing:border-box!important;min-height:100vh!important;min-height:100dvh!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
