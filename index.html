@@ -7467,7 +7467,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             // O Acesso Rápido abre diretamente; o indicador fica reservado às operações dos módulos.
             const {data,error}=await supabaseClient.auth.getSession();
             if(error){mostrarLogin();mostrarMensagemAuth(error.message);return;}
-            if(cpamInitialSetupToken){mostrarDefinicaoSenhaInicial();return;}
+            if(cpamInitialSetupToken){if(window.history?.replaceState)window.history.replaceState({},document.title,window.location.pathname);mostrarDefinicaoSenhaInicial();return;}
             if(cpamRecoveryRedirect){
                 if(data.session&&data.session.user){mostrarNovaSenha();}
                 else{cpamRecoveryRedirect=false;mostrarLogin();mostrarMensagemAuth('O link de recuperação é inválido ou expirou. Solicite um novo link.');}
@@ -7958,7 +7958,7 @@ async function entrar(evento){
                 console.error('Erro ao atualizar senha:',error);
                 mostrarMensagemAuth(mensagemErroAmigavel(error,'Não foi possível atualizar a senha. Solicite um novo link de recuperação.'));
             }finally{
-                if(botao){botao.disabled=false;botao.innerHTML='<span>SALVAR NOVA SENHA</span><i class="fa-solid fa-check"></i>';}
+                if(botao){botao.disabled=false;botao.innerHTML=cpamInitialSetupToken?'<span>CRIAR SENHA E CONCLUIR</span><i class="fa-solid fa-check"></i>':'<span>SALVAR NOVA SENHA</span><i class="fa-solid fa-check"></i>';}
             }
         }
         async function sair(){const confirmou=await confirmarDialogo({titulo:'Encerrar sessão?',mensagem:'Deseja realmente sair do sistema?',detalhes:'Sua sessão será encerrada. Será necessário entrar novamente para continuar.',tipo:'atencao',textoConfirmar:'Sair do sistema',textoCancelar:'Continuar conectado'});if(!confirmou)return;const {error}=await supabaseClient.auth.signOut();if(error)exibirToast(mensagemErroAmigavel(error,'Não foi possível encerrar a sessão. Tente novamente.'),'erro');else mostrarLogin();}
