@@ -92,29 +92,42 @@
       if (filtro === 'entrega') return (r.laboratorio === 'CEDC' || !!r.enviado_em) && !entrega;
       if (filtro === 'concluidas') return !!r.enviado_em && !!entrega && !r.documento_pendente;
       return true;
-    });
+    }).sort((a, b) => String(a.paciente_nome || '').localeCompare(String(b.paciente_nome || ''), 'pt-BR', { sensitivity: 'base' }));
   }
 
   function botoesAcoes(r) {
     const acoes = [];
+    const neutro = 'inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100';
+    const concluido = 'inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-green-700 bg-green-700 px-3 py-2 text-[11px] font-semibold text-white';
+    const alerta = 'inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-amber-300 bg-amber-100 px-3 py-2 text-[11px] font-semibold text-amber-900';
     if (podeBloco()) {
-      acoes.push('<button type="button" onclick="cpamBiopsiasAbrirProntuario(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-[11px] font-bold text-emerald-900 hover:bg-emerald-100"><i class="fa-solid fa-folder-open"></i>Editar no prontuário</button>');
+      acoes.push('<button type="button" onclick="cpamBiopsiasAbrirProntuario(\'' + r.id + '\')" class="' + neutro + '"><i class="fa-solid fa-folder-open"></i>Editar no prontuário</button>');
     }
-    if (podeBloco() && !r.enviado_em) {
-      acoes.push('<button type="button" onclick="cpamBiopsiasMarcarEnviada(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#176B43] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#125537]"><i class="fa-solid fa-truck-fast"></i>Registrar envio</button>');
+    if (r.enviado_em) {
+      acoes.push('<span class="' + concluido + '"><i class="fa-solid fa-circle-check"></i>Envio registrado</span>');
+    } else if (podeBloco()) {
+      acoes.push('<button type="button" onclick="cpamBiopsiasMarcarEnviada(\'' + r.id + '\')" class="' + neutro + '"><i class="fa-solid fa-truck-fast"></i>Registrar envio</button>');
     }
-    if (podeBloco() && r.enviado_em && r.laboratorio === 'CEDAPP' && !r.entregue_bloco_em) {
-      acoes.push('<button type="button" onclick="cpamBiopsiasRegistrarEntrega(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg bg-[#176B43] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#125537]"><i class="fa-solid fa-circle-check"></i>Confirmar entrega</button>');
+    if (r.laboratorio === 'CEDC') {
+      if (r.entregue_same_em) {
+        acoes.push('<span class="' + concluido + '"><i class="fa-solid fa-circle-check"></i>Recebimento do SAME concluído</span>');
+      } else if (podeSame()) {
+        acoes.push('<button type="button" onclick="cpamBiopsiasAbrirRecebimentoSame(\'' + r.id + '\')" class="' + neutro + '"><i class="fa-solid fa-file-circle-check"></i>Recebimento do SAME</button>');
+      }
+    } else if (r.laboratorio === 'CEDAPP') {
+      if (r.entregue_bloco_em) {
+        acoes.push('<span class="' + concluido + '"><i class="fa-solid fa-circle-check"></i>Entrega confirmada</span>');
+      } else if (podeBloco() && r.enviado_em) {
+        acoes.push('<button type="button" onclick="cpamBiopsiasRegistrarEntrega(\'' + r.id + '\')" class="' + neutro + '"><i class="fa-solid fa-box-check"></i>Confirmar entrega</button>');
+      }
     }
-    if (podeSame() && r.laboratorio === 'CEDC' && !r.entregue_same_em) {
-      acoes.push('<button type="button" onclick="cpamBiopsiasAbrirRecebimentoSame(\'' + r.id + '\')" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-violet-700 px-3 py-2.5 text-[11px] font-extrabold text-white hover:bg-violet-800"><i class="fa-solid fa-file-circle-check"></i>Recebimento do SAME</button>');
+    if (r.documento_pendente) {
+      if (podeBloco()) acoes.push('<button type="button" onclick="cpamBiopsiasRegularizarDocumento(\'' + r.id + '\')" class="' + alerta + '"><i class="fa-solid fa-file-circle-check"></i>Regularizar documento</button>');
+      else acoes.push('<span class="' + alerta + '"><i class="fa-solid fa-file-circle-exclamation"></i>Pendência documental ativa</span>');
+    } else if (podeBloco()) {
+      acoes.push('<button type="button" onclick="cpamBiopsiasAbrirFormularioPendencia(\'' + r.id + '\')" class="' + neutro + '"><i class="fa-solid fa-file-circle-exclamation"></i>Pendência documental</button>');
     }
-    if (podeBloco() && !r.documento_pendente) {
-      acoes.push('<button type="button" onclick="cpamBiopsiasAbrirFormularioPendencia(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-amber-300 bg-white px-3 py-2 text-[11px] font-bold text-amber-800 hover:bg-amber-50"><i class="fa-solid fa-file-circle-exclamation"></i>Pendência documental</button>');
-    } else if (podeBloco() && r.documento_pendente) {
-      acoes.push('<button type="button" onclick="cpamBiopsiasRegularizarDocumento(\'' + r.id + '\')" class="inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50 px-3 py-2 text-[11px] font-bold text-emerald-800 hover:bg-emerald-100"><i class="fa-solid fa-file-circle-check"></i>Regularizar documento</button>');
-    }
-    return acoes.length ? acoes.join('') : '<span class="text-[10px] text-slate-400">Sem ação pendente para este acesso.</span>';
+    return acoes.join('');
   }
 
   function cartao(r) {
@@ -129,16 +142,16 @@
       '<div class="rounded-lg bg-slate-50 px-3 py-2"><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">' + (r.laboratorio === 'CEDC' ? 'Recebimento SAME' : 'Entrega Bloco') + '</span>' + etapaInfo(entrega,r.laboratorio === 'CEDC' ? r.entregue_same_por_nome : r.entregue_bloco_por_nome) + '</div></div>';
     const observacoes = (r.observacao_bloco ? '<p class="mt-3 whitespace-pre-wrap text-xs text-slate-700"><strong>Observação do Bloco:</strong> ' + escapeHtml(r.observacao_bloco) + '</p>' : '') +
       (r.entregue_same_em ? '<div class="mt-3 rounded-lg border border-violet-100 bg-violet-50/60 p-3"><strong class="text-xs text-violet-950"><i class="fa-solid fa-file-circle-check mr-1"></i>Recebimento registrado pelo SAME</strong><p class="mt-1 text-[11px] text-slate-700">' + formatarData(r.entregue_same_em) + ' · Entregue a: ' + escapeHtml(r.entregue_same_destinatario || 'Não informado') + '</p>' + (r.entregue_same_documento_path ? '<button type="button" onclick="cpamBiopsiasAbrirDocumento(\'' + r.id + '\')" class="mt-2 text-[11px] font-bold text-violet-800 underline">Ver documento</button>' : '') + (r.entregue_same_observacao ? '<p class="mt-2 border-t border-violet-100 pt-2 text-[11px] text-slate-700">' + escapeHtml(r.entregue_same_observacao) + '</p>' : '') + '</div>' : '');
-    return '<article class="min-w-0 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4">' +
-      '<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">' +
-      '<div class="min-w-0"><h3 class="break-words text-base font-extrabold leading-snug text-slate-950">' + escapeHtml(r.paciente_nome || 'Paciente não identificado') + '</h3>' +
-      '<p class="mt-1.5 text-[11px] font-medium text-slate-600">' + escapeHtml(r.paciente_codigo ? 'Prontuário #' + r.paciente_codigo : 'Sem prontuário') + ' <span class="mx-1 text-slate-300">·</span> ' + escapeHtml(formatarData(r.data_cirurgia, true)) + '</p><p class="mt-1 text-[11px] font-semibold text-slate-700">CPF: ' + escapeHtml(formatarCPF(r.paciente_cpf)) + '</p></div>' +
-      '<div class="flex w-fit max-w-full shrink-0 flex-col items-start gap-1.5"><span class="inline-flex max-w-full items-center rounded-md border px-2.5 py-1.5 text-[9px] font-extrabold leading-snug ' + status.css + '">' + status.label + '</span>' + laboratorioBadge(r.laboratorio) + '</div></div>' +
-      '<div class="mt-3 border-t border-slate-100 pt-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Procedimento</p><p class="mt-0.5 text-xs text-slate-700">' + escapeHtml(r.procedimento || 'Não informado') + '</p>' +
-      '<div class="mt-2"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Peça retirada</p><p class="mt-0.5 break-words text-xs font-semibold text-slate-900">' + escapeHtml(r.peca_retirada) + '</p></div></div>' +
-      docBox + '<div class="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3">' + botoesAcoes(r) + '</div>' +
-      '<details class="mt-3 border-t border-slate-100 pt-2.5"><summary class="cursor-pointer select-none text-[11px] font-bold text-emerald-800 hover:text-emerald-950">Ver histórico e detalhes</summary><div class="mt-3">' + historico + observacoes + '</div></details></article>';
-  }  function linhaTabela(r, i) {
+    return '<article class="min-w-0 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm transition hover:border-slate-300 sm:p-4">' +
+      '<div class="cpam-biopsia-info-grid">' +
+      '<div class="min-w-0"><p class="text-[9px] font-bold uppercase tracking-wide text-slate-500">Paciente</p><h3 class="mt-0.5 break-words text-base font-extrabold leading-snug text-slate-950">' + escapeHtml(r.paciente_nome || 'Paciente não identificado') + '</h3><p class="mt-1 text-[11px] font-medium text-slate-600">' + escapeHtml(r.paciente_codigo ? 'Prontuário #' + r.paciente_codigo : 'Sem prontuário') + '</p><p class="mt-1 text-[11px] font-semibold text-slate-700">CPF: ' + escapeHtml(formatarCPF(r.paciente_cpf)) + '</p></div>' +
+      '<div class="min-w-0"><p class="text-[9px] font-bold uppercase tracking-wide text-slate-500">Cirurgia / procedimento</p><p class="mt-0.5 text-xs font-semibold text-slate-800">' + escapeHtml(formatarData(r.data_cirurgia, true)) + '</p><p class="mt-1 text-xs text-slate-700">' + escapeHtml(r.procedimento || 'Não informado') + '</p></div>' +
+      '<div class="min-w-0"><p class="text-[9px] font-bold uppercase tracking-wide text-slate-500">Peça retirada</p><p class="mt-0.5 break-words text-xs font-semibold text-slate-900">' + escapeHtml(r.peca_retirada) + '</p></div>' +
+      '<div class="min-w-0 flex flex-wrap content-start items-start gap-1.5"><span class="inline-flex max-w-full items-center rounded-md border px-2.5 py-1.5 text-[9px] font-extrabold leading-snug ' + status.css + '">' + status.label + '</span>' + laboratorioBadge(r.laboratorio) + '</div></div>' +
+      docBox + '<div class="cpam-biopsia-action-row">' + botoesAcoes(r) +
+      '<details class="shrink-0"><summary class="inline-flex min-h-9 cursor-pointer list-none items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100"><i class="fa-solid fa-clock-rotate-left"></i>Histórico e observações</summary><div class="mt-3 min-w-[min(640px,85vw)] rounded-lg border border-slate-100 bg-white p-3">' + historico + observacoes + '</div></details></div></article>';
+  }
+  function linhaTabela(r, i) {
     const status = statusRegistro(r);
     const entrega = dataEntrega(r);
     const historico = '<div class="grid grid-cols-3 gap-3 text-[10px]">' +
@@ -187,8 +200,7 @@
     const primeiro = Math.max(1, Math.min(paginaAtual - 2, paginas - 4));
     for (let p = primeiro; p <= Math.min(paginas, primeiro + 4); p++) numeros.push(p);
     const paginacao = '<div class="cpam-biopsia-pagination"><div class="flex flex-wrap items-center gap-3"><span>Mostrando <strong class="text-slate-800">' + (inicio + 1) + ' a ' + Math.min(inicio + pagina.length, lista.length) + ' de ' + lista.length + '</strong> registros</span><label class="flex items-center gap-2">Por página <select class="cpam-biopsia-page-size" aria-label="Registros por página" onchange="cpamBiopsiasAlterarTamanho(this.value)"><option value="10"' + (itensPorPagina === 10 ? ' selected' : '') + '>10</option><option value="15"' + (itensPorPagina === 15 ? ' selected' : '') + '>15</option><option value="25"' + (itensPorPagina === 25 ? ' selected' : '') + '>25</option></select></label></div><div class="cpam-biopsia-pagination-controls"><button type="button" class="cpam-biopsia-page" onclick="cpamBiopsiasMudarPagina(' + (paginaAtual - 1) + ')" ' + (paginaAtual === 1 ? 'disabled' : '') + '>Anterior</button>' + numeros.map(p => '<button type="button" class="cpam-biopsia-page" onclick="cpamBiopsiasMudarPagina(' + p + ')" ' + (p === paginaAtual ? 'aria-current="page"' : '') + '>' + p + '</button>').join('') + '<button type="button" class="cpam-biopsia-page" onclick="cpamBiopsiasMudarPagina(' + (paginaAtual + 1) + ')" ' + (paginaAtual === paginas ? 'disabled' : '') + '>Próxima</button></div></div>';
-    box.innerHTML = '<div class="space-y-3 xl:hidden">' + pagina.map(cartao).join('') + '</div>' +
-      '<div class="hidden overflow-hidden rounded-xl border border-slate-200 bg-white xl:block"><div class="grid grid-cols-[minmax(190px,1.25fr)_minmax(150px,1fr)_minmax(175px,1fr)_minmax(245px,1.45fr)] gap-5 border-b border-slate-200 bg-slate-50/80 px-4 py-3 text-[9px] font-extrabold uppercase tracking-wider text-slate-500"><span>Paciente e cirurgia</span><span>Peça e destino</span><span>Situação</span><span>Acompanhamento e ações</span></div>' + pagina.map(linhaTabela).join('') + '</div>' + paginacao;
+    box.innerHTML = '<div class="space-y-3">' + pagina.map(cartao).join('') + '</div>' + paginacao;
   }
 
   function mudarPagina(pagina) {
