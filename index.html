@@ -7006,6 +7006,8 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         const SUPABASE_URL='https://uazilxyspnycvntxcxzu.supabase.co';
         const SUPABASE_PUBLISHABLE_KEY='sb_publishable_gfCUsl8E1eDT4eJSG6qghg_Q0juc4uP';
         const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+        // Mantém a recuperação de senha isolada do fluxo normal de restauração da sessão.
+        let cpamRecoveryRedirect=new URLSearchParams(window.location.search).get('redefinir-senha')==='1';
         const CPAM_SESSION_CONTROL_KEY='cpam_session_control_v1';
         const CPAM_IDLE_TIMEOUT_MS=30*60*1000;
         const CPAM_MAX_SESSION_MS=8*60*60*1000;
@@ -7145,7 +7147,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             // O listener fica responsável apenas por recuperação de senha e logout.
             supabaseClient.auth.onAuthStateChange(function(evento,sessao){
                 if(evento==='SIGNED_IN'&&sessao?.user?.id)cpamStartSessionControl(sessao.user.id,true);
-                if(evento==='PASSWORD_RECOVERY'){mostrarNovaSenha();return;}
+                if(evento==='PASSWORD_RECOVERY'){cpamRecoveryRedirect=true;mostrarNovaSenha();return;}
                 if(evento==='SIGNED_OUT'){
                     cpamClearSessionControl();
                     const telaAuth=document.getElementById('authScreen');
@@ -7156,7 +7158,10 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             // O Acesso Rápido abre diretamente; o indicador fica reservado às operações dos módulos.
             const {data,error}=await supabaseClient.auth.getSession();
             if(error){mostrarLogin();mostrarMensagemAuth(error.message);return;}
-            if(data.session&&data.session.user){await ativarSessao(data.session.user);}else mostrarLogin();
+            if(cpamRecoveryRedirect){
+                if(data.session&&data.session.user){mostrarNovaSenha();}
+                else{cpamRecoveryRedirect=false;mostrarLogin();mostrarMensagemAuth('O link de recuperação é inválido ou expirou. Solicite um novo link.');}
+            }else if(data.session&&data.session.user){await ativarSessao(data.session.user);}else mostrarLogin();
         });
 
         function mostrarMensagemAuth(mensagem,sucesso){
@@ -7474,7 +7479,7 @@ async function entrar(evento){
             botao.innerHTML='<span>ENVIANDO...</span><i class="fa-solid fa-spinner fa-spin"></i>';
             try{
                 const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
-                    redirectTo:window.location.origin+'/login'
+                    redirectTo:window.location.origin+'/login?redefinir-senha=1'
                 });
                 if(error)throw error;
                 mostrarMensagemAuth('Se esse e-mail estiver cadastrado, enviaremos uma mensagem com o link para redefinir sua senha. Verifique também a caixa de spam.',true);
@@ -7488,6 +7493,7 @@ async function entrar(evento){
             }
         }
         function mostrarNovaSenha(){
+            cpamRecoveryRedirect=true;
             document.getElementById('appShell').classList.add('hidden');
             document.getElementById('authScreen').classList.remove('hidden');
             document.getElementById('authLogin').classList.add('hidden');
@@ -7500,13 +7506,28 @@ async function entrar(evento){
             document.getElementById('confirmaNovaSenha').value='';
         }
         async function salvarNovaSenha(evento){
-            evento.preventDefault();const senha=document.getElementById('novaSenha').value,confirmacao=document.getElementById('confirmaNovaSenha').value;
+            evento.preventDefault();
+            ocultarMensagemAuth();
+            const senha=document.getElementById('novaSenha').value;
+            const confirmacao=document.getElementById('confirmaNovaSenha').value;
+            const botao=document.querySelector('#authNovaSenha button[type="submit"]');
             if(senha.length<8){mostrarMensagemAuth('A senha deve ter pelo menos 8 caracteres.');return;}
             if(senha!==confirmacao){mostrarMensagemAuth('As senhas não são iguais.');return;}
-            const {error}=await supabaseClient.auth.updateUser({password:senha});
-            if(error){mostrarMensagemAuth('Não foi possível atualizar a senha: '+error.message);return;}
-            mostrarMensagemAuth('Senha atualizada. Entre novamente.',true);await supabaseClient.auth.signOut();
-            document.getElementById('authNovaSenha').classList.add('hidden');document.getElementById('authLogin').classList.remove('hidden');
+            if(botao){botao.disabled=true;botao.innerHTML='<span>SALVANDO...</span><i class="fa-solid fa-spinner fa-spin"></i>';}
+            try{
+                const {error}=await supabaseClient.auth.updateUser({password:senha});
+                if(error)throw error;
+                await supabaseClient.auth.signOut();
+                cpamRecoveryRedirect=false;
+                if(window.history?.replaceState)window.history.replaceState({},document.title,window.location.pathname);
+                mostrarLogin();
+                mostrarMensagemAuth('Senha atualizada com sucesso. Entre com sua nova senha.',true);
+            }catch(error){
+                console.error('Erro ao atualizar senha:',error);
+                mostrarMensagemAuth(mensagemErroAmigavel(error,'Não foi possível atualizar a senha. Solicite um novo link de recuperação.'));
+            }finally{
+                if(botao){botao.disabled=false;botao.innerHTML='<span>SALVAR NOVA SENHA</span><i class="fa-solid fa-check"></i>';}
+            }
         }
         async function sair(){const confirmou=await confirmarDialogo({titulo:'Encerrar sessão?',mensagem:'Deseja realmente sair do sistema?',detalhes:'Sua sessão será encerrada. Será necessário entrar novamente para continuar.',tipo:'atencao',textoConfirmar:'Sair do sistema',textoCancelar:'Continuar conectado'});if(!confirmou)return;const {error}=await supabaseClient.auth.signOut();if(error)exibirToast(mensagemErroAmigavel(error,'Não foi possível encerrar a sessão. Tente novamente.'),'erro');else mostrarLogin();}
         function atualizarBadgeConexao(ok,texto){
@@ -11330,7 +11351,7 @@ async function renderizarPacientesAgendadosHoje(){
             }).join('')||'<tr><td colspan="5" class="p-4 text-center text-slate-400">Nenhuma operação registrada ainda.</td></tr>';
             cpamLoadingAtualizar(95,'Auditoria pronta','Registros de atividade disponíveis');
         }
-        async function enviarLinkRedefinicao(emailCodificado){if(!perfilAtual||perfilAtual.role!=='administrador')return;const email=decodeURIComponent(emailCodificado||'');if(!email)return;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});if(error){exibirToast(mensagemErroAmigavel(error,'Não foi possível enviar o link de redefinição. Confira o e-mail e tente novamente.'),'erro');return;}exibirToast('Link de redefinição enviado para '+email+'.','sucesso');}
+        async function enviarLinkRedefinicao(emailCodificado){if(!perfilAtual||perfilAtual.role!=='administrador')return;const email=decodeURIComponent(emailCodificado||'');if(!email)return;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+'/login?redefinir-senha=1'});if(error){exibirToast(mensagemErroAmigavel(error,'Não foi possível enviar o link de redefinição. Confira o e-mail e tente novamente.'),'erro');return;}exibirToast('Link de redefinição enviado para '+email+'.','sucesso');}
         async function salvarPerfilUsuario(id){
             if(!perfilAtual||perfilAtual.role!=='administrador')return;
             const botao=document.querySelector('#gridUsuarios button[onclick*="'+id+'"]');
