@@ -6530,6 +6530,38 @@ body #toastContainer>*{pointer-events:auto!important}
   #authScreen.login-screen {justify-content:center!important}
   #authScreen .login-form-wrap {padding-bottom:24px!important}
 }
+
+/* Marca CPAM branca no hero mobile: usa o mesmo arquivo já previsto no cabeçalho
+   de autenticação para a identidade monocromática, sem símbolo ou texto duplicado. */
+@media (max-width:850px) {
+  #authScreen .login-card-logo {
+    justify-content:flex-start!important;
+    gap:0!important;
+  }
+  #authScreen .login-card-logo:before,
+  #authScreen .login-card-logo:after {
+    content:none!important;
+    display:none!important;
+  }
+  #authScreen .login-card-logo img {
+    display:block!important;
+    flex:0 1 auto!important;
+    width:auto!important;
+    height:62px!important;
+    max-width:min(72vw,190px)!important;
+    max-height:62px!important;
+    margin:0!important;
+    object-fit:contain!important;
+    object-position:left center!important;
+  }
+}
+@media (max-width:380px) {
+  #authScreen .login-card-logo img {
+    height:56px!important;
+    max-height:56px!important;
+    max-width:min(74vw,175px)!important;
+  }
+}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
