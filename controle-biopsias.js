@@ -90,7 +90,7 @@
       const entrega = dataEntrega(r);
       if (filtro === 'documentos') return !!r.documento_pendente;
       if (filtro === 'envio') return !r.enviado_em && !(r.laboratorio === 'CEDC' && r.entregue_same_em);
-      if (filtro === 'entrega') return (r.laboratorio === 'CEDC' || !!r.enviado_em) && !entrega;
+      if (filtro === 'entrega') return r.laboratorio !== 'PARTICULAR' && (r.laboratorio === 'CEDC' || !!r.enviado_em) && !entrega;
       if (filtro === 'concluidas') return !!r.enviado_em && !!entrega && !r.documento_pendente;
       return true;
     }).sort((a, b) => String(a.paciente_nome || '').localeCompare(String(b.paciente_nome || ''), 'pt-BR', { sensitivity: 'base' }));
