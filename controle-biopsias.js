@@ -105,24 +105,23 @@
       docBox + '<div class="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3">' + botoesAcoes(r) + '</div>' +
       '<details class="mt-3 border-t border-slate-100 pt-2.5"><summary class="cursor-pointer select-none text-[11px] font-bold text-emerald-800 hover:text-emerald-950">Ver histórico e detalhes</summary><div class="mt-3">' + historico + observacoes + '</div></details></article>';
   }  function linhaTabela(r, i) {
-    return cartao(r);
-  }  function filtrarRegistros() {
-    const filtro = document.getElementById('cpamBiopsiasFiltro')?.value || 'todas';
-    const busca = (document.getElementById('cpamBiopsiasBusca')?.value || '').trim().toLocaleLowerCase('pt-BR');
-    return registros.filter(r => {
-      const status = statusRegistro(r);
-      const entregue = !!dataEntrega(r);
-      const passaFiltro =
-        filtro === 'todas' ||
-        (filtro === 'envio' && !r.enviado_em && !(r.laboratorio === 'CEDC' && r.entregue_same_em)) ||
-        (filtro === 'entrega' && ((r.laboratorio === 'CEDC' && !entregue) || (r.laboratorio === 'CEDAPP' && !!r.enviado_em && !entregue))) ||
-        (filtro === 'concluidas' && !!entregue) ||
-        (filtro === 'documentos' && !!r.documento_pendente);
-      const texto = [r.paciente_nome, r.paciente_codigo, r.procedimento, r.peca_retirada, r.laboratorio, status.label, r.documento_pendencia_descricao].join(' ').toLocaleLowerCase('pt-BR');
-      return passaFiltro && (!busca || texto.includes(busca));
-    });
+    const status = statusRegistro(r);
+    const entrega = dataEntrega(r);
+    const historico = '<div class="grid grid-cols-3 gap-3 text-[10px]">' +
+      '<div><span class="block font-bold uppercase tracking-wide text-slate-500">Solicitação</span>' + etapaInfo(r.solicitado_em,r.solicitado_por_nome) + '</div>' +
+      '<div><span class="block font-bold uppercase tracking-wide text-slate-500">Envio</span>' + etapaInfo(r.enviado_em,r.enviado_por_nome) + '</div>' +
+      '<div><span class="block font-bold uppercase tracking-wide text-slate-500">' + (r.laboratorio === 'CEDC' ? 'Recebimento SAME' : 'Entrega Bloco') + '</span>' + etapaInfo(entrega,r.laboratorio === 'CEDC' ? r.entregue_same_por_nome : r.entregue_bloco_por_nome) + '</div></div>';
+    const extra = (r.observacao_bloco ? '<p class="mt-3 text-xs text-slate-600"><strong>Observação do Bloco:</strong> ' + escapeHtml(r.observacao_bloco) + '</p>' : '') +
+      (r.documento_pendente ? '<p class="mt-2 text-xs text-amber-800"><strong>Documento pendente:</strong> ' + escapeHtml(r.documento_pendencia_descricao) + '</p>' : '') +
+      (r.entregue_same_em ? '<p class="mt-2 text-xs text-violet-800">Recebido pelo SAME · ' + escapeHtml(r.entregue_same_destinatario || 'Destinatário não informado') + (r.entregue_same_documento_path ? ' · <button type="button" onclick="cpamBiopsiasAbrirDocumento(\'' + r.id + '\')" class="font-bold underline">Ver documento</button>' : '') + '</p>' + (r.entregue_same_observacao ? '<p class="mt-1 text-xs text-slate-600">' + escapeHtml(r.entregue_same_observacao) + '</p>' : '') : '');
+    return '<article class="border-b border-slate-100 px-4 py-4 last:border-b-0 hover:bg-slate-50/60">' +
+      '<div class="grid grid-cols-[minmax(190px,1.25fr)_minmax(150px,1fr)_minmax(175px,1fr)_minmax(245px,1.45fr)] items-start gap-5">' +
+      '<div class="min-w-0"><h3 class="text-sm font-bold leading-snug text-slate-900">' + escapeHtml(r.paciente_nome || 'Paciente não identificado') + '</h3><p class="mt-1 text-[11px] text-slate-500">' + escapeHtml(r.paciente_codigo ? 'Prontuário #' + r.paciente_codigo : 'Sem prontuário') + ' · ' + escapeHtml(formatarData(r.data_cirurgia, true)) + '</p><p class="mt-2 text-xs text-slate-700">' + escapeHtml(r.procedimento || 'Procedimento não informado') + '</p></div>' +
+      '<div class="min-w-0"><p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Peça retirada</p><p class="mt-1 break-words text-xs font-semibold text-slate-800">' + escapeHtml(r.peca_retirada) + '</p><p class="mt-3 text-[9px] font-bold uppercase tracking-wider text-slate-400">Laboratório</p><p class="mt-1 text-xs text-slate-700">' + escapeHtml(r.laboratorio) + '</p></div>' +
+      '<div class="min-w-0"><span class="inline-flex max-w-full rounded-md border px-2.5 py-1.5 text-[9px] font-bold leading-snug ' + status.css + '">' + status.label + '</span><p class="mt-2 text-[10px] text-slate-500">' + (r.enviado_em ? 'Envio: ' + escapeHtml(formatarData(r.enviado_em)) : 'Envio ainda não registrado') + '</p><p class="mt-1 text-[10px] text-slate-500">' + (entrega ? 'Entrega: ' + escapeHtml(formatarData(entrega)) : 'Entrega ainda não registrada') + '</p></div>' +
+      '<div class="flex min-w-0 flex-col items-start gap-2"><div class="flex flex-wrap gap-1.5">' + botoesAcoes(r) + '</div><details class="w-full border-t border-slate-100 pt-2"><summary class="cursor-pointer text-[10px] font-semibold text-slate-500 hover:text-emerald-800">Histórico e observações</summary><div class="mt-3">' + historico + extra + '</div></details></div>' +
+      '</div></article>';
   }
-
   function renderizar() {
     const box = document.getElementById('cpamBiopsiasLista');
     if (!box) return;
@@ -139,7 +138,8 @@
       box.innerHTML = '<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-12 text-center"><i class="fa-solid fa-microscope text-2xl text-slate-400"></i><p class="mt-3 text-sm font-bold text-slate-800">Nenhuma biópsia encontrada</p><p class="mt-1 text-xs text-slate-500">As solicitações aparecem aqui após a resposta da cirurgia com biópsia.</p></div>';
       return;
     }
-    box.innerHTML = '<div class="grid grid-cols-1 gap-3 md:grid-cols-2 2xl:grid-cols-3">' + lista.map(cartao).join('') + '</div>';
+    box.innerHTML = '<div class="space-y-3 xl:hidden">' + lista.map(cartao).join('') + '</div>' +
+      '<div class="hidden overflow-hidden rounded-xl border border-slate-200 bg-white xl:block"><div class="grid grid-cols-[minmax(190px,1.25fr)_minmax(150px,1fr)_minmax(175px,1fr)_minmax(245px,1.45fr)] gap-5 border-b border-slate-200 bg-slate-50/80 px-4 py-3 text-[9px] font-extrabold uppercase tracking-wider text-slate-500"><span>Paciente e cirurgia</span><span>Peça e destino</span><span>Situação</span><span>Acompanhamento e ações</span></div>' + lista.map(linhaTabela).join('') + '</div>';
   }
 
   async function buscar(filtroDocumentos) {
