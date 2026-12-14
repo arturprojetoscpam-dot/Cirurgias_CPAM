@@ -7666,8 +7666,12 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             document.getElementById('novaSenha').value='';
             document.getElementById('confirmaNovaSenha').value='';
             const {data:sessionData}=await supabaseClient.auth.getSession();
-            if(sessionData?.session?.user){await ativarSessao(sessionData.session.user);}
-            else{mostrarLogin();mostrarMensagemAuth('Sua senha foi criada com sucesso. Agora você já pode entrar no Sistema CPAM com seu e-mail ou CPF e a senha que acabou de definir.',true);}
+            if(sessionData?.session?.user){
+                if(usuarioAtual?.id===sessionData.session.user.id&&perfilAtual){
+                    document.getElementById('authScreen').classList.add('hidden');
+                    document.getElementById('appShell').classList.remove('hidden');
+                }else await ativarSessao(sessionData.session.user);
+            }else{mostrarLogin();mostrarMensagemAuth('Sua senha foi criada com sucesso. Agora você já pode entrar no Sistema CPAM com seu e-mail ou CPF e a senha que acabou de definir.',true);}
         }
         function abrirModalCadastroConcluido(nome,email){
             document.getElementById('cpamCadastroNomeModal').textContent=nome||'—';
