@@ -6020,6 +6020,221 @@ body #toastContainer>*{pointer-events:auto!important}
 #cpamCadastroConcluido .cpam-cadastro-action{display:flex;min-height:46px;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:800}
 @media(max-width:480px){#cpamCadastroConcluido{align-items:flex-end;padding:9px}#cpamCadastroConcluido .cpam-cadastro-dialog{max-height:92dvh;border-radius:20px 20px 14px 14px;padding:21px 18px calc(18px + env(safe-area-inset-bottom))}}
 </style>
+
+<style id="cpam-mobile-login-refresh">
+/* CPAM — novo layout de autenticação exclusivo para celulares.
+   Não altera HTML, autenticação, integrações ou apresentação desktop. */
+@media (max-width: 600px) {
+  #authScreen.login-screen{
+    box-sizing:border-box!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding:clamp(18px,5vh,38px) 18px calc(22px + env(safe-area-inset-bottom,0px))!important;
+    background:
+      radial-gradient(ellipse at 100% 0%,rgba(198,231,207,.62) 0%,rgba(198,231,207,0) 42%),
+      radial-gradient(ellipse at 0% 28%,rgba(226,243,230,.9) 0%,rgba(226,243,230,0) 44%),
+      linear-gradient(180deg,#f4faf5 0%,#fbfcfb 48%,#f7faf7 100%)!important;
+  }
+  #authScreen .login-card{
+    display:block!important;
+    width:100%!important;max-width:440px!important;min-height:0!important;
+    overflow:visible!important;
+    border:1px solid rgba(209,224,213,.9)!important;
+    border-radius:24px!important;background:#fff!important;
+    box-shadow:0 18px 48px rgba(20,65,39,.10)!important;
+  }
+  #authScreen .login-brand{display:none!important}
+  #authScreen .login-panel{
+    display:flex!important;min-height:0!important;
+    flex-direction:column!important;justify-content:flex-start!important;
+    overflow:visible!important;border-radius:24px!important;background:#fff!important;
+  }
+  #authScreen .login-form-wrap{
+    display:block!important;width:100%!important;max-width:none!important;
+    height:auto!important;max-height:none!important;min-height:0!important;
+    margin:0!important;padding:27px 22px 24px!important;overflow:visible!important;
+  }
+  #authScreen .login-card-logo{
+    display:flex!important;width:100%!important;
+    align-items:center!important;justify-content:flex-start!important;
+    gap:13px!important;margin:0 auto 8px!important;
+  }
+  #authScreen .login-card-logo img{
+    display:block!important;flex:0 0 58px!important;
+    width:58px!important;height:58px!important;
+    max-width:58px!important;max-height:58px!important;
+    margin:0!important;object-fit:contain!important;object-position:center!important;
+  }
+  #authScreen .login-card-logo:after{
+    content:"COMPLEXO PEDIÁTRICO\\A ARLINDA MARQUES";
+    display:block!important;white-space:pre-line!important;
+    color:#0d5c34!important;font-size:13px!important;
+    font-weight:800!important;line-height:1.42!important;
+    letter-spacing:.035em!important;
+  }
+  #authScreen .login-mobile-institution{
+    margin:0 0 19px!important;padding:0 0 17px!important;
+    border-bottom:1px solid #edf2ee!important;
+    color:#174b31!important;text-align:left!important;
+    font-size:14px!important;font-weight:750!important;
+    line-height:1.35!important;letter-spacing:0!important;
+  }
+  #authScreen .login-mobile-institution span{
+    margin-top:4px!important;color:#6b7d70!important;
+    font-size:10px!important;font-weight:750!important;
+    letter-spacing:1.15px!important;
+  }
+  #authScreen .login-restricted{
+    display:inline-flex!important;align-items:center!important;gap:7px!important;
+    padding:7px 11px!important;border:1px solid #d6eadb!important;
+    border-radius:999px!important;background:#e8f5e9!important;
+    color:#14532d!important;font-size:10px!important;
+    font-weight:800!important;letter-spacing:.8px!important;
+  }
+  #authScreen .login-title{
+    margin-top:18px!important;color:#123c2b!important;
+    font-size:27px!important;font-weight:800!important;
+    line-height:1.18!important;letter-spacing:-.75px!important;
+  }
+  #authScreen .login-subtitle{
+    margin-top:8px!important;color:#66756c!important;
+    font-size:13px!important;line-height:1.55!important;
+  }
+  #authScreen .login-status{
+    display:flex!important;align-items:center!important;gap:10px!important;
+    margin-top:19px!important;padding:12px 13px!important;
+    border:1px solid #cfe5d3!important;border-radius:13px!important;
+    background:#edf7ed!important;color:#28583a!important;
+    font-size:11px!important;font-weight:650!important;line-height:1.4!important;
+  }
+  #authScreen .login-status-dot{
+    width:8px!important;height:8px!important;flex:0 0 8px!important;
+    background:#2e7d32!important;box-shadow:0 0 0 4px rgba(46,125,50,.12)!important;
+  }
+  #authScreen .login-form{
+    display:grid!important;gap:17px!important;
+    width:100%!important;margin-top:23px!important;
+  }
+  #authScreen .login-field{width:100%!important;min-width:0!important}
+  #authScreen .login-field label{
+    display:block!important;margin:0 0 8px!important;
+    color:#263b2e!important;font-size:12px!important;font-weight:750!important;
+  }
+  #authScreen .login-input-wrap{
+    display:flex!important;width:100%!important;height:55px!important;
+    min-width:0!important;align-items:center!important;overflow:hidden!important;
+    border:1px solid #d4dfd6!important;border-radius:13px!important;
+    background:#fff!important;box-shadow:0 2px 6px rgba(25,60,38,.035)!important;
+  }
+  #authScreen .login-input-wrap:focus-within{
+    border:1.5px solid #2e7d32!important;
+    box-shadow:0 0 0 3px rgba(46,125,50,.12)!important;
+  }
+  #authScreen .login-input-wrap>i:first-child{
+    display:flex!important;width:46px!important;flex:0 0 46px!important;
+    align-items:center!important;justify-content:center!important;
+    color:#65816c!important;font-size:15px!important;
+  }
+  #authScreen .login-input-wrap input{
+    display:block!important;flex:1 1 0!important;width:100%!important;
+    min-width:0!important;height:100%!important;padding:0 8px 0 0!important;
+    border:0!important;outline:0!important;background:transparent!important;
+    color:#1f3527!important;font-size:16px!important;font-weight:500!important;
+    box-shadow:none!important;
+  }
+  #authScreen .login-input-wrap input::placeholder{
+    color:#9aa79d!important;font-size:13px!important;font-weight:400!important;
+  }
+  #authScreen .login-eye{
+    display:flex!important;width:46px!important;min-width:46px!important;
+    flex:0 0 46px!important;height:100%!important;
+    align-items:center!important;justify-content:center!important;
+    color:#708477!important;
+  }
+  #authScreen .login-options{
+    display:flex!important;align-items:center!important;
+    justify-content:space-between!important;flex-wrap:wrap!important;
+    gap:12px!important;margin-top:-1px!important;
+  }
+  #authScreen .login-remember{
+    display:inline-flex!important;align-items:center!important;gap:8px!important;
+    color:#46594b!important;font-size:12px!important;font-weight:550!important;
+  }
+  #authScreen .login-remember input{
+    width:17px!important;height:17px!important;accent-color:#0d5c34!important;
+  }
+  #authScreen .login-forgot{
+    padding:4px 0!important;color:#0d5c34!important;
+    font-size:12px!important;font-weight:750!important;
+  }
+  #authScreen .login-submit{
+    display:flex!important;width:100%!important;height:54px!important;
+    min-height:54px!important;align-items:center!important;justify-content:center!important;
+    gap:11px!important;margin-top:2px!important;
+    border:1px solid #0d5c34!important;border-radius:14px!important;
+    background:linear-gradient(135deg,#0d5c34 0%,#106b3e 100%)!important;
+    color:#fff!important;font-size:12px!important;font-weight:850!important;
+    letter-spacing:.85px!important;
+    box-shadow:0 7px 16px rgba(13,92,52,.2)!important;
+  }
+  #authScreen .login-submit:active{transform:translateY(1px)!important}
+  #authScreen .login-privacy{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    gap:7px!important;margin-top:13px!important;color:#78867c!important;
+    font-size:10px!important;line-height:1.4!important;text-align:center!important;
+  }
+  #authScreen .login-privacy i{color:#2e7d32!important}
+  #authScreen .login-auth-divider{
+    display:flex!important;align-items:center!important;gap:12px!important;
+    margin:18px 0 13px!important;color:#89968c!important;font-size:11px!important;
+  }
+  #authScreen .login-auth-divider:before,
+  #authScreen .login-auth-divider:after{
+    content:""!important;height:1px!important;flex:1!important;background:#e6ece7!important;
+  }
+  #authScreen .login-google-btn{
+    display:flex!important;width:100%!important;min-height:52px!important;
+    align-items:center!important;justify-content:center!important;gap:11px!important;
+    border:1px solid #d8e1da!important;border-radius:13px!important;
+    background:#fff!important;color:#33483a!important;
+    font-size:13px!important;font-weight:700!important;
+  }
+  #authScreen .login-google-btn i{font-size:17px!important;color:#4285f4!important}
+  #authScreen .login-register-switch{
+    margin:19px 0 0!important;color:#6d7b71!important;
+    font-size:12px!important;text-align:center!important;line-height:1.5!important;
+  }
+  #authScreen .login-register-switch button{
+    color:#0d5c34!important;font-weight:850!important;
+  }
+  #authScreen .login-message{font-size:12px!important;overflow-wrap:anywhere!important}
+  #authScreen .login-panel-footer{
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    gap:5px!important;padding:13px 15px calc(13px + env(safe-area-inset-bottom,0px))!important;
+    border-top:1px solid #edf2ee!important;color:#89968c!important;
+    font-size:9px!important;text-align:center!important;
+  }
+  #authScreen .login-panel-footer span{justify-content:center!important}
+}
+@media (max-width:380px){
+  #authScreen.login-screen{padding-left:12px!important;padding-right:12px!important}
+  #authScreen .login-form-wrap{padding:23px 17px 21px!important}
+  #authScreen .login-title{font-size:25px!important}
+  #authScreen .login-options{gap:8px!important}
+  #authScreen .login-remember,#authScreen .login-forgot{font-size:11px!important}
+}
+@media (max-width:600px) and (max-height:740px){
+  #authScreen.login-screen{justify-content:flex-start!important;padding-top:12px!important}
+  #authScreen .login-form-wrap{padding-top:20px!important}
+  #authScreen .login-card-logo{margin-bottom:6px!important}
+  #authScreen .login-card-logo img{width:50px!important;height:50px!important;flex-basis:50px!important}
+  #authScreen .login-title{margin-top:14px!important}
+  #authScreen .login-status{margin-top:14px!important}
+  #authScreen .login-form{gap:13px!important;margin-top:17px!important}
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
