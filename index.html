@@ -5734,6 +5734,11 @@ body #toastContainer>*{pointer-events:auto!important}
 }
 </style>
 
+<style id="cpam-password-recovery-style">
+#authScreen #authRecuperarSenha .login-form{margin-top:22px}
+#authScreen #authRecuperarSenha .login-register-switch{margin-top:18px}
+#authScreen #authRecuperarSenha .login-submit:disabled{opacity:.65;cursor:wait}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -5838,6 +5843,20 @@ body #toastContainer>*{pointer-events:auto!important}
             <div class="login-field"><label for="googleNickname">Nome de usuário (nickname)</label><div class="login-input-wrap"><i class="fa-regular fa-user"></i><input id="googleNickname" type="text" required maxlength="40" autocomplete="nickname" placeholder="Escolha seu nome de usuário"></div><p class="login-field-hint">O nickname será verificado antes de salvar.</p></div>
             <button id="btnSalvarGoogleNickname" type="submit" class="login-submit"><span>CONTINUAR</span><i class="fa-solid fa-arrow-right"></i></button>
           </form>
+        </div>
+
+        <div id="authRecuperarSenha" class="hidden">
+          <div class="login-restricted"><i class="fa-solid fa-envelope"></i> RECUPERAÇÃO DE ACESSO</div>
+          <h2 class="login-title">Esqueceu sua senha?</h2>
+          <p class="login-subtitle">Informe o e-mail cadastrado. Enviaremos um link seguro para criar uma nova senha.</p>
+          <form onsubmit="enviarRecuperacaoSenha(event)" class="login-form">
+            <div class="login-field">
+              <label for="recuperarEmail">E-mail cadastrado</label>
+              <div class="login-input-wrap"><i class="fa-regular fa-envelope"></i><input id="recuperarEmail" type="email" required autocomplete="email" placeholder="seu.email@exemplo.com"></div>
+            </div>
+            <button id="btnEnviarRecuperacao" type="submit" class="login-submit"><span>ENVIAR LINK DE RECUPERAÇÃO</span><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+          <p class="login-register-switch"><button type="button" onclick="mostrarLogin()">Voltar para o login</button></p>
         </div>
 
         <div id="authNovaSenha" class="hidden">
@@ -7171,7 +7190,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             usuarioAtual=null;perfilAtual=null;todosRegistros=[];registrosFiltrados=[];
             if(atualizarHistorico)definirRota('/login',true);
             document.getElementById('appShell').classList.add('hidden');document.getElementById('authScreen').classList.remove('hidden');
-            document.getElementById('authLogin').classList.remove('hidden');document.getElementById('authCadastro').classList.add('hidden');document.getElementById('authGoogleNickname').classList.add('hidden');document.getElementById('authNovaSenha').classList.add('hidden');ocultarMensagemAuth();
+            document.getElementById('authLogin').classList.remove('hidden');document.getElementById('authCadastro').classList.add('hidden');document.getElementById('authGoogleNickname').classList.add('hidden');document.getElementById('authRecuperarSenha').classList.add('hidden');document.getElementById('authNovaSenha').classList.add('hidden');ocultarMensagemAuth();
         }
         async function ativarSessao(usuario){
             if(carregandoPerfil||(usuarioAtual&&usuarioAtual.id===usuario.id&&perfilAtual))return;
@@ -7226,6 +7245,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             ocultarMensagemAuth();
             document.getElementById('authLogin').classList.add('hidden');
             document.getElementById('authNovaSenha').classList.add('hidden');
+            document.getElementById('authRecuperarSenha').classList.add('hidden');
             document.getElementById('authGoogleNickname').classList.add('hidden');
             document.getElementById('authCadastro').classList.remove('hidden');
             document.getElementById('authScreen').classList.remove('hidden');
@@ -7428,6 +7448,56 @@ async function entrar(evento){
             }finally{
                 botao.disabled=false;botao.innerHTML='<span>CONTINUAR</span><i class="fa-solid fa-arrow-right"></i>';
             }
+        }
+        function solicitarRecuperacao(){
+            ocultarMensagemAuth();
+            const campoLogin=document.getElementById('loginEmail');
+            const emailInformado=(campoLogin?.value||'').trim();
+            const campoRecuperacao=document.getElementById('recuperarEmail');
+            campoRecuperacao.value=emailInformado.includes('@')?emailInformado:'';
+            document.getElementById('authLogin').classList.add('hidden');
+            document.getElementById('authCadastro').classList.add('hidden');
+            document.getElementById('authGoogleNickname').classList.add('hidden');
+            document.getElementById('authNovaSenha').classList.add('hidden');
+            document.getElementById('authRecuperarSenha').classList.remove('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('appShell').classList.add('hidden');
+            setTimeout(()=>campoRecuperacao.focus(),80);
+        }
+        async function enviarRecuperacaoSenha(evento){
+            evento.preventDefault();
+            ocultarMensagemAuth();
+            const email=document.getElementById('recuperarEmail').value.trim().toLowerCase();
+            const botao=document.getElementById('btnEnviarRecuperacao');
+            if(!email){mostrarMensagemAuth('Informe o e-mail cadastrado.');return;}
+            botao.disabled=true;
+            botao.innerHTML='<span>ENVIANDO...</span><i class="fa-solid fa-spinner fa-spin"></i>';
+            try{
+                const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+                    redirectTo:window.location.origin+'/login'
+                });
+                if(error)throw error;
+                mostrarMensagemAuth('Se esse e-mail estiver cadastrado, enviaremos uma mensagem com o link para redefinir sua senha. Verifique também a caixa de spam.',true);
+                document.getElementById('recuperarEmail').value=email;
+            }catch(error){
+                console.error('Erro ao solicitar recuperação de senha:',error);
+                mostrarMensagemAuth(mensagemErroAmigavel(error,'Não foi possível enviar o e-mail agora. Aguarde alguns instantes e tente novamente.'));
+            }finally{
+                botao.disabled=false;
+                botao.innerHTML='<span>ENVIAR LINK DE RECUPERAÇÃO</span><i class="fa-solid fa-paper-plane"></i>';
+            }
+        }
+        function mostrarNovaSenha(){
+            document.getElementById('appShell').classList.add('hidden');
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('authLogin').classList.add('hidden');
+            document.getElementById('authCadastro').classList.add('hidden');
+            document.getElementById('authGoogleNickname').classList.add('hidden');
+            document.getElementById('authRecuperarSenha').classList.add('hidden');
+            document.getElementById('authNovaSenha').classList.remove('hidden');
+            ocultarMensagemAuth();
+            document.getElementById('novaSenha').value='';
+            document.getElementById('confirmaNovaSenha').value='';
         }
         async function salvarNovaSenha(evento){
             evento.preventDefault();const senha=document.getElementById('novaSenha').value,confirmacao=document.getElementById('confirmaNovaSenha').value;
