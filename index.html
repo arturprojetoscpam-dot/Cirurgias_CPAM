@@ -10916,7 +10916,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             const ano=dashMesSelecionado.getFullYear(),mes=dashMesSelecionado.getMonth()+1;
             const inicio=ano+'-'+String(mes).padStart(2,'0')+'-01';
             const proximoData=new Date(ano,mes,1),fim=proximoData.getFullYear()+'-'+String(proximoData.getMonth()+1).padStart(2,'0')+'-01';
-            const diasBR=Array.from({length:new Date(ano,mes,0).getDate()},(_,i)=>String(i+1).padStart(2,'0')+'/'+String(mes).padStart(2,'0')+'/'+ano;
+            const diasBR=Array.from({length:new Date(ano,mes,0).getDate()},(_,i)=>String(i+1).padStart(2,'0')+'/'+String(mes).padStart(2,'0')+'/'+ano);
             const campos='id,Data_da_Cirurgia,Situaçao,Carater_Atendimento,Especialidade,Mot_Cancelam,id_cancelamento,responsabilidade_cancelamento,cancelamentos(motivo,tipo)';
             cpamLoadingAtualizar(18,'Consultando o mês','Buscando somente os registros da competência selecionada');
             const [iso,br]=await Promise.all([
