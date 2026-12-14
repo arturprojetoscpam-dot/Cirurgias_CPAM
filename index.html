@@ -7614,7 +7614,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         function textoDadosCadastroConcluido(){
             const nome=document.getElementById('cpamCadastroNomeModal')?.textContent||'';
             const email=document.getElementById('cpamCadastroEmailModal')?.textContent||'';
-            return 'Cadastro no Sistema CPAM — solicitação de autorização\\nNome: '+nome+'\\nE-mail: '+email+'\\nMeu acesso está aguardando autorização. Solicito, por gentileza, a liberação pelo coordenador do meu setor.';
+            return 'Cadastro no Sistema CPAM — solicitação de autorização\nNome: '+nome+'\nE-mail: '+email+'\nMeu acesso está aguardando autorização. Solicito, por gentileza, a liberação pelo coordenador do meu setor.';
         }
         async function copiarDadosCadastroConcluido(){
             const texto=textoDadosCadastroConcluido();
@@ -7628,11 +7628,11 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         async function criarUsuarioPeloAdmin(evento){
             evento.preventDefault();
             if(!perfilAtual||perfilAtual.role!=='administrador'){exibirToast('Somente o administrador pode criar usuários.','erro');return;}
-            const nome=document.getElementById('adminNovoNome').value.trim().replace(/\\s+/g,' ');
+            const nome=document.getElementById('adminNovoNome').value.trim().replace(/\s+/g,' ');
             const email=document.getElementById('adminNovoEmail').value.trim().toLowerCase();
-            const cpf=document.getElementById('adminNovoCpf').value.replace(/\\D/g,'');
-            const funcao=document.getElementById('adminNovaFuncao').value.trim().replace(/\\s+/g,' ');
-            const nickname=document.getElementById('adminNovoNickname').value.trim().replace(/\\s+/g,' ');
+            const cpf=document.getElementById('adminNovoCpf').value.replace(/\D/g,'');
+            const funcao=document.getElementById('adminNovaFuncao').value.trim().replace(/\s+/g,' ');
+            const nickname=document.getElementById('adminNovoNickname').value.trim().replace(/\s+/g,' ');
             const password=document.getElementById('adminNovaSenha').value;
             const role=document.getElementById('adminNovoPerfil').value;
             const approval_status=document.getElementById('adminNovoStatus').value;
