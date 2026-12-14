@@ -368,6 +368,8 @@ Estas regras se aplicam à resposta de cirurgia, à solicitação de material pa
 - Laboratórios permitidos:
   - **CEDC - CENTRO ESPECIALIZADO DE DIAGNÓSTICO DO CÂNCER**
   - **CEDAPP - Laboratório CEDAPP**
+  - **Particular** — exigir o nome completo do laboratório em campo próprio e salvar em `cpam_biopsias.laboratorio_nome`. No Controle de Biópsias, identificar esse destino em azul.
+- Para laboratório Particular, manter o registro do envio e as pendências documentais, mas não presumir recebimento pelo SAME nem habilitar automaticamente uma etapa de entrega CEDAPP; qualquer fluxo de recebimento específico depende de definição do responsável.
 - A solicitação deve ficar vinculada ao UUID da cirurgia e ao paciente de origem. Manter um registro por cirurgia; se houver mais de uma peça/material, descrever todas no campo de texto livre, preservando a informação completa.
 - Não criar solicitação quando a resposta for Não ou não informada.
 - Uma solicitação já existente não pode ser apagada ao editar a cirurgia. Depois do envio, a peça e o laboratório ficam bloqueados para edição.
