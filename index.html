@@ -9169,52 +9169,7 @@ async function entrar(evento){
                   ${bloco('Conduta / plano pós-operatório',d.conduta)}
                   <div class="assinatura"><div class="linha"></div><strong>${escape(d.cirurgiao_nome)}</strong><span>Cirurgião Geral</span><span class="crm">CRM ${escape(d.cirurgiao_crm||'Não informado')}</span></div>
                 </main>
-              <style>
-/* Ajuste exclusivo da tipografia da data do mapa cirúrgico, seguindo o padrão da programação */
-#mapaCirurgicoData,
-#mapaCirurgicoData::-webkit-datetime-edit,
-#mapaCirurgicoData::-webkit-datetime-edit-fields-wrapper,
-#mapaCirurgicoData::-webkit-datetime-edit-text,
-#mapaCirurgicoData::-webkit-datetime-edit-month-field,
-#mapaCirurgicoData::-webkit-datetime-edit-day-field,
-#mapaCirurgicoData::-webkit-datetime-edit-year-field{
-  font-size:1.875rem!important;
-  font-weight:800!important;
-}
-@media (min-width:640px){
-  #mapaCirurgicoData,
-  #mapaCirurgicoData::-webkit-datetime-edit,
-  #mapaCirurgicoData::-webkit-datetime-edit-fields-wrapper,
-  #mapaCirurgicoData::-webkit-datetime-edit-text,
-  #mapaCirurgicoData::-webkit-datetime-edit-month-field,
-  #mapaCirurgicoData::-webkit-datetime-edit-day-field,
-  #mapaCirurgicoData::-webkit-datetime-edit-year-field{
-    font-size:2.25rem!important;
-  }
-}
-</style>
-
-
-<div id="cpamLinkSenhaModal" class="fixed inset-0 z-[10020] hidden items-center justify-center bg-slate-950/60 p-3 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="cpamLinkSenhaTitulo">
-<div class="w-full max-w-lg max-h-[92dvh] overflow-y-auto rounded-2xl border border-emerald-100 bg-white p-5 shadow-2xl sm:p-7">
-<div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800"><i class="fa-solid fa-key text-2xl"></i></div>
-<p class="mt-4 text-center text-[10px] font-extrabold uppercase tracking-[.16em] text-emerald-700">CPAM · Segurança de acesso</p>
-<h2 id="cpamLinkSenhaTitulo" class="mt-2 text-center text-xl font-extrabold text-slate-900">Link para criar senha</h2>
-<p class="mt-2 text-center text-sm leading-relaxed text-slate-600">Encaminhe este link ao funcionário. Ele poderá criar sua senha de forma privada, sem precisar informar a senha a você.</p>
-<div class="mt-5 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-<div><span class="block text-[10px] font-bold uppercase text-slate-500">Funcionário</span><strong id="cpamLinkSenhaNome" class="text-sm text-slate-900"></strong></div>
-<div><span class="block text-[10px] font-bold uppercase text-slate-500">E-mail</span><strong id="cpamLinkSenhaEmail" class="break-all text-sm text-slate-900"></strong></div>
-</div>
-<div class="mt-4"><label for="cpamLinkSenhaUrl" class="mb-1 block text-xs font-bold text-slate-700">Link individual</label><input id="cpamLinkSenhaUrl" readonly class="w-full rounded-xl border border-slate-300 bg-white p-3 text-xs text-slate-700" onclick="this.select()"></div>
-<p id="cpamLinkSenhaExpira" class="mt-2 text-center text-xs font-semibold text-amber-700"></p>
-<div class="mt-4 grid gap-2 sm:grid-cols-2">
-<button type="button" onclick="copiarLinkSenhaCPAM()" class="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50"><i class="fa-regular fa-copy"></i> Copiar link</button>
-<button type="button" onclick="enviarLinkSenhaWhatsApp()" class="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#176b45] px-3 py-2.5 text-sm font-bold text-white hover:bg-[#125638]"><i class="fa-brands fa-whatsapp"></i> Enviar pelo WhatsApp</button>
-</div>
-<p class="mt-3 text-center text-[11px] leading-relaxed text-slate-500">O link expira automaticamente em 24 horas e só pode ser usado uma vez. Ao gerar outro, o anterior deixa de funcionar.</p>
-<button type="button" onclick="fecharModalLinkSenha()" class="mt-4 min-h-11 w-full rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-200">Fechar</button>
-</div></div>
-</body></html>`;
+              </body></html>`;
             const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para imprimir a descrição cirúrgica.','erro');return;}w.document.open();w.document.write(html);w.document.close();
         }
         function abrirModalCirurgiaNova(){
