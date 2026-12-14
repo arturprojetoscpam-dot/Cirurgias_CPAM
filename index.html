@@ -7026,6 +7026,34 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   }
 }
 </style>
+
+<style id="cpam-biopsias-visual-pagination">
+#secControleBiopsias .cpam-biopsia-kpi{display:flex;min-width:0;min-height:112px;align-items:center;justify-content:space-between;gap:10px;padding:15px;text-align:left;border:1px solid var(--kpi-border);border-top:4px solid var(--kpi-accent);border-radius:14px;background:linear-gradient(135deg,var(--kpi-bg),#fff 82%);box-shadow:0 2px 7px rgba(15,23,42,.045);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;cursor:pointer}
+#secControleBiopsias .cpam-biopsia-kpi:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.09)}
+#secControleBiopsias .cpam-biopsia-kpi[aria-pressed="true"]{border-color:var(--kpi-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--kpi-accent) 18%,transparent),0 5px 14px rgba(15,23,42,.07)}
+#secControleBiopsias .cpam-biopsia-kpi-green{--kpi-accent:#15803D;--kpi-border:#BBE2C8;--kpi-bg:#EFFAF2}
+#secControleBiopsias .cpam-biopsia-kpi-blue{--kpi-accent:#2563EB;--kpi-border:#C7D9FC;--kpi-bg:#EFF5FF}
+#secControleBiopsias .cpam-biopsia-kpi-amber{--kpi-accent:#D97706;--kpi-border:#F5D7A5;--kpi-bg:#FFFAEB}
+#secControleBiopsias .cpam-biopsia-kpi-red{--kpi-accent:#DC2626;--kpi-border:#F5C6C6;--kpi-bg:#FFF1F1}
+#secControleBiopsias .cpam-biopsia-kpi-copy{display:flex;min-width:0;flex-direction:column;gap:8px}
+#secControleBiopsias .cpam-biopsia-kpi-label{font-size:10px;font-weight:800;letter-spacing:.055em;text-transform:uppercase;color:#475569;line-height:1.3}
+#secControleBiopsias .cpam-biopsia-kpi strong{font-size:30px;font-weight:800;line-height:1;color:var(--kpi-accent);font-variant-numeric:tabular-nums}
+#secControleBiopsias .cpam-biopsia-kpi-icon{display:flex;width:43px;height:43px;flex:0 0 43px;align-items:center;justify-content:center;border:1px solid var(--kpi-border);border-radius:12px;background:var(--kpi-bg);color:var(--kpi-accent);font-size:18px}
+#secControleBiopsias .cpam-biopsia-filter-label{display:block;margin-bottom:5px;font-size:13px;font-weight:700;color:#1E293B}
+#secControleBiopsias .cpam-biopsia-search{display:flex;min-width:0;height:42px;align-items:center;gap:9px;padding:0 12px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;text-align:left;transition:border-color .15s,box-shadow .15s}
+#secControleBiopsias .cpam-biopsia-search:focus-within{border-color:#15803D;box-shadow:0 0 0 3px rgba(21,128,61,.12)}
+#secControleBiopsias .cpam-biopsia-search>i{flex:0 0 auto;color:#64748B;font-size:14px}
+#secControleBiopsias .cpam-biopsia-search input{width:100%;height:40px;padding-left:0!important;text-align:left;color:#1E293B;font-size:12px}
+#secControleBiopsias #cpamBiopsiasFiltro{height:42px;min-height:42px;font-size:12px}
+#secControleBiopsias .cpam-biopsia-pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 2px;border-top:1px solid #E2E8F0;color:#475569;font-size:11px}
+#secControleBiopsias .cpam-biopsia-pagination-controls{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#secControleBiopsias .cpam-biopsia-page{min-width:32px;height:32px;padding:0 9px;border:1px solid #D8E1DC;border-radius:8px;background:#fff;color:#334155;font-size:11px;font-weight:700}
+#secControleBiopsias .cpam-biopsia-page[aria-current="page"]{border-color:#0F3D2E;background:#0F3D2E;color:#fff}
+#secControleBiopsias .cpam-biopsia-page:disabled{opacity:.4;cursor:not-allowed}
+#secControleBiopsias .cpam-biopsia-page-size{height:32px;border:1px solid #D8E1DC;border-radius:8px;background:#fff;padding:0 8px;color:#334155;font-size:11px}
+@media(max-width:520px){#secControleBiopsias .cpam-biopsia-kpi{min-height:100px;padding:11px}#secControleBiopsias .cpam-biopsia-kpi strong{font-size:27px}#secControleBiopsias .cpam-biopsia-kpi-icon{width:36px;height:36px;flex-basis:36px;font-size:15px}#secControleBiopsias .cpam-biopsia-pagination{align-items:flex-start;flex-direction:column}}
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -7929,18 +7957,18 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     </div>
     <button type="button" onclick="cpamBiopsiasCarregar()" class="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate"></i>Atualizar</button>
   </header>
-  <div class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
-    <article class="rounded-xl border border-slate-200 bg-white px-3 py-3"><p class="text-[9px] font-bold uppercase tracking-wide text-slate-500 sm:text-[10px]">Solicitações</p><strong id="cpamBiopsiasTotal" class="mt-1 block text-2xl font-extrabold leading-none text-slate-900">—</strong></article>
-    <article class="rounded-xl border border-slate-200 bg-white px-3 py-3"><p class="text-[9px] font-bold uppercase tracking-wide text-slate-500 sm:text-[10px]">Aguardando envio</p><strong id="cpamBiopsiasAguardandoEnvio" class="mt-1 block text-2xl font-extrabold leading-none text-blue-800">—</strong></article>
-    <article class="rounded-xl border border-slate-200 bg-white px-3 py-3"><p class="text-[9px] font-bold uppercase tracking-wide text-slate-500 sm:text-[10px]">Aguardando entrega</p><strong id="cpamBiopsiasAguardandoEntrega" class="mt-1 block text-2xl font-extrabold leading-none text-orange-800">—</strong></article>
-    <article class="rounded-xl border border-slate-200 bg-white px-3 py-3"><p class="text-[9px] font-bold uppercase tracking-wide text-slate-500 sm:text-[10px]">Pendências documentais</p><strong id="cpamBiopsiasPendenciasTotal" class="mt-1 block text-2xl font-extrabold leading-none text-amber-800">—</strong></article>
+  <div class="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4" id="cpamBiopsiasKpis">
+    <button type="button" data-biopsia-kpi="todas" onclick="cpamBiopsiasFiltrarKpi('todas')" class="cpam-biopsia-kpi cpam-biopsia-kpi-green" aria-pressed="true"><span class="cpam-biopsia-kpi-copy"><span class="cpam-biopsia-kpi-label">Solicitações</span><strong id="cpamBiopsiasTotal">—</strong></span><span class="cpam-biopsia-kpi-icon"><i class="fa-solid fa-clipboard-list"></i></span></button>
+    <button type="button" data-biopsia-kpi="envio" onclick="cpamBiopsiasFiltrarKpi('envio')" class="cpam-biopsia-kpi cpam-biopsia-kpi-blue" aria-pressed="false"><span class="cpam-biopsia-kpi-copy"><span class="cpam-biopsia-kpi-label">Aguardando envio</span><strong id="cpamBiopsiasAguardandoEnvio">—</strong></span><span class="cpam-biopsia-kpi-icon"><i class="fa-solid fa-box-open"></i></span></button>
+    <button type="button" data-biopsia-kpi="entrega" onclick="cpamBiopsiasFiltrarKpi('entrega')" class="cpam-biopsia-kpi cpam-biopsia-kpi-amber" aria-pressed="false"><span class="cpam-biopsia-kpi-copy"><span class="cpam-biopsia-kpi-label">Aguardando entrega</span><strong id="cpamBiopsiasAguardandoEntrega">—</strong></span><span class="cpam-biopsia-kpi-icon"><i class="fa-solid fa-clock"></i></span></button>
+    <button type="button" data-biopsia-kpi="documentos" onclick="cpamBiopsiasFiltrarKpi('documentos')" class="cpam-biopsia-kpi cpam-biopsia-kpi-red" aria-pressed="false"><span class="cpam-biopsia-kpi-copy"><span class="cpam-biopsia-kpi-label">Pendências documentais</span><strong id="cpamBiopsiasPendenciasTotal">—</strong></span><span class="cpam-biopsia-kpi-icon"><i class="fa-solid fa-file-circle-exclamation"></i></span></button>
   </div>
   <section class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
     <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
       <div class="min-w-0"><h3 class="text-sm font-extrabold text-slate-800">Solicitações registradas</h3><p class="mt-1 text-[11px] text-slate-500">Pesquise pelo paciente, peça retirada ou laboratório e filtre pela etapa.</p></div>
       <div class="grid w-full grid-cols-1 gap-2 sm:grid-cols-2 lg:max-w-2xl lg:flex-1">
-        <label class="block min-w-0"><span class="mb-1 block text-[10px] font-bold text-slate-600">Pesquisar biópsia</span><div class="flex min-w-0 items-center rounded-lg border border-slate-300 bg-white transition focus-within:border-emerald-600 focus-within:ring-2 focus-within:ring-emerald-100"><span class="flex h-10 w-10 shrink-0 items-center justify-center text-slate-400" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span><input id="cpamBiopsiasBusca" type="search" oninput="cpamBiopsiasAplicarFiltro()" placeholder="Nome, prontuário ou peça..." class="min-h-10 min-w-0 flex-1 border-0 bg-transparent py-2 pr-3 text-xs outline-none focus:ring-0"></div></label>
-        <label class="block min-w-0"><span class="mb-1 block text-[10px] font-bold text-slate-600">Situação</span><select id="cpamBiopsiasFiltro" onchange="cpamBiopsiasAplicarFiltro()" class="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"><option value="todas">Todas as biópsias</option><option value="envio">Aguardando envio</option><option value="entrega">Aguardando entrega</option><option value="concluidas">Concluídas</option><option value="documentos">Pendências de documentos</option></select></label>
+        <label class="block min-w-0"><span class="cpam-biopsia-filter-label">Pesquisar biópsia</span><div class="cpam-biopsia-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="cpamBiopsiasBusca" type="search" oninput="cpamBiopsiasAplicarFiltro()" placeholder="Nome, prontuário ou peça..." class="min-h-10 min-w-0 flex-1 border-0 bg-transparent py-2 pr-3 text-xs outline-none focus:ring-0"></div></label>
+        <label class="block min-w-0"><span class="cpam-biopsia-filter-label">Situação</span><select id="cpamBiopsiasFiltro" onchange="cpamBiopsiasAplicarFiltro()" class="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"><option value="todas">Todas as biópsias</option><option value="envio">Aguardando envio</option><option value="entrega">Aguardando entrega</option><option value="concluidas">Concluídas</option><option value="documentos">Pendências de documentos</option></select></label>
       </div>
     </div>
   </section>
