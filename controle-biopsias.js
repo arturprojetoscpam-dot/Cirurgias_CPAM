@@ -47,18 +47,19 @@
     return '<span class="mt-1 block text-[10px] text-slate-500">' + escapeHtml(formatarData(data)) + '</span>' + pessoa;
   }
 
-    function laboratorioLabel(valor) {
-    return valor === 'CEDC'
-      ? 'CEDC · Centro Especializado de Diagnóstico do Câncer'
-      : 'CEDAPP · Laboratório CEDAPP';
+    function laboratorioLabel(valor, nome) {
+    if (valor === 'CEDC') return 'CEDC · Centro Especializado de Diagnóstico do Câncer';
+    if (valor === 'PARTICULAR') return 'Particular · ' + (String(nome || '').trim() || 'Laboratório não informado');
+    return 'CEDAPP · Laboratório CEDAPP';
   }
 
-  function laboratorioBadge(valor) {
-    const cedc = valor === 'CEDC';
-    const classe = cedc
+  function laboratorioBadge(valor, nome) {
+    const classe = valor === 'CEDC'
       ? 'border-orange-300 bg-orange-100 text-orange-900'
-      : 'border-emerald-300 bg-emerald-100 text-emerald-900';
-    return '<span class="inline-flex max-w-full items-center rounded-md border px-2.5 py-1.5 text-[9px] font-extrabold leading-snug ' + classe + '">' + escapeHtml(laboratorioLabel(valor)) + '</span>';
+      : valor === 'PARTICULAR'
+        ? 'border-blue-300 bg-blue-100 text-blue-900'
+        : 'border-emerald-300 bg-emerald-100 text-emerald-900';
+    return '<span class="inline-flex max-w-full items-center rounded-md border px-2.5 py-1.5 text-[9px] font-extrabold leading-snug ' + classe + '">' + escapeHtml(laboratorioLabel(valor, nome)) + '</span>';
   }
 
   function statusRegistro(r) {
@@ -69,7 +70,9 @@
   }
 
   function dataEntrega(r) {
-    return r.laboratorio === 'CEDC' ? r.entregue_same_em : r.entregue_bloco_em;
+    if (r.laboratorio === 'CEDC') return r.entregue_same_em;
+    if (r.laboratorio === 'CEDAPP') return r.entregue_bloco_em;
+    return null;
   }
 
   // Aplica a pesquisa e a situação selecionada na própria lista carregada.
@@ -81,7 +84,7 @@
     return registros.filter(r => {
       const texto = [
         r.paciente_nome, r.paciente_codigo, r.peca_retirada,
-        r.laboratorio, r.procedimento, r.documento_pendencia_descricao
+        r.laboratorio, r.laboratorio_nome, r.procedimento, r.documento_pendencia_descricao
       ].filter(Boolean).join(' ').toLocaleLowerCase('pt-BR');
       if (busca && !texto.includes(busca)) return false;
       const entrega = dataEntrega(r);
@@ -137,11 +140,12 @@
     const historico = '<div class="grid grid-cols-1 gap-2 sm:grid-cols-3">' +
       '<div class="rounded-lg bg-slate-50 px-3 py-2"><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">Solicitação</span>' + etapaInfo(r.solicitado_em,r.solicitado_por_nome) + '</div>' +
       '<div class="rounded-lg bg-slate-50 px-3 py-2"><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">Envio</span>' + etapaInfo(r.enviado_em,r.enviado_por_nome) + '</div>' +
-      '<div class="rounded-lg bg-slate-50 px-3 py-2"><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">' + (r.laboratorio === 'CEDC' ? 'Recebimento SAME' : 'Entrega Bloco') + '</span>' + etapaInfo(entrega,r.laboratorio === 'CEDC' ? r.entregue_same_por_nome : r.entregue_bloco_por_nome) + '</div></div>';
+      '<div class="rounded-lg bg-slate-50 px-3 py-2"><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">' + (r.laboratorio === 'CEDC' ? 'Recebimento SAME' : r.laboratorio === 'CEDAPP' ? 'Entrega Bloco' : 'Destino particular') + '</span>' + etapaInfo(entrega,r.laboratorio === 'CEDC' ? r.entregue_same_por_nome : r.entregue_bloco_por_nome) + '</div></div>';
     const observacoes = (r.observacao_bloco ? '<p class="mt-3 whitespace-pre-wrap text-xs text-slate-700"><strong>Observação do Bloco:</strong> ' + escapeHtml(r.observacao_bloco) + '</p>' : '') +
       (r.entregue_same_em ? '<div class="mt-3 rounded-lg border border-violet-100 bg-violet-50/60 p-3"><strong class="text-xs text-violet-950"><i class="fa-solid fa-file-circle-check mr-1"></i>Recebimento registrado pelo SAME</strong><p class="mt-1 text-[11px] text-slate-700">' + formatarData(r.entregue_same_em) + ' · Entregue a: ' + escapeHtml(r.entregue_same_destinatario || 'Não informado') + '</p>' + (r.entregue_same_documento_path ? '<button type="button" onclick="cpamBiopsiasAbrirDocumento(&quot;' + r.id + '&quot;)" class="mt-2 text-[11px] font-bold text-violet-800 underline">Ver documento</button>' : '') + (r.entregue_same_observacao ? '<p class="mt-2 border-t border-violet-100 pt-2 text-[11px] text-slate-700">' + escapeHtml(r.entregue_same_observacao) + '</p>' : '') + '</div>' : '');
     const historicoCard = '<section class="min-w-0 rounded-lg border border-slate-200 bg-white p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Histórico e observações</p><details class="mt-2"><summary class="inline-flex min-h-8 cursor-pointer list-none items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[10px] font-semibold text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-clock-rotate-left"></i>Consultar histórico completo</summary><div class="mt-3">' + historico + observacoes + '</div></details>' + (!r.observacao_bloco && !r.entregue_same_observacao ? '<p class="mt-2 text-[10px] text-slate-400">Sem observações adicionais.</p>' : '') + '</section>';
-    const laboratorioCard = '<div class="min-w-0 rounded-lg border px-3 py-2.5 shadow-sm ' + (r.laboratorio === 'CEDC' ? 'border-orange-700 bg-orange-600' : 'border-emerald-800 bg-emerald-700') + '"><span class="block text-[9px] font-bold uppercase tracking-wide text-white/85">Laboratório de destino</span><div class="mt-1 text-xs font-extrabold leading-snug text-white">' + escapeHtml(laboratorioLabel(r.laboratorio)) + '</div></div>';
+    const corLaboratorio = r.laboratorio === 'CEDC' ? 'border-orange-700 bg-orange-600' : r.laboratorio === 'PARTICULAR' ? 'border-blue-700 bg-blue-600' : 'border-emerald-800 bg-emerald-700';
+    const laboratorioCard = '<div class="min-w-0 rounded-lg border px-3 py-2.5 shadow-sm ' + corLaboratorio + '"><span class="block text-[9px] font-bold uppercase tracking-wide text-white/85">Laboratório de destino</span><div class="mt-1 text-xs font-extrabold leading-snug text-white">' + escapeHtml(laboratorioLabel(r.laboratorio, r.laboratorio_nome)) + '</div></div>'
     const statusCard = '<div class="min-w-0 rounded-lg border px-3 py-2.5 ' + status.css + '"><span class="block text-[9px] font-bold uppercase tracking-wide opacity-75">Status</span><span class="mt-1 block text-[10px] font-extrabold leading-snug">' + status.label + '</span></div>';
     return '<article class="cpam-biopsia-card min-w-0 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm transition hover:border-slate-300 sm:p-4">' +
       '<div class="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-x-4 lg:gap-y-3">' +
@@ -307,7 +311,9 @@
       laboratorio: dados.laboratorio
     };
     if (!payload.peca_retirada) throw new Error('Descreva a peça retirada para registrar a solicitação.');
-    if (!['CEDC', 'CEDAPP'].includes(payload.laboratorio)) throw new Error('Selecione o laboratório de destino.');
+    if (!['CEDC', 'CEDAPP', 'PARTICULAR'].includes(payload.laboratorio)) throw new Error('Selecione o laboratório de destino.');
+    payload.laboratorio_nome = payload.laboratorio === 'PARTICULAR' ? String(dados.laboratorio_nome || '').trim() : null;
+    if (payload.laboratorio === 'PARTICULAR' && !payload.laboratorio_nome) throw new Error('Informe o nome do laboratório particular.');
     const existente = await obterPorCirurgia(dados.cirurgia_id);
     if (existente && !podeBloco()) return existente;
     const { data, error } = await supabaseClient.from('cpam_biopsias')
