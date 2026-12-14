@@ -62,12 +62,10 @@
   }
 
   function statusRegistro(r) {
-    if (r.documento_pendente) return { label: 'PENDÊNCIA DOCUMENTAL', css: 'border-amber-200 bg-amber-50 text-amber-900' };
-    if (r.laboratorio === 'CEDC' && !r.entregue_same_em) return { label: r.enviado_em ? 'AGUARDANDO RECEBIMENTO DO SAME' : 'AGUARDANDO SAME · ENVIO NÃO REGISTRADO', css: 'border-violet-200 bg-violet-50 text-violet-900' };
-    if (r.laboratorio === 'CEDC' && r.entregue_same_em && !r.enviado_em) return { label: 'ENTREGUE PELO SAME · ENVIO NÃO REGISTRADO', css: 'border-amber-200 bg-amber-50 text-amber-900' };
-    if (!r.enviado_em) return { label: 'AGUARDANDO ENVIO', css: 'border-blue-200 bg-blue-50 text-blue-900' };
-    if (r.laboratorio === 'CEDAPP' && !r.entregue_bloco_em) return { label: 'AGUARDANDO ENTREGA DO BLOCO', css: 'border-orange-200 bg-orange-50 text-orange-900' };
-    return { label: 'CONCLUÍDA', css: 'border-emerald-200 bg-emerald-50 text-emerald-900' };
+    if (r.documento_pendente) return { label: 'DOCUMENTAÇÃO PENDENTE', css: 'border-amber-200 bg-amber-50 text-amber-900' };
+    if (r.laboratorio === 'CEDC' && r.entregue_same_em) return { label: 'LAUDO ENTREGUE', css: 'border-emerald-200 bg-emerald-50 text-emerald-900' };
+    if (r.enviado_em) return { label: 'PEÇA ENVIADA PARA O LABORATÓRIO', css: 'border-blue-200 bg-blue-50 text-blue-900' };
+    return { label: 'PEÇA NÃO ENVIADA', css: 'border-slate-200 bg-slate-50 text-slate-700' };
   }
 
   function dataEntrega(r) {
