@@ -6593,14 +6593,14 @@ body #toastContainer>*{pointer-events:auto!important}
   }
 }
 
-/* Identidade mobile compacta: mantém alinhamento à esquerda sem aumentar a altura do login. */
+/* Identidade mobile centralizada, mantendo dimensões compactas para preservar o formulário na tela. */
 @media (max-width:850px) {
   #authScreen .login-card-logo {
-    justify-content:flex-start!important;
+    justify-content:center!important;
     align-items:center!important;
-    text-align:left!important;
-    padding-left:20px!important;
-    padding-right:20px!important;
+    text-align:center!important;
+    padding-left:16px!important;
+    padding-right:16px!important;
     min-height:96px!important;
     padding-top:8px!important;
     padding-bottom:4px!important;
@@ -6610,14 +6610,14 @@ body #toastContainer>*{pointer-events:auto!important}
     max-height:74px!important;
     max-width:min(78vw,220px)!important;
     width:auto!important;
-    margin:0!important;
-    object-position:left center!important;
+    margin:0 auto!important;
+    object-position:center!important;
     filter:brightness(0) invert(1)!important;
   }
   #authScreen .login-mobile-institution {
-    text-align:left!important;
-    padding-left:20px!important;
-    padding-right:20px!important;
+    text-align:center!important;
+    padding-left:16px!important;
+    padding-right:16px!important;
     font-size:clamp(17px,4.7vw,19px)!important;
     line-height:1.2!important;
     font-weight:850!important;
@@ -6628,7 +6628,7 @@ body #toastContainer>*{pointer-events:auto!important}
   }
   #authScreen .login-mobile-institution span {
     display:block!important;
-    text-align:left!important;
+    text-align:center!important;
     margin-top:4px!important;
     font-size:clamp(13px,3.7vw,14px)!important;
     line-height:1.2!important;
@@ -6636,16 +6636,17 @@ body #toastContainer>*{pointer-events:auto!important}
     letter-spacing:0!important;
   }
   #authScreen .login-mobile-institution:after {
-    left:20px!important;
+    left:50%!important;
     right:auto!important;
-    transform:none!important;
+    transform:translateX(-50%)!important;
     bottom:5px!important;
   }
 }
 @media (max-width:380px) {
   #authScreen .login-card-logo {
     min-height:88px!important;
-    padding-left:18px!important;
+    padding-left:14px!important;
+    padding-right:14px!important;
   }
   #authScreen .login-card-logo img {
     height:68px!important;
@@ -6653,12 +6654,12 @@ body #toastContainer>*{pointer-events:auto!important}
     max-width:min(78vw,200px)!important;
   }
   #authScreen .login-mobile-institution {
-    padding-left:18px!important;
+    padding-left:14px!important;
+    padding-right:14px!important;
     font-size:17px!important;
     padding-bottom:11px!important;
   }
   #authScreen .login-mobile-institution span {font-size:13px!important}
-  #authScreen .login-mobile-institution:after {left:18px!important}
 }
 @media (max-width:850px) and (max-height:740px) {
   #authScreen .login-card-logo {min-height:82px!important}
