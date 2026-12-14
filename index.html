@@ -6734,98 +6734,30 @@ body #toastContainer>*{pointer-events:auto!important}
 </style>
 
 
-<style id="cpam-desktop-login-responsive">
-/* CPAM — desktop compacto, com largura máxima e adaptação por viewport */
-@media (min-width: 851px) {
-  #authScreen.login-screen {
-    box-sizing:border-box!important;
-    align-items:center!important;
-    justify-content:center!important;
-    overflow-x:hidden!important;
-    overflow-y:auto!important;
-    min-height:100vh!important;
-    min-height:100dvh!important;
-    padding:clamp(16px,3vh,28px) clamp(16px,2.5vw,36px)!important;
-  }
-  #authScreen .login-card {
-    box-sizing:border-box!important;
-    width:100%!important;
-    max-width:1120px!important;
-    min-height:0!important;
-    height:auto!important;
-    grid-template-columns:minmax(300px,.82fr) minmax(0,1fr)!important;
-    align-items:stretch!important;
-    margin:0 auto!important;
-  }
-  #authScreen .login-brand {
-    box-sizing:border-box!important;
-    min-width:0!important;
-    min-height:600px!important;
-    padding:clamp(28px,3vw,42px)!important;
-  }
-  #authScreen .login-brand-content {max-width:440px!important;margin:auto 0}
-  #authScreen .login-logo {width:min(100%,360px)!important}
-  #authScreen .login-logo img {max-height:112px!important}
-  #authScreen .login-brand-footer {flex-wrap:wrap!important;margin-top:28px!important}
-  #authScreen .login-panel {
-    box-sizing:border-box!important;
-    min-width:0!important;
-    min-height:0!important;
-    justify-content:center!important;
-  }
-  #authScreen .login-form-wrap {
-    box-sizing:border-box!important;
-    width:100%!important;
-    max-width:590px!important;
-    margin:auto!important;
-    padding:clamp(28px,3.2vw,42px)!important;
-  }
-  #authScreen .login-panel-footer {
-    flex-wrap:wrap!important;
-    gap:8px 16px!important;
-    padding:14px 24px!important;
-  }
-  #authScreen #formCadastro {
-    display:grid!important;
-    grid-template-columns:repeat(2,minmax(0,1fr))!important;
-    column-gap:14px!important;
-    row-gap:13px!important;
-    align-items:start!important;
-  }
-  #authScreen #formCadastro .login-field {min-width:0!important}
-  #authScreen #formCadastro .login-field:nth-child(1),
-  #authScreen #formCadastro .login-field:nth-child(5),
-  #authScreen #formCadastro .login-submit {grid-column:1/-1!important}
-  #authScreen #formCadastro .login-input-wrap {width:100%!important;min-width:0!important}
-  #authScreen #formCadastro .login-input-wrap input {
-    min-width:0!important;
-    font-size:14px!important;
-  }
-  #authScreen #formCadastro .login-input-wrap input::placeholder {font-size:11px!important}
-  #authScreen #formCadastro .login-submit {width:100%!important;margin-top:3px!important}
+
+
+
+<style id="cpam-new-user-page-scroll">
+/* A tela de criação de usuário mantém o layout original; libera a rolagem vertical da página. */
+html:has(#secAdminCriarUsuario:not(.hidden)),
+body:has(#secAdminCriarUsuario:not(.hidden)) {
+  height:auto!important;
+  min-height:100%!important;
+  overflow-y:auto!important;
 }
-@media (min-width:851px) and (max-width:1050px) {
-  #authScreen .login-card {
-    max-width:900px!important;
-    grid-template-columns:minmax(250px,.72fr) minmax(0,1fr)!important;
-  }
-  #authScreen .login-brand {min-height:560px!important;padding:26px!important}
-  #authScreen .login-form-wrap {padding:28px!important}
-  #authScreen #formCadastro {grid-template-columns:minmax(0,1fr)!important}
-  #authScreen #formCadastro .login-field,
-  #authScreen #formCadastro .login-field:nth-child(1),
-  #authScreen #formCadastro .login-field:nth-child(5),
-  #authScreen #formCadastro .login-submit {grid-column:1!important}
+#appShell:has(#secAdminCriarUsuario:not(.hidden)) {
+  height:auto!important;
+  min-height:100vh!important;
+  overflow:visible!important;
 }
-@media (min-width:851px) and (max-height:760px) {
-  #authScreen.login-screen {align-items:flex-start!important;padding-top:12px!important;padding-bottom:12px!important}
-  #authScreen .login-brand {min-height:0!important;padding-top:24px!important;padding-bottom:20px!important}
-  #authScreen .login-form-wrap {padding-top:22px!important;padding-bottom:22px!important}
-  #authScreen .login-brand-footer {margin-top:20px!important}
-  #authScreen .login-form {gap:14px!important;margin-top:20px!important}
+#secAdminCriarUsuario:not(.hidden) {
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
 }
 </style>
-
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
