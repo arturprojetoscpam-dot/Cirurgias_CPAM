@@ -6733,6 +6733,110 @@ body #toastContainer>*{pointer-events:auto!important}
 }
 </style>
 
+
+<style id="cpam-desktop-login-responsive">
+/* CPAM — autenticação desktop responsiva e cadastro com melhor aproveitamento de espaço */
+@media (min-width: 851px) {
+  #authScreen.login-screen {
+    box-sizing:border-box!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    min-height:100vh;
+    min-height:100dvh;
+    padding:clamp(14px,2.5vh,30px) clamp(16px,3vw,48px)!important;
+  }
+  #authScreen .login-card {
+    box-sizing:border-box!important;
+    width:min(1360px,100%)!important;
+    min-height:0!important;
+    height:auto!important;
+    grid-template-columns:minmax(340px,.88fr) minmax(0,1.12fr)!important;
+    align-items:stretch!important;
+    margin:auto!important;
+  }
+  #authScreen .login-brand {
+    box-sizing:border-box!important;
+    min-height:100%!important;
+    padding:clamp(30px,4vw,58px)!important;
+  }
+  #authScreen .login-brand-content {max-width:520px!important;margin:auto 0}
+  #authScreen .login-logo {width:min(100%,430px)!important}
+  #authScreen .login-logo img {max-height:clamp(88px,12vh,132px)!important}
+  #authScreen .login-panel {
+    min-width:0!important;
+    min-height:0!important;
+    justify-content:flex-start!important;
+  }
+  #authScreen .login-form-wrap {
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:760px!important;
+    margin:auto!important;
+    padding:clamp(28px,4vh,54px) clamp(28px,4vw,64px)!important;
+  }
+  #authScreen .login-panel-footer {
+    flex-wrap:wrap!important;
+    margin-top:auto!important;
+    padding:16px clamp(20px,3vw,34px)!important;
+  }
+  #authScreen #authCadastro .login-title,
+  #authScreen #authCadastro .login-subtitle {max-width:680px}
+  #authScreen #formCadastro {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    column-gap:18px!important;
+    row-gap:15px!important;
+    align-items:start!important;
+  }
+  #authScreen #formCadastro .login-field {min-width:0!important}
+  #authScreen #formCadastro .login-field:nth-child(1),
+  #authScreen #formCadastro .login-field:nth-child(5),
+  #authScreen #formCadastro .login-submit {
+    grid-column:1/-1!important;
+  }
+  #authScreen #formCadastro .login-input-wrap {min-width:0!important}
+  #authScreen #formCadastro .login-input-wrap input {
+    min-width:0!important;
+    font-size:14px!important;
+  }
+  #authScreen #formCadastro .login-input-wrap input::placeholder {
+    font-size:12px!important;
+  }
+  #authScreen #formCadastro .login-submit {
+    width:100%!important;
+    margin-top:4px!important;
+  }
+  #authScreen #authCadastro .login-auth-divider,
+  #authScreen #authCadastro .login-google-btn,
+  #authScreen #authCadastro .login-register-switch {
+    max-width:100%!important;
+  }
+}
+@media (min-width:851px) and (max-width:1100px) {
+  #authScreen .login-card {grid-template-columns:minmax(290px,.78fr) minmax(0,1.22fr)!important}
+  #authScreen .login-brand {padding:30px!important}
+  #authScreen .login-form-wrap {padding:30px!important}
+  #authScreen .login-brand h1 {font-size:clamp(21px,2.4vw,26px)!important}
+  #authScreen .login-description {font-size:13px!important}
+}
+@media (min-width:851px) and (max-height:760px) {
+  #authScreen.login-screen {align-items:flex-start!important;padding-top:12px!important;padding-bottom:12px!important}
+  #authScreen .login-brand {padding-top:28px!important;padding-bottom:22px!important}
+  #authScreen .login-form-wrap {padding-top:24px!important;padding-bottom:24px!important}
+  #authScreen .login-title {margin-top:16px!important}
+  #authScreen .login-form {gap:14px!important;margin-top:20px!important}
+  #authScreen .login-status {margin-top:18px!important}
+  #authScreen .login-brand-footer {margin-top:24px!important}
+}
+@media (min-width:851px) and (max-width:1050px) {
+  #authScreen #formCadastro {column-gap:12px!important}
+  #authScreen #formCadastro .login-input-wrap>i:first-child {width:38px!important;flex-basis:38px!important}
+  #authScreen #formCadastro .login-eye {width:40px!important;flex-basis:40px!important}
+}
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
