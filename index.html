@@ -12413,7 +12413,7 @@ async function renderizarPacientesAgendadosHoje(){
                     '<td class="p-3"><input id="funcao-usuario-'+p.user_id+'" value="'+escaparHtml(p.institutional_function||'')+'" placeholder="Função no Arlinda" class="w-40 rounded-lg border border-slate-300 p-2 text-xs" maxlength="120"></td>'+
                     '<td class="p-3"><select id="role-'+p.user_id+'" class="rounded-lg border border-slate-300 p-2 text-xs">'+opts+'</select></td>'+
                     '<td class="p-3"><select id="approval-'+p.user_id+'" class="rounded-lg border border-slate-300 p-2 text-xs"><option value="pending"'+(p.approval_status==='pending'?' selected':'')+'>Aguardando autorização</option><option value="active"'+(p.approval_status==='active'?' selected':'')+'>Autorizado</option><option value="blocked"'+(p.approval_status==='blocked'?' selected':'')+'>Suspenso</option></select></td>'+
-                    '<td class="p-3"><div class="flex flex-wrap gap-2"><button onclick="salvarPerfilUsuario(&quot;'+p.user_id+'&quot;)" class="rounded-lg bg-teal-700 px-3 py-2 text-xs font-semibold text-white">Salvar</button>'+(p.password_setup_required?'<button onclick="gerarNovoLinkSenha(&quot;'+p.user_id+'&quot;)" class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800"><i class="fa-solid fa-link mr-1"></i>Gerar novo link</button>':'')+'</div></td></tr>';
+                    '<td class="p-3"><div class="flex flex-wrap gap-2"><button onclick="salvarPerfilUsuario(&quot;'+p.user_id+'&quot;)" class="rounded-lg bg-teal-700 px-3 py-2 text-xs font-semibold text-white">Salvar</button>'+(p.password_setup_required?'<button onclick="gerarNovoLinkSenha(&quot;'+p.user_id+'&quot;)" class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-800"><i class="fa-solid fa-link mr-1"></i>Gerar novo link inicial</button>':'')+'<button onclick="enviarLinkRedefinicao(&quot;'+encodeURIComponent(p.email||'')+'&quot;)" class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-800"><i class="fa-solid fa-key mr-1"></i>Redefinir senha</button></div></td></tr>';
             }).join('')||'<tr><td colspan="7" class="p-4 text-center text-slate-400">Nenhum usuário cadastrado.</td></tr>';
         }
         async function carregarVinculosProfissionais(){
@@ -12488,22 +12488,24 @@ async function renderizarPacientesAgendadosHoje(){
         async function enviarLinkRedefinicao(emailCodificado){if(!perfilAtual||perfilAtual.role!=='administrador')return;const email=decodeURIComponent(emailCodificado||'');if(!email)return;const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:'https://cirurgiascpam.vercel.app/login?redefinir-senha=1'});if(error){exibirToast(mensagemErroAmigavel(error,'Não foi possível enviar o link de redefinição. Confira o e-mail e tente novamente.'),'erro');return;}exibirToast('Link de redefinição enviado para '+email+'.','sucesso');}
         async function salvarPerfilUsuario(id){
             if(!perfilAtual||perfilAtual.role!=='administrador')return;
-            const botao=document.querySelector('#gridUsuarios button[onclick*="'+id+'"]');
+            const botoes=Array.from(document.querySelectorAll('#gridUsuarios button'));
+            const botao=botoes.find(b=>b.getAttribute('onclick')?.includes(id)&&b.textContent.includes('Salvar'));
             const role=document.getElementById('role-'+id).value;
-            const approvalStatus=document.getElementById('approval-'+id).value;
-            const active=approvalStatus==='active';
+            const approval_status=document.getElementById('approval-'+id).value;
             const full_name=document.getElementById('nome-usuario-'+id).value.trim();
+            const cpf=(document.getElementById('cpf-usuario-'+id).value||'').replace(/\\D/g,'');
+            const institutional_function=document.getElementById('funcao-usuario-'+id).value.trim();
             if(botao){botao.disabled=true;botao.textContent='Salvando...';}
             try{
-                const {error}=await supabaseClient.from('user_profiles')
-                     .update({role:role,active:active,approval_status:approvalStatus,full_name:full_name||null,cpf:(document.getElementById('cpf-usuario-'+id).value||'').replace(/\\D/g,'')||null,institutional_function:document.getElementById('funcao-usuario-'+id).value.trim()||null})
-                    .eq('user_id',id);
-                if(error)throw error;
-                exibirToast(active?'Usuário ativado e alterações salvas.':'Alterações do usuário salvas.','sucesso');
+                const {data,error}=await supabaseClient.functions.invoke('cpam-admin-create-user',{
+                    body:{action:'update_profile',user_id:id,role,approval_status,full_name,cpf,institutional_function}
+                });
+                if(error){let msg='Não foi possível salvar as alterações do usuário.';try{const r=await error.context?.json();if(r?.error)msg=r.error;}catch(_){}throw new Error(msg);}
+                if(!data?.ok)throw new Error(data?.error||'Não foi possível salvar as alterações do usuário.');
+                const active=approval_status==='active';
+                exibirToast(active?'Usuário autorizado e alterações salvas.':'Alterações do usuário salvas.','sucesso');
                 if(id===usuarioAtual.id&&(!active||role!=='administrador')){
-                    await supabaseClient.auth.signOut();
-                    mostrarLogin();
-                    return;
+                    await supabaseClient.auth.signOut();mostrarLogin();return;
                 }
                 if(id===usuarioAtual.id){
                     perfilAtual.full_name=full_name;
@@ -12513,10 +12515,8 @@ async function renderizarPacientesAgendadosHoje(){
                 await carregarUsuarios();
             }catch(error){
                 console.error('Erro ao salvar perfil do usuário:',error);
-                exibirToast(mensagemErroAmigavel(error,'Não foi possível salvar as alterações do usuário. Confira os dados e tente novamente.'),'erro');
-            }finally{
-                if(botao){botao.disabled=false;botao.textContent='Salvar';}
-            }
+                exibirToast(error.message||'Não foi possível salvar as alterações do usuário.','erro');
+            }finally{if(botao){botao.disabled=false;botao.textContent='Salvar';}}
         }
 
     </script>
