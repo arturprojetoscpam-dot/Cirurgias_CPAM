@@ -156,6 +156,9 @@
       '<div class="flex min-w-0 flex-col items-start gap-2"><div class="flex flex-wrap gap-1.5">' + botoesAcoes(r) + '</div><details class="w-full border-t border-slate-100 pt-2"><summary class="cursor-pointer text-[10px] font-semibold text-slate-500 hover:text-emerald-800">Histórico e observações</summary><div class="mt-3">' + historico + extra + '</div></details></div>' +
       '</div></article>';
   }
+  let paginaAtual = 1;
+  let itensPorPagina = 10;
+
   function renderizar() {
     const box = document.getElementById('cpamBiopsiasLista');
     if (!box) return;
@@ -168,12 +171,45 @@
     if (envio) envio.textContent = String(registros.filter(r => !r.enviado_em && !(r.laboratorio === 'CEDC' && r.entregue_same_em)).length);
     if (entrega) entrega.textContent = String(registros.filter(r => (r.laboratorio === 'CEDC' || r.enviado_em) && !dataEntrega(r)).length);
     if (documentos) documentos.textContent = String(registros.filter(r => r.documento_pendente).length);
+    const filtroAtual = String(document.getElementById('cpamBiopsiasFiltro')?.value || 'todas');
+    document.querySelectorAll('#cpamBiopsiasKpis [data-biopsia-kpi]').forEach(card => {
+      card.setAttribute('aria-pressed', card.getAttribute('data-biopsia-kpi') === filtroAtual ? 'true' : 'false');
+    });
+    const paginas = Math.max(1, Math.ceil(lista.length / itensPorPagina));
+    paginaAtual = Math.min(paginaAtual, paginas);
+    const inicio = (paginaAtual - 1) * itensPorPagina;
+    const pagina = lista.slice(inicio, inicio + itensPorPagina);
     if (!lista.length) {
       box.innerHTML = '<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-12 text-center"><i class="fa-solid fa-microscope text-2xl text-slate-400"></i><p class="mt-3 text-sm font-bold text-slate-800">Nenhuma biópsia encontrada</p><p class="mt-1 text-xs text-slate-500">As solicitações aparecem aqui após a resposta da cirurgia com biópsia.</p></div>';
       return;
     }
-    box.innerHTML = '<div class="space-y-3 xl:hidden">' + lista.map(cartao).join('') + '</div>' +
-      '<div class="hidden overflow-hidden rounded-xl border border-slate-200 bg-white xl:block"><div class="grid grid-cols-[minmax(190px,1.25fr)_minmax(150px,1fr)_minmax(175px,1fr)_minmax(245px,1.45fr)] gap-5 border-b border-slate-200 bg-slate-50/80 px-4 py-3 text-[9px] font-extrabold uppercase tracking-wider text-slate-500"><span>Paciente e cirurgia</span><span>Peça e destino</span><span>Situação</span><span>Acompanhamento e ações</span></div>' + lista.map(linhaTabela).join('') + '</div>';
+    const numeros = [];
+    const primeiro = Math.max(1, Math.min(paginaAtual - 2, paginas - 4));
+    for (let p = primeiro; p <= Math.min(paginas, primeiro + 4); p++) numeros.push(p);
+    const paginacao = '<div class="cpam-biopsia-pagination"><div class="flex flex-wrap items-center gap-3"><span>Mostrando <strong class="text-slate-800">' + (inicio + 1) + ' a ' + Math.min(inicio + pagina.length, lista.length) + ' de ' + lista.length + '</strong> registros</span><label class="flex items-center gap-2">Por página <select class="cpam-biopsia-page-size" aria-label="Registros por página" onchange="cpamBiopsiasAlterarTamanho(this.value)"><option value="10"' + (itensPorPagina === 10 ? ' selected' : '') + '>10</option><option value="15"' + (itensPorPagina === 15 ? ' selected' : '') + '>15</option><option value="25"' + (itensPorPagina === 25 ? ' selected' : '') + '>25</option></select></label></div><div class="cpam-biopsia-pagination-controls"><button type="button" class="cpam-biopsia-page" onclick="cpamBiopsiasMudarPagina(' + (paginaAtual - 1) + ')" ' + (paginaAtual === 1 ? 'disabled' : '') + '>Anterior</button>' + numeros.map(p => '<button type="button" class="cpam-biopsia-page" onclick="cpamBiopsiasMudarPagina(' + p + ')" ' + (p === paginaAtual ? 'aria-current="page"' : '') + '>' + p + '</button>').join('') + '<button type="button" class="cpam-biopsia-page" onclick="cpamBiopsiasMudarPagina(' + (paginaAtual + 1) + ')" ' + (paginaAtual === paginas ? 'disabled' : '') + '>Próxima</button></div></div>';
+    box.innerHTML = '<div class="space-y-3 xl:hidden">' + pagina.map(cartao).join('') + '</div>' +
+      '<div class="hidden overflow-hidden rounded-xl border border-slate-200 bg-white xl:block"><div class="grid grid-cols-[minmax(190px,1.25fr)_minmax(150px,1fr)_minmax(175px,1fr)_minmax(245px,1.45fr)] gap-5 border-b border-slate-200 bg-slate-50/80 px-4 py-3 text-[9px] font-extrabold uppercase tracking-wider text-slate-500"><span>Paciente e cirurgia</span><span>Peça e destino</span><span>Situação</span><span>Acompanhamento e ações</span></div>' + pagina.map(linhaTabela).join('') + '</div>' + paginacao;
+  }
+
+  function mudarPagina(pagina) {
+    paginaAtual = Math.max(1, Number(pagina) || 1);
+    renderizar();
+  }
+
+  function alterarTamanho(valor) {
+    itensPorPagina = [10, 15, 25].includes(Number(valor)) ? Number(valor) : 10;
+    paginaAtual = 1;
+    renderizar();
+  }
+
+  function filtrarKpi(filtro) {
+    const select = document.getElementById('cpamBiopsiasFiltro');
+    const busca = document.getElementById('cpamBiopsiasBusca');
+    if (select) select.value = ['envio', 'entrega', 'documentos'].includes(filtro) ? filtro : 'todas';
+    if (busca) busca.value = '';
+    paginaAtual = 1;
+    renderizar();
+    document.getElementById('cpamBiopsiasLista')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   async function buscar(filtroDocumentos) {
@@ -472,7 +508,10 @@
   window.cpamBiopsiasSalvarSolicitacao = salvarSolicitacao;
   window.cpamBiopsiasCarregar = carregar;
   window.cpamBiopsiasCarregarPendenciasBloco = carregarPendenciasBloco;
-  window.cpamBiopsiasAplicarFiltro = renderizar;
+  window.cpamBiopsiasAplicarFiltro = function(){ paginaAtual = 1; renderizar(); };
+  window.cpamBiopsiasMudarPagina = mudarPagina;
+  window.cpamBiopsiasAlterarTamanho = alterarTamanho;
+  window.cpamBiopsiasFiltrarKpi = filtrarKpi;
   window.cpamBiopsiasMarcarEnviada = marcarEnviada;
   window.cpamBiopsiasRegistrarEntrega = registrarEntrega;
   window.cpamBiopsiasAbrirRecebimentoSame = abrirRecebimentoSame;
