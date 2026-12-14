@@ -6012,6 +6012,14 @@ body #toastContainer>*{pointer-events:auto!important}
 #authScreen #authRecuperarSenha .login-register-switch{margin-top:18px}
 #authScreen #authRecuperarSenha .login-submit:disabled{opacity:.65;cursor:wait}
 </style>
+<style>
+#cpamCadastroConcluido{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(15,35,27,.62);backdrop-filter:blur(4px)}
+#cpamCadastroConcluido.is-open{display:flex}
+#cpamCadastroConcluido .cpam-cadastro-dialog{width:min(100%,480px);max-height:min(90dvh,720px);overflow:auto;border:1px solid #d8e6dc;border-radius:22px;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.25);padding:clamp(20px,5vw,30px)}
+#cpamCadastroConcluido .cpam-cadastro-data{display:grid;gap:5px;border:1px solid #dbe7df;border-radius:13px;background:#f5f8f5;padding:13px;overflow-wrap:anywhere}
+#cpamCadastroConcluido .cpam-cadastro-action{display:flex;min-height:46px;align-items:center;justify-content:center;gap:9px;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:800}
+@media(max-width:480px){#cpamCadastroConcluido{align-items:flex-end;padding:9px}#cpamCadastroConcluido .cpam-cadastro-dialog{max-height:92dvh;border-radius:20px 20px 14px 14px;padding:21px 18px calc(18px + env(safe-area-inset-bottom))}}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -6144,7 +6152,23 @@ body #toastContainer>*{pointer-events:auto!important}
         </div>
         <p id="authMensagem" role="status" aria-live="polite" class="hidden login-message"></p>
         <button id="authReenviarConfirmacao" type="button" onclick="reenviarConfirmacaoCadastro()" class="hidden mt-2 text-sm font-semibold text-emerald-800 underline underline-offset-2">Reenviar e-mail de confirmação</button>
-      </div>
+<div id="cpamCadastroConcluido" role="dialog" aria-modal="true" aria-labelledby="cpamCadastroTitulo" onclick="if(event.target===this)fecharModalCadastroConcluido()">
+<div class="cpam-cadastro-dialog">
+<div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check text-2xl"></i></div>
+<p class="text-center text-[10px] font-extrabold uppercase tracking-[.16em] text-emerald-700">CPAM · Cadastro recebido</p>
+<h2 id="cpamCadastroTitulo" class="mt-2 text-center text-xl font-extrabold text-slate-900">Cadastro realizado com sucesso!</h2>
+<p class="mt-2 text-center text-sm leading-relaxed text-slate-600">Sua conta está <strong class="text-amber-700">aguardando autorização</strong>. Envie seu nome e e-mail ao coordenador do seu setor para solicitar a liberação do acesso.</p>
+<div class="mt-5 space-y-3">
+<div class="cpam-cadastro-data"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Nome do funcionário</span><strong id="cpamCadastroNomeModal" class="text-sm text-slate-900"></strong></div>
+<div class="cpam-cadastro-data"><span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">E-mail cadastrado</span><strong id="cpamCadastroEmailModal" class="text-sm text-slate-900"></strong></div>
+</div>
+<div class="mt-5 grid gap-2 sm:grid-cols-2">
+<button type="button" onclick="copiarDadosCadastroConcluido()" class="cpam-cadastro-action border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"><i class="fa-regular fa-copy"></i> Copiar dados</button>
+<button type="button" onclick="compartilharDadosCadastroWhatsApp()" class="cpam-cadastro-action bg-[#176b45] text-white hover:bg-[#125638]"><i class="fa-brands fa-whatsapp text-base"></i> Enviar pelo WhatsApp</button>
+</div>
+<p class="mt-3 text-center text-[11px] leading-relaxed text-slate-500">Você só poderá entrar no sistema depois que a Administração autorizar sua conta.</p>
+<button type="button" onclick="fecharModalCadastroConcluido()" class="mt-4 min-h-11 w-full rounded-xl bg-slate-100 px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-200">Entendi</button>
+</div></div>      </div>
       <footer class="login-panel-footer"><span><i class="fa-solid fa-headset"></i> Suporte: Administração do sistema</span><span>CPAM · Tecnologia da Informação</span></footer>
     </main>
   </div>
@@ -6314,7 +6338,20 @@ body #toastContainer>*{pointer-events:auto!important}
               <div class="grid grid-cols-1 gap-3 sm:grid-cols-2"><div><label for="prof_nome_abreviado" class="mb-1 block text-xs font-semibold text-slate-700">Nome abreviado</label><input id="prof_nome_abreviado" maxlength="120" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div><div><label for="prof_cbo" class="mb-1 block text-xs font-semibold text-slate-700">CBO</label><input id="prof_cbo" maxlength="20" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm"></div></div>
               <div class="flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end"><button type="button" onclick="fecharModalProfissional()" class="rounded-lg border border-slate-300 px-4 py-2.5 text-xs font-semibold text-slate-700">Cancelar</button><button id="btnSalvarProfissional" type="submit" class="rounded-lg bg-teal-700 px-5 py-2.5 text-xs font-bold text-white">Salvar profissional</button></div>
             </form></div></section>
-<section id="secAdmin" class="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4"><div><h2 class="font-bold text-slate-800"><i class="fa-solid fa-user-shield mr-2 text-teal-700"></i>Gestão de usuários</h2><p class="mt-1 text-xs text-slate-500">Autorize novos cadastros, defina perfis e gerencie os acessos ao sistema.</p></div></div><div class="mt-4 overflow-x-auto"><table class="w-full min-w-[1050px] text-left text-xs"><thead class="bg-slate-50 text-slate-500"><tr><th class="p-3">E-mail</th><th class="p-3">Nome</th><th class="p-3">CPF</th><th class="p-3">Função no Arlinda</th><th class="p-3">Perfil</th><th class="p-3">Autorização</th><th class="p-3">Ação</th></tr></thead><tbody id="gridUsuarios" class="divide-y divide-slate-100"><tr><td colspan="7" class="p-4 text-center text-slate-400">Carregando...</td></tr></tbody></table></div><p class="mt-3 text-[10px] text-slate-400">Novas contas recebem o perfil Consulta e permanecem aguardando autorização da Administração.</p>
+<section id="secAdmin" class="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4"><div><h2 class="font-bold text-slate-800"><i class="fa-solid fa-user-shield mr-2 text-teal-700"></i>Gestão de usuários</h2><p class="mt-1 text-xs text-slate-500">Autorize novos cadastros, defina perfis e gerencie os acessos ao sistema.</p></div></div><div class="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 sm:p-5">
+<div class="mb-4"><h3 class="text-sm font-extrabold text-slate-800"><i class="fa-solid fa-user-plus mr-2 text-emerald-700"></i>Criar usuário como administrador</h3><p class="mt-1 text-xs leading-relaxed text-slate-600">Cadastre diretamente um funcionário, defina o perfil e escolha se ele já poderá acessar o sistema.</p></div>
+<form id="formCriarUsuarioAdmin" onsubmit="criarUsuarioPeloAdmin(event)" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+<div><label for="adminNovoNome" class="mb-1 block text-xs font-semibold text-slate-700">Nome completo</label><input id="adminNovoNome" required maxlength="120" autocomplete="name" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" placeholder="Nome do funcionário"></div>
+<div><label for="adminNovoEmail" class="mb-1 block text-xs font-semibold text-slate-700">E-mail</label><input id="adminNovoEmail" type="email" required maxlength="254" autocomplete="email" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" placeholder="funcionario@exemplo.com"></div>
+<div><label for="adminNovoCpf" class="mb-1 block text-xs font-semibold text-slate-700">CPF</label><input id="adminNovoCpf" required inputmode="numeric" maxlength="14" oninput="formatarCPFUsuario(this)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" placeholder="000.000.000-00"></div>
+<div><label for="adminNovaFuncao" class="mb-1 block text-xs font-semibold text-slate-700">Função no Arlinda</label><input id="adminNovaFuncao" required maxlength="120" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" placeholder="Função do funcionário"></div>
+<div><label for="adminNovoNickname" class="mb-1 block text-xs font-semibold text-slate-700">Nickname</label><input id="adminNovoNickname" required maxlength="40" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" placeholder="Identificação no sistema"></div>
+<div><label for="adminNovaSenha" class="mb-1 block text-xs font-semibold text-slate-700">Senha inicial (mínimo 8 caracteres)</label><input id="adminNovaSenha" type="password" required minlength="8" autocomplete="new-password" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm" placeholder="Defina uma senha inicial"></div>
+<div><label for="adminNovoPerfil" class="mb-1 block text-xs font-semibold text-slate-700">Perfil de acesso</label><select id="adminNovoPerfil" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"><option value="consulta">Consulta</option><option value="cadastro">Cadastro</option><option value="coordenacao">Coordenação</option><option value="regulacao">Regulação</option><option value="bloco">Bloco Cirúrgico</option><option value="administrador">Administrador</option></select></div>
+<div><label for="adminNovoStatus" class="mb-1 block text-xs font-semibold text-slate-700">Situação inicial</label><select id="adminNovoStatus" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm"><option value="active">Liberado para acessar</option><option value="pending">Aguardando autorização</option></select></div>
+<div class="flex items-end sm:col-span-2 xl:col-span-1"><button id="btnCriarUsuarioAdmin" type="submit" class="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#123c32] px-4 py-2.5 text-sm font-extrabold text-white hover:bg-[#185443] disabled:cursor-wait disabled:opacity-60"><i class="fa-solid fa-user-plus"></i> Criar usuário</button></div>
+</form><p class="mt-3 text-[10px] leading-relaxed text-slate-500">A senha inicial deverá ser compartilhada com o funcionário por um canal seguro. A conta será criada com e-mail confirmado; a situação escolhida acima controla a liberação do acesso.</p>
+</div><div class="mt-4 overflow-x-auto"><table class="w-full min-w-[1050px] text-left text-xs"><thead class="bg-slate-50 text-slate-500"><tr><th class="p-3">E-mail</th><th class="p-3">Nome</th><th class="p-3">CPF</th><th class="p-3">Função no Arlinda</th><th class="p-3">Perfil</th><th class="p-3">Autorização</th><th class="p-3">Ação</th></tr></thead><tbody id="gridUsuarios" class="divide-y divide-slate-100"><tr><td colspan="7" class="p-4 text-center text-slate-400">Carregando...</td></tr></tbody></table></div><p class="mt-3 text-[10px] text-slate-400">Novas contas recebem o perfil Consulta e permanecem aguardando autorização da Administração.</p>
 <div class="mt-6 border-t border-slate-100 pt-5">
   <div class="flex flex-wrap items-start justify-between gap-3">
     <div><h3 class="font-bold text-slate-800"><i class="fa-solid fa-sliders mr-2 text-emerald-700"></i>Permissões individuais</h3><p class="mt-1 max-w-2xl text-xs text-slate-500">Escolha um funcionário e personalize os módulos do menu e os grupos de operações que ele poderá utilizar. As alterações são salvas automaticamente.</p></div>
@@ -7563,6 +7600,60 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             digito=(soma*10)%11;if(digito===10)digito=0;
             return digito===Number(cpf[10]);
         }
+        function abrirModalCadastroConcluido(nome,email){
+            document.getElementById('cpamCadastroNomeModal').textContent=nome||'—';
+            document.getElementById('cpamCadastroEmailModal').textContent=email||'—';
+            document.getElementById('cpamCadastroConcluido').classList.add('is-open');
+            document.body.style.overflow='hidden';
+            setTimeout(()=>document.querySelector('#cpamCadastroConcluido button')?.focus(),50);
+        }
+        function fecharModalCadastroConcluido(){
+            document.getElementById('cpamCadastroConcluido')?.classList.remove('is-open');
+            document.body.style.overflow='';
+        }
+        function textoDadosCadastroConcluido(){
+            const nome=document.getElementById('cpamCadastroNomeModal')?.textContent||'';
+            const email=document.getElementById('cpamCadastroEmailModal')?.textContent||'';
+            return 'Cadastro no Sistema CPAM — solicitação de autorização\\nNome: '+nome+'\\nE-mail: '+email+'\\nMeu acesso está aguardando autorização. Solicito, por gentileza, a liberação pelo coordenador do meu setor.';
+        }
+        async function copiarDadosCadastroConcluido(){
+            const texto=textoDadosCadastroConcluido();
+            try{await navigator.clipboard.writeText(texto);exibirToast('Nome e e-mail copiados. Envie os dados ao seu coordenador.','sucesso');}
+            catch(e){const campo=document.createElement('textarea');campo.value=texto;campo.style.position='fixed';campo.style.opacity='0';document.body.appendChild(campo);campo.select();try{document.execCommand('copy');exibirToast('Dados copiados. Envie ao seu coordenador.','sucesso');}catch(_){exibirToast('Não foi possível copiar automaticamente. Selecione os dados no modal.','erro');}campo.remove();}
+        }
+        function compartilharDadosCadastroWhatsApp(){
+            const texto=encodeURIComponent(textoDadosCadastroConcluido());
+            window.open('https://wa.me/?text='+texto,'_blank','noopener,noreferrer');
+        }
+        async function criarUsuarioPeloAdmin(evento){
+            evento.preventDefault();
+            if(!perfilAtual||perfilAtual.role!=='administrador'){exibirToast('Somente o administrador pode criar usuários.','erro');return;}
+            const nome=document.getElementById('adminNovoNome').value.trim().replace(/\\s+/g,' ');
+            const email=document.getElementById('adminNovoEmail').value.trim().toLowerCase();
+            const cpf=document.getElementById('adminNovoCpf').value.replace(/\\D/g,'');
+            const funcao=document.getElementById('adminNovaFuncao').value.trim().replace(/\\s+/g,' ');
+            const nickname=document.getElementById('adminNovoNickname').value.trim().replace(/\\s+/g,' ');
+            const password=document.getElementById('adminNovaSenha').value;
+            const role=document.getElementById('adminNovoPerfil').value;
+            const approval_status=document.getElementById('adminNovoStatus').value;
+            if(!nome||!email||!cpf||!funcao||!nickname||!password){exibirToast('Preencha todos os campos do novo usuário.','erro');return;}
+            if(!validarCPFUsuario(cpf)){exibirToast('Informe um CPF válido.','erro');return;}
+            if(password.length<8){exibirToast('A senha inicial deve ter pelo menos 8 caracteres.','erro');return;}
+            const botao=document.getElementById('btnCriarUsuarioAdmin');
+            botao.disabled=true;botao.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Criando usuário...';
+            try{
+                const {data:checagem,error:erroNickname}=await supabaseClient.functions.invoke('account-nickname',{body:{action:'check',nickname}});
+                if(erroNickname)throw erroNickname;
+                if(checagem?.available!==true)throw new Error('Este nickname já está em uso. Escolha outro.');
+                const {data,error}=await supabaseClient.functions.invoke('cpam-admin-create-user',{body:{name:nome,email,cpf,institutional_function:funcao,nickname,password,role,approval_status}});
+                if(error){let detalhe='Não foi possível criar o usuário.';try{const resposta=await error.context?.json();if(resposta?.error)detalhe=resposta.error;}catch(_){}throw new Error(detalhe);}
+                if(!data?.ok)throw new Error(data?.error||'Não foi possível criar o usuário.');
+                document.getElementById('formCriarUsuarioAdmin').reset();
+                exibirToast(approval_status==='active'?'Usuário criado e liberado para acessar o sistema.':'Usuário criado e mantido aguardando autorização.','sucesso');
+                await carregarUsuarios();
+            }catch(error){console.error('Erro ao criar usuário pela Administração:',error);exibirToast(error.message||'Não foi possível criar o usuário.','erro');}
+            finally{botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-user-plus"></i> Criar usuário';}
+        }
         async function cadastrarUsuario(evento){
             evento.preventDefault();
             ocultarMensagemAuth();
@@ -7608,7 +7699,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
                 if(data.session)await supabaseClient.auth.signOut();
                 document.getElementById('formCadastro').reset();
                 mostrarLogin();
-                mostrarMensagemAuth('CADASTRO REALIZADO COM SUCESSO! Seu acesso ainda está PENDENTE DE AUTORIZAÇÃO. Para agilizar a liberação, entre em contato com o administrador do sistema ou com a coordenação do seu setor e informe seu nome e o e-mail utilizado no cadastro. Até que seu acesso seja autorizado, você não poderá entrar no sistema.',true);
+                abrirModalCadastroConcluido(nome,email);
             }catch(error){
                 console.error(error);
                 const msg=String(error.message||'').toLowerCase();
