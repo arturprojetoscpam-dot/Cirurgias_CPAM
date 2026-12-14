@@ -53,6 +53,15 @@
       : 'CEDAPP · Laboratório CEDAPP';
   }
 
+  function laboratorioBadge(valor) {
+    const cedc = valor === 'CEDC';
+    const classe = cedc
+      ? 'border-orange-300 bg-orange-100 text-orange-900'
+      : 'border-emerald-300 bg-emerald-100 text-emerald-900';
+    const descricao = cedc ? 'Recebimento pelo SAME' : 'Entrega pelo Bloco Cirúrgico';
+    return '<span class="inline-flex max-w-full flex-col items-start rounded-lg border px-2.5 py-1.5 ' + classe + '"><strong class="text-xs font-extrabold tracking-wide">' + (cedc ? 'CEDC' : 'CEDAPP') + '</strong><span class="mt-0.5 text-[9px] font-semibold">' + descricao + '</span></span>';
+  }
+
   function statusRegistro(r) {
     if (r.documento_pendente) return { label: 'PENDÊNCIA DOCUMENTAL', css: 'border-amber-200 bg-amber-50 text-amber-900' };
     if (r.laboratorio === 'CEDC' && !r.entregue_same_em) return { label: r.enviado_em ? 'AGUARDANDO RECEBIMENTO DO SAME' : 'AGUARDANDO SAME · ENVIO NÃO REGISTRADO', css: 'border-violet-200 bg-violet-50 text-violet-900' };
@@ -124,10 +133,11 @@
     return '<article class="min-w-0 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-4">' +
       '<div class="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">' +
       '<div class="min-w-0"><h3 class="break-words text-base font-extrabold leading-snug text-slate-950">' + escapeHtml(r.paciente_nome || 'Paciente não identificado') + '</h3>' +
-      '<p class="mt-1 text-[11px] font-medium text-slate-600">' + escapeHtml(r.paciente_codigo ? 'Prontuário #' + r.paciente_codigo : 'Sem prontuário') + ' <span class="mx-1 text-slate-300">·</span> ' + escapeHtml(formatarData(r.data_cirurgia, true)) + '</p><p class="mt-1 text-[11px] font-semibold text-slate-700">CPF: ' + escapeHtml(formatarCPF(r.paciente_cpf)) + '</p></div>' +
+      '<div class="mt-1.5">' + laboratorioBadge(r.laboratorio) + '</div>' +
+      '<p class="mt-1.5 text-[11px] font-medium text-slate-600">' + escapeHtml(r.paciente_codigo ? 'Prontuário #' + r.paciente_codigo : 'Sem prontuário') + ' <span class="mx-1 text-slate-300">·</span> ' + escapeHtml(formatarData(r.data_cirurgia, true)) + '</p><p class="mt-1 text-[11px] font-semibold text-slate-700">CPF: ' + escapeHtml(formatarCPF(r.paciente_cpf)) + '</p></div>' +
       '<span class="inline-flex w-fit shrink-0 rounded-full border px-2.5 py-1 text-[9px] font-extrabold ' + status.css + '">' + status.label + '</span></div>' +
       '<div class="mt-3 border-t border-slate-100 pt-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Procedimento</p><p class="mt-0.5 text-xs text-slate-700">' + escapeHtml(r.procedimento || 'Não informado') + '</p>' +
-      '<div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2"><div class="min-w-0"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Peça retirada</p><p class="mt-0.5 break-words text-xs font-semibold text-slate-900">' + escapeHtml(r.peca_retirada) + '</p></div><div class="min-w-0 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2"><p class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-800">Laboratório de destino</p><p class="mt-1 break-words text-sm font-extrabold text-emerald-950">' + escapeHtml(laboratorioLabel(r.laboratorio)) + '</p><p class="mt-1 text-[10px] font-medium text-emerald-800">' + (r.laboratorio === 'CEDC' ? 'Recebimento pelo SAME' : 'Entrega pelo Bloco Cirúrgico') + '</p></div></div></div>' +
+      '<div class="mt-2"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Peça retirada</p><p class="mt-0.5 break-words text-xs font-semibold text-slate-900">' + escapeHtml(r.peca_retirada) + '</p></div></div>' +
       docBox + '<div class="mt-3 flex flex-wrap gap-2 border-t border-slate-100 pt-3">' + botoesAcoes(r) + '</div>' +
       '<details class="mt-3 border-t border-slate-100 pt-2.5"><summary class="cursor-pointer select-none text-[11px] font-bold text-emerald-800 hover:text-emerald-950">Ver histórico e detalhes</summary><div class="mt-3">' + historico + observacoes + '</div></details></article>';
   }  function linhaTabela(r, i) {
@@ -142,8 +152,8 @@
       (r.entregue_same_em ? '<p class="mt-2 text-xs text-violet-800">Recebido pelo SAME · ' + escapeHtml(r.entregue_same_destinatario || 'Destinatário não informado') + (r.entregue_same_documento_path ? ' · <button type="button" onclick="cpamBiopsiasAbrirDocumento(\'' + r.id + '\')" class="font-bold underline">Ver documento</button>' : '') + '</p>' + (r.entregue_same_observacao ? '<p class="mt-1 text-xs text-slate-600">' + escapeHtml(r.entregue_same_observacao) + '</p>' : '') : '');
     return '<article class="border-b border-slate-100 px-4 py-4 last:border-b-0 hover:bg-slate-50/60">' +
       '<div class="grid grid-cols-[minmax(190px,1.25fr)_minmax(150px,1fr)_minmax(175px,1fr)_minmax(245px,1.45fr)] items-start gap-5">' +
-      '<div class="min-w-0"><h3 class="text-base font-extrabold leading-snug text-slate-950">' + escapeHtml(r.paciente_nome || 'Paciente não identificado') + '</h3><p class="mt-1 text-[11px] font-medium text-slate-600">' + escapeHtml(r.paciente_codigo ? 'Prontuário #' + r.paciente_codigo : 'Sem prontuário') + ' · ' + escapeHtml(formatarData(r.data_cirurgia, true)) + '</p><p class="mt-1 text-[11px] font-semibold text-slate-700">CPF: ' + escapeHtml(formatarCPF(r.paciente_cpf)) + '</p><p class="mt-2 text-xs text-slate-700">' + escapeHtml(r.procedimento || 'Procedimento não informado') + '</p></div>' +
-      '<div class="min-w-0"><p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Peça retirada</p><p class="mt-1 break-words text-xs font-semibold text-slate-800">' + escapeHtml(r.peca_retirada) + '</p><div class="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2"><p class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-800">Laboratório de destino</p><p class="mt-1 break-words text-sm font-extrabold text-emerald-950">' + escapeHtml(laboratorioLabel(r.laboratorio)) + '</p><p class="mt-1 text-[10px] font-semibold text-emerald-800">' + (r.laboratorio === 'CEDC' ? 'Recebimento pelo SAME' : 'Entrega pelo Bloco Cirúrgico') + '</p></div></div>' +
+      '<div class="min-w-0"><h3 class="text-base font-extrabold leading-snug text-slate-950">' + escapeHtml(r.paciente_nome || 'Paciente não identificado') + '</h3><div class="mt-1.5">' + laboratorioBadge(r.laboratorio) + '</div><p class="mt-1.5 text-[11px] font-medium text-slate-600">' + escapeHtml(r.paciente_codigo ? 'Prontuário #' + r.paciente_codigo : 'Sem prontuário') + ' · ' + escapeHtml(formatarData(r.data_cirurgia, true)) + '</p><p class="mt-1 text-[11px] font-semibold text-slate-700">CPF: ' + escapeHtml(formatarCPF(r.paciente_cpf)) + '</p><p class="mt-2 text-xs text-slate-700">' + escapeHtml(r.procedimento || 'Procedimento não informado') + '</p></div>' +
+      '<div class="min-w-0"><p class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Peça retirada</p><p class="mt-1 break-words text-xs font-semibold text-slate-800">' + escapeHtml(r.peca_retirada) + '</p></div>' +
       '<div class="min-w-0"><span class="inline-flex max-w-full rounded-md border px-2.5 py-1.5 text-[9px] font-bold leading-snug ' + status.css + '">' + status.label + '</span><p class="mt-2 text-[10px] text-slate-500">' + (r.enviado_em ? 'Envio: ' + escapeHtml(formatarData(r.enviado_em)) : 'Envio ainda não registrado') + '</p><p class="mt-1 text-[10px] text-slate-500">' + (entrega ? 'Entrega: ' + escapeHtml(formatarData(entrega)) : 'Entrega ainda não registrada') + '</p></div>' +
       '<div class="flex min-w-0 flex-col items-start gap-2"><div class="flex flex-wrap gap-1.5">' + botoesAcoes(r) + '</div><details class="w-full border-t border-slate-100 pt-2"><summary class="cursor-pointer text-[10px] font-semibold text-slate-500 hover:text-emerald-800">Histórico e observações</summary><div class="mt-3">' + historico + extra + '</div></details></div>' +
       '</div></article>';
