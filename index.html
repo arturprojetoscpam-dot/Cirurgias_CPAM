@@ -7806,7 +7806,7 @@ async function entrar(evento){
                 if(!perfil.active){
                     await supabaseClient.auth.signOut();
                     mostrarLogin();
-                    mostrarMensagemAuth('CADASTRO REALIZADO! Seu acesso está PENDENTE DE AUTORIZAÇÃO. Avise o administrador do sistema ou a coordenação do seu setor e informe seu nome e o e-mail utilizado no cadastro. Você só poderá acessar o sistema depois que sua conta for autorizada.',true);
+                    abrirModalCadastroConcluido(nome,usuario.email||'');
                     return;
                 }
                 document.getElementById('authGoogleNickname').classList.add('hidden');
