@@ -5917,6 +5917,15 @@ body #toastContainer>*{pointer-events:auto!important}
   #authScreen .login-form{gap:12px!important;margin-top:15px!important}
 }
 
+
+/* Correção de contraste: logo branca no painel verde do desktop e original no mobile. */
+#authScreen .login-brand .login-logo img{
+  filter:brightness(0) invert(1) drop-shadow(0 8px 18px rgba(0,0,0,.12))!important;
+}
+@media(max-width:850px){
+  #authScreen .login-card-logo img{filter:none!important}
+}
+
 </style>
 
 <style id="cpam-password-recovery-style">
