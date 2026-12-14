@@ -8528,7 +8528,7 @@ async function entrar(evento){
             evento.preventDefault();
             ocultarMensagemAuth();
             const nome=document.getElementById('googleNome').value.trim().replace(/\\s+/g,' ');
-            const cpf=document.getElementById('googleCpf').value.replace(/\\D/g,'');
+            const cpf=document.getElementById('googleCpf').value.replace(/\D/g,'');
             const funcao=document.getElementById('googleFuncao').value.trim().replace(/\\s+/g,' ');
             const nickname=document.getElementById('googleNickname').value.trim().replace(/\\s+/g,' ');
             if(!nome||!funcao||!nickname){mostrarMensagemAuth('Preencha todos os campos.');return;}
