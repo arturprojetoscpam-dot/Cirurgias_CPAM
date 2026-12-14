@@ -8172,17 +8172,31 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
             </div>
         </section>
         <section id="secDashboards" class="hidden space-y-4">
-            <div class="flex flex-wrap items-start justify-between gap-3"><div><h2 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-chart-pie mr-2 text-teal-700"></i>Dashboards do bloco cirúrgico</h2><p class="mt-1 text-xs text-slate-500">Indicadores calculados a partir dos registros de cirurgia disponíveis para seu perfil.</p></div><button type="button" onclick="carregarDashboard(true)" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"><i class="fa-solid fa-rotate mr-1"></i>Atualizar dados</button></div>
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Cirurgias no período</p><p id="dashCirTotal" class="mt-1 text-2xl font-extrabold text-slate-800">—</p></div>
-                <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Realizadas</p><p id="dashCirRealizadas" class="mt-1 text-2xl font-extrabold text-emerald-700">—</p></div>
-                <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Canceladas</p><p id="dashCirCanceladas" class="mt-1 text-2xl font-extrabold text-rose-700">—</p></div>
-                <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Taxa de realização</p><p id="dashCirTaxa" class="mt-1 text-2xl font-extrabold text-teal-700">—</p></div>
-            </div>
-            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"><div class="mb-3 flex flex-wrap items-end gap-3"><div><label for="filtroDashInicio" class="mb-1 block text-[11px] font-semibold text-slate-600">Data inicial</label><input id="filtroDashInicio" type="date" onchange="renderizarDashboard()" class="rounded-lg border border-slate-300 px-3 py-2 text-xs"></div><div><label for="filtroDashFim" class="mb-1 block text-[11px] font-semibold text-slate-600">Data final</label><input id="filtroDashFim" type="date" onchange="renderizarDashboard()" class="rounded-lg border border-slate-300 px-3 py-2 text-xs"></div><button type="button" onclick="limparFiltrosDashboard()" class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600">Todo o período</button></div><p id="dashPeriodoLabel" class="mb-4 text-[11px] text-slate-500">Todos os registros disponíveis</p><div class="grid grid-cols-1 gap-5 lg:grid-cols-2"><div><h3 class="mb-3 text-sm font-bold text-slate-700">Situação das cirurgias</h3><div id="graficoSituacoes" class="space-y-3"></div></div><div><h3 class="mb-3 text-sm font-bold text-slate-700">Cancelamentos por responsabilidade</h3><div id="graficoResponsabilidade" class="space-y-3"></div></div><div class="lg:col-span-2"><h3 class="mb-3 text-sm font-bold text-slate-700">Volume por ano</h3><div id="graficoAnos" class="space-y-3"></div></div><div class="lg:col-span-2"><h3 class="mb-3 text-sm font-bold text-slate-700">Principais motivos de cancelamento</h3><div id="graficoMotivos" class="space-y-3"></div></div></div></div>
-            <p id="dashFonteInfo" class="text-[10px] text-slate-400">Os indicadores não alteram registros e não incluem dados clínicos identificáveis.</p>
-        </section>
-    <section id="secConfirmacaoCirurgia" class="hidden w-full max-w-3xl mx-auto py-8 sm:py-14" aria-labelledby="tituloConfirmacaoCirurgia">
+ <div class="flex flex-wrap items-center justify-between gap-3">
+  <div><h2 class="text-lg font-bold text-slate-800"><i class="fa-solid fa-chart-pie mr-2 text-teal-700"></i>Resumo cirúrgico mensal</h2><p class="mt-1 text-xs text-slate-500">Indicadores básicos do mês selecionado.</p></div>
+  <button type="button" onclick="carregarDashboard(true)" class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50"><i class="fa-solid fa-rotate mr-1"></i>Atualizar</button>
+ </div>
+ <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+  <div class="flex items-center justify-between gap-3">
+   <button type="button" onclick="mudarMesDashboard(-1)" id="dashMesAnterior" aria-label="Mês anterior" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-chevron-left"></i></button>
+   <div class="text-center"><p class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Competência</p><h3 id="dashMesLabel" class="mt-1 text-lg font-extrabold capitalize text-slate-800">Carregando...</h3></div>
+   <button type="button" onclick="mudarMesDashboard(1)" id="dashMesSeguinte" aria-label="Próximo mês" class="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+ </div>
+ <div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
+  <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Total</p><p id="dashCirTotal" class="mt-1 text-2xl font-extrabold text-slate-800">—</p></div>
+  <div class="rounded-xl border border-emerald-100 bg-emerald-50/50 p-4"><p class="text-[10px] font-bold uppercase tracking-wide text-emerald-700">Realizadas</p><p id="dashCirRealizadas" class="mt-1 text-2xl font-extrabold text-emerald-800">—</p></div>
+  <div class="rounded-xl border border-rose-100 bg-rose-50/50 p-4"><p class="text-[10px] font-bold uppercase tracking-wide text-rose-700">Canceladas</p><p id="dashCirCanceladas" class="mt-1 text-2xl font-extrabold text-rose-800">—</p></div>
+  <div class="rounded-xl border border-slate-200 bg-white p-4"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-400">Outras situações</p><p id="dashCirOutras" class="mt-1 text-2xl font-extrabold text-slate-700">—</p></div>
+ </div>
+ <div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
+  <div class="rounded-xl border border-slate-200 bg-white p-4"><h3 class="mb-3 text-sm font-bold text-slate-800">Por caráter de atendimento</h3><div id="graficoCarater" class="space-y-3"></div></div>
+  <div class="rounded-xl border border-slate-200 bg-white p-4"><h3 class="mb-3 text-sm font-bold text-slate-800">Por especialidade</h3><div id="graficoEspecialidades" class="space-y-3"></div></div>
+  <div class="rounded-xl border border-slate-200 bg-white p-4 lg:col-span-2"><h3 class="mb-3 text-sm font-bold text-slate-800">Principais motivos de cancelamento</h3><div id="graficoMotivos" class="space-y-3"></div></div>
+ </div>
+ <p id="dashFonteInfo" class="text-[10px] text-slate-400">Os indicadores consideram os registros do mês selecionado a partir de janeiro de 2025.</p>
+</section>
+<section id="secConfirmacaoCirurgia" class="hidden w-full max-w-3xl mx-auto py-8 sm:py-14" aria-labelledby="tituloConfirmacaoCirurgia">
       <div class="rounded-2xl border border-emerald-200 bg-white p-6 text-center shadow-sm sm:p-10">
         <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><i class="fa-solid fa-check text-3xl"></i></div>
         <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">Registro concluído</p>
@@ -10831,7 +10845,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             s.className='min-w-0';s.textContent=String(mensagem||'');t.appendChild(i);t.appendChild(s);
             container.appendChild(t);window.setTimeout(function(){t.remove();},cfg.duracao);
         }
-        let dadosRelatoriosCirurgias=null,dadosRelatorioCancelamentos=null,carregandoRelatorios=false,carregandoCancelamentos=false,paginaAtualCancelamentos=1;
+        let dadosRelatorioCancelamentos=null,carregandoCancelamentos=false,paginaAtualCancelamentos=1;let dadosDashboardMensal=null,dashMesSelecionado=new Date(new Date().getFullYear(),new Date().getMonth(),1);
         const TAMANHO_PAGINA_CANCELAMENTOS=50;
         function dataRelatorioParaDate(valor){
             if(!valor)return null;const v=String(valor).trim();let p;
@@ -10840,27 +10854,6 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             return null;
         }
         function dataRelatorioISO(valor){const d=dataRelatorioParaDate(valor);return d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):'';}
-        async function buscarDadosRelatorios(){
-            if(dadosRelatoriosCirurgias){cpamLoadingAtualizar(78,'Dados disponíveis','Organizando os indicadores do dashboard');return dadosRelatoriosCirurgias;}
-            if(carregandoRelatorios)throw new Error('Os indicadores já estão sendo carregados. Aguarde.');
-            carregandoRelatorios=true;
-            try{
-                cpamLoadingAtualizar(12,'Consultando cirurgias','Buscando o total de registros no banco de dados');
-                const todos=[];let inicio=0,lote=[],total=null,primeiraConsulta=true;
-                do{
-                    let consulta=supabaseClient.from('cirurgias').select('Data_da_Cirurgia,Situaçao,Especialidade,id_cancelamento,responsabilidade_cancelamento,Mot_Cancelam,cancelamentos(motivo,tipo)',primeiraConsulta?{count:'exact'}:undefined).order('Identificação',{ascending:true}).range(inicio,inicio+999);
-                    const resultado=await consulta;if(resultado.error)throw resultado.error;
-                    if(primeiraConsulta){total=resultado.count;primeiraConsulta=false;}
-                    lote=resultado.data||[];todos.push(...lote);inicio+=lote.length;
-                    if(Number.isFinite(total)&&total>0){
-                        const progresso=12+Math.min(63,(todos.length/total)*63);
-                        cpamLoadingAtualizar(progresso,'Carregando registros',' '+todos.length.toLocaleString('pt-BR')+' de '+total.toLocaleString('pt-BR')+' cirurgias consultadas');
-                    }else cpamLoadingAtualizar(55,'Carregando registros','Recebendo os dados das cirurgias');
-                }while(lote.length===1000);
-                cpamLoadingAtualizar(78,'Dados recebidos','Preparando os indicadores e gráficos');
-                dadosRelatoriosCirurgias=todos;return todos;
-            }finally{carregandoRelatorios=false;}
-        }
         async function buscarDadosCancelamentos(){
             if(dadosRelatorioCancelamentos)return dadosRelatorioCancelamentos;
             if(carregandoCancelamentos)throw new Error('Os cancelamentos já estão sendo carregados. Aguarde.');
@@ -10904,39 +10897,101 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             document.getElementById('paginaCancelamentosLabel').textContent='Página '+paginaAtualCancelamentos+' / '+Math.max(1,Math.ceil(total/TAMANHO_PAGINA_CANCELAMENTOS));
         }
         function paginaCancelamentos(delta){const total=obterCancelamentosFiltrados().length;paginaAtualCancelamentos=Math.max(1,Math.min(Math.ceil(total/TAMANHO_PAGINA_CANCELAMENTOS)||1,paginaAtualCancelamentos+delta));renderizarCancelamentos();}
+        function normalizarIndicadorCPAM(valor){
+            return String(valor||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toUpperCase().replace(/\\s+/g,' ').trim();
+        }
+        function dashMesChave(data){return data.getFullYear()+'-'+String(data.getMonth()+1).padStart(2,'0');}
+        function dashMesRotulo(data){return data.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});}
+        function dashAtualizarNavegacao(){
+            const label=document.getElementById('dashMesLabel'),anterior=document.getElementById('dashMesAnterior'),seguinte=document.getElementById('dashMesSeguinte');
+            if(label)label.textContent=dashMesRotulo(dashMesSelecionado);
+            if(anterior)anterior.disabled=dashMesChave(dashMesSelecionado)<='2025-01';
+            if(seguinte)seguinte.disabled=dashMesChave(dashMesSelecionado)>=dashMesChave(new Date(new Date().getFullYear(),new Date().getMonth(),1));
+            if(anterior)anterior.classList.toggle('opacity-40',anterior.disabled);
+            if(seguinte)seguinte.classList.toggle('opacity-40',seguinte.disabled);
+        }
+        async function buscarDadosDashboardMensal(forcar){
+            const chave=dashMesChave(dashMesSelecionado);
+            if(!forcar&&dadosDashboardMensal?.chave===chave)return dadosDashboardMensal.registros;
+            const ano=dashMesSelecionado.getFullYear(),mes=dashMesSelecionado.getMonth()+1;
+            const inicio=ano+'-'+String(mes).padStart(2,'0')+'-01';
+            const proximoData=new Date(ano,mes,1),fim=proximoData.getFullYear()+'-'+String(proximoData.getMonth()+1).padStart(2,'0')+'-01';
+            const fimBR=String(new Date(ano,mes,0).getDate()).padStart(2,'0')+'/'+String(mes).padStart(2,'0')+'/'+ano;
+            const campos='id,Data_da_Cirurgia,Situaçao,Carater_Atendimento,Especialidade,Mot_Cancelam,id_cancelamento,responsabilidade_cancelamento,cancelamentos(motivo,tipo)';
+            cpamLoadingAtualizar(18,'Consultando o mês','Buscando somente os registros da competência selecionada');
+            const [iso,br]=await Promise.all([
+                supabaseClient.from('cirurgias').select(campos).gte('Data_da_Cirurgia',inicio).lt('Data_da_Cirurgia',fim).limit(1000),
+                supabaseClient.from('cirurgias').select(campos).like('Data_da_Cirurgia','%/'+String(mes).padStart(2,'0')+'/'+ano).limit(1000)
+            ]);
+            if(iso.error)throw iso.error;if(br.error)throw br.error;
+            const unicos=new Map();
+            [...(iso.data||[]),...(br.data||[])].forEach((r,i)=>{
+                const data=dataRelatorioISO(r.Data_da_Cirurgia);
+                if(!data||data.slice(0,7)!==chave||data<'2025-01-01')return;
+                unicos.set(String(r.id||[r.Data_da_Cirurgia,r.Nome_Paciente,i].join('|')),r);
+            });
+            const registros=[...unicos.values()];
+            dadosDashboardMensal={chave,registros};
+            return registros;
+        }
         async function carregarDashboard(forcar){
             try{
-                cpamLoadingAtualizar(10,'Preparando dashboard','Iniciando a consulta dos indicadores');
-                if(forcar)dadosRelatoriosCirurgias=null;
-                document.getElementById('dashFonteInfo').textContent='Carregando indicadores...';
-                await buscarDadosRelatorios();
-                cpamLoadingAtualizar(84,'Calculando indicadores','Organizando os dados e preparando os gráficos');
+                dashAtualizarNavegacao();
+                document.getElementById('dashFonteInfo').textContent='Carregando os dados do mês...';
+                await buscarDadosDashboardMensal(!!forcar);
                 renderizarDashboard();
-                cpamLoadingAtualizar(95,'Dashboard pronto','Finalizando a apresentação dos indicadores');
-            }catch(error){document.getElementById('dashFonteInfo').textContent='Não foi possível carregar os indicadores: '+error.message;}
+            }catch(error){
+                console.error('Dashboard mensal:',error);
+                document.getElementById('dashFonteInfo').textContent='Não foi possível carregar este mês: '+(error.message||'erro inesperado');
+            }
         }
-        function limparFiltrosDashboard(){document.getElementById('filtroDashInicio').value='';document.getElementById('filtroDashFim').value='';renderizarDashboard();}
+        function mudarMesDashboard(delta){
+            const proximo=new Date(dashMesSelecionado.getFullYear(),dashMesSelecionado.getMonth()+Number(delta),1);
+            if(dashMesChave(proximo)<'2025-01'||proximo>new Date(new Date().getFullYear(),new Date().getMonth(),1))return;
+            dashMesSelecionado=proximo;
+            dashAtualizarNavegacao();
+            carregarDashboard(false);
+        }
         function desenharBarras(id,itens,cor){
             const el=document.getElementById(id);if(!el)return;const max=Math.max(1,...itens.map(x=>x.valor));
-            el.innerHTML=itens.length?itens.map(function(x){const pct=Math.max(0,x.valor/max*100);return '<div><div class="mb-1 flex items-center justify-between gap-3 text-xs"><span class="truncate text-slate-600">'+escaparHtml(x.nome)+'</span><strong class="shrink-0 text-slate-700">'+x.valor.toLocaleString('pt-BR')+'</strong></div><div class="h-2.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full '+cor+'" style="width:'+pct.toFixed(1)+'%"></div></div></div>';}).join(''):'<p class="text-xs text-slate-400">Sem dados para o período.</p>';
+            el.innerHTML=itens.length?itens.map(function(x){const pct=Math.max(0,x.valor/max*100);return '<div><div class="mb-1 flex items-center justify-between gap-3 text-xs"><span class="truncate text-slate-600">'+escaparHtml(x.nome)+'</span><strong class="shrink-0 text-slate-700">'+x.valor.toLocaleString('pt-BR')+'</strong></div><div class="h-2.5 overflow-hidden rounded-full bg-slate-100"><div class="h-full rounded-full '+cor+'" style="width:'+pct.toFixed(1)+'%"></div></div></div>';}).join(''):'<p class="text-xs text-slate-400">Sem dados para o mês.</p>';
         }
         function renderizarDashboard(){
-            if(!dadosRelatoriosCirurgias)return;
-            const inicio=document.getElementById('filtroDashInicio').value,fim=document.getElementById('filtroDashFim').value;
-            const lista=dadosRelatoriosCirurgias.filter(function(r){const iso=dataRelatorioISO(r.Data_da_Cirurgia);return (!inicio||(iso&&iso>=inicio))&&(!fim||(iso&&iso<=fim));});
-            const total=lista.length,realizadas=lista.filter(r=>String(r.Situaçao||'').toUpperCase()==='REALIZADA').length,canceladas=lista.filter(r=>String(r.Situaçao||'').toUpperCase()==='CANCELADA').length;
-            document.getElementById('dashCirTotal').textContent=total.toLocaleString('pt-BR');document.getElementById('dashCirRealizadas').textContent=realizadas.toLocaleString('pt-BR');document.getElementById('dashCirCanceladas').textContent=canceladas.toLocaleString('pt-BR');document.getElementById('dashCirTaxa').textContent=(total?(realizadas/total*100):0).toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
-            document.getElementById('dashPeriodoLabel').textContent=(inicio||fim)?'Período: '+(inicio||'início não definido')+' até '+(fim||'data atual'):'Todos os registros disponíveis';
-            const situacoes={};lista.forEach(r=>{const k=String(r.Situaçao||'Não informada').trim().toUpperCase();situacoes[k]=(situacoes[k]||0)+1;});
-            desenharBarras('graficoSituacoes',Object.entries(situacoes).map(([nome,valor])=>({nome,valor})).sort((a,b)=>b.valor-a.valor),'bg-teal-600');
-            const cancel=lista.filter(r=>String(r.Situaçao||'').toUpperCase()==='CANCELADA'),resp={PACIENTE:0,'EXTRA-PACIENTE':0,'Não informada':0};
-            cancel.forEach(r=>{const k=r.responsabilidade_cancelamento||'Não informada';resp[k]=(resp[k]||0)+1;});
-            desenharBarras('graficoResponsabilidade',Object.entries(resp).map(([nome,valor])=>({nome,valor})),'bg-amber-500');
-            const anos={};lista.forEach(r=>{const d=dataRelatorioParaDate(r.Data_da_Cirurgia);if(d){const y=String(d.getFullYear());anos[y]=(anos[y]||0)+1;}});
-            desenharBarras('graficoAnos',Object.entries(anos).sort((a,b)=>a[0].localeCompare(b[0])).map(([nome,valor])=>({nome,valor})),'bg-sky-600');
-            const motivos={};cancel.forEach(r=>{const nome=(r.cancelamentos&&r.cancelamentos.motivo)||r.Mot_Cancelam||'Não informado';motivos[nome]=(motivos[nome]||0)+1;});
+            const cache=dadosDashboardMensal;if(!cache||cache.chave!==dashMesChave(dashMesSelecionado))return;
+            const lista=cache.registros,total=lista.length;
+            const realizadas=lista.filter(r=>normalizarIndicadorCPAM(r.Situaçao)==='REALIZADA').length;
+            const canceladas=lista.filter(r=>normalizarIndicadorCPAM(r.Situaçao)==='CANCELADA').length;
+            const outras=total-realizadas-canceladas;
+            document.getElementById('dashCirTotal').textContent=total.toLocaleString('pt-BR');
+            document.getElementById('dashCirRealizadas').textContent=realizadas.toLocaleString('pt-BR');
+            document.getElementById('dashCirCanceladas').textContent=canceladas.toLocaleString('pt-BR');
+            document.getElementById('dashCirOutras').textContent=outras.toLocaleString('pt-BR');
+            const carater={ELETIVA:0,URGÊNCIA:0,EMERGÊNCIA:0,'NÃO CLASSIFICADO':0};
+            lista.forEach(r=>{
+                const v=normalizarIndicadorCPAM(r.Carater_Atendimento);
+                if(v.includes('EMERGEN'))carater['EMERGÊNCIA']++;
+                else if(v.includes('URG'))carater['URGÊNCIA']++;
+                else if(v.includes('ELET'))carater.ELETIVA++;
+                else carater['NÃO CLASSIFICADO']++;
+            });
+            desenharBarras('graficoCarater',Object.entries(carater).map(([nome,valor])=>({nome,valor})).filter(x=>x.valor>0),'bg-teal-600');
+            const especialidades={};
+            lista.forEach(r=>{
+                let nome=normalizarIndicadorCPAM(r.Especialidade)||'NÃO INFORMADA';
+                if(['GERAL','CIRURGIA GERAL'].includes(nome))nome='CIRURGIA GERAL';
+                if(['PLASTICA','CIRURGIA PLASTICA'].includes(nome))nome='CIRURGIA PLÁSTICA';
+                if(['ODONTOLOGIA','ODONTOLOGIA / BUCOMAXILO','ODONTOLOGIA BUCOMAXILO'].includes(nome))nome='ODONTOLOGIA / BUCOMAXILO';
+                especialidades[nome]=(especialidades[nome]||0)+1;
+            });
+            desenharBarras('graficoEspecialidades',Object.entries(especialidades).map(([nome,valor])=>({nome,valor})).sort((a,b)=>b.valor-a.valor),'bg-sky-600');
+            const motivos={};
+            lista.filter(r=>normalizarIndicadorCPAM(r.Situaçao)==='CANCELADA').forEach(r=>{
+                const nome=(r.cancelamentos&&r.cancelamentos.motivo)||r.Mot_Cancelam||'Não informado';
+                const chave=String(nome).trim()||'Não informado';motivos[chave]=(motivos[chave]||0)+1;
+            });
             desenharBarras('graficoMotivos',Object.entries(motivos).map(([nome,valor])=>({nome,valor})).sort((a,b)=>b.valor-a.valor).slice(0,10),'bg-rose-500');
-            document.getElementById('dashFonteInfo').textContent='Fonte: '+total.toLocaleString('pt-BR')+' registros da tabela cirurgias. Dados atualizados em '+new Date().toLocaleString('pt-BR')+'.';
+            document.getElementById('dashFonteInfo').textContent='Fonte: '+total.toLocaleString('pt-BR')+' cirurgias registradas em '+dashMesRotulo(dashMesSelecionado)+'. Consulta limitada à competência selecionada; sem alteração nos registros.';
+            dashAtualizarNavegacao();
         }
         function alternarMenuLateral(){
             const menu=document.getElementById('menuLateral'),backdrop=document.getElementById('sidebarBackdrop');
@@ -11469,15 +11524,14 @@ function buscarProcedimentosRegular(){
  const ids=[...new Set(lista.map(r=>r.cirurgia_id).filter(Boolean))];
  const agendas=[...new Set(lista.map(r=>r.id).filter(Boolean))];
  const mapa={};
- if(ids.length){
-  const {data,error}=await supabaseClient.from('cirurgias').select('id,agendamento_eletivo_id,paciente_id,Data_da_Cirurgia,Procedimento1,Procedimento2,Procedimento3,Medico,turno_cirurgico,sala_cirurgica,Situaçao').in('id',ids);
-  if(error)throw error;
-  for(const c of data||[]){mapa[String(c.id)]=c;if(c.agendamento_eletivo_id)mapa[String(c.agendamento_eletivo_id)]=c;}
- }
- if(agendas.length){
-  const {data,error}=await supabaseClient.from('cirurgias').select('id,agendamento_eletivo_id,paciente_id,Data_da_Cirurgia,Procedimento1,Procedimento2,Procedimento3,Medico,turno_cirurgico,sala_cirurgica,Situaçao').in('agendamento_eletivo_id',agendas);
-  if(error)throw error;
-  for(const c of data||[]){mapa[String(c.id)]=c;if(c.agendamento_eletivo_id)mapa[String(c.agendamento_eletivo_id)]=c;}
+ const campos='id,agendamento_eletivo_id,paciente_id,Data_da_Cirurgia,Procedimento1,Procedimento2,Procedimento3,Medico,turno_cirurgico,sala_cirurgica,Situaçao';
+ const consultas=[];
+ if(ids.length)consultas.push(supabaseClient.from('cirurgias').select(campos).in('id',ids));
+ if(agendas.length)consultas.push(supabaseClient.from('cirurgias').select(campos).in('agendamento_eletivo_id',agendas));
+ const resultados=await Promise.all(consultas);
+ for(const resultado of resultados){
+  if(resultado.error)throw resultado.error;
+  for(const c of resultado.data||[]){mapa[String(c.id)]=c;if(c.agendamento_eletivo_id)mapa[String(c.agendamento_eletivo_id)]=c;}
  }
  return mapa;
 }
@@ -11486,66 +11540,54 @@ function agendaEletivaSituacaoDaCirurgia(c){
  return s.includes('CANCEL')?'cancelada':s.includes('REALIZ')?'realizada':null;
 }
 async function carregarDadosAgendaEletiva(){
-            pendenciasBlocoPagina=1;
-            cpamLoadingAtualizar(12,'Consultando agenda cirúrgica','Buscando a programação e as solicitações');
-            const token=++agendaEletivaRequestToken;
-            agendaEletivaCarregando=true;
-            renderizarDadosAgendaEletiva();
-            try{
-                const {data,error}=await supabaseClient.from('agendamentos_eletivos')
-                    .select('id,paciente_id,profissional_responsavel_id,procedimento_nome,procedimento_catalogo_codigo,procedimento_codigo_origem,data_prevista,turno_atend,turno_cirurgico,local,situacao,respondido_por,respondido_em,prontuario_legado,identificacao_origem,nova_data_sugerida,dados_origem,opme_necessaria,opme_descricao,observacao_bloco,classificacao_bloco,agendamento_anterior_id,cirurgia_id,orientacoes_preparo')
-                    .order('data_prevista',{ascending:true}).limit(2000);
-                if(error)throw error;
-                if(token!==agendaEletivaRequestToken)return;
-                cpamLoadingAtualizar(48,'Carregando pacientes','Consultando os dados dos pacientes agendados');
-                const registros=data||[];
-                const cirurgiasVinculadas=await agendaEletivaCarregarCirurgiasVinculadas(registros);
-                for(const registro of registros){
-                    registro.cirurgia_vinculada=cirurgiasVinculadas[String(registro.cirurgia_id)]||cirurgiasVinculadas[String(registro.id)]||null;
-                    if(registro.cirurgia_vinculada){
-                        registro.cirurgia_id=registro.cirurgia_vinculada.id;
-                        const situacaoSincronizada=agendaEletivaSituacaoDaCirurgia(registro.cirurgia_vinculada);
-                        if(situacaoSincronizada)registro.situacao=situacaoSincronizada;
-                        else if(registro.respondido_em||registro.respondido_por||registro.cirurgia_vinculada)registro.situacao='respondida';
-                    }
-                }
-                const ids=[...new Set(registros.map(x=>x.paciente_id).filter(Boolean))];
-                const pacientes={};
-                if(ids.length){
-                    const p=await supabaseClient.from('pacientes').select('id,nome_paciente,data_nascimento,codigo_paciente,cns,cpf,nome_mae,numero_cadastro_ambulatorio,telefone,municipio,endereco,bairro,cep,numero,sexo').in('id',ids);
-                    if(p.error)throw p.error;
-                    for(const x of p.data||[])pacientes[x.id]=x;
-                }
-                if(token!==agendaEletivaRequestToken)return;
-                cpamLoadingAtualizar(76,'Carregando equipe','Consultando os profissionais responsáveis');
-                const profissionaisIds=[...new Set(registros.map(x=>x.profissional_responsavel_id).filter(Boolean))];
-                const profissionais={};
-                if(profissionaisIds.length){const prof=await supabaseClient.from('profissionais').select('id,nome,nome_abreviado,crm,especialidade').in('id',profissionaisIds);if(prof.error)throw prof.error;for(const x of prof.data||[])profissionais[x.id]=x;}
-                agendaEletivaRegistros=registros;
-                agendaEletivaPacientes=pacientes;
-                atualizarBadgesAcessoRapido();
-                agendaEletivaProfissionais=profissionais;
-                cpamLoadingAtualizar(90,'Organizando programação','Atualizando agenda, pendências e cirurgias do dia');
-                agendaEletivaCarregando=false;
-                atualizarSemanaAgendaEletiva();
-                renderizarPacientesAgendadosHoje();
-                renderizarPendenciasBloco();
-                cpamLoadingAtualizar(95,'Agenda pronta','Programação e pendências atualizadas');
-            }catch(error){
-                if(token!==agendaEletivaRequestToken)return;
-                console.error('Agenda Cirúrgica Eletiva:',error);
-                agendaEletivaCarregando=false;
-                const lista=document.getElementById('agendaPendenciasLista');
-                const dia=document.getElementById('agendaProgramacaoDia');
-                const mensagem=escaparHtml(error.message||'Não foi possível consultar a agenda.');
-                if(lista)lista.innerHTML='<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700">Falha ao carregar as pendências: '+mensagem+'</p>';
-                const tabelaPendenciasBloco=document.getElementById('pendenciasBlocoTabela');if(tabelaPendenciasBloco)tabelaPendenciasBloco.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><strong>Não foi possível carregar as pendências.</strong><p class="mt-1 text-xs">'+mensagem+'</p></div>';
-                if(dia)dia.innerHTML='<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700">Falha ao carregar a programação: '+mensagem+'</p>';
-                const pacientesHoje=document.getElementById('pacientesHojeTabela');if(pacientesHoje)pacientesHoje.innerHTML='<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700">Não foi possível carregar os procedimentos: '+mensagem+'</p>';
-                const total=document.getElementById('agendaPendenciasTotal');if(total)total.textContent='—';
-            }
-        }
-        function renderizarDadosAgendaEletiva(){
+ pendenciasBlocoPagina=1;
+ cpamLoadingAtualizar(12,'Consultando agenda cirúrgica','Buscando a programação e as solicitações');
+ const token=++agendaEletivaRequestToken;
+ agendaEletivaCarregando=true;renderizarDadosAgendaEletiva();
+ try{
+  const {data,error}=await supabaseClient.from('agendamentos_eletivos')
+   .select('id,paciente_id,profissional_responsavel_id,procedimento_nome,procedimento_catalogo_codigo,procedimento_codigo_origem,data_prevista,turno_atend,turno_cirurgico,local,situacao,respondido_por,respondido_em,prontuario_legado,identificacao_origem,nova_data_sugerida,dados_origem,opme_necessaria,opme_descricao,observacao_bloco,classificacao_bloco,agendamento_anterior_id,cirurgia_id,orientacoes_preparo')
+   .order('data_prevista',{ascending:true}).limit(2000);
+  if(error)throw error;if(token!==agendaEletivaRequestToken)return;
+  const registros=data||[];
+  cpamLoadingAtualizar(42,'Carregando dados vinculados','Consultando cirurgias, pacientes e equipe em paralelo');
+  const ids=[...new Set(registros.map(x=>x.paciente_id).filter(Boolean))],profissionaisIds=[...new Set(registros.map(x=>x.profissional_responsavel_id).filter(Boolean))];
+  const [cirurgias,pacientesResult,profissionaisResult]=await Promise.all([
+   agendaEletivaCarregarCirurgiasVinculadas(registros),
+   ids.length?supabaseClient.from('pacientes').select('id,nome_paciente,data_nascimento,codigo_paciente,cns,cpf,nome_mae,numero_cadastro_ambulatorio,telefone,municipio,endereco,bairro,cep,numero,sexo').in('id',ids):Promise.resolve({data:[],error:null}),
+   profissionaisIds.length?supabaseClient.from('profissionais').select('id,nome,nome_abreviado,crm,especialidade').in('id',profissionaisIds):Promise.resolve({data:[],error:null})
+  ]);
+  if(pacientesResult.error)throw pacientesResult.error;if(profissionaisResult.error)throw profissionaisResult.error;
+  if(token!==agendaEletivaRequestToken)return;
+  for(const registro of registros){
+   registro.cirurgia_vinculada=cirurgias[String(registro.cirurgia_id)]||cirurgias[String(registro.id)]||null;
+   if(registro.cirurgia_vinculada){
+    registro.cirurgia_id=registro.cirurgia_vinculada.id;
+    const situacaoSincronizada=agendaEletivaSituacaoDaCirurgia(registro.cirurgia_vinculada);
+    if(situacaoSincronizada)registro.situacao=situacaoSincronizada;
+    else if(registro.respondido_em||registro.respondido_por||registro.cirurgia_vinculada)registro.situacao='respondida';
+   }
+  }
+  const pacientes={};for(const x of pacientesResult.data||[])pacientes[x.id]=x;
+  const profissionais={};for(const x of profissionaisResult.data||[])profissionais[x.id]=x;
+  agendaEletivaRegistros=registros;agendaEletivaPacientes=pacientes;agendaEletivaProfissionais=profissionais;
+  atualizarBadgesAcessoRapido();
+  cpamLoadingAtualizar(90,'Organizando programação','Atualizando agenda, pendências e cirurgias do dia');
+  agendaEletivaCarregando=false;
+  atualizarSemanaAgendaEletiva();renderizarPacientesAgendadosHoje();renderizarPendenciasBloco();
+  cpamLoadingAtualizar(95,'Agenda pronta','Programação e pendências atualizadas');
+ }catch(error){
+  if(token!==agendaEletivaRequestToken)return;
+  console.error('Agenda Cirúrgica Eletiva:',error);agendaEletivaCarregando=false;
+  const lista=document.getElementById('agendaPendenciasLista'),dia=document.getElementById('agendaProgramacaoDia'),mensagem=escaparHtml(error.message||'Não foi possível consultar a agenda.');
+  if(lista)lista.innerHTML='<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700">Falha ao carregar as pendências: '+mensagem+'</p>';
+  const tabelaPendenciasBloco=document.getElementById('pendenciasBlocoTabela');if(tabelaPendenciasBloco)tabelaPendenciasBloco.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><strong>Não foi possível carregar as pendências.</strong><p class="mt-1 text-xs">'+mensagem+'</p></div>';
+  if(dia)dia.innerHTML='<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700">Falha ao carregar a programação: '+mensagem+'</p>';
+  const pacientesHoje=document.getElementById('pacientesHojeTabela');if(pacientesHoje)pacientesHoje.innerHTML='<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700">Não foi possível carregar os procedimentos: '+mensagem+'</p>';
+  const total=document.getElementById('agendaPendenciasTotal');if(total)total.textContent='—';
+ }
+}
+function renderizarDadosAgendaEletiva(){
             const totalEl=document.getElementById('agendaResumoTotal');
             const pendEl=document.getElementById('agendaResumoPendentes');
             const realizadasEl=document.getElementById('agendaResumoRealizadas');
@@ -13879,13 +13921,22 @@ async function reguladosCarregar(){
   const r=await supabaseClient.from('agendamentos_eletivos').select('id,paciente_id,profissional_responsavel_id,procedimento_nome,procedimento_catalogo_codigo,procedimento_codigo_origem,data_prevista,turno_atend,turno_cirurgico,local,situacao,identificacao_origem,respondido_por,respondido_em,criado_em,atualizado_em,cirurgia_id,observacao_bloco,opme_necessaria,opme_descricao,horario_atendimento,orientacoes_preparo').eq('identificacao_origem','REGULACAO').order('data_prevista',{ascending:false}).limit(5000);
   if(r.error)throw r.error;
   reguladosRegistros=r.data||[];
-  cpamLoadingAtualizar(52,'Carregando dados dos pacientes','Consultando prontuários e profissionais vinculados');
-  const cirurgiasVinculadas=await agendaEletivaCarregarCirurgiasVinculadas(reguladosRegistros);
-  for(const registro of reguladosRegistros)registro.cirurgia_vinculada=cirurgiasVinculadas[String(registro.cirurgia_id)]||null;
-  const ids=[...new Set(reguladosRegistros.map(x=>x.paciente_id).filter(Boolean))],profIds=[...new Set(reguladosRegistros.map(x=>x.profissional_responsavel_id).filter(Boolean))];
-  reguladosPacientes={};reguladosProfissionais={};reguladosAgendasGastro={};
-  if(ids.length){const p=await supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente,cpf,cns,data_nascimento,numero_cadastro_ambulatorio,nome_mae,telefone').in('id',ids);if(p.error)throw p.error;for(const x of p.data||[])reguladosPacientes[x.id]=x;}window.reguladosContatosWhatsApp={};const agendamentoIds=reguladosRegistros.map(x=>x.id).filter(Boolean);if(agendamentoIds.length){const contatos=await supabaseClient.rpc('regulacao_contatos_whatsapp_status',{p_agendamento_ids:agendamentoIds});if(contatos.error)throw contatos.error;window.reguladosContatosWhatsApp=contatos.data||{};}
-  if(profIds.length){const [p,g]=await Promise.all([supabaseClient.from('profissionais').select('id,nome,nome_abreviado,crm,especialidade').in('id',profIds),supabaseClient.from('gastro_agenda_profissionais').select('profissional_id,turno,hora_inicio,consultorio,ativo').in('profissional_id',profIds)]);if(p.error)throw p.error;if(g.error)throw g.error;for(const x of p.data||[])reguladosProfissionais[x.id]=x;for(const x of g.data||[])reguladosAgendasGastro[x.profissional_id]=x;}
+  cpamLoadingAtualizar(45,'Carregando dados vinculados','Consultando pacientes, profissionais e respostas em paralelo');
+  const ids=[...new Set(reguladosRegistros.map(x=>x.paciente_id).filter(Boolean))],profIds=[...new Set(reguladosRegistros.map(x=>x.profissional_responsavel_id).filter(Boolean))],agendamentoIds=reguladosRegistros.map(x=>x.id).filter(Boolean);
+  const tarefas=[
+   agendaEletivaCarregarCirurgiasVinculadas(reguladosRegistros),
+   ids.length?supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente,cpf,cns,data_nascimento,numero_cadastro_ambulatorio,nome_mae,telefone').in('id',ids):Promise.resolve({data:[],error:null}),
+   profIds.length?supabaseClient.from('profissionais').select('id,nome,nome_abreviado,crm,especialidade').in('id',profIds):Promise.resolve({data:[],error:null}),
+   profIds.length?supabaseClient.from('gastro_agenda_profissionais').select('profissional_id,turno,hora_inicio,consultorio,ativo').in('profissional_id',profIds):Promise.resolve({data:[],error:null}),
+   agendamentoIds.length?supabaseClient.rpc('regulacao_contatos_whatsapp_status',{p_agendamento_ids:agendamentoIds}):Promise.resolve({data:{},error:null})
+  ];
+  const [cirurgias,pacientes,profissionais,gastro,contatos]=await Promise.all(tarefas);
+  for(const resultado of [pacientes,profissionais,gastro,contatos])if(resultado.error)throw resultado.error;
+  for(const registro of reguladosRegistros)registro.cirurgia_vinculada=cirurgias[String(registro.cirurgia_id)]||null;
+  reguladosPacientes={};for(const x of pacientes.data||[])reguladosPacientes[x.id]=x;
+  reguladosProfissionais={};for(const x of profissionais.data||[])reguladosProfissionais[x.id]=x;
+  reguladosAgendasGastro={};for(const x of gastro.data||[])reguladosAgendasGastro[x.profissional_id]=x;
+  window.reguladosContatosWhatsApp=contatos.data||{};
   cpamLoadingAtualizar(90,'Organizando pacientes regulados','Atualizando contadores e filtros da listagem');
   reguladosAtualizarContadores();reguladosAtualizarBadgeContatos();reguladosAplicarFiltros();
   cpamLoadingAtualizar(95,'Pacientes regulados prontos','Finalizando a listagem');
