@@ -6758,6 +6758,72 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   overflow:visible!important;
 }
 </style>
+
+<style id="cpam-auth-compact-scroll-fix">
+/* Login CPAM: dimensões compactas e rolagem real em todas as etapas de autenticação. */
+#authScreen.login-screen{
+  box-sizing:border-box!important;position:fixed!important;inset:0!important;
+  width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;
+  display:flex!important;align-items:flex-start!important;justify-content:center!important;
+  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain;
+  padding:clamp(12px,2.5vh,24px) 18px!important;
+}
+#authScreen .login-card{
+  box-sizing:border-box!important;width:min(100%,960px)!important;max-width:960px!important;
+  min-height:0!important;height:auto!important;max-height:none!important;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)!important;
+  overflow:visible!important;margin:auto!important;flex:0 0 auto!important;border-radius:18px!important;
+}
+#authScreen .login-brand{box-sizing:border-box!important;min-height:540px!important;height:auto!important;padding:34px 38px 22px!important}
+#authScreen .login-brand-content{max-width:390px!important}
+#authScreen .login-brand .login-logo{width:min(100%,300px)!important}
+#authScreen .login-brand .login-logo img{max-height:88px!important}
+#authScreen .login-institution{margin-top:22px!important;font-size:10px!important}
+#authScreen .login-brand h1{margin-top:17px!important;font-size:clamp(21px,2vw,25px)!important}
+#authScreen .login-description{margin-top:13px!important;font-size:13px!important;line-height:1.65!important}
+#authScreen .login-features{gap:12px!important;margin-top:23px!important}
+#authScreen .login-brand-footer{margin-top:26px!important;padding-top:13px!important}
+#authScreen .login-panel{min-width:0!important;min-height:540px!important;height:auto!important;justify-content:flex-start!important;overflow:visible!important}
+#authScreen .login-form-wrap{box-sizing:border-box!important;width:100%!important;max-width:440px!important;margin:auto!important;padding:34px 38px 26px!important}
+#authScreen .login-title{margin-top:17px!important;font-size:28px!important}
+#authScreen .login-subtitle{font-size:13px!important}
+#authScreen .login-status{margin-top:19px!important;padding:10px 12px!important}
+#authScreen .login-form{gap:15px!important;margin-top:21px!important}
+#authScreen .login-input-wrap{height:49px!important;min-height:49px!important}
+#authScreen .login-submit{height:49px!important;min-height:49px!important}
+#authScreen .login-panel-footer{padding:13px 18px!important}
+#authScreen #authCadastro,#authScreen #authLogin,#authScreen #authGoogleNickname,#authScreen #authRecuperarSenha,#authScreen #authNovaSenha{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;height:auto!important;
+  min-height:0!important;max-height:none!important;overflow:visible!important;
+}
+#authScreen #formCadastro{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;
+  height:auto!important;min-height:0!important;max-height:none!important;gap:13px!important;
+  overflow:visible!important;padding-bottom:8px!important;
+}
+#authScreen #formCadastro .login-field,#authScreen #formCadastro .login-input-wrap{width:100%!important;min-width:0!important}
+#authScreen #formCadastro .login-submit{position:static!important;width:100%!important;margin-top:5px!important}
+#authScreen .login-panel-footer{flex-shrink:0!important}
+@media(max-width:850px){
+  #authScreen.login-screen{padding:12px 14px!important}
+  #authScreen .login-card{display:block!important;width:min(100%,560px)!important;max-width:560px!important;min-height:0!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important}
+  #authScreen .login-brand{display:none!important}
+  #authScreen .login-panel{display:flex!important;width:100%!important;min-height:0!important;height:auto!important;flex-direction:column!important;justify-content:flex-start!important;overflow:visible!important}
+  #authScreen .login-form-wrap{width:100%!important;max-width:none!important;margin:0!important;padding:24px clamp(20px,5vw,34px) 24px!important;overflow:visible!important}
+  #authScreen #authCadastro,#authScreen #authLogin,#authScreen #authGoogleNickname,#authScreen #authRecuperarSenha,#authScreen #authNovaSenha{overflow:visible!important}
+  #authScreen #formCadastro{gap:13px!important;overflow:visible!important}
+  #authScreen .login-panel-footer{padding:12px 16px!important}
+}
+@media(max-width:480px){
+  #authScreen.login-screen{padding:10px 10px calc(14px + env(safe-area-inset-bottom,0px))!important}
+  #authScreen .login-card{width:100%!important;border-radius:17px!important}
+  #authScreen .login-form-wrap{padding:21px 17px 22px!important}
+  #authScreen .login-title{font-size:25px!important}
+  #authScreen #formCadastro{gap:12px!important}
+  #authScreen #formCadastro .login-input-wrap{height:48px!important;min-height:48px!important}
+  #authScreen #formCadastro .login-submit{height:50px!important;min-height:50px!important}
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
