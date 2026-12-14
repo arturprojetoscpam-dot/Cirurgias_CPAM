@@ -11629,7 +11629,8 @@ async function renderizarPacientesAgendadosHoje(){
             if(!perfilAtual||perfilAtual.role!=='administrador')return;
             const botao=document.querySelector('#gridUsuarios button[onclick*="'+id+'"]');
             const role=document.getElementById('role-'+id).value;
-            const approvalStatus=document.getElementById('approval-'+id).value;\n            const active=approvalStatus==='active';
+            const approvalStatus=document.getElementById('approval-'+id).value;
+            const active=approvalStatus==='active';
             const full_name=document.getElementById('nome-usuario-'+id).value.trim();
             if(botao){botao.disabled=true;botao.textContent='Salvando...';}
             try{
