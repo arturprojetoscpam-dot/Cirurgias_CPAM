@@ -6960,6 +6960,71 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 @media(max-width:639px){
   #secInicio .cpam-home-card{min-height:0!important;padding:14px!important;border-radius:10px!important}
 }
+
+/* Refinamento de contraste da barra superior — texto e controles com leitura imediata. */
+#appShell>header.cpam-main-header{
+  background:#123F32!important;
+  border-bottom:2px solid #2E7658!important;
+  box-shadow:0 3px 12px rgba(8,32,23,.24)!important;
+}
+#appShell>header.cpam-main-header .header-menu-trigger{
+  color:#FFFFFF!important;background:#245B45!important;
+  border:1px solid #75A88D!important;
+}
+#appShell>header.cpam-main-header .header-menu-trigger:hover,
+#appShell>header.cpam-main-header .header-menu-trigger:focus-visible{
+  background:#347657!important;border-color:#B9DCC8!important;
+}
+#appShell>header.cpam-main-header .header-quick-search{
+  background:#FFFFFF!important;border:1px solid #D4E5DA!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)!important;
+}
+#appShell>header.cpam-main-header .header-quick-search>i{color:#245B45!important}
+#appShell>header.cpam-main-header .header-quick-search input{
+  color:#172B22!important;font-weight:600!important;
+}
+#appShell>header.cpam-main-header .header-quick-search input::placeholder{
+  color:#586B60!important;opacity:1!important;
+}
+#appShell>header.cpam-main-header .header-quick-search kbd{
+  color:#294638!important;background:#EEF4F0!important;
+  border:1px solid #CBDCD1!important;
+}
+#appShell>header.cpam-main-header .header-actions>button[onclick*="navegarSistema('inicio')"]{
+  color:#174A35!important;background:#FFFFFF!important;
+  border:1px solid #D9E9DF!important;font-weight:800!important;
+  box-shadow:0 1px 3px rgba(0,0,0,.12)!important;
+}
+#appShell>header.cpam-main-header .header-actions>button[onclick*="navegarSistema('inicio')"]:hover{
+  color:#103A29!important;background:#EAF4EE!important;border-color:#B7D5C3!important;
+}
+#appShell>header.cpam-main-header .header-profile-trigger{
+  color:#FFFFFF!important;background:rgba(255,255,255,.08)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+}
+#appShell>header.cpam-main-header .header-profile-trigger:hover,
+#appShell>header.cpam-main-header .header-profile-trigger[aria-expanded="true"]{
+  background:#245B45!important;border-color:#9BC5AA!important;
+}
+#appShell>header.cpam-main-header .header-profile-first-name,
+#appShell>header.cpam-main-header .header-profile-chevron{color:#FFFFFF!important}
+#appShell>header.cpam-main-header .header-avatar{
+  color:#123F32!important;background:#F1F8F3!important;
+  border:2px solid #B7D8C3!important;font-weight:900!important;
+}
+#appShell>header.cpam-main-header button:focus-visible,
+#appShell>header.cpam-main-header input:focus-visible{
+  outline:3px solid #F4D77A!important;outline-offset:2px!important;
+}
+@media(max-width:767px){
+  #appShell>header.cpam-main-header .header-quick-search{
+    background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.3)!important;
+  }
+  #appShell>header.cpam-main-header .header-quick-search>i{color:#FFFFFF!important}
+  #appShell>header.cpam-main-header .header-quick-search.mobile-search-open{
+    background:#FFFFFF!important;border-color:#B8D2C2!important;
+  }
+}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
