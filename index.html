@@ -7127,6 +7127,51 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   #secControleBiopsias .cpam-biopsia-info-col:nth-child(3){grid-column:auto}
 }
 </style>
+
+<style id="cpam-header-menu-logo-final-refinement">
+  /* Botão do menu: ícone e contorno brancos sobre o verde institucional. */
+  #appShell>header.cpam-main-header .header-menu-trigger{
+    box-sizing:border-box!important;
+    width:38px!important;height:38px!important;min-width:38px!important;
+    flex:0 0 38px!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    color:#FFFFFF!important;
+    border:1.5px solid #FFFFFF!important;border-radius:10px!important;
+    background:rgba(255,255,255,.07)!important;
+    box-shadow:0 1px 3px rgba(0,0,0,.12)!important;
+    transition:background .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+  }
+  #appShell>header.cpam-main-header .header-menu-trigger i{
+    color:#FFFFFF!important;-webkit-text-fill-color:#FFFFFF!important;
+    font-size:18px!important;line-height:1!important;
+  }
+  #appShell>header.cpam-main-header .header-menu-trigger:hover,
+  #appShell>header.cpam-main-header .header-menu-trigger:focus-visible{
+    color:#FFFFFF!important;background:rgba(255,255,255,.18)!important;
+    border-color:#FFFFFF!important;
+    box-shadow:0 0 0 2px rgba(255,255,255,.13),0 2px 7px rgba(0,0,0,.16)!important;
+  }
+  /* Aumenta um pouco a marca sem deformar a imagem nem alargar o header. */
+  #appShell>header.cpam-main-header .header-brand-logo{
+    display:block!important;width:auto!important;height:39px!important;
+    max-width:124px!important;object-fit:contain!important;object-position:left center!important;
+    flex:0 0 auto!important;
+  }
+  @media(max-width:640px){
+    #appShell>header.cpam-main-header .header-brand-logo{
+      height:35px!important;max-width:112px!important;
+    }
+    #appShell>header.cpam-main-header .header-menu-trigger{
+      width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important;
+    }
+  }
+  @media(max-width:390px){
+    #appShell>header.cpam-main-header .header-brand-logo{
+      height:32px!important;max-width:86px!important;
+    }
+  }
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
