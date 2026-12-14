@@ -61,6 +61,27 @@
     return r.laboratorio === 'CEDC' ? r.entregue_same_em : r.entregue_bloco_em;
   }
 
+  // Aplica a pesquisa e a situação selecionada na própria lista carregada.
+  // Mantém os filtros locais, sem realizar novas consultas ao Supabase.
+  function filtrarRegistros() {
+    const busca = String(document.getElementById('cpamBiopsiasBusca')?.value || '')
+      .trim().toLocaleLowerCase('pt-BR');
+    const filtro = String(document.getElementById('cpamBiopsiasFiltro')?.value || 'todas');
+    return registros.filter(r => {
+      const texto = [
+        r.paciente_nome, r.paciente_codigo, r.peca_retirada,
+        r.laboratorio, r.procedimento, r.documento_pendencia_descricao
+      ].filter(Boolean).join(' ').toLocaleLowerCase('pt-BR');
+      if (busca && !texto.includes(busca)) return false;
+      const entrega = dataEntrega(r);
+      if (filtro === 'documentos') return !!r.documento_pendente;
+      if (filtro === 'envio') return !r.enviado_em && !(r.laboratorio === 'CEDC' && r.entregue_same_em);
+      if (filtro === 'entrega') return (r.laboratorio === 'CEDC' || !!r.enviado_em) && !entrega;
+      if (filtro === 'concluidas') return !!r.enviado_em && !!entrega && !r.documento_pendente;
+      return true;
+    });
+  }
+
   function botoesAcoes(r) {
     const acoes = [];
     if (podeBloco()) {
