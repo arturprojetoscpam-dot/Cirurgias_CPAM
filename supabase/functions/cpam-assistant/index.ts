@@ -185,6 +185,9 @@ Deno.serve(async (req: Request) => {
     const auth = await authenticateAndAuthorize(req);
     if (!auth) return json(req, { error: "Acesso não autorizado para o Assistente CPAM." }, 403);
 
+    if (Deno.env.get("CPAM_AI_ENABLED") !== "true") {
+      return json(req, { error: "O Assistente CPAM ainda está desativado enquanto a configuração de privacidade não for concluída." }, 503);
+    }
     if (!GROQ_API_KEY) {
       return json(req, { error: "O provedor de IA ainda não foi configurado. Nenhum dado foi enviado para fora do CPAM." }, 503);
     }
