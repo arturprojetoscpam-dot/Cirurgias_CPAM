@@ -7957,7 +7957,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
               <textarea id="cpamAssistantCommand" rows="3" maxlength="1200" class="campo-cirurgia !rounded-xl !px-3 !py-3" placeholder="Ex.: Solicitar herniorrafia. Data prevista 20/01/2027, turno manhã, local Bloco Cirúrgico. OPME não. Necessidade de UTI sim."></textarea>
               <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-[10px] text-slate-500">A IA apenas sugere campos. Você confere tudo e seleciona manualmente o procedimento no catálogo oficial.</p>
-                <button id="btnCpamAssistantInterpret" type="button" onclick="cpamAssistantInterpretar()" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#123C32] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#1b5948] disabled:cursor-not-allowed disabled:opacity-60"><i class="fa-solid fa-wand-magic-sparkles"></i>Interpretar comando</button>
+                <button id="btnCpamAssistantInterpret" type="button" disabled title="Aguardando revisão de privacidade e autorização institucional" class="inline-flex min-h-11 cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 px-5 py-3 text-xs font-extrabold text-slate-500"><i class="fa-solid fa-lock"></i>Aguardando liberação</button>
               </div>
               <p id="cpamAssistantStatus" class="hidden rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700" role="status" aria-live="polite"></p>
             </div>
