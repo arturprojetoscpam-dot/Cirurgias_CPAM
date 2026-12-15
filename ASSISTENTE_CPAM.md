@@ -195,3 +195,17 @@ Criar a interface no formulário existente de Regulação, com identificação d
 4. enviar ao modelo somente o comando operacional sem identificação;
 5. preencher os campos da Regulação e exigir seleção manual de um procedimento real do catálogo;
 6. deixar a gravação exclusivamente para o botão e a confirmação atuais da Regulação.
+
+## 13. Interface inicial integrada à tela Regular Cirurgia
+
+- A interface do Assistente CPAM foi inserida na tela `secRegularCirurgia`, imediatamente antes do formulário de regulação existente.
+- O campo de comando aceita somente texto operacional e tem limite de 1.200 caracteres. A tela alerta expressamente para não inserir nome, BE, CPF, CNS, prontuário, telefone, data de nascimento, nome da mãe ou dados clínicos identificáveis.
+- Antes de qualquer envio, o usuário precisa confirmar que o comando não contém dados pessoais. Há também bloqueio preventivo no navegador para marcadores comuns e padrões de CPF/CNS; a validação definitiva continua no backend.
+- A chamada é manual, por clique, usando `supabaseClient.functions.invoke('cpam-assistant')` e a sessão autenticada atual. Não há polling nem chamadas automáticas.
+- O retorno só prepara campos vazios: pesquisa do procedimento, data (quando o campo está liberado e vazio), turno, local, OPME, descrição de OPME, necessidade de UTI e observações. Campos já preenchidos ou bloqueados não são sobrescritos.
+- Quando houver termo de procedimento, o sistema aciona a pesquisa já existente no catálogo `procedimentos`. O usuário precisa selecionar o item real; a IA não fornece nem inventa código SIGTAP.
+- A IA não escolhe médico, não altera paciente, não confirma presença/WhatsApp, não verifica agenda e não chama a rotina de gravação. A persistência continua exclusivamente em `salvarAgendamentoRegular`, com todas as validações, confirmação presencial, verificação de disponibilidade e confirmação final já existentes.
+- A busca de paciente por CPF/CNS e os mecanismos VITAI/SISREG não foram alterados. A interface não envia dados dos campos de identificação à IA.
+- O recurso continua indisponível no backend até a revisão de privacidade, confirmação de ZDR/condições contratuais e autorização institucional. A chamada ao endpoint deve retornar a mensagem de serviço desativado enquanto `CPAM_AI_ENABLED` não estiver habilitado.
+- O commit da interface alterou somente `index.html`; não houve alteração nas funções `vitai-direct` ou `sisreg-direct`.
+
