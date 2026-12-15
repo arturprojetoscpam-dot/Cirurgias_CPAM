@@ -7943,6 +7943,25 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
             <div id="regularResultadosPaciente" class="mt-3 hidden space-y-2" aria-live="polite"></div>
             <div id="sisregLocalResultado" class="mt-3 hidden rounded-lg border border-slate-200 bg-white p-3" aria-live="polite"></div>
           </div>
+          <section id="cpamAssistantPanel" class="overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-sm">
+            <div class="flex flex-wrap items-start justify-between gap-3 bg-[#E2ECE4] px-4 py-4 sm:px-5">
+              <div class="flex min-w-0 items-start gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#123C32] text-lg text-white"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+                <div><p class="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#315F43]">CPAM · ASSISTENTE</p><h3 class="mt-1 text-base font-extrabold text-slate-900">Preparar regulação com IA</h3><p class="mt-1 text-xs text-slate-600">Descreva somente os dados operacionais. A IA não identifica pacientes nem salva agendamentos.</p></div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-[10px] font-extrabold text-amber-800"><i class="fa-solid fa-lock"></i> Aguardando liberação</span>
+            </div>
+            <div class="space-y-3 p-4 sm:p-5">
+              <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-950"><strong>Privacidade:</strong> não escreva nome, BE, CPF, CNS, prontuário, telefone, data de nascimento, nome da mãe ou qualquer informação que identifique o paciente. A identificação deve ser feita exclusivamente no campo de busca próprio desta tela. O serviço de IA permanece desativado até a conclusão da revisão de privacidade e autorização institucional.</div>
+              <label for="cpamAssistantCommand" class="label-cirurgia">Comando operacional</label>
+              <textarea id="cpamAssistantCommand" rows="3" maxlength="1200" class="campo-cirurgia !rounded-xl !px-3 !py-3" placeholder="Ex.: Solicitar herniorrafia. Data prevista 20/01/2027, turno manhã, local Bloco Cirúrgico. OPME não. Necessidade de UTI sim."></textarea>
+              <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-[10px] text-slate-500">A IA apenas sugere campos. Você confere tudo e seleciona manualmente o procedimento no catálogo oficial.</p>
+                <button id="btnCpamAssistantInterpret" type="button" onclick="cpamAssistantInterpretar()" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#123C32] px-5 py-3 text-xs font-extrabold text-white hover:bg-[#1b5948] disabled:cursor-not-allowed disabled:opacity-60"><i class="fa-solid fa-wand-magic-sparkles"></i>Interpretar comando</button>
+              </div>
+              <p id="cpamAssistantStatus" class="hidden rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700" role="status" aria-live="polite"></p>
+            </div>
+          </section>
           <form id="formRegularCirurgia" class="space-y-5" novalidate onsubmit="salvarAgendamentoRegular(event)">
             <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <div class="flex flex-wrap items-start justify-between gap-3"><div><h3 class="text-sm font-extrabold text-slate-800"><i class="fa-solid fa-user-injured mr-2 text-[#123C32]"></i>Identificação do paciente</h3><p class="mt-1 text-xs text-slate-500">Os dados retornados do SISREG são conferidos automaticamente com os cadastros existentes no CPAM.</p></div><span id="regularPacienteStatus" class="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold text-slate-600">Nenhum paciente selecionado</span></div>
@@ -11610,6 +11629,42 @@ async function regularSelecionarProcedimentoOrientacao(p){
 async function regularSalvarOrientacaoProcedimento(){
  const p=regularOrientacaoProcedimentoAtual,editor=document.getElementById('regularOrientacaoTextoEditor'),btn=document.getElementById('regularOrientacaoSalvar'),status=document.getElementById('regularOrientacaoEditorStatus');if(!p||!editor||!editor.value.trim()){status.textContent='Digite as orientações antes de salvar.';return;}btn.disabled=true;status.textContent='Salvando orientação...';
  try{const payload={cod_procedimento:p.cod_proced,procedimento_nome:p.procedimento,orientacoes:editor.value.trim(),ativo:true,criado_por:perfilAtual?.user_id||null,atualizado_por:perfilAtual?.user_id||null,atualizado_em:new Date().toISOString()};const {error}=await supabaseClient.from('orientacoes_preparo_procedimentos').upsert(payload,{onConflict:'cod_procedimento'});if(error)throw error;status.textContent='Orientação salva e disponível na Regulação.';if(document.getElementById('regularProcedimentoCodigo')?.value===p.cod_proced)await regularCarregarOrientacoesPreparo();}catch(error){console.error(error);status.textContent=mensagemErroAmigavel(error,'Não foi possível salvar a orientação. Verifique sua permissão e tente novamente.');}finally{btn.disabled=false;}
+}
+async function cpamAssistantInterpretar(){
+ const campo=document.getElementById('cpamAssistantCommand'),status=document.getElementById('cpamAssistantStatus'),botao=document.getElementById('btnCpamAssistantInterpret');
+ const comando=String(campo?.value||'').trim();
+ const informar=(mensagem,tipo='info')=>{if(status){status.textContent=mensagem;status.classList.remove('hidden');status.className='rounded-lg border p-3 text-xs '+(tipo==='erro'?'border-rose-200 bg-rose-50 text-rose-800':tipo==='sucesso'?'border-emerald-200 bg-emerald-50 text-emerald-800':'border-slate-200 bg-slate-50 text-slate-700');}};
+ if(!comando){informar('Escreva primeiro um comando operacional sem dados de identificação.');campo?.focus();return;}
+ const identificadores=/\b(cpf|cns|cart[aã]o\s+(do\s+)?sus|prontu[aá]rio|paciente|nome\s+da\s+m[aã]e|telefone|n[uú]mero\s+be|data\s+de\s+nascimento|\bBE\s*[:#-]?\s*\d+)\b/i;
+ const cpf=/\b\d{3}[.\s]?\d{3}[.\s]?\d{3}[-\s]?\d{2}\b/,cns=/\b\d{3}\s?\d{4}\s?\d{4}\s?\d{4}\b/;
+ if(identificadores.test(comando)||cpf.test(comando)||cns.test(comando)){informar('Comando bloqueado: remova qualquer identificação ou dado pessoal do paciente. Use apenas procedimento pretendido e informações operacionais.','erro');return;}
+ const confirmou=await confirmarDialogo({titulo:'Enviar comando operacional para interpretação?',mensagem:'O texto será enviado ao serviço externo de IA para interpretação. Confirme que ele contém somente informações operacionais e nenhum dado que identifique o paciente.',detalhes:'Não inclua nome, BE, CPF, CNS, prontuário, telefone, nascimento, nome da mãe ou informações clínicas identificáveis. O assistente não grava o agendamento.',tipo:'atencao',textoConfirmar:'Confirmo e quero interpretar',textoCancelar:'Voltar'});
+ if(!confirmou)return;
+ botao.disabled=true;botao.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>Interpretando...';informar('Enviando somente o comando operacional...');
+ try{
+  const {data,error}=await supabaseClient.functions.invoke('cpam-assistant',{body:{command:comando}});
+  if(error){let detalhe='O assistente ainda não está liberado. Nenhum agendamento foi salvo.';try{const contexto=error.context;if(contexto?.json){const corpo=await contexto.json();if(corpo?.error)detalhe=corpo.error;}}catch(_e){}throw new Error(detalhe);}
+  if(!data?.ok||!data?.draft)throw new Error(data?.error||'O serviço não retornou uma interpretação válida.');
+  const draft=data.draft;
+  if(draft.intent!=='prepare_regulation'){informar(draft.clarification_question||'Não foi possível compreender a solicitação. Reformule somente os dados operacionais.','erro');return;}
+  const f=draft.fields||{},aplicados=[],naoAplicados=[];
+  const preencherSeVazio=(id,valor,rotulo)=>{const el=document.getElementById(id);if(!el||valor===null||valor===undefined||String(valor).trim()==='')return;if(String(el.value||'').trim()!==''){naoAplicados.push(rotulo+' (campo já preenchido)');return;}if(el.disabled||el.readOnly){naoAplicados.push(rotulo+' (campo bloqueado pela agenda)');return;}el.value=String(valor);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));aplicados.push(rotulo);};
+  if(f.procedure_query){const atual=document.getElementById('regularBuscaProcedimento'),codigo=document.getElementById('regularProcedimentoCodigo');if((atual?.value||'').trim()||codigo?.value){naoAplicados.push('Procedimento (já existe conteúdo)');}else{atual.value=String(f.procedure_query).slice(0,240);buscarProcedimentosRegular();aplicados.push('Pesquisa do procedimento iniciada — selecione o item correto do catálogo');}}
+  if(f.date){if(/^\d{4}-\d{2}-\d{2}$/.test(f.date)){const el=document.getElementById('regularDataPrevista');if(el?.disabled||el?.value){naoAplicados.push('Data prevista (agenda bloqueada ou campo já preenchido)');}else{el.value=f.date;el.dispatchEvent(new Event('change',{bubbles:true}));if(typeof regularDataManualAlterada==='function')regularDataManualAlterada();aplicados.push('Data prevista');}}}
+  preencherSeVazio('regularTurnoCirurgico',f.shift,'Turno');
+  preencherSeVazio('regularLocalCirurgico',f.location,'Local da cirurgia');
+  const opme=document.getElementById('regularOpmeNecessaria');
+  if(typeof f.opme_required==='boolean'){if(opme?.value){naoAplicados.push('OPME (já respondida)');}else{regularSelecionarOpme(String(f.opme_required));aplicados.push('Necessidade de OPME');}}
+  if(f.opme_required===true)preencherSeVazio('regularOpmeDescricao',f.opme_description,'Descrição da OPME');
+  preencherSeVazio('regularNecessidadeUTI',typeof f.icu_required==='boolean'?String(f.icu_required):null,'Necessidade de UTI');
+  preencherSeVazio('regularObservacao',f.observations,'Observações');
+  let mensagem=aplicados.length?'Campos preparados: '+aplicados.join('; ')+'.':'Nenhum campo foi alterado.';
+  if(naoAplicados.length)mensagem+=' Não alterados: '+naoAplicados.join('; ')+'.';
+  if(draft.clarification_question)mensagem+=' Esclarecimento: '+draft.clarification_question;
+  mensagem+=' Confira todos os dados. A IA não seleciona médico, não confirma procedimento e não salva o agendamento.';
+  informar(mensagem,aplicados.length?'sucesso':'info');
+ }catch(error){console.warn('Assistente CPAM:',error);informar(error.message||'Não foi possível utilizar o assistente.','erro');}
+ finally{botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-wand-magic-sparkles"></i>Interpretar comando';}
 }
 function buscarProcedimentosRegular(){
             const campo=document.getElementById('regularBuscaProcedimento'),box=document.getElementById('regularResultadosProcedimento'),termo=campo.value.trim();
