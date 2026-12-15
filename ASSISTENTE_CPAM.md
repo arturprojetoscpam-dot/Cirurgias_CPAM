@@ -219,3 +219,69 @@ Criar a interface no formulário existente de Regulação, com identificação d
 - `verify_jwt=true` permanece obrigatório.
 - A restrição por perfil não substitui a revisão de privacidade. O envio de comandos à Groq permanece bloqueado enquanto `CPAM_AI_ENABLED` não estiver explicitamente habilitado após validação institucional. Não enviar dados identificáveis ou clínicos de pacientes.
 - VITAI, SISREG, fluxo de gravação e demais permissões do sistema não foram alterados.
+
+## 15. Escopo definitivo: assistente exclusivamente consultivo (15/12/2026)
+
+**Esta seção substitui qualquer trecho anterior deste documento que descreva pré-preenchimento automático, preparação de formulários, execução de operações, confirmação de gravação ou qualquer outra ação da IA. Em caso de conflito, prevalece integralmente esta seção.**
+
+### 15.1 Princípio central
+
+O Assistente CPAM é exclusivamente um recurso de orientação e apoio ao usuário. Ele pode conversar, explicar, esclarecer dúvidas, interpretar informações fornecidas e orientar o usuário sobre como realizar tarefas no sistema. **Ele não opera o sistema.**
+
+### 15.2 O que pode fazer
+
+- Responder dúvidas gerais sobre o funcionamento do Cirurgias CPAM, suas telas, campos, regras e fluxos documentados.
+- Explicar como o próprio usuário realiza uma Regulação de Cirurgia ou um registro/pré-registro cirúrgico.
+- Ajudar o usuário a organizar as informações que ele deverá conferir e inserir manualmente.
+- Apontar, em uma orientação textual, quais informações parecem ausentes, contraditórias ou precisam de conferência.
+- Explicar mensagens de erro e sugerir etapas de diagnóstico sem executar essas etapas.
+- Informar quando não sabe a resposta e encaminhar a questão para conferência humana.
+
+### 15.3 O que é absolutamente proibido
+
+A IA não pode, direta ou indiretamente:
+
+1. Criar paciente, cirurgia, regulação, rascunho, documento ou qualquer registro.
+2. Preencher, alterar, limpar ou selecionar valores em campos ou formulários da aplicação.
+3. Editar, salvar, finalizar, cancelar, excluir ou confirmar qualquer operação.
+4. Acionar botões, formulários, RPCs, Edge Functions operacionais ou integrações para executar tarefas do usuário.
+5. Fazer consultas a dados de pacientes, cirurgias, mapas, pendências, biópsias ou relatórios em nome do usuário.
+6. Usar ou acionar VITAI, SISREG, WhatsApp ou qualquer integração operacional.
+7. Tomar decisões pelo usuário, escolher pacientes, procedimentos, médicos, datas, status ou outros dados operacionais.
+8. Inventar ou completar informações ausentes. Deve declarar claramente o que não foi informado ou não está documentado.
+9. Fazer parecer que uma operação foi realizada quando apenas forneceu uma orientação.
+
+### 15.4 Regulação e pré-registro cirúrgico
+
+Quando o usuário pedir ajuda para fazer uma Regulação ou um pré-registro de cirurgia, o assistente deve apenas explicar o procedimento e orientar, em linguagem clara, quais campos o usuário deve preencher e quais conferências deve realizar. O usuário deverá abrir a tela correspondente, pesquisar/selecionar o paciente, preencher cada campo, conferir as informações e acionar manualmente os controles normais do sistema.
+
+A expressão “auxiliar no pré-registro” significa **orientar o usuário durante o processo**, e nunca criar um rascunho, preencher automaticamente o formulário ou iniciar uma gravação.
+
+### 15.5 Arquitetura e interface
+
+- A interface deve ser um assistente conversacional geral, não vinculado exclusivamente à tela de Regulação.
+- O assistente pode estar disponível em um ponto geral do sistema, respeitando a autorização vigente.
+- A resposta da IA deve ser apresentada como texto informativo. Não deve retornar instruções executáveis, comandos de preenchimento, payloads operacionais ou ações clicáveis que alterem o sistema.
+- Remover/desativar qualquer mecanismo que aplique respostas da IA aos campos, navegue automaticamente para formulários ou dispare operações.
+- A Edge Function do assistente deve limitar-se a autenticar/autoriz ar o acesso, minimizar e validar a entrada e devolver uma resposta textual. Não deve acessar tabelas operacionais, executar RPCs ou chamar outras funções.
+- A IA não deve receber dados pessoais ou clínicos identificáveis de pacientes. O usuário deve ser orientado a não inserir esses dados na conversa.
+- Acesso permanece inicialmente exclusivo ao perfil administrador, tanto na interface quanto no backend. Não ampliar esse acesso sem autorização expressa.
+
+### 15.6 Testes obrigatórios
+
+- Perguntas sobre o sistema recebem orientação textual, sem ações no frontend.
+- Pedido de ajuda para Regulação resulta somente em instruções manuais.
+- Pedido de ajuda para pré-registro cirúrgico resulta somente em instruções manuais.
+- Nenhum campo é preenchido, alterado ou selecionado pela IA.
+- Nenhum registro, rascunho ou documento é criado.
+- Nenhum botão, RPC, Edge Function operacional, VITAI, SISREG ou WhatsApp é acionado pelo assistente.
+- Nenhuma consulta a dados operacionais ou de pacientes é feita pela IA.
+- Informações ausentes ou incertas são explicitamente identificadas, nunca inventadas.
+- Usuário não administrador continua sem acesso.
+- VITAI, SISREG e todos os fluxos atuais permanecem intactos.
+
+### 15.7 Consequência para a implementação existente
+
+A interface e a função inicialmente construídas com foco em interpretar comandos e pré-preencher campos da Regulação não correspondem a este escopo definitivo. Antes de habilitar o serviço, devem ser adaptadas para modo exclusivamente conversacional e consultivo. Em particular, o botão de interpretação não pode mais aplicar dados ao formulário. A variável `CPAM_AI_ENABLED` deve permanecer desabilitada até essa adaptação e os testes de segurança serem concluídos.
+
+**Regra resumida para qualquer manutenção futura: a IA conversa e orienta; somente o usuário opera o sistema.**
