@@ -313,3 +313,16 @@ Alterações realizadas diretamente na branch `main`:
 - Confirmado que a versão implantada contém a autenticação de administrador e o contrato conversacional.
 - Não foi possível validar uma conversa real autenticada com o provedor nesta etapa. A disponibilidade depende da configuração `CPAM_AI_ENABLED`, das condições de privacidade e de uma sessão de administrador.
 - O status do commit `8fa0920a8ccc65bc3401b5036961f824fc0aeaaa` foi consultado no GitHub e o provedor Vercel reportou `success` / `Deployment has completed`. A publicação desse commit foi concluída.
+
+## 17. Correção de comunicação CORS (15/12/2026)
+
+Após relato de falha ao obter resposta, a análise dos logs da Edge Function encontrou requisição `OPTIONS` concluída, sem uma requisição `POST` correspondente no intervalo consultado. Isso é compatível com bloqueio de preflight CORS no navegador.
+
+Correção aplicada:
+- Incluídos `x-client-info`, `x-supabase-api-version` e cabeçalhos de identificação de plataforma/runtime do cliente Supabase em `Access-Control-Allow-Headers`.
+- Edge Function `cpam-assistant` implantada novamente no Supabase como versão 6, status ACTIVE, mantendo `verify_jwt=true`.
+- Frontend ajustado para exibir uma mensagem mais útil em falhas de rede/CORS, em vez do erro genérico.
+- Commit frontend: `87cfeac6b90a3777aeeb2bcf73e1bc104731043f`. No momento do registro, o deploy Vercel estava em andamento.
+- Esta correção não habilita `CPAM_AI_ENABLED` nem altera permissões, VITAI, SISREG ou dados operacionais.
+
+A causa CORS é uma hipótese técnica sustentada pela ausência de POST nos logs, mas a confirmação final depende de novo teste no navegador após o deploy do frontend.
