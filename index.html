@@ -10340,8 +10340,8 @@ async function entrar(evento){
             if(perfilAtual?.role!=='administrador'){exibirToast('Somente o administrador pode importar o catálogo CID-10.','erro');input.value='';return;}
             let versaoId=null;
             try{
-                const texto=new TextDecoder('windows-1252').decode(await arquivo.arrayBuffer()).replace(/^\\uFEFF/,'');
-                const linhas=texto.split(/\\r?\\n/).filter(l=>l.length>0);
+                const texto=new TextDecoder('windows-1252').decode(await arquivo.arrayBuffer()).replace(/^\uFEFF/,'');
+                const linhas=texto.split(/\r?\n/).filter(l=>l.length>0);
                 if(linhas.length<5000)throw new Error('O arquivo parece incompleto: foram encontrados apenas '+linhas.length+' registros.');
                 const codigos=new Set(),registros=[];
                 for(let i=0;i<linhas.length;i++){
