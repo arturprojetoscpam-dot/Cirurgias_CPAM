@@ -206,6 +206,6 @@ Criar a interface no formulário existente de Regulação, com identificação d
 - Quando houver termo de procedimento, o sistema aciona a pesquisa já existente no catálogo `procedimentos`. O usuário precisa selecionar o item real; a IA não fornece nem inventa código SIGTAP.
 - A IA não escolhe médico, não altera paciente, não confirma presença/WhatsApp, não verifica agenda e não chama a rotina de gravação. A persistência continua exclusivamente em `salvarAgendamentoRegular`, com todas as validações, confirmação presencial, verificação de disponibilidade e confirmação final já existentes.
 - A busca de paciente por CPF/CNS e os mecanismos VITAI/SISREG não foram alterados. A interface não envia dados dos campos de identificação à IA.
-- O recurso continua indisponível no backend até a revisão de privacidade, confirmação de ZDR/condições contratuais e autorização institucional. A chamada ao endpoint deve retornar a mensagem de serviço desativado enquanto `CPAM_AI_ENABLED` não estiver habilitado.
+- O recurso continua indisponível no backend até a revisão de privacidade, confirmação de ZDR/condições contratuais e autorização institucional. O botão da interface fica desabilitado e sinalizado como “Aguardando liberação”; no backend, a chamada também retorna serviço desativado enquanto `CPAM_AI_ENABLED` não estiver habilitado.
 - O commit da interface alterou somente `index.html`; não houve alteração nas funções `vitai-direct` ou `sisreg-direct`.
 
