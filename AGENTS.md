@@ -57,6 +57,22 @@ Regras de preservação:
 - Use o padrão aprovado como referência de composição e identidade, adaptando apenas o texto contextual, o título, o subtítulo, o ícone e as ações que já pertencem à seção.
 - Mantenha espaçamentos, tipografia, cores e comportamento responsivo coerentes com os componentes já existentes no sistema. Evite criar um segundo padrão visual para cabeçalhos equivalentes.
 
+### 3.2. Regra obrigatória para criação e alteração de modais
+
+Antes de criar, editar ou reposicionar qualquer modal, o agente deve ler e aplicar estas regras. Elas valem para todos os módulos, inclusive modais já existentes que estejam sendo corrigidos.
+
+- **O modal deve ficar acima de toda a interface**, especialmente da topbar/cabeçalho global, menu lateral, barras fixas e elementos com `position: sticky` ou `fixed`.
+- Não confiar apenas em um `z-index` alto quando o modal estiver dentro de um ancestral que crie contexto de empilhamento (`stacking context`). Sempre avaliar os ancestrais: `transform`, `filter`, `opacity`, `isolation`, `contain`, posicionamento e demais propriedades que possam criar contexto próprio.
+- Quando necessário, renderizar/mover o elemento raiz do modal diretamente para `document.body` (portal), preservando seus identificadores, eventos, conteúdo e comportamento.
+- Usar camada de sobreposição (`overlay`) cobrindo toda a viewport, com `position: fixed` e limites em todos os lados; o modal deve ter camada superior à topbar e aos demais elementos da aplicação.
+- Garantir que o conteúdo permaneça dentro da altura útil da viewport, com rolagem interna quando necessário (`max-height` com unidades de viewport dinâmicas, como `dvh`, e `overflow-y: auto`).
+- Em desktop, tablet e celular, o modal deve permanecer centralizado ou adequadamente alinhado, sem ficar encoberto pelo cabeçalho, sem cortes e sem causar rolagem horizontal.
+- Ao abrir, conferir foco e acessibilidade: `role="dialog"`, `aria-modal="true"`, título associado, foco inicial adequado e controles utilizáveis por teclado.
+- Ao fechar, ocultar o modal sem remover dados ou alterar o fluxo, salvo quando isso fizer parte explícita da regra funcional solicitada.
+- Antes de concluir, verificar o `z-index`, a posição real no DOM, os contextos de empilhamento dos ancestrais e o comportamento em telas estreitas. Não considerar resolvido apenas porque o valor de `z-index` é numericamente alto.
+
+**Checklist obrigatório antes de entregar qualquer modal:** (1) topbar não sobrepõe; (2) menu lateral e elementos fixos não sobrepõem; (3) overlay cobre a viewport; (4) conteúdo rola dentro do modal; (5) modal funciona em desktop e mobile; (6) foco e fechamento continuam funcionais.
+
 ## 4. PADRÃO OBRIGATÓRIO DE DOCUMENTOS IMPRESSOS
 
 Estas regras se aplicam a todo relatório, ficha, comprovante, agendamento, formulário, laudo, descrição, evolução ou qualquer documento gerado pelo sistema para impressão ou exportação em formato de página.
