@@ -7234,11 +7234,13 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 
     <main class="login-panel">
       <div class="login-form-wrap">
+        <div class="login-mobile-brand-card">
         <div class="login-card-logo" aria-label="Logo CPAM">
           <img src="/logo-cpam.png" alt="Complexo Pediátrico Arlinda Marques">
         </div>
         <div class="login-mobile-institution" aria-label="Identificação do sistema">
           Sistema de Registro de Cirurgia <span>CPAM Gestão Hospitalar</span>
+        </div>
         </div>
         <div id="authLogin">
           <div class="login-restricted"><i class="fa-solid fa-lock"></i> ÁREA RESTRITA</div>
@@ -9664,76 +9666,7 @@ async function entrar(evento){
                   <div class="assinatura"><div class="linha"></div><strong>${escape(d.cirurgiao_nome)}</strong><span>Cirurgião Geral</span><span class="crm">CRM ${escape(d.cirurgiao_crm||'Não informado')}</span></div>
                 </main>
               
-<style id="cpam-mobile-login-hero-card">
-/* Identidade do login exclusivamente em telas móveis. */
-@media (max-width: 850px) {
-  #authScreen .login-form-wrap { padding-top: 16px !important; }
-  #authScreen .login-card-logo {
-    box-sizing: border-box !important;
-    display: flex !important;
-    position: relative !important;
-    isolation: isolate !important;
-    width: calc(100% - 28px) !important;
-    min-height: 158px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    margin: 14px auto 15px !important;
-    padding: 20px !important;
-    overflow: hidden !important;
-    border: 1px solid rgba(255,255,255,.14) !important;
-    border-radius: 24px !important;
-    background:
-      radial-gradient(circle at 88% 12%, rgba(255,255,255,.12) 0 62px, transparent 63px),
-      radial-gradient(circle at 10% 100%, rgba(113,190,135,.18) 0 100px, transparent 101px),
-      linear-gradient(145deg, #0b4229 0%, #0d5634 54%, #0b482d 100%) !important;
-    box-shadow: 0 10px 24px rgba(10,66,39,.18), inset 0 1px 0 rgba(255,255,255,.10) !important;
-  }
-  #authScreen .login-card-logo:before,
-  #authScreen .login-card-logo:after { content: none !important; display: none !important; }
-  #authScreen .login-card-logo img {
-    display: block !important;
-    flex: 0 1 auto !important;
-    width: auto !important;
-    height: auto !important;
-    max-width: min(78%, 230px) !important;
-    max-height: 124px !important;
-    margin: 0 auto !important;
-    object-fit: contain !important;
-    object-position: center !important;
-    filter: brightness(0) invert(1) drop-shadow(0 5px 12px rgba(0,0,0,.16)) !important;
-  }
-  #authScreen .login-mobile-institution {
-    display: block !important;
-    margin: 0 auto 21px !important;
-    padding: 0 12px !important;
-    border: 0 !important;
-    background: transparent !important;
-    color: #174b31 !important;
-    font-size: clamp(16px, 4.5vw, 19px) !important;
-    font-weight: 850 !important;
-    line-height: 1.35 !important;
-    letter-spacing: -.25px !important;
-    text-align: center !important;
-  }
-  #authScreen .login-mobile-institution:before,
-  #authScreen .login-mobile-institution:after { content: none !important; display: none !important; }
-  #authScreen .login-mobile-institution span {
-    display: block !important;
-    margin-top: 5px !important;
-    color: #718176 !important;
-    font-size: 11px !important;
-    font-weight: 750 !important;
-    line-height: 1.4 !important;
-    letter-spacing: 1.25px !important;
-    text-align: center !important;
-    text-transform: uppercase !important;
-  }
-}
-@media (max-width: 380px) {
-  #authScreen .login-card-logo { min-height: 142px !important; }
-  #authScreen .login-card-logo img { max-height: 110px !important; }
-}
-</style>
+
 
 </body></html>`;
             const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para imprimir a descrição cirúrgica.','erro');return;}w.document.open();w.document.write(html);w.document.close();
@@ -14709,6 +14642,94 @@ async function cpamRemoverPermissaoSelecionada(key){
  #secInicio .cpam-home-icon{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;font-size:15px!important}
  #secInicio .cpam-home-title{font-size:15px!important}
  #secInicio .cpam-home-description{font-size:11px!important}
+}
+</style>
+
+
+<style id="cpam-mobile-login-brand-card">
+/* Cabeçalho mobile: logo e identificação agrupados em um único card. */
+#authScreen .login-mobile-brand-card{display:none}
+@media(max-width:850px){
+  #authScreen .login-panel{background:#f4f7f4!important}
+  #authScreen .login-form-wrap{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:520px!important;
+    padding:22px 20px 26px!important;
+  }
+  #authScreen .login-mobile-brand-card{
+    box-sizing:border-box!important;
+    display:flex!important;
+    width:100%!important;
+    min-height:250px!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:12px!important;
+    margin:0 auto 25px!important;
+    padding:25px 18px 24px!important;
+    overflow:hidden!important;
+    border:1px solid rgba(255,255,255,.16)!important;
+    border-radius:30px!important;
+    background:
+      radial-gradient(circle at 90% 8%,rgba(255,255,255,.12) 0 78px,transparent 79px),
+      radial-gradient(circle at 8% 100%,rgba(133,194,151,.18) 0 110px,transparent 111px),
+      linear-gradient(145deg,#073b25 0%,#0b5634 52%,#0a432b 100%)!important;
+    box-shadow:0 14px 30px rgba(8,62,38,.20),inset 0 1px 0 rgba(255,255,255,.13)!important;
+    text-align:center!important;
+  }
+  #authScreen .login-mobile-brand-card .login-card-logo{
+    box-sizing:border-box!important;
+    display:flex!important;
+    width:100%!important;
+    min-height:150px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    margin:0!important;
+    padding:0!important;
+    background:transparent!important;
+  }
+  #authScreen .login-mobile-brand-card .login-card-logo img{
+    display:block!important;
+    width:auto!important;
+    height:auto!important;
+    max-width:min(88%,290px)!important;
+    max-height:158px!important;
+    margin:0 auto!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    filter:brightness(0) invert(1) drop-shadow(0 5px 12px rgba(0,0,0,.18))!important;
+  }
+  #authScreen .login-mobile-brand-card .login-mobile-institution{
+    display:block!important;
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    background:transparent!important;
+    color:#fff!important;
+    font-size:clamp(17px,4.8vw,21px)!important;
+    font-weight:850!important;
+    line-height:1.3!important;
+    letter-spacing:-.25px!important;
+    text-align:center!important;
+  }
+  #authScreen .login-mobile-brand-card .login-mobile-institution span{
+    display:block!important;
+    margin-top:5px!important;
+    color:rgba(255,255,255,.78)!important;
+    font-size:11px!important;
+    font-weight:750!important;
+    line-height:1.4!important;
+    letter-spacing:1.35px!important;
+    text-align:center!important;
+    text-transform:uppercase!important;
+  }
+}
+@media(max-width:380px){
+  #authScreen .login-mobile-brand-card{min-height:225px!important;padding:20px 14px!important;border-radius:25px!important}
+  #authScreen .login-mobile-brand-card .login-card-logo{min-height:130px!important}
+  #authScreen .login-mobile-brand-card .login-card-logo img{max-height:138px!important}
 }
 </style>
 
