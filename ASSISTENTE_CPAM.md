@@ -263,7 +263,7 @@ A expressão “auxiliar no pré-registro” significa **orientar o usuário dur
 - O assistente pode estar disponível em um ponto geral do sistema, respeitando a autorização vigente.
 - A resposta da IA deve ser apresentada como texto informativo. Não deve retornar instruções executáveis, comandos de preenchimento, payloads operacionais ou ações clicáveis que alterem o sistema.
 - Remover/desativar qualquer mecanismo que aplique respostas da IA aos campos, navegue automaticamente para formulários ou dispare operações.
-- A Edge Function do assistente deve limitar-se a autenticar/autoriz ar o acesso, minimizar e validar a entrada e devolver uma resposta textual. Não deve acessar tabelas operacionais, executar RPCs ou chamar outras funções.
+- A Edge Function do assistente deve limitar-se a autenticar/autorizar o acesso, minimizar e validar a entrada e devolver uma resposta textual. Não deve acessar tabelas operacionais, executar RPCs ou chamar outras funções.
 - A IA não deve receber dados pessoais ou clínicos identificáveis de pacientes. O usuário deve ser orientado a não inserir esses dados na conversa.
 - Acesso permanece inicialmente exclusivo ao perfil administrador, tanto na interface quanto no backend. Não ampliar esse acesso sem autorização expressa.
 
