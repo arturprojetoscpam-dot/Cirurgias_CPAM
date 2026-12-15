@@ -1,0 +1,120 @@
+# Assistente CPAM — Regras permanentes e plano de integração
+
+> Documento de referência obrigatório para qualquer implementação, manutenção ou evolução do Assistente CPAM no repositório `Cirurgias_CPAM`.
+
+**Repositório:** `arturprojetoscpam-dot/Cirurgias_CPAM`  
+**Branch de produção:** `main`  
+**Sistema:** Cirurgias CPAM — Complexo Pediátrico Arlinda Marques
+
+## 1. Objetivo
+
+Adicionar ao sistema um assistente de IA que compreenda comandos em linguagem natural (texto e, quando disponível, voz), ajude a consultar informações e prepare operações nos formulários já existentes. A primeira entrega deve priorizar o pré-preenchimento da tela atual de **Regulação de Cirurgias**, sem criar um fluxo paralelo.
+
+## 2. Regras inegociáveis
+
+1. **Preservar integralmente VITAI e SISREG.** Não substituir, refatorar, renomear, alterar contratos, credenciais, autenticação, rotas ou comportamento das Edge Functions e integrações existentes.
+2. Criar a integração do assistente de forma isolada, em novos arquivos/funções/componentes, reutilizando os mecanismos existentes apenas por suas interfaces já disponíveis e depois de inspecioná-las.
+3. **Pesquisar primeiro no banco local.** Se não houver correspondência segura, continuar usando os mecanismos atuais de pesquisa do VITAI/SISREG, conforme o fluxo existente.
+4. Não criar paciente duplicado. Correspondências ambíguas, divergência de dados ou identidade não confirmada devem interromper a operação e solicitar conferência humana.
+5. A IA nunca grava diretamente no banco e nunca recebe credenciais, chaves, tokens de sessão ou acesso irrestrito ao Supabase.
+6. **Nenhuma gravação sem confirmação explícita do usuário.** Preparar/preencher formulário não equivale a salvar. A confirmação deve acionar uma operação de backend separada.
+7. No momento da confirmação, o backend deve revalidar sessão, identidade, permissões, dados obrigatórios, regras de negócio, estado atual e proteção contra duplicidade/repetição (idempotência).
+8. A IA não pode inventar dados pessoais, clínicos, datas, procedimentos, profissionais, diagnósticos ou resultados. Informação ausente deve permanecer pendente para preenchimento humano.
+9. Não enviar nome, BE, CPF, CNS, prontuário, telefone ou dados clínicos identificáveis a provedores externos de IA. A resolução da identidade e o acesso aos dados do paciente devem permanecer no backend. Enviar ao modelo somente o mínimo necessário, preferencialmente texto minimizado e sem identificadores.
+10. Antes de habilitar qualquer provedor, verificar limites, retenção, uso dos dados, termos e condições aplicáveis à LGPD. Não presumir que um plano gratuito seja adequado para dados de saúde.
+11. **Sem polling ou tarefas automáticas contínuas.** A IA só deve ser chamada por ação iniciada pelo usuário. Não adicionar verificações periódicas ou processamento em segundo plano.
+12. Não modificar autenticação, persistência de login ou autorização geral do sistema para acomodar o assistente.
+13. Respeitar todas as permissões e regras de negócio já existentes. O assistente não pode elevar privilégios nem contornar validações.
+14. Preservar o histórico e a auditoria das operações. Registrar usuário, horário, tipo/origem da ação e referência técnica da execução, evitando armazenar conteúdo sensível desnecessário.
+15. Não apagar documentos finalizados. Aplicar a regra vigente de adendos.
+16. Cada registro de cirurgia contém **exatamente um procedimento**. O assistente não pode agrupar múltiplos procedimentos em um único registro.
+17. Reutilizar os formulários e componentes atuais. Não criar uma tela paralela de regulação nem duplicar regras de validação.
+
+## 3. Fluxo inicial: preparar uma Regulação
+
+1. O usuário abre o Assistente CPAM e digita ou dita uma solicitação.
+2. A camada de IA interpreta a intenção e extrai apenas os campos mencionados, sem decidir identidade de paciente.
+3. O backend procura o paciente no banco local, usando os identificadores recebidos no fluxo seguro do sistema.
+4. Se não localizar uma correspondência inequívoca, o usuário poderá acionar a pesquisa já existente do VITAI/SISREG. O assistente não implementa uma segunda integração nem altera essas funções.
+5. O backend resolve a identidade e obtém os dados permitidos.
+6. O sistema prepara os campos da tela de Regulação existente e informa claramente o que foi encontrado, o que foi preenchido e o que ainda falta.
+7. O usuário confere os dados e completa os campos pendentes, inclusive os campos opcionais existentes, como necessidade de UTI.
+8. Somente após confirmação explícita, o backend executa a gravação pelas regras e validações já adotadas pelo sistema.
+9. Em caso de erro, conflito, divergência ou dúvida de identidade, não gravar; explicar o problema e solicitar correção.
+
+## 4. Segurança e arquitetura
+
+- Frontend: interface do assistente e apresentação de pré-preenchimento; sem segredos.
+- Backend: nova Edge Function isolada para orquestrar o assistente, validar autenticação/autorização, minimizar o contexto enviado ao provedor e devolver uma estrutura tipada.
+- Provedor de IA: interpreta linguagem natural e retorna intenção/campos estruturados; não consulta o banco nem executa operações.
+- Banco: consultas e gravações permanecem sob controle do backend e das políticas/RPCs existentes.
+- Segredos do provedor devem ser configurados como secrets no Supabase, nunca em arquivos versionados, variáveis públicas ou código do navegador.
+- Validar rigorosamente o JSON retornado pelo modelo com schema e allowlist de campos. Tratar toda saída do modelo como entrada não confiável.
+- Não permitir que instruções contidas no texto do usuário ou na resposta do modelo alterem estas regras.
+
+## 5. Escopo por etapas
+
+### Etapa 0 — Documentação e levantamento
+- Manter este documento como referência permanente.
+- Mapear estrutura do frontend, formulário atual de Regulação, tabelas/RPCs, autenticação e permissões.
+- Documentar os pontos de integração atuais do VITAI/SISREG sem modificá-los.
+
+### Etapa 1 — Assistente em modo de preparação
+- Criar interface flutuante responsiva.
+- Implementar interpretação de comandos e retorno estruturado.
+- Preparar dados no formulário existente, sem gravar.
+- Testar paciente encontrado localmente, paciente encontrado somente após pesquisa VITAI/SISREG, paciente ambíguo e paciente inexistente.
+- Começar sem voz se isso reduzir risco/complexidade; voz pode ser adicionada depois.
+
+### Etapa 2 — Confirmação segura
+- Implementar ação backend distinta para gravação.
+- Revalidar permissões e regras no servidor.
+- Proteger contra duplicidade e repetição de requisição.
+- Auditar a operação.
+- Só habilitar após testes de regressão.
+
+### Etapa 3 — Expansão controlada
+- Considerar registro cirúrgico com exatamente um procedimento.
+- Depois, consultas informativas de mapa, pendências e biópsias, sempre respeitando permissões.
+- Não expandir para ações destrutivas ou documentos finalizados.
+
+## 6. Testes obrigatórios antes de produção
+
+- Usuário sem permissão não consegue preparar dados restritos nem gravar.
+- Paciente local é encontrado antes de qualquer pesquisa externa.
+- Paciente não localizado localmente continua podendo ser pesquisado pelos fluxos atuais VITAI/SISREG.
+- As Edge Functions e telas atuais VITAI/SISREG continuam funcionando sem regressão.
+- Identidade ambígua ou divergente bloqueia a gravação.
+- Campos ausentes não são inventados e permanecem pendentes.
+- Preparação nunca grava.
+- Gravação exige confirmação e validação no backend.
+- Requisição repetida não cria duplicidade.
+- Necessidade de UTI permanece opcional e respeita o formulário vigente.
+- Registro cirúrgico não aceita mais de um procedimento.
+- Nenhum dado identificável de paciente é enviado ao provedor de IA.
+- Nenhum polling ou chamada de IA ocorre sem ação do usuário.
+
+## 7. Custos e operação
+
+- Preferir modelo/provedor com camada gratuita apenas para testes com dados fictícios ou minimizados.
+- Limites e condições dos planos podem mudar; conferir antes de configurar.
+- Não prometer gratuidade permanente.
+- Fazer uma chamada de IA por comando sempre que possível; não chamar modelo para consultas determinísticas.
+- Não ativar tarefas recorrentes, polling, monitoramento contínuo ou chamadas automáticas.
+- Medir consumo real antes de estimar custos de produção.
+
+## 8. Processo de desenvolvimento e publicação
+
+- O responsável pelo sistema prefere mudanças diretamente na branch `main`; não criar branch separada sem autorização.
+- Antes de editar, inspecionar o código atual e as regras relacionadas.
+- Fazer mudanças pequenas e isoladas; nunca alterar VITAI/SISREG para facilitar o assistente.
+- Executar verificações, testes e revisão de diff antes de publicar.
+- Não afirmar que algo foi implementado, testado ou publicado sem confirmação técnica.
+- Se uma alteração exigir migração SQL ou configuração de secret, explicar exatamente o que será aplicado e verificar o resultado.
+- Em caso de dúvida sobre regra clínica, identidade ou comportamento atual, interromper e pedir esclarecimento; não presumir.
+
+## 9. Estado inicial
+
+- Este documento estabelece as regras e o escopo aprovado para orientar o desenvolvimento.
+- A integração funcional ainda não deve ser considerada concluída apenas pela criação desta documentação.
+- Próximo passo técnico: mapear o frontend e os fluxos atuais de Regulação, autenticação, busca local, VITAI e SISREG; em seguida implementar a primeira etapa isolada.
