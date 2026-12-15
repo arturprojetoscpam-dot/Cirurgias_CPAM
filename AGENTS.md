@@ -525,3 +525,14 @@ Estas regras são obrigatórias para qualquer laudo cujo modelo oficial, formul�
 - O documento comprobatório deve permanecer em bucket privado e ser aberto somente por URL assinada temporária. Não expor links públicos.
 - O banco deve validar o escopo de atualização do SAME sem bloquear os campos próprios do recebimento; os campos de auditoria e destinatário devem ser imutáveis para Bloco após a confirmação.
 - Ao abrir o prontuário a partir do Controle de Biópsias, selecionar automaticamente a aba Histórico de biópsias.
+
+## 15. Catálogo CID-10 — regra obrigatória
+
+- O catálogo CID-10 deve ser mantido localmente no Supabase, com pesquisa por código ou descrição e índices adequados. Não consultar a API da OMS nem outro serviço externo durante a digitação ou o uso normal do sistema.
+- O CID é opcional. Nunca bloquear cadastro, regulação, registro ou finalização por ausência de CID, salvo solicitação expressa futura.
+- O CID selecionado em uma cirurgia pertence exclusivamente àquela cirurgia; não herdar automaticamente o diagnóstico do paciente nem reutilizar o CID de outra cirurgia.
+- Persistir no registro cirúrgico o código e a descrição como snapshot histórico, além da referência à versão do catálogo quando disponível. Atualizações futuras do catálogo não podem alterar registros históricos.
+- Atualizações do catálogo devem ser manuais e controladas, restritas ao administrador, validadas antes da ativação e versionadas. A versão ativa anterior deve permanecer disponível se uma importação falhar.
+- Interpretar arquivos fixos SIGTAP conforme o layout: validar tamanho dos registros, separar código, descrição e metadados sem incorporar os metadados à descrição. Preservar os metadados originais.
+- Não converter textos narrativos de laudos, evoluções ou impressões diagnósticas em códigos CID automaticamente. Campos narrativos clínicos devem continuar preservados.
+- Novos campos estruturados de diagnóstico devem reutilizar a mesma lógica de pesquisa e seleção CID-10, sem criar catálogos paralelos.
