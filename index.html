@@ -11636,12 +11636,12 @@ function cpamAssistantAtualizarAcesso(){
  const autorizado=perfilAtual?.role==='administrador'&&perfilAtual?.active!==false;
  if(painel)painel.classList.toggle('hidden',!autorizado);
  if(botao){
-  // A interface só expõe a ferramenta ao administrador; a liberação operacional
-  // continua condicionada ao controle de privacidade no servidor.
-  botao.disabled=true;
-  botao.title='Aguardando validação de privacidade e liberação operacional no servidor';
-  botao.className='inline-flex min-h-11 cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 px-5 py-3 text-xs font-extrabold text-slate-500';
-  botao.innerHTML='<i class="fa-solid fa-lock"></i>Aguardando validação';
+  // Modo de teste: somente administrador. O servidor mantém o bloqueio
+  // independente até CPAM_AI_ENABLED=true ser configurado no Supabase.
+  botao.disabled=!autorizado;
+  botao.title=autorizado?'Testar com dados totalmente fictícios; não informe dados de pacientes.':'Acesso exclusivo ao administrador';
+  botao.className=autorizado?'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-xs font-extrabold text-white hover:bg-emerald-800':'inline-flex min-h-11 cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 px-5 py-3 text-xs font-extrabold text-slate-500';
+  botao.innerHTML=autorizado?'<i class="fa-solid fa-flask"></i>Testar assistente':'<i class="fa-solid fa-lock"></i>Acesso restrito';
  }
 }
 async function cpamAssistantInterpretar(){
