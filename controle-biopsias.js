@@ -28,7 +28,7 @@
   function formatarData(valor, apenasData) {
     if (!valor) return '—';
     const bruto = String(valor);
-    const data = apenasData && /^\\d{4}-\\d{2}-\\d{2}$/.test(bruto) ? new Date(bruto + 'T12:00:00') : new Date(valor);
+    const data = apenasData && /^\d{4}-\d{2}-\d{2}$/.test(bruto) ? new Date(bruto + 'T12:00:00') : new Date(valor);
     if (Number.isNaN(data.getTime())) return '—';
     return data.toLocaleString('pt-BR', {
       timeZone: 'America/Fortaleza',
@@ -45,7 +45,7 @@
   function formatarNascimento(valor) {
     if (!valor) return '—';
     const bruto = String(valor).trim();
-    const data = /^\\d{4}-\\d{2}-\\d{2}$/.test(bruto)
+    const data = /^\d{4}-\d{2}-\d{2}$/.test(bruto)
       ? new Date(bruto + 'T12:00:00')
       : new Date(bruto);
     if (Number.isNaN(data.getTime())) return '—';
@@ -55,7 +55,7 @@
   function calcularIdade(valor) {
     if (!valor) return null;
     const bruto = String(valor).trim();
-    const nascimento = /^\\d{4}-\\d{2}-\\d{2}$/.test(bruto)
+    const nascimento = /^\d{4}-\d{2}-\d{2}$/.test(bruto)
       ? new Date(bruto + 'T12:00:00')
       : new Date(bruto);
     if (Number.isNaN(nascimento.getTime())) return null;
@@ -71,8 +71,8 @@
     const numeros = String(valor || '').replace(/\\D/g, '');
     if (!numeros) return 'Não informado';
     const local = numeros.length > 11 && numeros.startsWith('55') ? numeros.slice(2) : numeros;
-    if (local.length === 11) return local.replace(/(\\d{2})(\\d{5})(\\d{4})/, '($1) $2-$3');
-    if (local.length === 10) return local.replace(/(\\d{2})(\\d{4})(\\d{4})/, '($1) $2-$3');
+    if (local.length === 11) return local.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
+    if (local.length === 10) return local.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3');
     return String(valor).trim() || 'Não informado';
   }
 
