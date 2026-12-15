@@ -42,23 +42,32 @@
     return numeros.length === 11 ? numeros.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') : (numeros || 'CPF não cadastrado');
   }
 
-  function formatarNascimento(valor) {
-    if (!valor) return '—';
+  function interpretarDataNascimento(valor) {
+    if (!valor) return null;
     const bruto = String(valor).trim();
-    const data = /^\d{4}-\d{2}-\d{2}$/.test(bruto)
-      ? new Date(bruto + 'T12:00:00')
-      : new Date(bruto);
-    if (Number.isNaN(data.getTime())) return '—';
-    return data.toLocaleDateString('pt-BR', { timeZone: 'America/Fortaleza' });
+    let ano, mes, dia;
+    let partes = bruto.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (partes) {
+      ano = Number(partes[1]); mes = Number(partes[2]); dia = Number(partes[3]);
+    } else {
+      partes = bruto.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!partes) return null;
+      dia = Number(partes[1]); mes = Number(partes[2]); ano = Number(partes[3]);
+    }
+    const data = new Date(ano, mes - 1, dia, 12, 0, 0);
+    if (data.getFullYear() !== ano || data.getMonth() !== mes - 1 || data.getDate() !== dia) return null;
+    return data;
+  }
+
+  function formatarNascimento(valor) {
+    const data = interpretarDataNascimento(valor);
+    if (!data) return '—';
+    return data.toLocaleDateString('pt-BR');
   }
 
   function calcularIdade(valor) {
-    if (!valor) return null;
-    const bruto = String(valor).trim();
-    const nascimento = /^\d{4}-\d{2}-\d{2}$/.test(bruto)
-      ? new Date(bruto + 'T12:00:00')
-      : new Date(bruto);
-    if (Number.isNaN(nascimento.getTime())) return null;
+    const nascimento = interpretarDataNascimento(valor);
+    if (!nascimento) return null;
     const hoje = new Date();
     let idade = hoje.getFullYear() - nascimento.getFullYear();
     const aniversarioAindaNaoChegou = hoje.getMonth() < nascimento.getMonth() ||
