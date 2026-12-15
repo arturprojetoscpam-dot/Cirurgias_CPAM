@@ -7220,7 +7220,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
           <img src="/logo-cpam.png" alt="Complexo Pediátrico Arlinda Marques">
         </div>
         <p class="login-institution">CPAM - GESTÃO HOSPITALAR</p>
-        <h1>Sistema de Gestão do Bloco Cirúrgico</h1>
+        <h1>Sistema de Registro de Cirurgias</h1>
         <p class="login-description">Plataforma integrada para organização, controle e regulação das atividades cirúrgicas do Bloco Cirúrgico.</p>
         <ul class="login-features">
           <li><i class="fa-solid fa-circle-check"></i><span>Regulação de Cirurgias</span></li>
@@ -14441,6 +14441,114 @@ async function reguladosSalvarEdicao(evento){
   #authScreen .login-google-btn{height:35px!important;min-height:35px!important}
   #authScreen .login-register-switch{margin-top:4px!important}
 }
+
+<style id="cpam-login-proportions-final">
+/* Login CPAM: banner integrado, logo proporcional e espaçamentos consistentes. */
+#authScreen .login-card{
+  width:min(100%,1040px)!important;
+  grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr)!important;
+  border-radius:26px!important;
+  overflow:hidden!important;
+}
+#authScreen .login-brand{
+  display:flex!important;min-height:100%!important;
+  align-items:center!important;justify-content:center!important;
+  padding:48px clamp(28px,4vw,52px)!important;
+  text-align:center!important;background:#e2ece4!important;
+}
+#authScreen .login-brand-content{
+  width:100%!important;max-width:440px!important;margin:0 auto!important;
+}
+#authScreen .login-brand .login-logo{
+  display:flex!important;width:min(100%,340px)!important;
+  min-height:0!important;justify-content:center!important;align-items:center!important;
+  margin:0 auto 24px!important;
+}
+#authScreen .login-brand .login-logo img{
+  display:block!important;width:100%!important;height:auto!important;
+  max-width:340px!important;max-height:138px!important;
+  object-fit:contain!important;object-position:center!important;
+}
+#authScreen .login-institution{margin:0 0 12px!important;font-size:11px!important;letter-spacing:1.8px!important}
+#authScreen .login-brand h1{margin:0!important;font-size:clamp(23px,2.5vw,30px)!important;line-height:1.22!important}
+#authScreen .login-description{max-width:390px!important;margin:14px auto 0!important;font-size:13px!important;line-height:1.65!important}
+#authScreen .login-features{
+  display:grid!important;grid-template-columns:1fr 1fr!important;
+  max-width:390px!important;margin:24px auto 0!important;gap:12px 16px!important;text-align:left!important;
+}
+#authScreen .login-brand-footer{width:100%!important;max-width:440px!important;margin:30px auto 0!important}
+#authScreen .login-form-wrap{
+  max-width:470px!important;padding:42px clamp(26px,4vw,54px) 34px!important;
+}
+#authScreen .login-card-logo,#authScreen .login-mobile-institution{display:none!important}
+#authScreen .login-restricted{padding:8px 12px!important;border-radius:999px!important}
+#authScreen .login-title{margin-top:17px!important;font-size:clamp(26px,3vw,31px)!important}
+#authScreen .login-subtitle{margin-top:7px!important}
+#authScreen .login-status{margin-top:18px!important;padding:10px 12px!important;border-radius:11px!important}
+#authScreen .login-form{gap:15px!important;margin-top:21px!important}
+#authScreen .login-field label{margin-bottom:6px!important}
+#authScreen .login-input-wrap{height:48px!important;min-height:48px!important;border-radius:11px!important}
+#authScreen .login-submit,#authScreen .login-google-btn{
+  width:100%!important;height:48px!important;min-height:48px!important;
+  border-radius:11px!important;box-sizing:border-box!important;
+}
+#authScreen .login-auth-divider{margin:16px 0!important}
+#authScreen .login-privacy{margin-top:10px!important}
+#authScreen .login-register-switch{margin-top:12px!important}
+@media(max-width:850px){
+  #authScreen.login-screen{padding:10px!important;align-items:flex-start!important}
+  #authScreen .login-card{
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;max-width:520px!important;max-height:calc(100dvh - 20px)!important;
+    margin:auto!important;border-radius:22px!important;overflow-x:hidden!important;overflow-y:auto!important;
+  }
+  #authScreen .login-brand{
+    display:flex!important;flex:0 0 auto!important;min-height:0!important;
+    padding:22px 22px 19px!important;border-radius:0!important;
+  }
+  #authScreen .login-brand-content{max-width:100%!important}
+  #authScreen .login-brand .login-logo{width:min(100%,220px)!important;margin-bottom:12px!important}
+  #authScreen .login-brand .login-logo img{max-width:220px!important;max-height:78px!important}
+  #authScreen .login-institution{margin-bottom:8px!important;font-size:10px!important;letter-spacing:1.5px!important}
+  #authScreen .login-brand h1{font-size:21px!important}
+  #authScreen .login-description{margin-top:8px!important;font-size:11px!important;line-height:1.45!important}
+  #authScreen .login-features,#authScreen .login-brand-footer{display:none!important}
+  #authScreen .login-panel{display:flex!important;flex:0 0 auto!important;min-height:0!important}
+  #authScreen .login-form-wrap{width:100%!important;max-width:none!important;padding:22px clamp(20px,6vw,32px) 20px!important}
+  #authScreen .login-card-logo,#authScreen .login-mobile-institution{display:none!important}
+  #authScreen .login-restricted{padding:7px 11px!important;font-size:9px!important}
+  #authScreen .login-title{margin-top:12px!important;font-size:25px!important}
+  #authScreen .login-subtitle{font-size:12px!important}
+  #authScreen .login-status{margin-top:13px!important;padding:9px 11px!important;font-size:10px!important}
+  #authScreen .login-form{gap:12px!important;margin-top:16px!important}
+  #authScreen .login-field label{margin-bottom:5px!important;font-size:11px!important}
+  #authScreen .login-input-wrap{height:46px!important;min-height:46px!important}
+  #authScreen .login-submit,#authScreen .login-google-btn{height:46px!important;min-height:46px!important}
+  #authScreen .login-privacy{margin-top:8px!important;font-size:9px!important}
+  #authScreen .login-auth-divider{margin:10px 0!important}
+  #authScreen .login-register-switch{margin-top:9px!important}
+  #authScreen .login-panel-footer{padding:10px 14px!important}
+}
+@media(max-width:380px){
+  #authScreen .login-brand{padding:18px 16px 16px!important}
+  #authScreen .login-brand .login-logo img{max-height:66px!important}
+  #authScreen .login-form-wrap{padding:18px 16px 16px!important}
+  #authScreen .login-options{gap:6px!important}
+}
+@media(max-height:650px) and (max-width:850px){
+  #authScreen.login-screen{align-items:flex-start!important}
+  #authScreen .login-brand{padding:14px 18px 12px!important}
+  #authScreen .login-brand .login-logo{margin-bottom:7px!important}
+  #authScreen .login-brand .login-logo img{max-height:48px!important}
+  #authScreen .login-brand h1{font-size:18px!important}
+  #authScreen .login-description{margin-top:5px!important}
+  #authScreen .login-form-wrap{padding-top:13px!important;padding-bottom:12px!important}
+  #authScreen .login-form{gap:9px!important;margin-top:11px!important}
+  #authScreen .login-input-wrap{height:42px!important;min-height:42px!important}
+  #authScreen .login-submit,#authScreen .login-google-btn{height:42px!important;min-height:42px!important}
+}
+</style>
+
 </style>
 
 
