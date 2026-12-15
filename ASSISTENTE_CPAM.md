@@ -285,3 +285,31 @@ A expressão “auxiliar no pré-registro” significa **orientar o usuário dur
 A interface e a função inicialmente construídas com foco em interpretar comandos e pré-preencher campos da Regulação não correspondem a este escopo definitivo. Antes de habilitar o serviço, devem ser adaptadas para modo exclusivamente conversacional e consultivo. Em particular, o botão de interpretação não pode mais aplicar dados ao formulário. A variável `CPAM_AI_ENABLED` deve permanecer desabilitada até essa adaptação e os testes de segurança serem concluídos.
 
 **Regra resumida para qualquer manutenção futura: a IA conversa e orienta; somente o usuário opera o sistema.**
+
+## 16. Implementação do modo conversacional consultivo (15/12/2026)
+
+Alterações realizadas diretamente na branch `main`:
+
+- `index.html`: o painel foi retirado da tela de Regulação e inserido na área inicial, acessível pelo card **Assistente Geral do CPAM**.
+- A interface agora é uma conversa textual geral. O usuário pode fazer perguntas e receber orientações sobre os módulos e fluxos documentados.
+- Foi removida a rotina que interpretava campos operacionais e preenchia automaticamente data, turno, local, OPME, UTI, observações e pesquisa de procedimento.
+- A conversa não aciona navegação automática, pesquisa de paciente, catálogo de procedimentos, formulários, gravações ou integrações.
+- `supabase/functions/cpam-assistant/index.ts`: o contrato mudou de interpretação estruturada de regulação para mensagens conversacionais e resposta textual.
+- A função valida JWT, consulta o perfil ativo e autoriza exclusivamente `role = 'administrador'`; overrides não concedem acesso.
+- A função não consulta tabelas operacionais, não executa RPCs e não chama outras Edge Functions. A única comunicação externa de IA é a chamada conversacional ao provedor Groq, condicionada a `CPAM_AI_ENABLED=true` e à existência de `GROQ_API_KEY`.
+- O histórico enviado é limitado a 10 mensagens, 1.200 caracteres por mensagem e 8.000 caracteres no total. Há bloqueios para padrões comuns de CPF, CNS, BE e identificadores rotulados; esses bloqueios não detectam todos os nomes ou dados sensíveis em texto livre. A orientação para não inserir dados pessoais/clínicos permanece obrigatória.
+- O painel e o card continuam ocultos para qualquer perfil que não seja administrador ativo.
+- A Edge Function foi implantada no projeto `banco_cirurgias` como versão 5, status ACTIVE, com `verify_jwt=true`.
+- VITAI, SISREG, demais Edge Functions, tabelas, RPCs e formulários operacionais não foram alterados nesta implementação.
+- O serviço permanece sujeito à chave de habilitação `CPAM_AI_ENABLED`. Não foi feita alteração dessa configuração nesta etapa. Se estiver desabilitada, o painel informa que o serviço aguarda liberação.
+- O commit do frontend na `main` foi `8fa0920a8ccc65bc3401b5036961f824fc0aeaaa`; o commit da Edge Function foi `47c9ff71a6db9c5eeae19e0d11d9f28fa13d109c`.
+
+### Verificações realizadas
+
+- Confirmado no código da `main` que o painel não está mais dentro da tela de Regulação.
+- Confirmado que a lógica antiga de pré-preenchimento não permanece no bloco do assistente.
+- Confirmado que o card inicial está rotulado como Assistente Geral do CPAM.
+- Confirmado no Supabase que a Edge Function está ACTIVE na versão 5 e mantém `verify_jwt=true`.
+- Confirmado que a versão implantada contém a autenticação de administrador e o contrato conversacional.
+- Não foi possível validar uma conversa real autenticada com o provedor nesta etapa. A disponibilidade depende da configuração `CPAM_AI_ENABLED`, das condições de privacidade e de uma sessão de administrador.
+- A publicação da interface na Vercel deve ser confirmada no deploy correspondente; o commit foi enviado à `main`, mas não foi obtida confirmação independente do estado de produção.
