@@ -68,7 +68,7 @@
   }
 
   function formatarTelefone(valor) {
-    const numeros = String(valor || '').replace(/\\D/g, '');
+    const numeros = String(valor || '').replace(/\D/g, '');
     if (!numeros) return 'Não informado';
     const local = numeros.length > 11 && numeros.startsWith('55') ? numeros.slice(2) : numeros;
     if (local.length === 11) return local.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3');
