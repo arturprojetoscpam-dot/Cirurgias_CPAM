@@ -13627,6 +13627,7 @@ async function regulacaoAgendamentoComSenha(payload){
 
 <script id="cpam-pacientes-regulados">
 let reguladosRegistros=[];
+let reguladosRequestToken=0;
 let reguladosPacientes={};
 let reguladosProfissionais={};
 let reguladosAgendasGastro={};
@@ -13957,32 +13958,42 @@ function reguladosAtualizarBadgeContatos(){const badge=document.getElementById('
 async function reguladosCarregar(){
  reguladosPagina=1;
  const box=document.getElementById('reguladosLista');if(!box)return;
+ const token=++reguladosRequestToken;
  cpamLoadingAtualizar(12,'Consultando pacientes regulados','Buscando as solicitações encaminhadas ao Bloco');
  box.innerHTML='<div class="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando cirurgias reguladas...</div>';
  try{
-  const r=await supabaseClient.from('agendamentos_eletivos').select('id,paciente_id,profissional_responsavel_id,procedimento_nome,procedimento_catalogo_codigo,procedimento_codigo_origem,data_prevista,turno_atend,turno_cirurgico,local,situacao,identificacao_origem,respondido_por,respondido_em,criado_em,atualizado_em,cirurgia_id,observacao_bloco,opme_necessaria,opme_descricao,horario_atendimento,orientacoes_preparo').eq('identificacao_origem','REGULACAO').order('data_prevista',{ascending:false}).limit(5000);
-  if(r.error)throw r.error;
+  const r=await supabaseClient.from('agendamentos_eletivos').select('id,paciente_id,profissional_responsavel_id,procedimento_nome,procedimento_catalogo_codigo,procedimento_codigo_origem,data_prevista,turno_atend,turno_cirurgico,local,situacao,identificacao_origem,respondido_por,respondido_em,criado_em,atualizado_em,cirurgia_id,observacao_bloco,opme_necessaria,opme_descricao,horario_atendimento,orientacoes_preparo').eq('identificacao_origem','REGULACAO').order('data_prevista',{ascending:false}).limit(100);
+  if(r.error)throw r.error;if(token!==reguladosRequestToken)return;
   reguladosRegistros=r.data||[];
-  cpamLoadingAtualizar(45,'Carregando dados vinculados','Consultando pacientes, profissionais e respostas em paralelo');
-  const ids=[...new Set(reguladosRegistros.map(x=>x.paciente_id).filter(Boolean))],profIds=[...new Set(reguladosRegistros.map(x=>x.profissional_responsavel_id).filter(Boolean))],agendamentoIds=reguladosRegistros.map(x=>x.id).filter(Boolean);
-  const tarefas=[
+  const ids=[...new Set(reguladosRegistros.map(x=>x.paciente_id).filter(Boolean))],profIds=[...new Set(reguladosRegistros.map(x=>x.profissional_responsavel_id).filter(Boolean))];
+  const [cirurgias,pacientes,profissionais]=await Promise.all([
    agendaEletivaCarregarCirurgiasVinculadas(reguladosRegistros),
    ids.length?supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente,cpf,cns,data_nascimento,numero_cadastro_ambulatorio,nome_mae,telefone').in('id',ids):Promise.resolve({data:[],error:null}),
-   profIds.length?supabaseClient.from('profissionais').select('id,nome,nome_abreviado,crm,especialidade').in('id',profIds):Promise.resolve({data:[],error:null}),
-   profIds.length?supabaseClient.from('gastro_agenda_profissionais').select('profissional_id,turno,hora_inicio,consultorio,ativo').in('profissional_id',profIds):Promise.resolve({data:[],error:null}),
-   agendamentoIds.length?supabaseClient.rpc('regulacao_contatos_whatsapp_status',{p_agendamento_ids:agendamentoIds}):Promise.resolve({data:{},error:null})
-  ];
-  const [cirurgias,pacientes,profissionais,gastro,contatos]=await Promise.all(tarefas);
-  for(const resultado of [pacientes,profissionais,gastro,contatos])if(resultado.error)throw resultado.error;
-  for(const registro of reguladosRegistros)registro.cirurgia_vinculada=cirurgias[String(registro.cirurgia_id)]||null;
+   profIds.length?supabaseClient.from('profissionais').select('id,nome,nome_abreviado,crm,especialidade').in('id',profIds):Promise.resolve({data:[],error:null})
+  ]);
+  if(pacientes.error)throw pacientes.error;if(profissionais.error)throw profissionais.error;if(token!==reguladosRequestToken)return;
+  for(const registro of reguladosRegistros)registro.cirurgia_vinculada=cirurgias[String(registro.cirurgia_id)]||cirurgias[String(registro.id)]||null;
   reguladosPacientes={};for(const x of pacientes.data||[])reguladosPacientes[x.id]=x;
   reguladosProfissionais={};for(const x of profissionais.data||[])reguladosProfissionais[x.id]=x;
-  reguladosAgendasGastro={};for(const x of gastro.data||[])reguladosAgendasGastro[x.profissional_id]=x;
-  window.reguladosContatosWhatsApp=contatos.data||{};
-  cpamLoadingAtualizar(90,'Organizando pacientes regulados','Atualizando contadores e filtros da listagem');
+  reguladosAgendasGastro={};
+  window.reguladosContatosWhatsApp={};
   reguladosAtualizarContadores();reguladosAtualizarBadgeContatos();reguladosAplicarFiltros();
-  cpamLoadingAtualizar(95,'Pacientes regulados prontos','Finalizando a listagem');
- }catch(error){console.error('Pacientes Regulados:',error);box.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><strong>Não foi possível carregar as cirurgias reguladas.</strong><p class="mt-1 text-xs">'+escaparHtml(error.message||'Verifique sua conexão e tente novamente.')+'</p></div>';}
+  cpamLoadingAtualizar(90,'Pacientes regulados prontos','Carregando informações complementares em segundo plano');
+  // Dados auxiliares não bloqueiam mais a abertura da lista principal.
+  void Promise.allSettled([
+   profIds.length?supabaseClient.from('gastro_agenda_profissionais').select('profissional_id,turno,hora_inicio,consultorio,ativo').in('profissional_id',profIds):Promise.resolve({data:[],error:null}),
+   reguladosRegistros.length?supabaseClient.rpc('regulacao_contatos_whatsapp_status',{p_agendamento_ids:reguladosRegistros.map(x=>x.id).filter(Boolean)}):Promise.resolve({data:{},error:null})
+  ]).then(resultados=>{
+   if(token!==reguladosRequestToken)return;
+   const gastro=resultados[0],contatos=resultados[1];
+   if(gastro.status==='fulfilled'&&!gastro.value.error){reguladosAgendasGastro={};for(const x of gastro.value.data||[])reguladosAgendasGastro[x.profissional_id]=x;}
+   else if(gastro.status==='rejected'||gastro.value?.error)console.warn('Não foi possível carregar agendas complementares da Gastro:',gastro.reason||gastro.value.error);
+   if(contatos.status==='fulfilled'&&!contatos.value.error)window.reguladosContatosWhatsApp=contatos.value.data||{};
+   else if(contatos.status==='rejected'||contatos.value?.error)console.warn('Não foi possível carregar o histórico de contatos da Regulação:',contatos.reason||contatos.value.error);
+   reguladosAtualizarBadgeContatos();reguladosAplicarFiltros();
+  });
+  cpamLoadingAtualizar(95,'Pacientes regulados prontos','Listagem disponível');
+ }catch(error){if(token!==reguladosRequestToken)return;console.error('Pacientes Regulados:',error);box.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><strong>Não foi possível carregar as cirurgias reguladas.</strong><p class="mt-1 text-xs">'+escaparHtml(error.message||'Verifique sua conexão e tente novamente.')+'</p></div>';}
 }
 function reguladosAtualizarContadores(){
  const total=document.getElementById('reguladosTotalValor'),pend=document.getElementById('reguladosPendentesValor'),resp=document.getElementById('reguladosRespondidasValor');
