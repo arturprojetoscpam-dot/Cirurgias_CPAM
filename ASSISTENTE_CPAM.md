@@ -312,4 +312,4 @@ Alterações realizadas diretamente na branch `main`:
 - Confirmado no Supabase que a Edge Function está ACTIVE na versão 5 e mantém `verify_jwt=true`.
 - Confirmado que a versão implantada contém a autenticação de administrador e o contrato conversacional.
 - Não foi possível validar uma conversa real autenticada com o provedor nesta etapa. A disponibilidade depende da configuração `CPAM_AI_ENABLED`, das condições de privacidade e de uma sessão de administrador.
-- A publicação da interface na Vercel deve ser confirmada no deploy correspondente; o commit foi enviado à `main`, mas não foi obtida confirmação independente do estado de produção.
+- O status do commit `8fa0920a8ccc65bc3401b5036961f824fc0aeaaa` foi consultado no GitHub e o provedor Vercel reportou `success` / `Deployment has completed`. A publicação desse commit foi concluída.
