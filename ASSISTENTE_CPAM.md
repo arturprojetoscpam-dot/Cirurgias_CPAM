@@ -141,3 +141,27 @@ Inspeção inicial da branch `main`:
 3. Mapear como `perfilAtual` e as permissões são carregadas e validadas no backend; não confiar somente em verificações JavaScript do navegador.
 4. Consultar a documentação atual do Supabase para Edge Functions e secrets antes de criar a função nova.
 5. Só então desenhar a função isolada de interpretação e o contrato tipado de pré-preenchimento. A primeira versão deve ser apenas preparação, sem persistência.
+
+## 11. Persistência, autorização e estado do backend — verificado no projeto Supabase
+
+Inspeção somente de leitura do projeto `banco_cirurgias`:
+
+- A criação da regulação usa o RPC público `public.regulacao_agendamento_criar(p_payload jsonb, p_senha_excecao text)`, que encaminha para `private.regulacao_agendamento_criar`.
+- A implementação privada é `SECURITY DEFINER`, mas verifica `auth.uid()` e `private.has_any_role(['administrador','regulacao','coordenacao'])` antes de inserir. Também valida médico cirurgião ativo, data, regras de agenda Gastro e OPME.
+- O frontend atual, após confirmação explícita, verifica duplicidade por CPF/CNS/prontuário; cria paciente se necessário ou atualiza dados faltantes/confirmados; depois chama o RPC de agendamento. Portanto, o assistente deve apenas preparar o formulário e deixar a gravação seguir o fluxo atual, sem criar um segundo caminho de persistência.
+- A política RLS de `public.pacientes` restringe leitura e gravação por papéis. A política de inserção de `public.agendamentos_eletivos` também exige os papéis permitidos. Não usar chave administrativa para contornar essas políticas.
+- A função `private.has_any_role` considera o perfil ativo e os overrides de permissão. A autorização do assistente deve respeitar o mesmo modelo no servidor; não confiar somente em `perfilAtual` no navegador.
+- O projeto tem as Edge Functions `vitai-direct` e `sisreg-direct` ativas. No estado observado, `vitai-direct` usa autenticação própria com `verify_jwt=false`, enquanto `sisreg-direct` usa `verify_jwt=true`. Essas configurações e implementações permanecem intocadas.
+- O diretório versionado `supabase/` contém `functions/` e `migrations/`; não foi localizado `supabase/config.toml` na raiz do diretório. A nova função deve ser implantada com validação JWT habilitada e autenticação/autorização também verificadas no código.
+- O Supabase atual recomenda, para novas Edge Functions, o SDK `@supabase/server` com autenticação de usuário; a implementação deverá preferir contexto de usuário e RLS, evitando service role sempre que não for estritamente necessário.
+
+### Alerta de segurança preexistente (não corrigido nesta tarefa)
+
+A inspeção do Supabase sinalizou que `private.agendamentos_eletivos_contatos` está com RLS desabilitado. Isso não faz parte da integração do Assistente CPAM e não foi alterado. Não ativar RLS automaticamente sem desenhar e testar as políticas corretas, pois isso pode interromper o fluxo de contatos. O responsável pelo sistema deve avaliar esse alerta separadamente.
+
+### Estratégia de primeira versão refinada
+
+- A IA será usada somente para interpretar os campos operacionais não identificáveis do comando (por exemplo, procedimento pretendido, data, turno, local, OPME e observações), retornando JSON validável.
+- A identidade do paciente deve ser tratada fora do modelo: a tela/fluxo atual recebe o identificador e executa a pesquisa local; se não localizar, mantém o caminho externo já existente e adequado à origem (VITAI ou SISREG).
+- O assistente não deve enviar nome, BE, CPF, CNS, prontuário, telefone, dados clínicos ou texto bruto contendo esses dados ao provedor.
+- A etapa de confirmação permanece a confirmação atual da Regulação. O assistente não pode disparar o RPC nem inserir/atualizar pacientes durante a etapa de preparação.
