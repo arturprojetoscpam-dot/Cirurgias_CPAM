@@ -7520,6 +7520,10 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     <span class="cpam-home-title">Regulação de Cirurgias</span><span class="cpam-home-description">Pesquise pacientes regulados e acompanhe os agendamentos encaminhados ao Bloco.</span>
     <span id="homeBadgeRegulacao" class="cpam-home-badge" hidden><i class="fa-solid fa-inbox"></i><span></span></span>
   </a>
+  <a id="homeCardAssistenteIA" href="#" onclick="event.preventDefault();navegarSistema('regularCirurgia');setTimeout(()=>document.getElementById('cpamAssistantPanel')?.scrollIntoView({behavior:'smooth',block:'center'}),180)" class="cpam-home-card group hidden" data-home-tone="green" aria-label="Abrir assistente de regulação com IA">
+    <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
+    <span class="cpam-home-title">Assistente de Regulação (IA)</span><span class="cpam-home-description">Teste o preenchimento assistido com comandos exclusivamente fictícios. Acesso somente ao administrador.</span>
+  </a>
   <a id="homeCardBiopsias" href="#" onclick="event.preventDefault();navegarSistema('controleBiopsias')" class="cpam-home-card group" data-home-tone="green" aria-label="Abrir Controle de Biópsias">
     <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-microscope" aria-hidden="true"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
     <span class="cpam-home-title">Controle de Biópsias</span><span class="cpam-home-description">Acompanhe solicitações, envio de amostras e resultados anatomopatológicos.</span>
@@ -11633,11 +11637,13 @@ async function regularSalvarOrientacaoProcedimento(){
 function cpamAssistantAtualizarAcesso(){
  const painel=document.getElementById('cpamAssistantPanel');
  const botao=document.getElementById('btnCpamAssistantInterpret');
+ const card=document.getElementById('homeCardAssistenteIA');
  const autorizado=perfilAtual?.role==='administrador'&&perfilAtual?.active!==false;
  if(painel)painel.classList.toggle('hidden',!autorizado);
+ if(card)card.classList.toggle('hidden',!autorizado);
  if(botao){
-  // Modo de teste: somente administrador. O servidor mantém o bloqueio
-  // independente até CPAM_AI_ENABLED=true ser configurado no Supabase.
+  // Modo de teste: somente administrador. A chamada depende também da
+  // liberação CPAM_AI_ENABLED no servidor.
   botao.disabled=!autorizado;
   botao.title=autorizado?'Testar com dados totalmente fictícios; não informe dados de pacientes.':'Acesso exclusivo ao administrador';
   botao.className=autorizado?'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-xs font-extrabold text-white hover:bg-emerald-800':'inline-flex min-h-11 cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 px-5 py-3 text-xs font-extrabold text-slate-500';
