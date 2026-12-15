@@ -7408,6 +7408,46 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 
     <div id="sisregLoadingOverlay" class="hidden fixed inset-0 z-[95] flex items-center justify-center bg-slate-950/55 p-4" role="status" aria-live="polite"><div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl"><div class="flex items-center justify-between gap-3"><p class="text-sm font-bold text-teal-800"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando o SISREG...</p><span id="sisregProgressPercent" class="text-sm font-extrabold tabular-nums text-teal-800">0%</span></div><div class="mt-4 h-2 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label="Progresso estimado da consulta SISREG" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="sisregProgressBar" class="h-full rounded-full bg-teal-600" style="width:0%;transition:width .35s ease"></div></div><p id="sisregProgressLabel" class="mt-2 text-right text-[10px] text-slate-500">Iniciando consulta · 0%</p></div></div>
 
+    <div id="modalConfirmacaoPresencialSISREG" class="hidden fixed inset-0 z-[110] flex items-center justify-center bg-slate-950/65 p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="tituloConfirmacaoPresencialSISREG">
+      <div class="w-full max-w-xl max-h-[92dvh] overflow-y-auto rounded-2xl border border-emerald-200 bg-white shadow-2xl">
+        <div class="border-b border-emerald-100 bg-[#EAF4ED] px-5 py-4">
+          <p class="text-[10px] font-extrabold uppercase tracking-[.16em] text-emerald-800">CPAM · REGULAÇÃO</p>
+          <h2 id="tituloConfirmacaoPresencialSISREG" class="mt-1 text-lg font-extrabold text-slate-900">Confirmação presencial dos dados</h2>
+          <p class="mt-1 text-xs leading-relaxed text-slate-600">Antes de continuar, confira estas informações diretamente com o paciente ou responsável presente.</p>
+        </div>
+        <div class="space-y-4 p-5">
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Dados recebidos do SISREG III</p>
+            <div class="mt-2 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
+              <div class="sm:col-span-2"><span class="text-xs text-slate-500">Paciente</span><p id="sisregConfirmNome" class="font-bold text-slate-900">—</p></div>
+              <div><span class="text-xs text-slate-500">Nascimento</span><p id="sisregConfirmNascimento" class="font-semibold text-slate-800">—</p></div>
+              <div><span class="text-xs text-slate-500">CPF / CNS</span><p id="sisregConfirmDocumento" class="font-semibold text-slate-800">—</p></div>
+              <div class="sm:col-span-2"><span class="text-xs text-slate-500">Nome da mãe</span><p id="sisregConfirmMae" class="font-semibold text-slate-800">—</p></div>
+            </div>
+          </div>
+          <div>
+            <label for="sisregConfirmTelefone" class="mb-1 block text-xs font-bold text-slate-700">Telefone para contato</label>
+            <input id="sisregConfirmTelefone" type="tel" maxlength="30" class="w-full rounded-xl border border-slate-300 px-3 py-3 text-base outline-none focus:border-emerald-600" placeholder="(00) 00000-0000">
+            <p class="mt-1 text-[10px] text-slate-500">Confirme presencialmente se este número está correto. Se necessário, corrija-o aqui.</p>
+          </div>
+          <fieldset class="rounded-xl border border-emerald-200 p-3">
+            <legend class="px-1 text-xs font-extrabold text-slate-800">Este número também é WhatsApp?</legend>
+            <p class="mb-3 text-[11px] text-slate-600">Pergunte ao paciente ou responsável se podemos utilizar este número para contato posterior pelo WhatsApp.</p>
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 p-3 text-sm font-semibold hover:bg-emerald-50"><input type="radio" name="sisregConfirmWhatsapp" value="sim" class="h-4 w-4 accent-emerald-700"> Sim, é WhatsApp</label>
+              <label class="flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 p-3 text-sm font-semibold hover:bg-slate-50"><input type="radio" name="sisregConfirmWhatsapp" value="nao" class="h-4 w-4 accent-emerald-700"> Não é WhatsApp</label>
+            </div>
+          </fieldset>
+          <label class="flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-xs leading-relaxed text-amber-950"><input id="sisregConfirmPresencial" type="checkbox" class="mt-0.5 h-4 w-4 accent-emerald-700"><span>Confirmo que conferi presencialmente os dados com o paciente ou responsável e perguntei sobre a disponibilidade deste número para contato posterior.</span></label>
+          <p id="sisregConfirmErro" class="hidden text-xs font-semibold text-rose-700" role="alert"></p>
+          <div class="flex flex-col-reverse gap-2 border-t border-slate-100 pt-3 sm:flex-row sm:justify-end">
+            <button type="button" onclick="fecharConfirmacaoPresencialSISREG()" class="rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">Conferir depois</button>
+            <button type="button" onclick="confirmarPresencialSISREG()" class="rounded-xl bg-[#245B3B] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#17452C]"><i class="fa-solid fa-check mr-2"></i>Confirmar dados</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Configuração segura do acesso SISREG: credenciais criptografadas no Supabase por usuário -->
     <div id="modalConfigSISREG" class="hidden fixed inset-0 z-[90] flex items-center justify-center bg-slate-950/55 p-4" role="dialog" aria-modal="true" aria-labelledby="tituloModalSISREG">
       <div class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
@@ -9977,7 +10017,7 @@ async function entrar(evento){
                     const st=document.getElementById('regularPacienteStatus');st.textContent=existente?'Paciente localizado na base':'Dados importados do SISREG · confirmar cadastro';st.className=existente?'rounded-full bg-emerald-100 px-3 py-1 text-[10px] font-bold text-emerald-800':'rounded-full bg-blue-100 px-3 py-1 text-[10px] font-bold text-blue-800';
                     const resumo=document.getElementById('regularPacienteSelecionado');resumo.textContent=existente?'Cadastro existente localizado. Os dados foram preenchidos e vinculados ao paciente.':'Dados recebidos do SISREG. Confira e complete o cadastro; ao salvar, será gerado o prontuário interno do Bloco.';resumo.classList.remove('hidden');
                 };
-                await aplicarDadosSISREG();if(sisregConsultaController!==controller)return;sisregUltimaDuracaoMs=performance.now()-inicio;const campoProntuario=document.getElementById('regularProntuarioAmb');if(campoProntuario&&!campoProntuario.disabled){campoProntuario.readOnly=!!(regularPacienteAtual&&regularPacienteAtual.numero_cadastro_ambulatorio);requestAnimationFrame(()=>{if(!campoProntuario.isConnected||campoProntuario.disabled)return;const topoProntuario=campoProntuario.getBoundingClientRect().top+window.scrollY-(window.innerHeight*0.68);window.scrollTo({top:topoProntuario,behavior:'smooth'});campoProntuario.focus({preventScroll:true});if(!campoProntuario.readOnly)campoProntuario.select?.();});}
+                await aplicarDadosSISREG();if(sisregConsultaController!==controller)return;regularConfirmacaoPresencialSISREG=null;abrirConfirmacaoPresencialSISREG();sisregUltimaDuracaoMs=performance.now()-inicio;const campoProntuario=document.getElementById('regularProntuarioAmb');if(campoProntuario&&!campoProntuario.disabled){campoProntuario.readOnly=!!(regularPacienteAtual&&regularPacienteAtual.numero_cadastro_ambulatorio);requestAnimationFrame(()=>{if(!campoProntuario.isConnected||campoProntuario.disabled)return;const topoProntuario=campoProntuario.getBoundingClientRect().top+window.scrollY-(window.innerHeight*0.68);window.scrollTo({top:topoProntuario,behavior:'smooth'});campoProntuario.focus({preventScroll:true});if(!campoProntuario.readOnly)campoProntuario.select?.();});}
                 if(sisregConsultaProgressTimer){clearInterval(sisregConsultaProgressTimer);sisregConsultaProgressTimer=null;}
                 const pbar=document.getElementById('sisregLocalProgress'),plabel=document.getElementById('sisregLocalProgressLabel');if(pbar){pbar.style.width='100%';pbar.parentElement.setAttribute('aria-valuenow','100');}if(plabel)plabel.textContent='Dados preenchidos · 100%';
                 localBox.querySelector('p').innerHTML='<i class="fa-solid fa-circle-check mr-2"></i>Dados recebidos do SISREG e preenchidos no formulário.';localBox.querySelector('button')?.remove();
@@ -9991,6 +10031,43 @@ async function entrar(evento){
                 if(sisregConsultaController===controller){sisregConsultaController=null;if(sisregConsultaProgressTimer){clearInterval(sisregConsultaProgressTimer);sisregConsultaProgressTimer=null;}btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-magnifying-glass mr-2"></i>Buscar paciente';campo.disabled=false;}
             }
         }
+        function abrirConfirmacaoPresencialSISREG(){
+            const nome=document.getElementById('regularNomePaciente')?.value.trim()||'—';
+            const nascimento=document.getElementById('regularNascimento')?.value||'';
+            const cpf=document.getElementById('regularCPF')?.value.trim()||'';
+            const cns=document.getElementById('regularCNS')?.value.trim()||'';
+            const mae=document.getElementById('regularNomeMae')?.value.trim()||'—';
+            const telefone=document.getElementById('regularTelefone')?.value.trim()||'';
+            const dataNascimento=nascimento?new Date(nascimento+'T12:00:00').toLocaleDateString('pt-BR'):'Não informado';
+            document.getElementById('sisregConfirmNome').textContent=nome;
+            document.getElementById('sisregConfirmNascimento').textContent=dataNascimento;
+            document.getElementById('sisregConfirmDocumento').textContent=[cpf&&('CPF: '+cpf),cns&&('CNS: '+cns)].filter(Boolean).join(' · ')||'Não informado';
+            document.getElementById('sisregConfirmMae').textContent=mae;
+            document.getElementById('sisregConfirmTelefone').value=telefone;
+            document.querySelectorAll('input[name="sisregConfirmWhatsapp"]').forEach(el=>el.checked=false);
+            document.getElementById('sisregConfirmPresencial').checked=false;
+            const erro=document.getElementById('sisregConfirmErro');erro.textContent='';erro.classList.add('hidden');
+            document.getElementById('modalConfirmacaoPresencialSISREG').classList.remove('hidden');
+            setTimeout(()=>document.getElementById('sisregConfirmTelefone')?.focus(),50);
+        }
+        function fecharConfirmacaoPresencialSISREG(){
+            document.getElementById('modalConfirmacaoPresencialSISREG')?.classList.add('hidden');
+        }
+        function confirmarPresencialSISREG(){
+            const telefone=document.getElementById('sisregConfirmTelefone').value.trim();
+            const whatsapp=document.querySelector('input[name="sisregConfirmWhatsapp"]:checked')?.value||'';
+            const presencial=document.getElementById('sisregConfirmPresencial').checked;
+            const erro=document.getElementById('sisregConfirmErro');
+            if(!whatsapp){erro.textContent='Informe se o número confirmado é WhatsApp.';erro.classList.remove('hidden');return;}
+            if(!presencial){erro.textContent='Marque a confirmação presencial para continuar.';erro.classList.remove('hidden');return;}
+            document.getElementById('regularTelefone').value=telefone;
+            regularConfirmacaoPresencialSISREG={confirmado:true,telefone:telefone||null,whatsapp:whatsapp,confirmado_em:new Date().toISOString(),confirmado_por:usuarioAtual?.id||null,metodo:'presencial'};
+            fecharConfirmacaoPresencialSISREG();
+            const resumo=document.getElementById('regularPacienteSelecionado');
+            if(resumo){resumo.textContent='Dados do SISREG conferidos presencialmente. WhatsApp: '+(whatsapp==='sim'?'confirmado':'não informado como WhatsApp')+'.';resumo.classList.remove('hidden');}
+            exibirToast('Confirmação presencial registrada.','sucesso');
+        }
+
         function normalizarDataSISREG(valor){
             const v=String(valor||'').trim();let m=v.match(/^(\d{2})\/(\d{2})\/(\d{4})/);if(m)return m[3]+'-'+m[2]+'-'+m[1];m=v.match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[0]:'';
         }
@@ -11240,6 +11317,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         let agendaEletivaCarregando=false;
         let agendaEletivaRequestToken=0;
         let regularPacienteAtual=null,regularBuscaProcedimentoTimer=null,regularDadosSISREG=false,sisregProgressTimer=null;
+let regularConfirmacaoPresencialSISREG=null;
 
 function formatarCPFRegular(v){const d=String(v||'').replace(/\D/g,'');return d.length>9?d.replace(/(\d{3})(\d{3})(\d{3})(\d{0,2})/,'$1.$2.$3-$4'):d.length>6?d.replace(/(\d{3})(\d{3})(\d{0,3})/,'$1.$2.$3'):d.length>3?d.replace(/(\d{3})(\d{0,3})/,'$1.$2'):d;}
 function formatarCNSRegular(v){const d=String(v||'').replace(/\D/g,'');return d.replace(/^(\d{3})(\d{0,4})?(\d{0,4})?(\d{0,4})?$/,(m,a,b='',c='',e='')=>[a,b,c,e].filter(Boolean).join(' '));}
@@ -11290,7 +11368,7 @@ function validarDocumentoRegular(id,mostrarIncompleto=true){
         }
         async function limparPacienteRegular(confirmar=true){
             if(confirmar){const ok=await confirmarDialogo({titulo:'Limpar seleção do paciente?',mensagem:'Deseja realmente limpar os dados do paciente deste formulário?',detalhes:'Os dados do paciente serão removidos, mas os demais dados do agendamento serão mantidos.',tipo:'atencao',textoConfirmar:'Sim, limpar paciente',textoCancelar:'Voltar'});if(!ok)return;}
-            regularPacienteAtual=null;regularDadosSISREG=false;
+            regularPacienteAtual=null;regularDadosSISREG=false;regularConfirmacaoPresencialSISREG=null;
             ['regularNomePaciente','regularNascimento','regularCPF','regularCNS','regularProntuarioAmb','regularNomeMae','regularTelefone','regularEndereco','regularNumeroEndereco','regularBairro','regularMunicipio','regularCEP'].forEach(id=>{const el=document.getElementById(id);if(el){el.value='';el.readOnly=false;}});
             const st=document.getElementById('regularPacienteStatus');st.textContent='Novo paciente';st.className='rounded-full bg-amber-100 px-3 py-1 text-[10px] font-bold text-amber-800';
             document.getElementById('regularPacienteSelecionado').classList.add('hidden');document.getElementById('regularResultadosPaciente').classList.add('hidden');const botaoLimpar=document.getElementById('btnLimparPacienteRegular');if(botaoLimpar&&document.activeElement===botaoLimpar)botaoLimpar.blur();
@@ -11401,7 +11479,7 @@ function buscarProcedimentosRegular(){
             }
         }
         async function salvarAgendamentoRegular(evento){
-            evento.preventDefault();if(!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role)){await mostrarErroAgendamento('ACESSO NÃO AUTORIZADO','Apenas a Regulação, o Coordenador ou o Administrador podem acessar esta função.');return;}
+            evento.preventDefault();if(regularDadosSISREG&&!regularConfirmacaoPresencialSISREG?.confirmado){abrirConfirmacaoPresencialSISREG();exibirToast('Confirme presencialmente os dados do paciente antes de regularizar.','info');return;}if(!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role)){await mostrarErroAgendamento('ACESSO NÃO AUTORIZADO','Apenas a Regulação, o Coordenador ou o Administrador podem acessar esta função.');return;}
             const nome=document.getElementById('regularNomePaciente').value.trim(),amb=document.getElementById('regularProntuarioAmb').value.trim(),cpf=document.getElementById('regularCPF').value.replace(/\D/g,''),cns=document.getElementById('regularCNS').value.replace(/\D/g,''),codigo=document.getElementById('regularProcedimentoCodigo').value,procedimento=document.getElementById('regularProcedimentoNome').value,data=document.getElementById('regularDataPrevista').value;
             const profissionalResponsavelId=document.getElementById('regularGastroMedico').value;
             if(!profissionalResponsavelId){regularAtualizarNavegacaoData();await mostrarErroAgendamento('MÉDICO RESPONSÁVEL OBRIGATÓRIO','Selecione o médico responsável antes de preencher ou salvar a data prevista.','regularGastroMedico');return;}
@@ -11436,7 +11514,7 @@ function buscarProcedimentosRegular(){
                     const {data:novoPaciente,error:erroPaciente}=await supabaseClient.from('pacientes').insert(payloadPaciente).select('id,codigo_paciente').single();if(erroPaciente)throw erroPaciente;pacienteId=novoPaciente.id;codigoBlocoGerado=novoPaciente.codigo_paciente;
                 }
                 if(regularPacienteAtual&&regularDadosSISREG){const upd={};for(const [col,id] of [['telefone','regularTelefone'],['endereco','regularEndereco'],['numero','regularNumeroEndereco'],['bairro','regularBairro'],['cep','regularCEP'],['municipio','regularMunicipio'],['numero_cadastro_ambulatorio','regularProntuarioAmb'],['nome_mae','regularNomeMae'],['cpf','regularCPF'],['cns','regularCNS']]){const v=document.getElementById(id).value.trim();if(v&&!regularPacienteAtual[col])upd[col]=v;}if(Object.keys(upd).length){const {error:eu}=await supabaseClient.from('pacientes').update(upd).eq('id',pacienteId);if(eu)throw eu;}}
-                const payload={paciente_id:pacienteId,profissional_responsavel_id:profissionalResponsavelId,procedimento_catalogo_codigo:codigo,procedimento_nome:procedimento,procedimento_codigo_origem:document.getElementById('regularCodigoOrigem').value.trim()||codigo,identificacao_origem:'REGULACAO',id_ss:null,prontuario_legado:amb||null,data_prevista:data,turno_atend:null,turno_cirurgico:document.getElementById('regularTurnoCirurgico')?.value||null,local:document.getElementById('regularLocalCirurgico')?.value.trim()||null,orientacoes_preparo:document.getElementById('regularOrientacoesPreparo')?.value.trim()||null,opme_necessaria:document.getElementById('regularOpmeNecessaria')?.value==='true',opme_descricao:document.getElementById('regularOpmeNecessaria')?.value==='true'?(document.getElementById('regularOpmeDescricao')?.value.trim()||null):null,dados_origem:{origem:regularDadosSISREG?'sisreg':'cadastro_manual_regulacao',observacao:document.getElementById('regularObservacao').value.trim()||null}};
+                const payload={paciente_id:pacienteId,profissional_responsavel_id:profissionalResponsavelId,procedimento_catalogo_codigo:codigo,procedimento_nome:procedimento,procedimento_codigo_origem:document.getElementById('regularCodigoOrigem').value.trim()||codigo,identificacao_origem:'REGULACAO',id_ss:null,prontuario_legado:amb||null,data_prevista:data,turno_atend:null,turno_cirurgico:document.getElementById('regularTurnoCirurgico')?.value||null,local:document.getElementById('regularLocalCirurgico')?.value.trim()||null,orientacoes_preparo:document.getElementById('regularOrientacoesPreparo')?.value.trim()||null,opme_necessaria:document.getElementById('regularOpmeNecessaria')?.value==='true',opme_descricao:document.getElementById('regularOpmeNecessaria')?.value==='true'?(document.getElementById('regularOpmeDescricao')?.value.trim()||null):null,dados_origem:{origem:regularDadosSISREG?'sisreg':'cadastro_manual_regulacao',observacao:document.getElementById('regularObservacao').value.trim()||null,confirmacao_presencial:regularDadosSISREG?regularConfirmacaoPresencialSISREG:null}};
                 const profissionalRegulacao=(gastroMedicosRegulacaoCache||[]).find(p=>p.id===profissionalResponsavelId);
                 const especialidadeRegulacao=String(profissionalRegulacao?.especialidade||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
                 const idAgendamento=await regulacaoAgendamentoComSenha(payload);if(!idAgendamento)return;cpamBotaoMostrarSucesso(btn,'Agendado','<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar agendamento');exibirToast('Agendamento registrado com sucesso. Paciente vinculado · Prontuário interno do Bloco #'+String(codigoBlocoGerado||'').padStart(7,'0')+'.','sucesso');
