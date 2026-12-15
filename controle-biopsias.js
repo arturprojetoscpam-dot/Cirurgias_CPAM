@@ -42,6 +42,40 @@
     return numeros.length === 11 ? numeros.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') : (numeros || 'CPF não cadastrado');
   }
 
+  function formatarNascimento(valor) {
+    if (!valor) return '—';
+    const bruto = String(valor).trim();
+    const data = /^\\d{4}-\\d{2}-\\d{2}$/.test(bruto)
+      ? new Date(bruto + 'T12:00:00')
+      : new Date(bruto);
+    if (Number.isNaN(data.getTime())) return '—';
+    return data.toLocaleDateString('pt-BR', { timeZone: 'America/Fortaleza' });
+  }
+
+  function calcularIdade(valor) {
+    if (!valor) return null;
+    const bruto = String(valor).trim();
+    const nascimento = /^\\d{4}-\\d{2}-\\d{2}$/.test(bruto)
+      ? new Date(bruto + 'T12:00:00')
+      : new Date(bruto);
+    if (Number.isNaN(nascimento.getTime())) return null;
+    const hoje = new Date();
+    let idade = hoje.getFullYear() - nascimento.getFullYear();
+    const aniversarioAindaNaoChegou = hoje.getMonth() < nascimento.getMonth() ||
+      (hoje.getMonth() === nascimento.getMonth() && hoje.getDate() < nascimento.getDate());
+    if (aniversarioAindaNaoChegou) idade--;
+    return idade >= 0 && idade < 130 ? idade : null;
+  }
+
+  function formatarTelefone(valor) {
+    const numeros = String(valor || '').replace(/\\D/g, '');
+    if (!numeros) return 'Não informado';
+    const local = numeros.length > 11 && numeros.startsWith('55') ? numeros.slice(2) : numeros;
+    if (local.length === 11) return local.replace(/(\\d{2})(\\d{5})(\\d{4})/, '($1) $2-$3');
+    if (local.length === 10) return local.replace(/(\\d{2})(\\d{4})(\\d{4})/, '($1) $2-$3');
+    return String(valor).trim() || 'Não informado';
+  }
+
   function etapaInfo(data, responsavel) {
     const pessoa = responsavel ? '<span class="mt-0.5 block text-[9px] text-slate-500">por ' + escapeHtml(responsavel) + '</span>' : '';
     return '<span class="mt-1 block text-[10px] text-slate-500">' + escapeHtml(formatarData(data)) + '</span>' + pessoa;
@@ -137,19 +171,20 @@
     const docBox = r.documento_pendente
       ? '<div class="mt-3 rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-2.5 text-xs text-amber-950"><strong class="flex items-center gap-2"><i class="fa-solid fa-file-circle-exclamation"></i>Documento pendente</strong><p class="mt-1 whitespace-pre-wrap">' + escapeHtml(r.documento_pendencia_descricao) + '</p></div>'
       : '';
-    const historico = '<div class="grid grid-cols-1 gap-2 sm:grid-cols-3">' +
+    const historico = '<div class="grid grid-cols-1 gap-2 xl:grid-cols-3">' +
       '<div class="rounded-lg bg-slate-50 px-3 py-2"><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">Solicitação</span>' + etapaInfo(r.solicitado_em,r.solicitado_por_nome) + '</div>' +
       '<div class="rounded-lg bg-slate-50 px-3 py-2"><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">Envio</span>' + etapaInfo(r.enviado_em,r.enviado_por_nome) + '</div>' +
       '<div class="rounded-lg bg-slate-50 px-3 py-2"><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">' + (r.laboratorio === 'CEDC' ? 'Recebimento SAME' : r.laboratorio === 'CEDAPP' ? 'Entrega Bloco' : 'Destino particular') + '</span>' + etapaInfo(entrega,r.laboratorio === 'CEDC' ? r.entregue_same_por_nome : r.entregue_bloco_por_nome) + '</div></div>';
     const observacoes = (r.observacao_bloco ? '<p class="mt-3 whitespace-pre-wrap text-xs text-slate-700"><strong>Observação do Bloco:</strong> ' + escapeHtml(r.observacao_bloco) + '</p>' : '') +
       (r.entregue_same_em ? '<div class="mt-3 rounded-lg border border-violet-100 bg-violet-50/60 p-3"><strong class="text-xs text-violet-950"><i class="fa-solid fa-file-circle-check mr-1"></i>Recebimento registrado pelo SAME</strong><p class="mt-1 text-[11px] text-slate-700">' + formatarData(r.entregue_same_em) + ' · Entregue a: ' + escapeHtml(r.entregue_same_destinatario || 'Não informado') + '</p>' + (r.entregue_same_documento_path ? '<button type="button" onclick="cpamBiopsiasAbrirDocumento(&quot;' + r.id + '&quot;)" class="mt-2 text-[11px] font-bold text-violet-800 underline">Ver documento</button>' : '') + (r.entregue_same_observacao ? '<p class="mt-2 border-t border-violet-100 pt-2 text-[11px] text-slate-700">' + escapeHtml(r.entregue_same_observacao) + '</p>' : '') + '</div>' : '');
-    const historicoCard = '<section class="min-w-0 rounded-lg border border-slate-200 bg-white p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Histórico e observações</p><details class="mt-2"><summary class="inline-flex min-h-8 cursor-pointer list-none items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[10px] font-semibold text-slate-700 hover:bg-slate-100"><i class="fa-solid fa-clock-rotate-left"></i>Consultar histórico completo</summary><div class="mt-3">' + historico + observacoes + '</div></details>' + (!r.observacao_bloco && !r.entregue_same_observacao ? '<p class="mt-2 text-[10px] text-slate-400">Sem observações adicionais.</p>' : '') + '</section>';
+    const textoObservacoes = [r.observacao_bloco ? 'Observação do Bloco: ' + r.observacao_bloco : '', r.entregue_same_observacao ? 'Observação do SAME: ' + r.entregue_same_observacao : ''].filter(Boolean).join('\\n');
+    const historicoCard = '<section class="min-w-0 rounded-lg border border-slate-200 bg-white p-3"><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-600">Histórico e observações</p><span class="inline-flex min-h-8 items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[10px] font-semibold text-slate-700"><i class="fa-solid fa-clock-rotate-left"></i>Consultar histórico completo</span></div><div class="mt-3">' + historico + observacoes + '</div><p class="mt-3 whitespace-pre-wrap border-t border-slate-100 pt-2 text-[10px] leading-relaxed text-slate-600">' + (textoObservacoes ? escapeHtml(textoObservacoes) : 'Sem observações adicionais.') + '</p></section>';
     const corLaboratorio = r.laboratorio === 'CEDC' ? 'border-amber-200 bg-amber-50 text-amber-900' : r.laboratorio === 'PARTICULAR' ? 'border-blue-200 bg-blue-50 text-blue-900' : 'border-emerald-200 bg-emerald-50 text-emerald-900';
     const laboratorioCard = '<div class="min-w-0 rounded-lg border px-3 py-2.5 shadow-sm ' + corLaboratorio + '"><span class="block text-[9px] font-bold uppercase tracking-wide opacity-75">Laboratório de destino</span><div class="mt-1 text-xs font-extrabold leading-snug">' + escapeHtml(laboratorioLabel(r.laboratorio, r.laboratorio_nome)) + '</div></div>'
-    const statusCard = '<div class="min-w-0 rounded-lg border px-3 py-2.5 ' + status.css + '"><span class="block text-[9px] font-bold uppercase tracking-wide opacity-75">Status</span><span class="mt-1 block text-[10px] font-extrabold leading-snug">' + status.label + '</span></div>';
+    const statusCard = '<div class="min-w-0 h-full rounded-lg border-2 px-3 py-2.5 shadow-sm ' + status.css + '"><span class="block text-[10px] font-extrabold uppercase tracking-wide opacity-90">Status</span><span class="mt-1 block text-[11px] font-extrabold leading-snug">' + status.label + '</span></div>';
     return '<article class="cpam-biopsia-card min-w-0 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm transition hover:border-slate-300 sm:p-4">' +
       '<div class="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-x-4 lg:gap-y-3">' +
-      '<section class="min-w-0 lg:py-1"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Dados do paciente</p><h3 class="mt-1 break-words text-base font-extrabold leading-snug text-slate-950">' + escapeHtml(r.paciente_nome || 'Paciente não identificado') + '</h3><p class="mt-1.5 text-[11px] font-medium text-slate-600">' + escapeHtml(r.paciente_codigo ? 'Prontuário #' + r.paciente_codigo : 'Sem prontuário') + '</p><p class="mt-1 text-[11px] font-semibold text-slate-700">CPF: ' + escapeHtml(formatarCPF(r.paciente_cpf)) + '</p></section>' +
+      '<section class="min-w-0 lg:py-1"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Dados do paciente</p><h3 class="mt-1 break-words text-lg font-bold leading-snug text-slate-900">' + escapeHtml(r.paciente_nome || 'Paciente não identificado') + '</h3><p class="mt-1.5 text-[11px] font-medium text-slate-600">' + escapeHtml(r.paciente_codigo ? 'Prontuário #' + r.paciente_codigo : 'Sem prontuário') + '</p><p class="mt-1 text-[11px] font-semibold text-slate-700">CPF: ' + escapeHtml(formatarCPF(r.paciente_cpf)) + '</p><p class="mt-1 text-[11px] text-slate-600">Nascimento: <strong class="font-semibold text-slate-800">' + escapeHtml(formatarNascimento(r.paciente_data_nascimento || r.data_nascimento || r.nascimento || r.birthDate)) + (calcularIdade(r.paciente_data_nascimento || r.data_nascimento || r.nascimento || r.birthDate) !== null ? ' (' + calcularIdade(r.paciente_data_nascimento || r.data_nascimento || r.nascimento || r.birthDate) + ' anos)' : '') + '</strong></p><p class="mt-1 text-[11px] text-slate-600">Telefone: <strong class="font-semibold text-slate-800">' + escapeHtml(formatarTelefone(r.paciente_telefone || r.telefone || r.celular || r.contato)) + '</strong></p></section>' +
       '<section class="min-w-0 border-t border-slate-100 pt-3 lg:border-l lg:border-t-0 lg:py-1 lg:pl-4"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Dados da biópsia</p><p class="mt-1 text-sm font-bold text-slate-900">Cirurgia: ' + escapeHtml(formatarData(r.data_cirurgia, true)) + '</p><p class="mt-1 text-[11px] text-slate-500">Solicitação: ' + escapeHtml(formatarData(r.solicitado_em)) + '</p><div class="mt-2"><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">Procedimento</span><p class="mt-1 break-words text-xs leading-relaxed text-slate-700">' + escapeHtml(r.procedimento || 'Procedimento não informado') + '</p></div><div class="mt-2"><span class="block text-[9px] font-bold uppercase tracking-wide text-slate-500">Peça retirada</span><p class="mt-1 break-words text-xs font-semibold text-slate-800">' + escapeHtml(r.peca_retirada || 'Não informada') + '</p></div></section>' +
       '<div class="min-w-0 border-t border-slate-100 pt-3 lg:border-l lg:border-t-0 lg:py-1 lg:pl-4">' + historicoCard + '</div>' +
       '<div class="min-w-0 lg:col-span-2">' + laboratorioCard + '</div>' +
@@ -242,10 +277,15 @@
     const pacienteIds = [...new Set(lista.map(r => r.paciente_id).filter(Boolean))];
     if (pacienteIds.length) {
       const { data: pacientes, error: erroPacientes } = await supabaseClient
-        .from('pacientes').select('id,cpf').in('id', pacienteIds);
+        .from('pacientes').select('id,cpf,data_nascimento,telefone').in('id', pacienteIds);
       if (erroPacientes) throw erroPacientes;
-      const cpfsPorPaciente = new Map((pacientes || []).map(p => [String(p.id), p.cpf]));
-      lista.forEach(r => { r.paciente_cpf = cpfsPorPaciente.get(String(r.paciente_id)) || null; });
+      const dadosPorPaciente = new Map((pacientes || []).map(p => [String(p.id), p]));
+      lista.forEach(r => {
+        const paciente = dadosPorPaciente.get(String(r.paciente_id)) || {};
+        r.paciente_cpf = paciente.cpf || null;
+        r.paciente_data_nascimento = paciente.data_nascimento || paciente.nascimento || paciente.birthDate || null;
+        r.paciente_telefone = paciente.telefone || paciente.celular || paciente.contato || null;
+      });
     }
     return lista;
   }
