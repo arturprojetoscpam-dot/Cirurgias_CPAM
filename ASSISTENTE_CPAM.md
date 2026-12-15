@@ -118,3 +118,26 @@ Adicionar ao sistema um assistente de IA que compreenda comandos em linguagem na
 - Este documento estabelece as regras e o escopo aprovado para orientar o desenvolvimento.
 - A integração funcional ainda não deve ser considerada concluída apenas pela criação desta documentação.
 - Próximo passo técnico: mapear o frontend e os fluxos atuais de Regulação, autenticação, busca local, VITAI e SISREG; em seguida implementar a primeira etapa isolada.
+
+## 10. Levantamento técnico inicial do repositório (15/12/2026)
+
+Inspeção inicial da branch `main`:
+
+- A aplicação principal está concentrada em `index.html` (arquivo grande, com HTML, CSS e JavaScript embutidos), não em uma estrutura React/Vite convencional.
+- O cliente Supabase é criado no frontend com chave publicável e sessão persistente. Nenhuma chave secreta de provedor de IA deve ser adicionada a esse arquivo.
+- O formulário atual de Regulação é `#formRegularCirurgia`, enviado por `salvarAgendamentoRegular(evento)`. O assistente deve preparar os campos desse formulário, não criar outro formulário.
+- A tela já contém campos de prontuário ambulatorial, identificação do paciente, procedimento, data, turno, local, OPME, necessidade opcional de UTI, observações e orientações.
+- A pesquisa principal do formulário é `consultarPacienteSISREG()`: valida CPF/CNS, consulta primeiro a tabela local `pacientes` por CPF/CNS e, se não encontrar, chama a rota `search` da Edge Function `sisreg-direct`. Se a consulta local falhar, o fluxo atual interrompe a busca externa por segurança.
+- Quando o SISREG retorna dados, o frontend tenta vincular o resultado a paciente local por documento e, como alternativa, por nome/data de nascimento; esse trecho merece revisão cuidadosa antes de ser reutilizado, pois a nova integração deverá bloquear qualquer ambiguidade e não assumir vínculo só por semelhança.
+- A função `selecionarPacienteRegular(p)` preenche os campos a partir de um paciente local e abre a confirmação presencial. O retorno do SISREG preenche o formulário e também exige conferência presencial.
+- Há funções separadas `chamarRelayVITAI(...)` e `chamarRelaySISREG(...)`, com rotas e tokens próprios. As Edge Functions correspondentes existem em `supabase/functions/vitai-direct` e `supabase/functions/sisreg-direct`. **Não alterar essas funções nem seus wrappers.**
+- A pesquisa de paciente no módulo de Regulação observada usa diretamente o banco local e o SISREG. O uso de VITAI aparece em fluxo separado; antes de qualquer encadeamento do assistente, mapear precisamente quando o fluxo atual de VITAI é acionado e não presumir que ele seja um fallback intercambiável do SISREG.
+- A gravação passa por `salvarAgendamentoRegular`, que contém verificações de perfil, confirmação presencial, campos obrigatórios, regras de idade e disponibilidade. Essas validações devem continuar obrigatórias e ser reaproveitadas; não criar um caminho alternativo de gravação para a IA.
+
+### Próximas verificações técnicas antes de implementar
+
+1. Ler o restante de `salvarAgendamentoRegular` e identificar exatamente as funções/RPCs de persistência e a lógica de criação/vinculação de paciente.
+2. Inspecionar `supabase/config.toml`, as migrations relacionadas a pacientes, agendamentos, permissões e auditoria, e as políticas RLS pertinentes.
+3. Mapear como `perfilAtual` e as permissões são carregadas e validadas no backend; não confiar somente em verificações JavaScript do navegador.
+4. Consultar a documentação atual do Supabase para Edge Functions e secrets antes de criar a função nova.
+5. Só então desenhar a função isolada de interpretação e o contrato tipado de pré-preenchimento. A primeira versão deve ser apenas preparação, sem persistência.
