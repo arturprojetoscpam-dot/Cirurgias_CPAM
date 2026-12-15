@@ -14504,5 +14504,60 @@ async function cpamRemoverPermissaoSelecionada(key){
 </script>
 
 
+
+<style id="cpam-home-cards-refined">
+/* Acesso rápido: grid responsivo e cards compactos por módulo. */
+#secInicio{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ align-items:stretch!important;
+ gap:16px!important;
+}
+#secInicio>div:first-child{grid-column:1/-1!important}
+#secInicio>.cpam-home-group{display:contents!important}
+#secInicio .cpam-home-group-grid{display:contents!important}
+#secInicio .cpam-home-card{
+ box-sizing:border-box!important;position:relative!important;display:flex!important;
+ flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;
+ gap:9px!important;width:100%!important;min-width:0!important;min-height:142px!important;height:auto!important;
+ padding:16px!important;overflow:hidden!important;text-decoration:none!important;
+ border:1px solid #e2e8f0!important;border-left:4px solid #166534!important;border-radius:12px!important;
+ background:#fff!important;color:#1e293b!important;cursor:pointer!important;
+ box-shadow:0 1px 3px rgba(15,23,42,.045)!important;
+ transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important;
+}
+#secInicio .cpam-home-card:hover{transform:translateY(-2px)!important;box-shadow:0 6px 16px rgba(15,23,42,.09)!important}
+#secInicio .cpam-home-card:focus-visible{outline:3px solid #86b99a!important;outline-offset:3px!important}
+#secInicio .cpam-home-card .cpam-home-top{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:10px!important;width:100%!important;min-width:0!important}
+#secInicio .cpam-home-icon{display:flex!important;flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important;align-items:center!important;justify-content:center!important;margin:0!important;border:1px solid #d1fae5!important;border-radius:10px!important;background:#ecfdf5!important;color:#166534!important;font-size:16px!important}
+#secInicio .cpam-home-card .cpam-home-open{display:flex!important;flex:0 0 26px!important;width:26px!important;height:26px!important;align-items:center!important;justify-content:center!important;border-radius:8px!important;background:#f8fafc!important;color:#94a3b8!important;font-size:11px!important}
+#secInicio .cpam-home-title{display:-webkit-box!important;width:100%!important;min-width:0!important;margin:0!important;overflow:hidden!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;color:#1e293b!important;font-size:16px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:0!important;overflow-wrap:anywhere!important}
+#secInicio .cpam-home-description{display:block!important;width:100%!important;min-width:0!important;flex:1 1 auto!important;color:#64748b!important;font-size:12px!important;line-height:1.5!important;overflow-wrap:anywhere!important}
+#secInicio .cpam-home-badge{margin-top:2px!important}
+#secInicio .cpam-home-card[href="/pesquisar-paciente"]{border-left-color:#166534!important}
+#secInicio .cpam-home-card[href="/pesquisar-paciente"] .cpam-home-icon{background:#ecfdf5!important;border-color:#bbf7d0!important;color:#166534!important}
+#secInicio .cpam-home-card[href="/pacientes-agendados-hoje"]{border-left-color:#0284c7!important}
+#secInicio .cpam-home-card[href="/pacientes-agendados-hoje"] .cpam-home-icon{background:#f0f9ff!important;border-color:#bae6fd!important;color:#0284c7!important}
+#secInicio .cpam-home-card[href="/mapa-cirurgico"]{border-left-color:#4f46e5!important}
+#secInicio .cpam-home-card[href="/mapa-cirurgico"] .cpam-home-icon{background:#eef2ff!important;border-color:#c7d2fe!important;color:#4f46e5!important}
+#secInicio .cpam-home-card[href="/pendencias-bloco"]{border-left-color:#d97706!important}
+#secInicio .cpam-home-card[href="/pendencias-bloco"] .cpam-home-icon{background:#fffbeb!important;border-color:#fde68a!important;color:#d97706!important}
+#secInicio .cpam-home-card[href="/pacientes-regulados"]{border-left-color:#0d9488!important}
+#secInicio .cpam-home-card[href="/pacientes-regulados"] .cpam-home-icon{background:#f0fdfa!important;border-color:#99f6e4!important;color:#0d9488!important}
+#secInicio #homeCardBiopsias{border-left-color:#e11d48!important}
+#secInicio #homeCardBiopsias .cpam-home-icon{background:#fff1f2!important;border-color:#fecdd3!important;color:#e11d48!important}
+#secInicio #homeCardGastro{border-left-color:#7c3aed!important}
+#secInicio #homeCardGastro .cpam-home-icon{background:#f5f3ff!important;border-color:#ddd6fe!important;color:#7c3aed!important}
+@media(min-width:640px){#secInicio{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(min-width:1024px){#secInicio{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}}
+@media(max-width:639px){
+ #secInicio{gap:12px!important}
+ #secInicio .cpam-home-card{min-height:0!important;padding:14px!important;gap:8px!important}
+ #secInicio .cpam-home-icon{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;font-size:15px!important}
+ #secInicio .cpam-home-title{font-size:15px!important}
+ #secInicio .cpam-home-description{font-size:11px!important}
+}
+</style>
+
 </body>
 </html>
