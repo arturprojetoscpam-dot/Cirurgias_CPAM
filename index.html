@@ -11835,7 +11835,7 @@ function renderizarPendenciasBloco(){
  const hojeLocal=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const termo=(document.getElementById('pendenciasBlocoBusca')?.value||'').trim().toLocaleLowerCase('pt-BR');
  const pendencias=(pendenciasBlocoRegistros||[]).filter(r=>{
-  if(r.identificacao_origem!=='REGULACAO'||r.situacao!=='aguardando_bloco'||String(r.data_prevista||'').slice(0,10)>=hojeLocal)return false;
+  if(r.identificacao_origem!=='REGULACAO'||r.situacao!=='aguardando_bloco')return false;
   const p=pendenciasBlocoPacientes[r.paciente_id]||{},m=pendenciasBlocoProfissionais[r.profissional_responsavel_id]||{};
   const campos=[p.nome_paciente,p.codigo_paciente,p.cpf,p.cns,p.numero_cadastro_ambulatorio,r.procedimento_nome,r.procedimento_codigo_origem,m.nome,m.nome_abreviado,m.crm];
   return !termo||campos.some(v=>String(v||'').toLocaleLowerCase('pt-BR').includes(termo));
