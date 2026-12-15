@@ -165,3 +165,33 @@ A inspeção do Supabase sinalizou que `private.agendamentos_eletivos_contatos` 
 - A identidade do paciente deve ser tratada fora do modelo: a tela/fluxo atual recebe o identificador e executa a pesquisa local; se não localizar, mantém o caminho externo já existente e adequado à origem (VITAI ou SISREG).
 - O assistente não deve enviar nome, BE, CPF, CNS, prontuário, telefone, dados clínicos ou texto bruto contendo esses dados ao provedor.
 - A etapa de confirmação permanece a confirmação atual da Regulação. O assistente não pode disparar o RPC nem inserir/atualizar pacientes durante a etapa de preparação.
+
+## 12. Primeira função de backend criada e implantada
+
+- Criado `supabase/functions/cpam-assistant/index.ts` na branch `main`.
+- Implantada no projeto Supabase `banco_cirurgias` como Edge Function `cpam-assistant`, versão 1, status ACTIVE e `verify_jwt=true`.
+- A função é independente de `vitai-direct` e `sisreg-direct`; nenhuma dessas funções foi alterada.
+- A função valida JWT, perfil ativo e permissão de Regulação (incluindo overrides), limita o tamanho do comando, bloqueia marcadores comuns de identificação de pacientes e não consulta nem grava dados de pacientes.
+- O provedor inicial preparado é GroqCloud, modelo padrão `openai/gpt-oss-20b`. A resposta é estruturada e limitada aos campos operacionais; não retorna código de procedimento nem escolhe médico.
+- **A função permanece desativada por padrão.** Ela só chama o provedor se o secret `CPAM_AI_ENABLED=true` estiver configurado e existir o secret `GROQ_API_KEY`. Não configurar esses secrets até concluir a revisão de privacidade e a integração da interface.
+- `CPAM_AI_MODEL` é opcional; sem ele, a função usa `openai/gpt-oss-20b`.
+
+### Privacidade do provedor
+
+Documentação oficial consultada em 15/12/2026:
+- Groq informa que dados de inferência não são retidos por padrão, mas entradas/saídas podem ser temporariamente registradas por até 30 dias para confiabilidade/abuso; a opção Zero Data Retention (ZDR) pode ser ativada nas configurações de Data Controls.
+- Os dados tratados/retidos ficam nos Estados Unidos, segundo a documentação de localização de dados da Groq.
+- A documentação de limites informa, para `openai/gpt-oss-20b`, limites-base resumidos de 10 requisições/minuto, 100 requisições/dia, 8 mil tokens/minuto e 200 mil tokens/dia; os limites efetivos podem variar por organização e devem ser conferidos no console.
+- Fontes: [Groq — Your Data](https://console.groq.com/docs/your-data), [Groq — Rate Limits](https://console.groq.com/docs/rate-limits), [Groq — Supported Models](https://console.groq.com/docs/models).
+
+**Regra operacional:** até confirmar ZDR, condições contratuais e autorização institucional/LGPD, usar somente comandos fictícios e sem dados de pacientes. Mesmo com bloqueios automáticos, não inserir nomes, BE, CPF, CNS, prontuários, telefones ou outros identificadores no campo que será enviado ao modelo.
+
+### Próxima etapa
+
+Criar a interface no formulário existente de Regulação, com identificação do paciente em campo/fluxo separado e comando operacional sem dados identificáveis. A interface deverá:
+1. reaproveitar a pesquisa local primeiro;
+2. encaminhar para o mecanismo atual apropriado quando não houver correspondência (VITAI para BE; SISREG para CPF/CNS, conforme os fluxos existentes);
+3. mostrar o paciente identificado e permitir conferência;
+4. enviar ao modelo somente o comando operacional sem identificação;
+5. preencher os campos da Regulação e exigir seleção manual de um procedimento real do catálogo;
+6. deixar a gravação exclusivamente para o botão e a confirmação atuais da Regulação.
