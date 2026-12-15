@@ -209,3 +209,13 @@ Criar a interface no formulário existente de Regulação, com identificação d
 - O recurso continua indisponível no backend até a revisão de privacidade, confirmação de ZDR/condições contratuais e autorização institucional. O botão da interface fica desabilitado e sinalizado como “Aguardando liberação”; no backend, a chamada também retorna serviço desativado enquanto `CPAM_AI_ENABLED` não estiver habilitado.
 - O commit da interface alterou somente `index.html`; não houve alteração nas funções `vitai-direct` ou `sisreg-direct`.
 
+
+
+## 14. Acesso inicial restrito ao administrador
+
+- O painel do Assistente CPAM fica oculto para qualquer perfil diferente de `administrador`.
+- A Edge Function `cpam-assistant` valida novamente o perfil ativo no servidor e aceita exclusivamente `user_profiles.role = 'administrador'`.
+- Permissões individuais/overrides não concedem acesso ao assistente.
+- `verify_jwt=true` permanece obrigatório.
+- A restrição por perfil não substitui a revisão de privacidade. O envio de comandos à Groq permanece bloqueado enquanto `CPAM_AI_ENABLED` não estiver explicitamente habilitado após validação institucional. Não enviar dados identificáveis ou clínicos de pacientes.
+- VITAI, SISREG, fluxo de gravação e demais permissões do sistema não foram alterados.
