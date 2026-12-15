@@ -432,6 +432,20 @@ Estas regras se aplicam à resposta de cirurgia, à solicitação de material pa
 10. Confirmar que o Bloco consegue editar a peça e o laboratório somente antes do envio e registrar observação livre em qualquer etapa.
 11. Confirmar que o SAME consegue registrar o recebimento CEDC mesmo sem lançamento prévio do envio, com data/hora, responsável autenticado e documento obrigatório em armazenamento privado; o histórico deve sinalizar a ausência do registro de envio sem inventar essa etapa. Bloco e Coordenação conseguem consultar o documento, mas não alterar a confirmação do SAME.
 
+## Regra obrigatória para datas de nascimento e datas civis
+
+Esta regra vale para todo o sistema, em qualquer módulo, tela, relatório, impressão, integração ou rotina que leia, grave, exiba, filtre ou calcule informações a partir de datas de nascimento ou outras datas civis.
+
+- **Nunca interpretar uma data no formato brasileiro `DD/MM/AAAA` diretamente com `new Date(texto)` ou `Date.parse(texto)`.** O comportamento varia entre navegadores e pode inverter dia/mês ou produzir uma data inválida, especialmente quando o dia é maior que 12.
+- Identificar explicitamente o formato recebido antes de converter. Para `DD/MM/AAAA`, separar dia, mês e ano; para `AAAA-MM-DD`, separar ano, mês e dia. Não depender da interpretação automática do navegador.
+- Validar a data após a conversão: dia, mês e ano resultantes devem corresponder exatamente aos componentes recebidos. Rejeitar datas impossíveis, como 31/02, sem substituí-las silenciosamente por outra data.
+- Evitar deslocamentos de um dia causados por fuso horário. Para datas sem horário (como nascimento), tratar o valor como data civil, não como instante UTC. Ao criar objetos Date para formatação/cálculo local, usar uma estratégia que preserve o dia (por exemplo, horário local ao meio-dia) e conferir o resultado.
+- Usar a mesma função de interpretação validada para formatação, cálculo de idade, ordenação e filtros relacionados; não manter parsers diferentes para a mesma informação em módulos distintos.
+- Calcular idade a partir dos componentes válidos da data de nascimento e da data de referência local, considerando se o aniversário já ocorreu no ano de referência.
+- Não sobrescrever nem limpar uma data válida no banco apenas porque a interface não conseguiu interpretá-la. Antes de corrigir qualquer dado, distinguir falha de exibição/conversão de ausência real no banco.
+- Ao migrar ou normalizar datas existentes, preservar o valor original, verificar amostras com dias acima de 12 e conferir que a data exibida continua igual à data cadastrada. Não executar atualização em massa sem validação e autorização.
+- Testar obrigatoriamente datas brasileiras com dia acima de 12, datas ambíguas com dia até 12, anos bissextos, virada de mês/ano e datas inválidas. Conferir tanto a data exibida quanto a idade calculada.
+
 ## Regra de ouro
 
 **Preservar o que funciona, alterar somente o necessário e validar antes de publicar.**
