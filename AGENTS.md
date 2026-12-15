@@ -536,3 +536,9 @@ Estas regras são obrigatórias para qualquer laudo cujo modelo oficial, formul�
 - Interpretar arquivos fixos SIGTAP conforme o layout: validar tamanho dos registros, separar código, descrição e metadados sem incorporar os metadados à descrição. Preservar os metadados originais.
 - Não converter textos narrativos de laudos, evoluções ou impressões diagnósticas em códigos CID automaticamente. Campos narrativos clínicos devem continuar preservados.
 - Novos campos estruturados de diagnóstico devem reutilizar a mesma lógica de pesquisa e seleção CID-10, sem criar catálogos paralelos.
+
+## Regra específica — Assistente CPAM
+
+Antes de qualquer trabalho relacionado ao Assistente CPAM, é obrigatório ler e seguir o documento **[ASSISTENTE_CPAM.md](./ASSISTENTE_CPAM.md)**. Ele registra as regras permanentes, limites de segurança, preservação integral do VITAI/SISREG, fluxo de pesquisa local primeiro, confirmação humana antes de gravação e etapas de implementação.
+
+Em caso de conflito, prevalecem as regras mais restritivas de segurança e preservação deste arquivo e do documento do Assistente CPAM. Não considerar a documentação como autorização para publicar funcionalidades ainda não implementadas ou testadas.
