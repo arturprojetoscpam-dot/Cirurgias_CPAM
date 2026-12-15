@@ -8304,6 +8304,22 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
               <div class="md:col-span-4"><label for="cir_status" class="label-cirurgia">Status da Cirurgia *</label><select id="cir_status" required onchange="aoMudarStatusCirurgiaModal()" class="campo-cirurgia"><option value="">Selecione</option><option value="REALIZADA">Realizada</option><option value="CANCELADA">Cancelada</option></select></div>
               <div class="md:col-span-8 relative"><label for="cir_procedimento" class="label-cirurgia">Procedimento Realizado *</label><input id="cir_procedimento" required class="campo-cirurgia" placeholder="Digite o nome ou código para pesquisar no catálogo" autocomplete="off" oninput="buscarProcedimentosCatalogo()"><input type="hidden" id="cir_procedimento_catalogo_codigo"><div id="resultadosProcedimentosCatalogo" class="hidden absolute z-[120] mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl"></div><p class="mt-1 text-[10px] text-slate-500">Pesquise pelo nome ou código. Se não encontrar, você pode informar o procedimento manualmente.</p></div>
               <div class="md:col-span-4"><label for="cir_codigo" class="label-cirurgia">Código TUSS / SUS</label><input id="cir_codigo" class="campo-cirurgia" placeholder="Código" oninput="document.getElementById('cir_procedimento_catalogo_codigo').value=''"></div>
+              <div class="md:col-span-12 relative">
+                <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+                  <label for="cir_cid10_busca" class="label-cirurgia">Diagnóstico / CID-10 <span class="font-normal text-slate-500">(opcional)</span></label>
+                  <div class="flex items-center gap-2">
+                    <button id="btnLimparCid10" type="button" onclick="cpamCidLimpar()" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-bold text-slate-600 hover:bg-slate-50">Limpar</button>
+                    <button id="btnImportarCid10" type="button" onclick="document.getElementById('cir_cid10_arquivo').click()" class="hidden rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-800 hover:bg-emerald-100"><i class="fa-solid fa-file-arrow-up mr-1"></i>Importar / atualizar catálogo</button>
+                    <input id="cir_cid10_arquivo" type="file" accept=".txt,text/plain" class="hidden" onchange="cpamCidImportarArquivo(this)">
+                  </div>
+                </div>
+                <input id="cir_cid10_busca" type="text" class="campo-cirurgia" placeholder="Digite o código ou o nome do diagnóstico" autocomplete="off" oninput="cpamCidAoDigitar()" aria-describedby="cir_cid10_ajuda">
+                <input id="cir_cid10_codigo" type="hidden">
+                <input id="cir_cid10_descricao" type="hidden">
+                <input id="cir_cid10_versao_id" type="hidden">
+                <div id="cir_cid10_resultados" class="hidden absolute left-0 right-0 z-[130] mt-1 max-h-72 overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl"></div>
+                <p id="cir_cid10_ajuda" class="mt-1 text-[10px] text-slate-500">Pesquise por código ou descrição e selecione um resultado. O CID é opcional e fica vinculado somente a esta cirurgia.</p>
+              </div>
               <div id="cir_box_cancelamento" class="hidden md:col-span-12 rounded-xl border border-amber-200 bg-amber-50/60 p-4"><div class="mb-3 text-xs font-bold uppercase tracking-wide text-amber-900"><i class="fa-solid fa-file-circle-exclamation mr-2"></i>Dados da suspensão / cancelamento</div><div class="grid grid-cols-1 gap-3 md:grid-cols-2"><div class="md:col-span-2"><label for="cir_motivo_cancelamento" class="label-cirurgia">Motivo do Cancelamento *</label><select id="cir_motivo_cancelamento" onchange="aoMudarMotivoCancelamento('cir_motivo_cancelamento','cir_motivo_cancelamento_outro')" class="campo-cirurgia"><option value="">Selecione o motivo</option></select><input id="cir_motivo_cancelamento_outro" type="text" aria-label="Descreva o motivo do cancelamento classificado como Outro" class="campo-cirurgia mt-2 hidden" placeholder="Descreva o motivo (obrigatório)"></div><div id="cir_box_responsabilidade_cancelamento" class="hidden md:col-span-2"><label for="cir_responsabilidade_cancelamento" class="label-cirurgia">Responsabilidade do cancelamento *</label><select id="cir_responsabilidade_cancelamento" class="campo-cirurgia"><option value="">Selecione quem foi responsável</option><option value="PACIENTE">Paciente</option><option value="EXTRA-PACIENTE">Extra-paciente (estrutura/equipe)</option></select></div><div class="md:col-span-2"><label for="cir_descricao_cancelamento" class="label-cirurgia">Descrição detalhada da ocorrência *</label><textarea id="cir_descricao_cancelamento" rows="3" maxlength="2000" class="campo-cirurgia resize-y" placeholder="Descreva o que aconteceu e a justificativa para a suspensão ou o cancelamento."></textarea><p class="mt-1 text-[10px] text-slate-600">Esta informação ficará registrada no prontuário e no comprovante imprimível.</p></div></div></div>
             </div>
           </section>
@@ -10257,6 +10273,109 @@ async function entrar(evento){
         }
         function atualizarBotaoChecklistBloco(){const area=document.getElementById('areaBotaoChecklistBloco'),campo=document.getElementById('cir_checklist_segura');if(area&&campo)area.classList.toggle('hidden',campo.value!=='true');}
         function solicitarAberturaChecklistBloco(){const campo=document.getElementById('cir_checklist_segura');if(!campo||campo.value!=='true')return;if(cirurgiaModalAtual?.id){window.cpamChecklistAbrir?.(cirurgiaModalAtual.id,pacienteHistoricoAtual?.id);return;}const form=document.getElementById('formModalCirurgia');if(form?.reportValidity&&!form.reportValidity())return;abrirChecklistAoSalvar=true;if(form?.requestSubmit)form.requestSubmit();else form?.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}
+        let cpamCidBuscaTimer=null,cpamCidBuscaSequencia=0;
+        function cpamCidAtualizarPermissaoImportacao(){
+            const botao=document.getElementById('btnImportarCid10');
+            if(botao)botao.classList.toggle('hidden',perfilAtual?.role!=='administrador');
+        }
+        function cpamCidLimpar(){
+            ['cir_cid10_busca','cir_cid10_codigo','cir_cid10_descricao','cir_cid10_versao_id'].forEach(id=>{const campo=document.getElementById(id);if(campo)campo.value='';});
+            document.getElementById('cir_cid10_resultados')?.classList.add('hidden');
+        }
+        function cpamCidSelecionar(item){
+            document.getElementById('cir_cid10_busca').value=item.codigo+' — '+item.descricao;
+            document.getElementById('cir_cid10_codigo').value=item.codigo;
+            document.getElementById('cir_cid10_descricao').value=item.descricao;
+            document.getElementById('cir_cid10_versao_id').value=item.versao_id;
+            document.getElementById('cir_cid10_resultados')?.classList.add('hidden');
+        }
+        function cpamCidPreencherRegistro(registro){
+            const codigo=registro?.cid10_codigo||'',descricao=registro?.cid10_descricao||'';
+            document.getElementById('cir_cid10_busca').value=codigo&&descricao?(codigo+' — '+descricao):'';
+            document.getElementById('cir_cid10_codigo').value=codigo;
+            document.getElementById('cir_cid10_descricao').value=descricao;
+            document.getElementById('cir_cid10_versao_id').value=registro?.cid10_versao_id||'';
+            document.getElementById('cir_cid10_resultados')?.classList.add('hidden');
+        }
+        function cpamCidAoDigitar(){
+            const input=document.getElementById('cir_cid10_busca');
+            const codigo=document.getElementById('cir_cid10_codigo')?.value||'';
+            const descricao=document.getElementById('cir_cid10_descricao')?.value||'';
+            if(codigo&&input.value!==(codigo+' — '+descricao)){
+                document.getElementById('cir_cid10_codigo').value='';
+                document.getElementById('cir_cid10_descricao').value='';
+                document.getElementById('cir_cid10_versao_id').value='';
+            }
+            clearTimeout(cpamCidBuscaTimer);
+            const termo=input.value.trim(),lista=document.getElementById('cir_cid10_resultados');
+            if(termo.length<2){lista.classList.add('hidden');lista.innerHTML='';return;}
+            lista.innerHTML='<div class="px-3 py-2 text-xs text-slate-500">Pesquisando no catálogo CID-10...</div>';
+            lista.classList.remove('hidden');
+            const sequencia=++cpamCidBuscaSequencia;
+            cpamCidBuscaTimer=setTimeout(async()=>{
+                try{
+                    const {data,error}=await supabaseClient.rpc('buscar_cid10',{p_termo:termo,p_limite:25});
+                    if(error)throw error;
+                    if(sequencia!==cpamCidBuscaSequencia||document.getElementById('cir_cid10_busca').value.trim()!==termo)return;
+                    lista.innerHTML='';
+                    if(!data?.length){
+                        const vazio=document.createElement('div');vazio.className='px-3 py-3 text-xs text-slate-500';vazio.textContent='Nenhum CID encontrado. Confira o termo ou importe o catálogo se ainda não estiver carregado.';lista.appendChild(vazio);
+                    }else{
+                        data.forEach(item=>{
+                            const botao=document.createElement('button');botao.type='button';botao.className='block w-full border-b border-slate-100 px-3 py-2.5 text-left text-xs hover:bg-emerald-50 last:border-b-0';
+                            const codigoEl=document.createElement('strong');codigoEl.className='mr-2 font-extrabold text-emerald-800';codigoEl.textContent=item.codigo;
+                            const descricaoEl=document.createElement('span');descricaoEl.className='text-slate-700';descricaoEl.textContent=item.descricao;
+                            const tipoEl=document.createElement('span');tipoEl.className='ml-2 text-[9px] uppercase tracking-wide text-slate-400';tipoEl.textContent=item.tipo==='categoria'?'Categoria':'Subcategoria';
+                            botao.append(codigoEl,descricaoEl,tipoEl);botao.addEventListener('click',()=>cpamCidSelecionar(item));lista.appendChild(botao);
+                        });
+                    }
+                }catch(error){
+                    if(sequencia!==cpamCidBuscaSequencia)return;
+                    lista.innerHTML='';const falha=document.createElement('div');falha.className='px-3 py-2 text-xs text-rose-700';falha.textContent='Não foi possível pesquisar o catálogo CID-10: '+(error.message||'erro inesperado');lista.appendChild(falha);
+                }
+            },320);
+        }
+        async function cpamCidImportarArquivo(input){
+            const arquivo=input?.files?.[0];if(!arquivo)return;
+            if(perfilAtual?.role!=='administrador'){exibirToast('Somente o administrador pode importar o catálogo CID-10.','erro');input.value='';return;}
+            let versaoId=null;
+            try{
+                const texto=new TextDecoder('windows-1252').decode(await arquivo.arrayBuffer()).replace(/^\\uFEFF/,'');
+                const linhas=texto.split(/\\r?\\n/).filter(l=>l.length>0);
+                if(linhas.length<5000)throw new Error('O arquivo parece incompleto: foram encontrados apenas '+linhas.length+' registros.');
+                const codigos=new Set(),registros=[];
+                for(let i=0;i<linhas.length;i++){
+                    const linha=linhas[i];
+                    if(linha.length!==111)throw new Error('Formato fixo inesperado na linha '+(i+1)+': esperado 111 caracteres, recebido '+linha.length+'.');
+                    const codigoSigtap=linha.slice(0,4).trim().toUpperCase();
+                    const descricao=linha.slice(4,104).trim();
+                    const metadados=linha.slice(104,111);
+                    if(!/^[A-Z][0-9]{2}[0-9]?$/.test(codigoSigtap)||!descricao)throw new Error('Registro inválido na linha '+(i+1)+'.');
+                    if(codigos.has(codigoSigtap))throw new Error('Código duplicado no arquivo: '+codigoSigtap+'.');
+                    codigos.add(codigoSigtap);
+                    const categoria=codigoSigtap.length===3;
+                    registros.push({codigo:categoria?codigoSigtap:codigoSigtap.slice(0,3)+'.'+codigoSigtap[3],codigo_sigtap:codigoSigtap,descricao,tipo:categoria?'categoria':'subcategoria',metadados_sigtap:metadados});
+                }
+                const confirmado=await confirmarDialogo({titulo:'Importar catálogo CID-10',mensagem:'O arquivo '+arquivo.name+' contém '+registros.length.toLocaleString('pt-BR')+' registros válidos. Deseja importar e ativar esta versão?',detalhes:'O formato fixo do SIGTAP será validado. A versão atualmente ativa continuará disponível até a nova importação ser concluída. A competência não é identificável pelo conteúdo deste arquivo e ficará sem preenchimento.',tipo:'confirmacao',textoConfirmar:'Importar catálogo',textoCancelar:'Cancelar'});
+                if(!confirmado)return;
+                const auth=await supabaseClient.auth.getUser();if(auth.error)throw auth.error;
+                const novaVersao=await supabaseClient.from('cid10_catalogo_versoes').insert({fonte:'SIGTAP / DATASUS (espelho RenatoKR/SIGTAP)',nome_arquivo:arquivo.name,competencia:null,total_registros:registros.length,ativo:false,importado_por:auth.data.user?.id||null}).select('id').single();
+                if(novaVersao.error)throw novaVersao.error;versaoId=novaVersao.data.id;
+                for(let i=0;i<registros.length;i+=500){
+                    const lote=registros.slice(i,i+500).map(r=>({...r,versao_id:versaoId}));
+                    const insercao=await supabaseClient.from('cid10_catalogo').insert(lote);
+                    if(insercao.error)throw new Error('Falha ao importar o lote '+(Math.floor(i/500)+1)+': '+insercao.error.message);
+                }
+                const ativacao=await supabaseClient.rpc('ativar_catalogo_cid10',{p_versao_id:versaoId,p_total:registros.length});
+                if(ativacao.error)throw ativacao.error;
+                exibirToast('Catálogo CID-10 atualizado com '+registros.length.toLocaleString('pt-BR')+' registros.','sucesso');
+                const busca=document.getElementById('cir_cid10_busca');if(busca?.value.trim())cpamCidAoDigitar();
+            }catch(error){
+                if(versaoId)await supabaseClient.from('cid10_catalogo_versoes').delete().eq('id',versaoId);
+                console.error('Importação do catálogo CID-10:',error);
+                exibirToast(mensagemErroAmigavel(error,'Não foi possível importar o catálogo CID-10.'),'erro');
+            }finally{input.value='';}
+        }
         async function abrirModalCirurgia(registro){
             if(!pacienteHistoricoAtual)return;
             const secoesOrigem=['secDetalhesCirurgia','secCadastroPaciente','secHistoricoCirurgias','secPacientes','secPacientesAgendadosHoje','secAgendamentosEletivos','secPacientesRegulados','secPendenciasBloco'];
@@ -10274,7 +10393,7 @@ async function entrar(evento){
             const p=pacienteHistoricoAtual;
             preencherTexto('cirPacienteNome',p.nome_paciente);preencherTexto('cirPacienteNomeSticky',p.nome_paciente);preencherTexto('cirPacienteCodigo',formatarCodigoPaciente(p.codigo_paciente));preencherTexto('cirPacienteCodigoSticky',formatarCodigoPaciente(p.codigo_paciente));preencherTexto('cirPacienteNascimento',formatarData(p.data_nascimento));preencherTexto('cirPacienteIdade',calcularIdade(p.data_nascimento));preencherTexto('cirPacienteMae',p.nome_mae);preencherTexto('cirPacienteCpf',p.cpf);
             await carregarCatalogoCancelamentos();
-            const r=registro||{};const procedimentoResolvido=registro?await resolverNomeProcedimento(registro):'';
+            const r=registro||{};cpamCidPreencherRegistro(r);cpamCidAtualizarPermissaoImportacao();const procedimentoResolvido=registro?await resolverNomeProcedimento(registro):'';
             if(registro?.id&&typeof window.cpamBiopsiasObterPorCirurgia==='function'){
                 try{window.cpamBiopsiaRespostaAtual=await window.cpamBiopsiasObterPorCirurgia(registro.id);}
                 catch(erroBiopsia){console.error('Falha ao consultar solicitação de biópsia:',erroBiopsia);exibirToast('Não foi possível consultar os dados da biópsia vinculada. Tente novamente antes de alterar essa informação.','erro');}
@@ -10290,7 +10409,7 @@ async function entrar(evento){
             if(lerCampo('cir_status')==='CANCELADA'&&!motivoModal.texto.trim()){exibirToast(lerCampo('cir_motivo_cancelamento')==='16'?'Descreva o motivo manualmente ao selecionar “Outro”.':'Informe o motivo do cancelamento.','erro');document.getElementById(lerCampo('cir_motivo_cancelamento')==='16'?'cir_motivo_cancelamento_outro':'cir_motivo_cancelamento').focus();return;}
             if(lerCampo('cir_status')==='CANCELADA'&&!responsabilidadeModal){exibirToast('Informe se o cancelamento foi responsabilidade do paciente ou extra-paciente.','erro');document.getElementById('cir_responsabilidade_cancelamento').focus();return;}
             const checklistMarcadoAgora=lerCampo('cir_checklist_segura')==='true';abrirChecklistAoSalvar=lerCampo('cir_status')!=='CANCELADA'&&checklistMarcadoAgora&&(!cirurgiaModalAtual||checklistCirurgiaOriginal!==true);const p=pacienteHistoricoAtual,dataCirurgia=lerCampo('cir_data'),agora=new Date(),hoje=agora.getFullYear()+'-'+String(agora.getMonth()+1).padStart(2,'0')+'-'+String(agora.getDate()).padStart(2,'0');if(dataCirurgia>hoje&&lerCampo('cir_status')!=='CANCELADA'){exibirToast('A data da cirurgia não pode ser futura para um procedimento realizado.','erro');return;}if(lerCampo('cir_inicio')&&lerCampo('cir_fim')&&lerCampo('cir_fim')<lerCampo('cir_inicio')){exibirToast('O horário final deve ser posterior ao horário inicial.','erro');return;}salvamentoCirurgiaEmConfirmacao=true;const confirmouSalvamento=await confirmarDialogo({titulo:'Confirmar gravação',mensagem:'Deseja realmente salvar este registro de cirurgia?',detalhes:'Confira os dados do procedimento, da equipe e a resposta do checklist antes de confirmar.',tipo:'confirmacao',textoConfirmar:'Sim, salvar',textoCancelar:'Revisar dados'});if(!confirmouSalvamento){salvamentoCirurgiaEmConfirmacao=false;abrirChecklistAoSalvar=false;return;}const botao=document.getElementById('btnSalvarCirurgiaModal');botao.disabled=true;botao.innerHTML='<i class="fa-solid fa-spinner fa-spin mr-2"></i>Salvando...';
-            const payload={'paciente_id':p.id,'agendamento_eletivo_id':agendamentoEletivoAtual?.id||cirurgiaModalAtual?.agendamento_eletivo_id||undefined,'turno_cirurgico':lerCampo('cir_turno_cirurgico')||null,'opme_necessaria':valorBooleano(lerCampo('cir_opme_necessaria')),'opme_descricao':lerCampo('cir_opme_descricao')||null,'observacao_bloco':lerCampo('cir_obs_bloco')||null,'Data_da_Cirurgia':lerCampo('cir_data'),'Nome_Paciente':p.nome_paciente||'','prontuario':p.numero_cadastro_ambulatorio||'','NBE':lerCampo('cir_be_vitai')||'','CNS':p.cns||'','Data_Nascimento':p.data_nascimento||'','NOME_MAE':p.nome_mae||'','TELEFONE':p.telefone||'','MUNICIPIO':p.municipio||'','ENDERECO':p.endereco||'','BAIRRO':p.bairro||'','CEP':p.cep||'','NUMERO':p.numero||'','sexo':p.sexo||'','Especialidade':lerCampo('cir_especialidade'),'Carater_Atendimento':lerCampo('cir_carater'),'Situaçao':lerCampo('cir_status'),'Procedimento1':lerCampo('cir_procedimento'),'Procedimento2':'','Procedimento3':'','Mot_Cancelam':lerCampo('cir_status')==='CANCELADA'?motivoModal.texto:null,'Obs_Cancelam':lerCampo('cir_status')==='CANCELADA'?lerCampo('cir_descricao_cancelamento').trim():null,'id_cancelamento':lerCampo('cir_status')==='CANCELADA'?motivoModal.id:null,'responsabilidade_cancelamento':lerCampo('cir_status')==='CANCELADA'?responsabilidadeModal:null,'Medico':lerCampo('cir_cirurgiao'),'CRM_CIR':lerCampo('cir_crm_cir'),'cirurgiao_profissional_id':lerCampo('cir_cirurgiao_profissional_id')||null,'auxiliar_profissional_id':lerCampo('cir_auxiliar_profissional_id')||null,'Anestesista':lerCampo('cir_anestesista'),'CRM_ANEST':lerCampo('cir_crm_anest'),'anestesista_profissional_id':lerCampo('cir_anestesista_profissional_id')||null,'instrumentador_profissional_id':lerCampo('cir_instrumentador_profissional_id')||null,'checklist_cirurgia_segura':lerCampo('cir_checklist_segura')===''?null:lerCampo('cir_checklist_segura')==='true','Anestesia1':lerCampo('cir_anestesia'),'horario_inicio':lerCampo('cir_inicio')||null,'horario_fim':lerCampo('cir_fim')||null,'sala_cirurgica':lerCampo('cir_sala')||null,'codigo_tuss_sus':lerCampo('cir_codigo')||null,'procedimento_catalogo_codigo':lerCampo('cir_procedimento_catalogo_codigo')||null,'medico_auxiliar':lerCampo('cir_auxiliar')||null,'instrumentador_enfermagem':lerCampo('cir_instrumentador')||null,'biopsia_encaminhada':valorBooleano(lerCampo('cir_biopsia')),'encaminhado_uti':valorBooleano(lerCampo('cir_uti')),'necessitou_hemoderivados':valorBooleano(lerCampo('cir_hemoderivados')),'DIGITADO_POR':usuarioAtual.email||perfilAtual.email,'DIGITADO_EM':new Date().toLocaleString('pt-BR')};
+            const payload={'paciente_id':p.id,'agendamento_eletivo_id':agendamentoEletivoAtual?.id||cirurgiaModalAtual?.agendamento_eletivo_id||undefined,'turno_cirurgico':lerCampo('cir_turno_cirurgico')||null,'opme_necessaria':valorBooleano(lerCampo('cir_opme_necessaria')),'opme_descricao':lerCampo('cir_opme_descricao')||null,'observacao_bloco':lerCampo('cir_obs_bloco')||null,'Data_da_Cirurgia':lerCampo('cir_data'),'Nome_Paciente':p.nome_paciente||'','prontuario':p.numero_cadastro_ambulatorio||'','NBE':lerCampo('cir_be_vitai')||'','CNS':p.cns||'','Data_Nascimento':p.data_nascimento||'','NOME_MAE':p.nome_mae||'','TELEFONE':p.telefone||'','MUNICIPIO':p.municipio||'','ENDERECO':p.endereco||'','BAIRRO':p.bairro||'','CEP':p.cep||'','NUMERO':p.numero||'','sexo':p.sexo||'','Especialidade':lerCampo('cir_especialidade'),'Carater_Atendimento':lerCampo('cir_carater'),'Situaçao':lerCampo('cir_status'),'Procedimento1':lerCampo('cir_procedimento'),'Procedimento2':'','Procedimento3':'','cid10_codigo':lerCampo('cir_cid10_codigo')||null,'cid10_descricao':lerCampo('cir_cid10_descricao')||null,'cid10_versao_id':lerCampo('cir_cid10_versao_id')||null,'Mot_Cancelam':lerCampo('cir_status')==='CANCELADA'?motivoModal.texto:null,'Obs_Cancelam':lerCampo('cir_status')==='CANCELADA'?lerCampo('cir_descricao_cancelamento').trim():null,'id_cancelamento':lerCampo('cir_status')==='CANCELADA'?motivoModal.id:null,'responsabilidade_cancelamento':lerCampo('cir_status')==='CANCELADA'?responsabilidadeModal:null,'Medico':lerCampo('cir_cirurgiao'),'CRM_CIR':lerCampo('cir_crm_cir'),'cirurgiao_profissional_id':lerCampo('cir_cirurgiao_profissional_id')||null,'auxiliar_profissional_id':lerCampo('cir_auxiliar_profissional_id')||null,'Anestesista':lerCampo('cir_anestesista'),'CRM_ANEST':lerCampo('cir_crm_anest'),'anestesista_profissional_id':lerCampo('cir_anestesista_profissional_id')||null,'instrumentador_profissional_id':lerCampo('cir_instrumentador_profissional_id')||null,'checklist_cirurgia_segura':lerCampo('cir_checklist_segura')===''?null:lerCampo('cir_checklist_segura')==='true','Anestesia1':lerCampo('cir_anestesia'),'horario_inicio':lerCampo('cir_inicio')||null,'horario_fim':lerCampo('cir_fim')||null,'sala_cirurgica':lerCampo('cir_sala')||null,'codigo_tuss_sus':lerCampo('cir_codigo')||null,'procedimento_catalogo_codigo':lerCampo('cir_procedimento_catalogo_codigo')||null,'medico_auxiliar':lerCampo('cir_auxiliar')||null,'instrumentador_enfermagem':lerCampo('cir_instrumentador')||null,'biopsia_encaminhada':valorBooleano(lerCampo('cir_biopsia')),'encaminhado_uti':valorBooleano(lerCampo('cir_uti')),'necessitou_hemoderivados':valorBooleano(lerCampo('cir_hemoderivados')),'DIGITADO_POR':usuarioAtual.email||perfilAtual.email,'DIGITADO_EM':new Date().toLocaleString('pt-BR')};
             try{
                 let resposta;if(cirurgiaModalAtual){resposta=await supabaseClient.from('cirurgias').update(payload).eq('id',cirurgiaModalAtual.id).select('id').single();}
                 else{payload['Identificação']='REG_'+Date.now();resposta=await supabaseClient.from('cirurgias').insert([payload]).select('id').single();}
@@ -10805,7 +10924,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 '<fieldset><legend>1. Dados do Paciente</legend><div class="grid patient-top">'+field('Nome do Paciente',nome)+field('Nº B.E',be)+'</div>'+
                 '<div class="grid patient-mid spaced">'+field('Data de Nascimento (D.N.)',nascimento?formatarData(nascimento):'Não informado')+field('Especialidade',r.Especialidade)+field('Data da Cirurgia',dataCirurgia)+'</div>'+
                 '<div class="status"><div class="grid grid-four">'+field('Situação da internação',p.situacao_internacao||r.situacao_internacao)+field('Data de Internação',p.data_internacao||r.data_internacao)+field('Enfermaria',p.enfermaria||r.enfermaria)+field('Leito',p.leito||r.leito)+'</div></div>'+
-                '<div class="spaced">'+field('Diagnóstico',r.diagnostico||p.diagnostico)+'</div></fieldset>'+
+                '<div class="spaced">'+field('Diagnóstico',r.cid10_codigo&&r.cid10_descricao?(r.cid10_codigo+' — '+r.cid10_descricao):(r.diagnostico||p.diagnostico))+'</div></fieldset>'+
                 '<fieldset><legend>2. Ocorrência</legend><div class="grid grid-two">'+field('Tipo de Ocorrência','Cancelamento')+field('Data e Hora do Registro',dataRegistro)+'</div>'+
                 '<div class="grid grid-two spaced">'+field('Cirurgia Proposta',r.Procedimento1)+field('Nome do Cirurgião',r.Medico)+'</div></fieldset>'+
                 '<fieldset><legend>3, 4 e 5. Justificativa da Suspensão / Cancelamento</legend>'+field('3. Motivo da Suspensão (Categoria)',responsabilidade)+
