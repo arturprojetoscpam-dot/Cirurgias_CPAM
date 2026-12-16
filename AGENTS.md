@@ -546,3 +546,23 @@ Estas regras são obrigatórias para qualquer laudo cujo modelo oficial, formul�
 - Esta descontinuação não autoriza alterações em VITAI, SISREG, banco de dados operacional, autenticação ou demais módulos.
 - `ASSISTENTE_CPAM.md` foi mantido somente como registro histórico, sem força de instrução para novas implementações.
 
+
+
+## Regra obrigatória de carregamento sob demanda
+
+Esta regra vale para todas as telas, módulos, rotas, componentes, consultas ao Supabase, integrações e recursos estáticos do Cirurgias_CPAM.
+
+- **Cada tela deve carregar somente os dados, consultas, scripts, estilos e recursos estritamente necessários para executar aquela tela.**
+- Não carregar antecipadamente dados de outras telas, listas completas, históricos extensos, módulos clínicos ou integrações apenas por conveniência.
+- Consultas devem ocorrer quando a tela ou ação realmente precisar dos dados. Preferir filtros no banco, paginação e seleção explícita de colunas; não buscar grandes volumes para filtrar tudo no navegador.
+- Recursos de módulos devem ser carregados sob demanda, no primeiro acesso à funcionalidade que os utiliza, e não durante o login ou a abertura do Acesso Rápido.
+- O login deve aguardar apenas autenticação, validação do perfil ativo e carregamento das permissões indispensáveis à segurança da navegação. Recursos não essenciais não podem bloquear a exibição da tela inicial.
+- Verificações de acesso específicas (por exemplo, vínculo de Gastroenterologia) devem continuar restritivas: enquanto não forem confirmadas, a funcionalidade correspondente não pode ser liberada.
+- Reaproveitar cache somente quando ele for válido para o usuário, tela, filtros e contexto atuais. Atualizar os dados quando houver ação explícita de atualização ou quando a regra operacional exigir dados recentes.
+- Não criar polling, consultas recorrentes ou atualizações automáticas em segundo plano sem necessidade funcional e autorização expressa.
+- Não remover dados históricos necessários a pendências, auditoria ou rastreabilidade ao otimizar consultas. A otimização deve limitar o carregamento da tela sem alterar a regra de negócio.
+- Preservar RLS, permissões no banco, validações, integridade dos registros e funcionamento das integrações VITAI, SAME e SISREG. Otimização de interface nunca substitui controles de segurança no servidor.
+- Ao implementar uma nova tela ou alterar uma existente, identificar explicitamente quais dados e recursos ela utiliza e justificar qualquer carregamento compartilhado.
+- Validar que a tela funciona no primeiro acesso (inclusive com cache vazio), em retornos à tela, após atualização manual e ao alternar rapidamente entre telas; impedir respostas antigas de sobrescrever a tela atual.
+
+**Critério de revisão:** se um dado ou recurso não é utilizado pela tela/ação atual, ele não deve ser carregado naquele momento.
