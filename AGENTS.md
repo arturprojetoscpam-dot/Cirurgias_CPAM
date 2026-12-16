@@ -537,8 +537,12 @@ Estas regras são obrigatórias para qualquer laudo cujo modelo oficial, formul�
 - Não converter textos narrativos de laudos, evoluções ou impressões diagnósticas em códigos CID automaticamente. Campos narrativos clínicos devem continuar preservados.
 - Novos campos estruturados de diagnóstico devem reutilizar a mesma lógica de pesquisa e seleção CID-10, sem criar catálogos paralelos.
 
-## Regra específica — Assistente CPAM
+## Descontinuação do Assistente CPAM
 
-Antes de qualquer trabalho relacionado ao Assistente CPAM, é obrigatório ler e seguir o documento **[ASSISTENTE_CPAM.md](./ASSISTENTE_CPAM.md)**. Ele registra as regras permanentes, limites de segurança, preservação integral do VITAI/SISREG, fluxo de pesquisa local primeiro, confirmação humana antes de gravação e etapas de implementação.
+- O projeto de Assistente CPAM foi descontinuado por decisão administrativa em 15/12/2026.
+- Não reativar, reconstruir, integrar ou chamar o assistente de IA sem nova autorização expressa do responsável pelo sistema.
+- A Edge Function `cpam-assistant` permanece publicada apenas para responder HTTP 410 (serviço descontinuado); não processa mensagens nem chama provedores externos.
+- A interface e os códigos exclusivos do assistente foram removidos do aplicativo.
+- Esta descontinuação não autoriza alterações em VITAI, SISREG, banco de dados operacional, autenticação ou demais módulos.
+- `ASSISTENTE_CPAM.md` foi mantido somente como registro histórico, sem força de instrução para novas implementações.
 
-Em caso de conflito, prevalecem as regras mais restritivas de segurança e preservação deste arquivo e do documento do Assistente CPAM. Não considerar a documentação como autorização para publicar funcionalidades ainda não implementadas ou testadas.
