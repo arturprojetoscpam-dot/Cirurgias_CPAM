@@ -300,6 +300,10 @@ Deno.serve(async (req: Request) => {
     if (completion.status === 429) {
       return json(req, { error: "O limite temporário do serviço de IA foi atingido. Aguarde um pouco e tente novamente." }, 429);
     }
+    if (completion.status === 413) {
+      console.error("cpam-assistant provider rejected oversized request (413).");
+      return json(req, { error: "A documentação selecionada ainda ultrapassou o limite do provedor. O sistema registrou a falha para ajuste." }, 502);
+    }
     if (!completion.ok) {
       console.error("cpam-assistant provider status:", completion.status);
       return json(req, { error: "O serviço de IA não conseguiu responder neste momento." }, 502);
