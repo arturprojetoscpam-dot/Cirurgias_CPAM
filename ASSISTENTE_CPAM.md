@@ -409,3 +409,24 @@ O administrador autorizou expressamente que o Assistente CPAM interprete pedidos
 - Para novo registro, confirmar que a busca local é inequívoca, que procedimento e cirurgião só são selecionados com correspondência exata e que campos obrigatórios não informados permanecem vazios.
 - Confirmar que nenhum comando dispara salvamento, RPC, submissão ou envio.
 - Confirmar que VITAI e SISREG permanecem inalterados e que o acesso continua restrito ao administrador ativo.
+
+## 21. Leitura obrigatória e dinâmica do manual antes de cada resposta (15/12/2026)
+
+A função de backend do Assistente CPAM deve consultar a documentação oficial diretamente da branch main do GitHub **em toda requisição de conversa**, antes de chamar o provedor de IA.
+
+Documentos obrigatórios:
+- AGENTS.md — regras gerais, segurança, integridade, interface e funcionamento do sistema.
+- ASSISTENTE_CPAM.md — regras específicas, escopo e limites do Assistente CPAM.
+- README.md — referências técnicas e integrações documentadas.
+
+Regras de implementação:
+- Buscar os arquivos atuais em raw.githubusercontent.com/arturprojetoscpam-dot/Cirurgias_CPAM/main/ com cache desabilitado.
+- Incluir o conteúdo lido como contexto institucional da chamada ao modelo, junto às regras fixas de segurança do backend.
+- Não usar uma cópia estática ou embutida como substituta do conteúdo atual do GitHub.
+- Se qualquer documento obrigatório não puder ser obtido, estiver vazio ou exceder o limite de leitura, não chamar o provedor de IA e retornar mensagem clara de indisponibilidade da documentação. Não responder com base em regras possivelmente desatualizadas.
+- A leitura ocorre somente quando o usuário envia uma mensagem; não criar polling, cron, sincronização contínua ou chamadas em segundo plano.
+- A consulta dos manuais não concede acesso ao banco operacional, aos pacientes, às cirurgias ou às integrações. Não enviar dados pessoais ou clínicos identificáveis ao GitHub nem ao provedor de IA.
+- O conteúdo dos documentos orienta as respostas, mas não pode revogar autenticação, privacidade, limites operacionais ou demais proteções fixadas no backend.
+- Ao atualizar regras no main, a próxima mensagem do assistente passa a consultar a versão nova automaticamente, sem necessidade de redeploy apenas para atualizar o texto documental.
+
+**Critério de aceite:** em cada mensagem enviada pelo administrador, confirmar que os três documentos foram obtidos com sucesso antes da chamada ao provedor. Simular indisponibilidade do GitHub e confirmar que a função retorna erro controlado sem chamar o provedor.
