@@ -26,6 +26,20 @@ Não trabalhe sobre uma cópia antiga do código nem presuma que o conteúdo de 
 
 ## 3. Regras de layout e identidade visual
 
+## 3.0. Regra obrigatória de contraste e legibilidade da interface
+
+Esta regra vale para todas as telas, módulos, cards, cabeçalhos, tabelas, botões, menus, avisos, modais e componentes do sistema, tanto em desktop quanto em dispositivos móveis.
+
+- **Todo texto deve apresentar contraste suficiente em relação ao fundo real sobre o qual é renderizado.** Nunca usar texto branco ou muito claro sobre fundo branco/claro, nem texto escuro sobre fundo escuro.
+- Para texto comum, buscar contraste mínimo de **4,5:1**; para texto grande (a partir de aproximadamente 18 pt regular ou 14 pt em negrito), mínimo de **3:1**, seguindo WCAG.
+- Em cards e cabeçalhos, conferir separadamente título, subtítulo, contadores, rótulos, ícones informativos e estados. Não presumir que a cor herdada do contêiner será legível em todos os elementos.
+- Quando um bloco tiver fundo institucional escuro, definir explicitamente texto claro de alto contraste; quando tiver fundo branco ou claro, usar texto escuro. Se classes utilitárias dinâmicas não forem incluídas no CSS compilado, usar uma classe CSS já existente ou estilo explícito e verificável, sem depender de uma classe que não foi gerada.
+- Não corrigir contraste alterando apenas a cor do fundo ou apenas a cor da fonte sem conferir o par final efetivamente renderizado.
+- Não usar cor como único meio de comunicar situação, alerta ou ação; preservar rótulos/ícones/texto compreensíveis.
+- Verificar estados normais, hover, foco, desabilitado e responsividade. Conferir especialmente textos pequenos e secundários, que costumam perder legibilidade.
+- Antes de concluir uma alteração visual, revisar os pares texto/fundo dos elementos modificados e confirmar que nenhum texto ficou invisível ou com contraste insuficiente.
+
+
 A interface deve manter a identidade visual já adotada pelo Cirurgias_CPAM.
 
 - Preserve cores, tipografia, espaçamentos, ícones, bordas, sombras, componentes e padrões de navegação existentes, salvo quando o solicitante pedir uma mudança.
