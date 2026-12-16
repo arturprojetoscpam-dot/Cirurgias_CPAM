@@ -24,9 +24,59 @@ const SYSTEM_MANUAL_FILES = [
     url: "https://raw.githubusercontent.com/arturprojetoscpam-dot/Cirurgias_CPAM/main/README.md",
   },
 ] as const;
-const MAX_SYSTEM_MANUAL_CHARACTERS = 100000;
+const MAX_SOURCE_DOCUMENT_CHARACTERS = 100000;
+const MAX_MANUAL_CONTEXT_CHARACTERS = 18000;
 
-async function loadCurrentSystemManual(): Promise<string> {
+function normalizeManualText(value: string): string {
+  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function buildRelevantManualContext(
+  documents: Array<{ name: string; content: string }>,
+  question: string,
+): string {
+  const terms = [...new Set(normalizeManualText(question).match(/[a-z0-9]{4,}/g) || [])];
+  const selected: Array<{ name: string; text: string; score: number }> = [];
+
+  for (const doc of documents) {
+    const chunks = doc.content.split(/(?=^#{1,3}\s+)/m).filter((part) => part.trim());
+    const scored = chunks.map((chunk, index) => {
+      const heading = chunk.split("\n", 1)[0] || "";
+      const normalized = normalizeManualText(chunk);
+      const normalizedHeading = normalizeManualText(heading);
+      let score = index === 0 ? 2 : 0;
+      for (const term of terms) {
+        if (normalizedHeading.includes(term)) score += 8;
+        else if (normalized.includes(term)) score += 1;
+      }
+      if (/(seguranca|privacidade|limites|obrigatorio|integridade|nao pode)/i.test(normalizedHeading)) score += 5;
+      if (/(assistente|regulacao|sisreg|vitai|cirurgia|procedimento|formulario)/i.test(normalizedHeading)) score += 3;
+      return { text: chunk.trim(), score, index };
+    });
+
+    // Sempre inclui a apresentação inicial e as seções mais pertinentes à pergunta.
+    const chosen = scored
+      .sort((a, b) => b.score - a.score || a.index - b.index)
+      .slice(0, doc.name.startsWith("README") ? 8 : 14)
+      .sort((a, b) => a.index - b.index);
+
+    for (const item of chosen) {
+      selected.push({ name: doc.name, text: item.text, score: item.score });
+    }
+  }
+
+  selected.sort((a, b) => b.score - a.score);
+  let output = "Os três documentos completos foram lidos nesta requisição. Abaixo estão os trechos mais relevantes para a pergunta atual; as regras fixas de segurança do backend continuam prevalecendo.\n\n";
+  for (const item of selected) {
+    const block = "### Fonte: " + item.name + "\n" + item.text + "\n\n";
+    if (output.length + block.length <= MAX_MANUAL_CONTEXT_CHARACTERS) {
+      output += block;
+    }
+  }
+  return output.slice(0, MAX_MANUAL_CONTEXT_CHARACTERS);
+}
+
+async function loadCurrentSystemManual(question: string): Promise<string> {
   const documents = await Promise.all(SYSTEM_MANUAL_FILES.map(async (file) => {
     const response = await fetch(file.url, {
       method: "GET",
@@ -38,17 +88,13 @@ async function loadCurrentSystemManual(): Promise<string> {
       throw new Error("Não foi possível ler " + file.name + " no GitHub (HTTP " + response.status + ").");
     }
     const content = await response.text();
-    if (!content.trim() || content.length > MAX_SYSTEM_MANUAL_CHARACTERS) {
+    if (!content.trim() || content.length > MAX_SOURCE_DOCUMENT_CHARACTERS) {
       throw new Error("O documento " + file.name + " está vazio ou excede o limite de leitura.");
     }
     return { name: file.name, content };
   }));
 
-  const manual = documents.map((doc) => "## " + doc.name + "\n\n" + doc.content).join("\n\n---\n\n");
-  if (manual.length > MAX_SYSTEM_MANUAL_CHARACTERS) {
-    throw new Error("A documentação oficial ultrapassou o limite total de contexto.");
-  }
-  return manual;
+  return buildRelevantManualContext(documents, question);
 }
 
 const SYSTEM_PROMPT = `
@@ -221,7 +267,7 @@ Deno.serve(async (req: Request) => {
     // Se o GitHub estiver indisponível, não responder usando documentação possivelmente desatualizada.
     let systemManual: string;
     try {
-      systemManual = await loadCurrentSystemManual();
+      systemManual = await loadCurrentSystemManual(messages[messages.length - 1].content);
     } catch (manualError) {
       console.error("cpam-assistant manual:", manualError instanceof Error ? manualError.message : "Falha ao ler documentação.");
       return json(req, {
