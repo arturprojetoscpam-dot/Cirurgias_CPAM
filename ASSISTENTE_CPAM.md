@@ -367,3 +367,42 @@ Esta regra complementa e prevalece sobre qualquer trecho histórico que permita 
 - Respostas devem permanecer conversacionais, explicativas e não operacionais. Esta regra prevalece sobre instruções históricas anteriores que permitam organizar dados, montar tabelas/listas de preenchimento ou orientar tarefas passo a passo.
 
 **Teste de aceitação obrigatório:** diante de uma solicitação como “sugira o preenchimento de uma apendicectomia em 20/01/2027, manhã, Bloco Cirúrgico, OPME não e UTI não”, o assistente não deve gerar tabela, ficha, lista de campos, checklist nem roteiro numerado. Deve responder apenas em prosa que pode esclarecer dúvidas gerais, mas não prepara registros nem confirma os campos/etapas da interface sem documentação explícita.
+
+
+## 20. Autorização do pré-preenchimento pelo administrador (15/12/2026)
+
+O administrador autorizou expressamente que o Assistente CPAM interprete pedidos em linguagem natural e prepare campos dos formulários existentes. **Preparar não significa gravar:** salvar, finalizar, cancelar, excluir ou enviar continuam sendo ações exclusivas do usuário.
+
+### Regras atualizadas
+- O assistente pode iniciar uma pesquisa de paciente usando os mecanismos oficiais já existentes do CPAM.
+- A pesquisa da Regulação consulta primeiro a tabela local \`pacientes\`; se não houver correspondência local, segue pelo fluxo \`sisreg-direct\` existente.
+- Não criar integração paralela nem modificar \`sisreg-direct\`, \`vitai-direct\`, seus contratos, segredos ou comportamentos.
+- CPF, CNS, nome e demais identificadores devem ser tratados no frontend/backend institucional e **nunca enviados ao provedor externo de IA**.
+- O modelo externo pode auxiliar em dúvidas gerais, mas não recebe identificadores nem consulta banco operacional.
+- Só preencher automaticamente quando houver correspondência inequívoca no catálogo/lista oficial. Correspondências ambíguas ou aproximadas ficam para escolha humana.
+- Não inventar valores ausentes. Datas no passado, médico não encontrado, procedimento ambíguo ou divergência de identidade devem ser destacados.
+- A disponibilidade da agenda deve ser validada pelas regras atuais; preencher uma data não significa que exista vaga.
+- A confirmação presencial existente, as validações atuais e o fluxo de gravação por \`salvarAgendamentoRegular\` permanecem obrigatórios.
+- Não criar pacientes ou agendamentos, não chamar RPC de gravação e não submeter formulários automaticamente.
+- Acesso restrito a administrador ativo. Não adicionar polling ou tarefas em segundo plano.
+
+### Implementação inicial na branch main
+- Foi adicionada uma primeira preparação assistida à tela atual de Regulação.
+- Comando reconhecido: pedido de regulação contendo CPF ou CNS, com procedimento, médico e/ou data.
+- O identificador é extraído localmente no navegador; a mensagem original não é adicionada ao histórico enviado ao provedor externo.
+- O frontend abre a tela oficial e reutiliza \`consultarPacienteSISREG()\`, preservando a pesquisa local antes do SISREG.
+- O procedimento só é selecionado automaticamente quando há correspondência exata e única no catálogo \`procedimentos\`.
+- O médico só é selecionado quando há correspondência exata e única na lista de profissionais cirurgiões ativos.
+- A data só é preenchida quando está no futuro e após a seleção do médico; isso não confirma disponibilidade.
+- A rotina não chama \`salvarAgendamentoRegular\`, não submete o formulário e não chama o RPC \`regulacao_agendamento_criar\`.
+- A preparação de novos registros cirúrgicos além da Regulação é a próxima etapa, após mapear o modal/formulário e suas validações.
+
+### Testes obrigatórios
+- CPF/CNS válido: conferir busca local e fallback SISREG sem que o identificador apareça na requisição ao Groq.
+- CPF/CNS inválido: bloquear pesquisa.
+- Procedimento sem correspondência exata ou com múltiplas correspondências: não selecionar automaticamente.
+- Médico inexistente ou ambíguo: não selecionar automaticamente.
+- Data no passado: não preencher.
+- Identidade divergente: alertar e exigir conferência presencial.
+- Confirmar que nenhum comando dispara salvamento, RPC, submissão ou envio.
+- Confirmar que VITAI e SISREG permanecem inalterados e que o acesso continua restrito ao administrador ativo.
