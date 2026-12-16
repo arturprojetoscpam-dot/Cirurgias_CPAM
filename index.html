@@ -7172,7 +7172,6 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   }
 </style>
 
-<style id="cpam-assistant-home-card-visibility">#secInicio #homeCardAssistenteIA.hidden{display:none!important}</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -7521,10 +7520,6 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     <span class="cpam-home-title">Regulação de Cirurgias</span><span class="cpam-home-description">Pesquise pacientes regulados e acompanhe os agendamentos encaminhados ao Bloco.</span>
     <span id="homeBadgeRegulacao" class="cpam-home-badge" hidden><i class="fa-solid fa-inbox"></i><span></span></span>
   </a>
-  <a id="homeCardAssistenteIA" href="#" onclick="event.preventDefault();document.getElementById('cpamAssistantPanel')?.scrollIntoView({behavior:'smooth',block:'center'})" class="cpam-home-card group hidden" data-home-tone="green" aria-label="Abrir Assistente Geral do CPAM">
-    <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-comments"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
-    <span class="cpam-home-title">Assistente Geral do CPAM</span><span class="cpam-home-description">Tire dúvidas e receba orientações sobre o sistema. Acesso somente ao administrador.</span>
-  </a>
   <a id="homeCardBiopsias" href="#" onclick="event.preventDefault();navegarSistema('controleBiopsias')" class="cpam-home-card group" data-home-tone="green" aria-label="Abrir Controle de Biópsias">
     <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-microscope" aria-hidden="true"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
     <span class="cpam-home-title">Controle de Biópsias</span><span class="cpam-home-description">Acompanhe solicitações, envio de amostras e resultados anatomopatológicos.</span>
@@ -7536,31 +7531,6 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 
 </section>
 
-<section id="cpamAssistantPanel" class="hidden mt-5 overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-sm">
-  <div class="flex flex-wrap items-start justify-between gap-3 bg-[#E2ECE4] px-4 py-4 sm:px-5">
-    <div class="flex min-w-0 items-start gap-3">
-      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#123C32] text-lg text-white"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
-      <div><p class="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#315F43]">CPAM · ASSISTENTE GERAL</p><h3 class="mt-1 text-base font-extrabold text-slate-900">Como posso ajudar?</h3><p class="mt-1 text-xs text-slate-600">Tire dúvidas e peça preparação de regulações em linguagem natural. O assistente preenche, mas nunca salva ou envia.</p></div>
-    </div>
-    <span id="cpamAssistantBadge" class="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-[10px] font-extrabold text-amber-800"><i class="fa-solid fa-lock"></i> Serviço aguardando liberação</span>
-  </div>
-  <div class="space-y-3 p-4 sm:p-5">
-    <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-950"><strong>Privacidade:</strong> nos pedidos de preparação de regulação, os identificadores do paciente são processados pelo próprio CPAM e não são enviados ao provedor externo de IA. Evite compartilhar dados clínicos desnecessários.</div>
-    <div id="cpamAssistantMessages" class="max-h-[420px] min-h-[150px] space-y-3 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3" role="log" aria-live="polite">
-      <div class="max-w-[92%] rounded-xl border border-emerald-100 bg-white p-3 text-xs leading-relaxed text-slate-700">Olá! Sou o Assistente Geral do CPAM. Posso esclarecer dúvidas e preparar uma regulação a partir de um pedido em linguagem natural. O CPAM pesquisa o paciente no cadastro local e, se necessário, usa a pesquisa SISREG existente. Posso adiantar campos, mas nunca salvo, finalizo ou envio operações.</div>
-    </div>
-    <label for="cpamAssistantCommand" class="label-cirurgia">Sua pergunta</label>
-    <textarea id="cpamAssistantCommand" rows="3" maxlength="1200" class="campo-cirurgia !rounded-xl !px-3 !py-3" placeholder="Ex.: Quero regular ou registrar uma cirurgia para o paciente [nome], CPF [número], procedimento [nome], médico [nome] e data [dia]."></textarea>
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-[10px] text-slate-500">O assistente pode preparar campos na tela oficial. Confira tudo: somente você pode salvar ou enviar.</p>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="cpamAssistantLimparConversa()" class="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50">Limpar conversa</button>
-        <button id="btnCpamAssistantInterpret" type="button" onclick="cpamAssistantEnviar()" disabled title="Acesso exclusivo ao administrador" class="inline-flex min-h-10 cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 px-5 py-2 text-xs font-extrabold text-slate-500"><i class="fa-solid fa-lock"></i>Acesso restrito</button>
-      </div>
-    </div>
-    <p id="cpamAssistantStatus" class="hidden rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700" role="status" aria-live="polite"></p>
-  </div>
-</section>
 
 <!-- RESUMO DE PACIENTES -->
         <section id="homePatientSummary" class="mb-2"><div class="inline-flex items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
@@ -8783,7 +8753,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
         function mostrarLogin(atualizarHistorico=true){
             if(typeof cpamTelasInicializadas!=='undefined'){cpamTelasInicializadas.clear();cpamScrollTelas.clear();cpamCacheTelasUsuarioId=null;cpamUltimoDestinoVisivel=null;}
             cpamClearSessionControl();
-            usuarioAtual=null;perfilAtual=null;cpamAssistantAtualizarAcesso();todosRegistros=[];registrosFiltrados=[];
+            usuarioAtual=null;perfilAtual=null;todosRegistros=[];registrosFiltrados=[];
             if(atualizarHistorico)definirRota('/login',true);
             document.getElementById('appShell').classList.add('hidden');document.getElementById('authScreen').classList.remove('hidden');
             document.getElementById('authLogin').classList.remove('hidden');document.getElementById('authCadastro').classList.add('hidden');document.getElementById('authGoogleNickname').classList.add('hidden');document.getElementById('authRecuperarSenha').classList.add('hidden');document.getElementById('authNovaSenha').classList.add('hidden');ocultarMensagemAuth();
@@ -8803,7 +8773,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
                 if(!perfil)throw new Error('Seu cadastro de acesso existe, mas o perfil ainda não foi criado. Solicite ao administrador a sincronização do seu usuário.');
                 if(!perfil.nickname&&(usuario.app_metadata?.provider==='google'||usuario.identities?.some(function(identidade){return identidade.provider==='google';}))){mostrarConfiguracaoNicknameGoogle(usuario);return;}
                 if(!perfil.active){await supabaseClient.auth.signOut();mostrarLogin();mostrarMensagemAuth('Seu cadastro foi recebido, mas seu acesso ainda não está liberado. Para solicitar a autorização, avise o administrador do sistema ou a coordenação do seu setor. Informe seu nome e o e-mail usado no cadastro. Você só poderá entrar após a liberação.',true);return;}
-                usuarioAtual=usuario;perfilAtual=perfil;cpamAssistantAtualizarAcesso();await atualizarAcessoGastro();await cpamCarregarPermissoesUsuario();regularAtualizarPermissaoGerenciarOrientacoes();
+                usuarioAtual=usuario;perfilAtual=perfil;await atualizarAcessoGastro();await cpamCarregarPermissoesUsuario();regularAtualizarPermissaoGerenciarOrientacoes();
                 if(caminhoAtual()==='/'||caminhoAtual()==='/login')definirRota('/inicio',true);
                 document.getElementById('authScreen').classList.add('hidden');document.getElementById('appShell').classList.remove('hidden');
                 const nomeExibicao=perfil.full_name||usuario.user_metadata?.full_name||usuario.email||perfil.email||'Usuário';
@@ -11350,7 +11320,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 if(rota.legado){void abrirCadastroPaciente(rota.id,true);return;}
                 // A rota do paciente deve ser restaurada isoladamente: nenhuma outra tela,
                 // inclusive o Acesso Rápido, pode permanecer visível após um F5.
-                ['secInicio','cpamAssistantPanel','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>{
+                ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>{
                     const tela=document.getElementById(id);if(tela)tela.classList.add('hidden');
                 });
                 const inicio=document.getElementById('secInicio');if(inicio)inicio.style.setProperty('display','none','important');
@@ -11383,7 +11353,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 return;
             }
             if(caminho.startsWith('/cirurgias/agendamento/')||caminho.startsWith('/pendenciarespostabloco/')){
-                ['secInicio','cpamAssistantPanel','secAdminCriarUsuario','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPendenciasBloco','secPacientesAgendadosHoje','secMapaCirurgico','secGastro'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+                ['secInicio','secAdminCriarUsuario','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPendenciasBloco','secPacientesAgendadosHoje','secMapaCirurgico','secGastro'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
                 const idAgendamento=decodeURIComponent(caminho.startsWith('/pendenciarespostabloco/')?caminho.split('/')[2]||'':caminho.split('/')[3]||'');
                 if(!perfilAtual||!['administrador','bloco'].includes(perfilAtual.role)){definirRota('/agendamentos-eletivos',true);navegarSistema('agendamentos',false);return;}
                 void (async function(){try{
@@ -11642,154 +11612,6 @@ async function regularSelecionarProcedimentoOrientacao(p){
 async function regularSalvarOrientacaoProcedimento(){
  const p=regularOrientacaoProcedimentoAtual,editor=document.getElementById('regularOrientacaoTextoEditor'),btn=document.getElementById('regularOrientacaoSalvar'),status=document.getElementById('regularOrientacaoEditorStatus');if(!p||!editor||!editor.value.trim()){status.textContent='Digite as orientações antes de salvar.';return;}btn.disabled=true;status.textContent='Salvando orientação...';
  try{const payload={cod_procedimento:p.cod_proced,procedimento_nome:p.procedimento,orientacoes:editor.value.trim(),ativo:true,criado_por:perfilAtual?.user_id||null,atualizado_por:perfilAtual?.user_id||null,atualizado_em:new Date().toISOString()};const {error}=await supabaseClient.from('orientacoes_preparo_procedimentos').upsert(payload,{onConflict:'cod_procedimento'});if(error)throw error;status.textContent='Orientação salva e disponível na Regulação.';if(document.getElementById('regularProcedimentoCodigo')?.value===p.cod_proced)await regularCarregarOrientacoesPreparo();}catch(error){console.error(error);status.textContent=mensagemErroAmigavel(error,'Não foi possível salvar a orientação. Verifique sua permissão e tente novamente.');}finally{btn.disabled=false;}
-}
-function cpamAssistNorm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim().replace(/^DR\.?\s+/,'');}
-function cpamAssistExtrairRegulacao(raw){
- const t=String(raw||''),d=t.match(/\b(?:CPF|CNS|CART[AÃ]O\s+(?:DO\s+)?SUS)\s*[:#-]?\s*([\d.\s-]{11,24})/i),id=d?d[1].replace(/\D/g,''):'';
- const n=t.match(/\bpaciente\s+(.+?)(?=\s*(?:,|;)?\s*(?:com\s+)?(?:CPF|CNS|CART[AÃ]O\s+(?:DO\s+)?SUS)\b)/i),p=t.match(/\bprocedimento\s+(.+?)(?=\s*(?:,|;)?\s*(?:(?:para|com)\s+)?(?:o\s+)?m[eé]dico\b|\s*(?:,|;)?\s*(?:e\s+)?(?:no\s+)?dia\b|\s*(?:,|;)?\s*data\b|$)/i),m=t.match(/\bm[eé]dico\s+(.+?)(?=\s*(?:,|;)?\s*(?:e\s+)?(?:no\s+)?dia\b|\s*(?:,|;)?\s*data\b|$)/i),dt=t.match(/\b(?:dia|data)\s*(?:[:#-])?\s*(\d{2}\/\d{2}\/\d{4}|\d{4}-\d{2}-\d{2})/i),tm=t.match(/\bturno\s*(?:[:#-])?\s*(manh[ãa]|tarde|noite|madrugada)\b/i);
- return {id,tipo:id.length===11?'cpf':id.length===15?'cns':'',nome:n?n[1].replace(/[,\s]+$/,'').trim():'',procedimento:p?p[1].replace(/[,\s]+$/,'').trim():'',medico:m?m[1].replace(/[,\s]+$/,'').trim():'',data:dt?(/^\d{4}-/.test(dt[1])?dt[1]:dt[1].split('/').reverse().join('-')):'',turno:tm?(cpamAssistNorm(tm[1])==='MANHA'?'MANHÃ':tm[1].toUpperCase()):''};
-}
-async function cpamAssistantPrepararRegulacao(raw){
- const status=document.getElementById('cpamAssistantStatus'),info=(m,err=false)=>{if(status){status.textContent=m;status.className='rounded-lg border p-3 text-xs '+(err?'border-rose-200 bg-rose-50 text-rose-800':'border-slate-200 bg-slate-50 text-slate-700');status.classList.remove('hidden');}};
- const d=cpamAssistExtrairRegulacao(raw);
- if(!d.tipo){info('Informe um CPF com 11 dígitos ou CNS com 15 dígitos para localizar o paciente.',true);return;}
- if(d.tipo==='cpf'&&!cpfRegularValido(d.id)){info('O CPF informado é inválido. Confira o número.',true);return;}
- if(d.tipo==='cns'&&!cnsRegularValido(d.id)){info('O CNS informado é inválido. Confira o número.',true);return;}
- const ok=await confirmarDialogo({titulo:'Pesquisar e preparar regulação?',mensagem:'O CPAM pesquisará primeiro no cadastro local e, se não encontrar o paciente, utilizará a pesquisa SISREG existente.',detalhes:'Os identificadores ficam no próprio sistema e não são enviados ao provedor externo de IA. O assistente poderá preencher campos, mas nunca salvará ou enviará a regulação.',tipo:'atencao',textoConfirmar:'Pesquisar e preparar',textoCancelar:'Voltar'});if(!ok)return;
- cpamAssistantAdicionarMensagem('user','Solicitação de preparação de regulação recebida. Os identificadores foram mantidos fora do provedor externo.');
- info('Abrindo a Regulação...');
- try{
-  navegarSistema('regularCirurgia');
-  await cpamTelasExecutarUmaVez('regularCirurgia',()=>{inicializarFormularioRegular();regularAtualizarResumoProcedimento();},0);
-  await cpamTelasExecutarUmaVez('regularCirurgiaMedicos',()=>gastroAtualizarMedicoRegular(),0);
-  await limparFormularioRegular(false);
-  await gastroAtualizarMedicoRegular();
-  const colunaDocumento=d.tipo==='cpf'?'cpf':'cns',verificacao=await supabaseClient.from('pacientes').select('id').eq(colunaDocumento,d.id).limit(2);if(verificacao.error)throw verificacao.error;if((verificacao.data||[]).length>1)throw new Error('O identificador corresponde a mais de um cadastro local. A preparação foi interrompida para evitar selecionar o paciente errado.');
-  const busca=document.getElementById('regularBuscaPaciente');if(!busca)throw new Error('Campo de pesquisa da Regulação indisponível.');busca.value=d.id;await consultarPacienteSISREG();
-  const nome=document.getElementById('regularNomePaciente');if(d.nome&&nome&&!nome.value.trim())nome.value=d.nome;
-  if(d.nome&&nome&&nome.value.trim()&&cpamAssistNorm(nome.value)!==cpamAssistNorm(d.nome)){info('A pesquisa encontrou um nome diferente do informado. Confira a identidade presencialmente antes de continuar.',true);throw new Error('A identidade retornada diverge do nome informado. A preparação foi interrompida.');}
-  if(d.tipo==='cpf'){const el=document.getElementById('regularCPF');if(el&&!el.value)el.value=formatarCPFRegular(d.id);}else{const el=document.getElementById('regularCNS');if(el&&!el.value)el.value=formatarCNSRegular(d.id);}
-  const resumo=[];
-  if(d.procedimento){
-   const campo=document.getElementById('regularBuscaProcedimento');if(campo)campo.value=d.procedimento;
-   const q=await supabaseClient.from('procedimentos').select('cod_proced,procedimento,especialidade').ilike('procedimento','%'+d.procedimento+'%').order('procedimento',{ascending:true}).limit(30);if(q.error)throw q.error;
-   const exact=(q.data||[]).filter(x=>cpamAssistNorm(x.procedimento)===cpamAssistNorm(d.procedimento));
-   if(exact.length===1){const x=exact[0];document.getElementById('regularProcedimentoCodigo').value=x.cod_proced;document.getElementById('regularProcedimentoNome').value=x.procedimento;document.getElementById('regularCodigoOrigem').value=x.cod_proced;if(campo)campo.value=x.procedimento;const el=document.getElementById('regularProcedimentoSelecionado');if(el){el.textContent='Preparado pelo assistente · confira: '+x.procedimento+' · '+x.cod_proced;el.classList.remove('hidden');}await regularCarregarOrientacoesPreparo();resumo.push('procedimento localizado no catálogo');}
-   else{if(campo)buscarProcedimentosRegular();resumo.push(exact.length?'procedimento ambíguo; escolha manualmente':'procedimento sem correspondência exata; confira o catálogo');}
-  }
-  if(d.medico){await gastroAtualizarMedicoRegular();const found=(gastroMedicosRegulacaoCache||[]).filter(x=>cpamAssistNorm(x.nome)===cpamAssistNorm(d.medico));if(found.length===1){document.getElementById('regularGastroMedico').value=found[0].id;await regularAoSelecionarMedico();resumo.push('médico localizado');}else resumo.push(found.length?'médico ambíguo; escolha manualmente':'médico não localizado por nome exato; escolha manualmente');}
-  if(d.data){const el=document.getElementById('regularDataPrevista');if(d.data>=regularAgendaHojeISO()&&document.getElementById('regularGastroMedico')?.value){el.value=d.data;regularDataManualAlterada();resumo.push('data preparada; disponibilidade ainda não confirmada');}else resumo.push(d.data<regularAgendaHojeISO()?'data no passado não preenchida':'data aguardando seleção do médico');}
-  if(d.turno){const el=document.getElementById('regularTurnoCirurgico');if(el&&Array.from(el.options).some(o=>o.value===d.turno))el.value=d.turno;}
-  const pend=[];if(!d.nome)pend.push('nome do paciente');if(!d.procedimento)pend.push('procedimento');if(!d.medico)pend.push('médico');if(!d.data)pend.push('data');
-  const msg='Preparação concluída sem salvar. '+resumo.join('; ')+(pend.length?'. Ainda não informado: '+pend.join(', '):'')+'. Confira a identidade, os campos, OPME e disponibilidade. Salvar e enviar continuam sendo ações exclusivamente suas.';info(msg);exibirToast(msg,'info');cpamAssistantAdicionarMensagem('assistant',msg);
- }catch(e){console.error('Assistente CPAM preparação:',e);info('Não foi possível concluir a preparação: '+(e.message||'erro inesperado')+'. Nenhuma regulação foi salva.',true);exibirToast('Preparação interrompida: '+(e.message||'erro inesperado'),'erro');}
-}
-async function cpamAssistantPrepararNovoRegistro(raw){
- const status=document.getElementById('cpamAssistantStatus'),info=(m,e=false)=>{if(status){status.textContent=m;status.className='rounded-lg border p-3 text-xs '+(e?'border-rose-200 bg-rose-50 text-rose-800':'border-slate-200 bg-slate-50 text-slate-700');status.classList.remove('hidden');}};
- const d=cpamAssistExtrairRegulacao(raw);
- if(!d.tipo){info('Informe CPF ou CNS para localizar o paciente.',true);return;}
- if(d.tipo==='cpf'&&!cpfRegularValido(d.id)||d.tipo==='cns'&&!cnsRegularValido(d.id)){info('O CPF ou CNS informado é inválido. Confira o número.',true);return;}
- const ok=await confirmarDialogo({titulo:'Preparar novo registro cirúrgico?',mensagem:'O CPAM pesquisará o paciente na base local e abrirá o formulário oficial.',detalhes:'Os identificadores não serão enviados ao provedor externo de IA. Nenhum registro será salvo; você deverá conferir e concluir manualmente.',tipo:'atencao',textoConfirmar:'Pesquisar e preparar',textoCancelar:'Voltar'});if(!ok)return;
- cpamAssistantAdicionarMensagem('user','Solicitação de preparação de novo registro recebida. Identificadores mantidos fora do provedor externo.');
- info('Pesquisando o paciente no cadastro local...');
- try{
-  const col=d.tipo==='cpf'?'cpf':'cns',q=await supabaseClient.from('pacientes').select('id,nome_paciente').eq(col,d.id).limit(2);if(q.error)throw q.error;
-  if(!q.data?.length)throw new Error('Paciente não localizado no cadastro local. Localize ou cadastre o paciente pelo fluxo oficial antes do novo registro.');
-  if(q.data.length!==1)throw new Error('Identificador com correspondência ambígua. Confira o paciente manualmente.');
-  const paciente=q.data[0];if(d.nome&&cpamAssistNorm(d.nome)!==cpamAssistNorm(paciente.nome_paciente))throw new Error('O nome informado diverge do cadastro localizado. Confira a identidade antes de continuar.');
-  await abrirHistoricoPaciente(paciente.id);await abrirModalCirurgia(null);
-  const data=document.getElementById('cir_data');if(data)data.value='';
-  const resumo=[];
-  if(d.procedimento){const campo=document.getElementById('cir_procedimento');if(campo)campo.value=d.procedimento;const qproc=await supabaseClient.from('procedimentos').select('cod_proced,procedimento').ilike('procedimento','%'+d.procedimento+'%').order('procedimento',{ascending:true}).limit(30);if(qproc.error)throw qproc.error;const exact=(qproc.data||[]).filter(x=>cpamAssistNorm(x.procedimento)===cpamAssistNorm(d.procedimento));if(exact.length===1){const x=exact[0];campo.value=x.procedimento;document.getElementById('cir_codigo').value=x.cod_proced;document.getElementById('cir_procedimento_catalogo_codigo').value=x.cod_proced;resumo.push('procedimento localizado no catálogo');}else{buscarProcedimentosCatalogo();resumo.push(exact.length?'procedimento ambíguo; escolha manualmente':'procedimento sem correspondência exata; confira o catálogo');}}
-  if(d.medico){const qm=await supabaseClient.from('profissionais').select('id,nome,crm,especialidade,grupo').eq('ativo',true).eq('grupo','Cirurgiao').ilike('nome',d.medico.replace(/^dr\.?\s*/i,'').trim()).limit(10);if(qm.error)throw qm.error;const exact=(qm.data||[]).filter(x=>cpamAssistNorm(x.nome)===cpamAssistNorm(d.medico));if(exact.length===1){profissionaisBusca['cir_cirurgiao']=exact;selecionarProfissionalCampo('cir_cirurgiao',0);resumo.push('cirurgião localizado');}else{const el=document.getElementById('cir_cirurgiao');if(el)el.value=d.medico;resumo.push(exact.length?'cirurgião ambíguo; escolha manualmente':'cirurgião não localizado por nome exato; escolha manualmente');}}
-  if(d.data){if(d.data<=cpamHojeLocalISO()){if(data)data.value=d.data;resumo.push('data preparada');}else resumo.push('data futura não preenchida em registro cirúrgico');}
-  if(d.turno){const el=document.getElementById('cir_turno_cirurgico');if(el&&Array.from(el.options).some(o=>o.value===d.turno))el.value=d.turno;}
-  const msg='Formulário de novo registro aberto para o paciente localizado. '+resumo.join('; ')+'. Os demais campos obrigatórios permanecem para sua conferência. Nenhum registro foi salvo; somente você pode salvar.';
-  info(msg);exibirToast(msg,'info');cpamAssistantAdicionarMensagem('assistant',msg);
- }catch(e){console.error('Assistente CPAM novo registro:',e);info('Não foi possível preparar o novo registro: '+(e.message||'erro inesperado')+'. Nenhum registro foi salvo.',true);exibirToast('Preparação do novo registro interrompida: '+(e.message||'erro inesperado'),'erro');}
-}
-var cpamAssistantHistorico=[];
-function cpamAssistantAtualizarAcesso(){
- const painel=document.getElementById('cpamAssistantPanel');
- const botao=document.getElementById('btnCpamAssistantInterpret');
- const card=document.getElementById('homeCardAssistenteIA');
- const autorizado=perfilAtual?.role==='administrador'&&perfilAtual?.active!==false;
- if(painel)painel.classList.toggle('hidden',!autorizado||cpamUltimoDestinoVisivel!=='inicio');
- if(card)card.classList.toggle('hidden',!autorizado);
- const badge=document.getElementById('cpamAssistantBadge');
- if(badge&&autorizado){
-  badge.innerHTML='<i class="fa-solid fa-lock"></i> Serviço aguardando liberação';
-  badge.className='inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-[10px] font-extrabold text-amber-800';
- }
- if(botao&&!botao.dataset.loading){
-  botao.disabled=!autorizado;
-  botao.title=autorizado?'Enviar uma dúvida ou preparar uma regulação.':'Acesso exclusivo ao administrador';
-  botao.className=autorizado?'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-2 text-xs font-extrabold text-white hover:bg-emerald-800':'inline-flex min-h-10 cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 px-5 py-2 text-xs font-extrabold text-slate-500';
-  botao.innerHTML=autorizado?'<i class="fa-solid fa-paper-plane"></i>Enviar pergunta':'<i class="fa-solid fa-lock"></i>Acesso restrito';
- }
-}
-function cpamAssistantAdicionarMensagem(role,content){
- const area=document.getElementById('cpamAssistantMessages');if(!area)return;
- const item=document.createElement('div');
- item.className=role==='user'?'ml-auto max-w-[92%] rounded-xl bg-[#123C32] p-3 text-xs leading-relaxed text-white':'mr-auto max-w-[92%] rounded-xl border border-emerald-100 bg-white p-3 text-xs leading-relaxed text-slate-700';
- item.textContent=content;area.appendChild(item);area.scrollTop=area.scrollHeight;
-}
-function cpamAssistantLimparConversa(){
- cpamAssistantHistorico=[];
- const area=document.getElementById('cpamAssistantMessages');
- if(area)area.innerHTML='<div class="max-w-[92%] rounded-xl border border-emerald-100 bg-white p-3 text-xs leading-relaxed text-slate-700">Conversa reiniciada. Posso ajudar com dúvidas gerais sobre o sistema, suas regras e seus fluxos. Não realizo operações.</div>';
- const status=document.getElementById('cpamAssistantStatus');if(status)status.classList.add('hidden');
-}
-async function cpamAssistantEnviar(){
- const campo=document.getElementById('cpamAssistantCommand'),status=document.getElementById('cpamAssistantStatus'),botao=document.getElementById('btnCpamAssistantInterpret');
- const pergunta=String(campo?.value||'').trim();
- const informar=(mensagem,tipo='info')=>{if(status){status.textContent=mensagem;status.classList.remove('hidden');status.className='rounded-lg border p-3 text-xs '+(tipo==='erro'?'border-rose-200 bg-rose-50 text-rose-800':'border-slate-200 bg-slate-50 text-slate-700');}};
- if(botao?.dataset.loading==='true')return;
- if(!perfilAtual||perfilAtual.role!=='administrador'||perfilAtual.active===false){informar('Acesso exclusivo ao administrador.','erro');return;}
- if(!pergunta){informar('Digite sua pergunta antes de enviar.');campo?.focus();return;}
- if(/\b(regule|regular|regularizar|regulação|regulacao)\b/i.test(pergunta)&&/\b(?:CPF|CNS|cart[aã]o\s+(?:do\s+)?SUS)\b/i.test(pergunta)){
-   campo.value='';botao.dataset.loading='true';botao.disabled=true;botao.setAttribute('aria-busy','true');botao.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>Preparando...';
-   try{await cpamAssistantPrepararRegulacao(pergunta);}finally{delete botao.dataset.loading;botao.removeAttribute('aria-busy');cpamAssistantAtualizarAcesso();}
-   return;
-  }
-  if(/\b(novo\s+registro|registrar\s+(?:uma\s+)?cirurgia|registro\s+de\s+cirurgia|nova\s+cirurgia)\b/i.test(pergunta)&&/\b(?:CPF|CNS|cart[aã]o\s+(?:do\s+)?SUS)\b/i.test(pergunta)){
-   campo.value='';botao.dataset.loading='true';botao.disabled=true;botao.setAttribute('aria-busy','true');botao.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>Preparando...';
-   try{await cpamAssistantPrepararNovoRegistro(pergunta);}finally{delete botao.dataset.loading;botao.removeAttribute('aria-busy');cpamAssistantAtualizarAcesso();}
-   return;
-  }
-  // Bloquear valores identificáveis, não a simples menção a campos como CPF ou prontuário.
- const contemDadoIdentificavel=(texto)=>{
-  const rotuloComValor=/\b(?:cpf|cns|cart[aã]o\s+(?:do\s+)?sus|prontu[aá]rio|nome\s+da\s+m[aã]e|telefone|data\s+de\s+nascimento|BE)\s*[:=#-]\s*\S+/i;
-  const cpfReal=/\b\d{3}[.\s]?\d{3}[.\s]?\d{3}[-\s]?\d{2}\b/;
-  const cnsReal=/\b\d{3}\s?\d{4}\s?\d{4}\s?\d{4}\b/;
-  const beReal=/\bBE\s*[:#-]?\s*\d{3,12}\b/i;
-  return rotuloComValor.test(texto)||cpfReal.test(texto)||cnsReal.test(texto)||beReal.test(texto);
- };
- if(contemDadoIdentificavel(pergunta)){informar('Mensagem não enviada: remova valores identificáveis ou dados clínicos de pacientes. Perguntas gerais sobre o sistema são permitidas.','erro');return;}
- const confirmar=await confirmarDialogo({titulo:'Enviar pergunta ao Assistente CPAM?',mensagem:'A pergunta será enviada ao provedor externo de IA. Confirme que não contém dados pessoais nem informações clínicas identificáveis.',detalhes:'O assistente é exclusivamente consultivo: não consulta cadastros, não preenche campos e não executa operações.',tipo:'atencao',textoConfirmar:'Enviar pergunta',textoCancelar:'Voltar'});
- if(!confirmar)return;
- cpamAssistantHistorico.push({role:'user',content:pergunta});
- cpamAssistantAdicionarMensagem('user',pergunta);campo.value='';
- botao.dataset.loading='true';botao.disabled=true;botao.setAttribute('aria-busy','true');botao.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>Enviando...';
- informar('Enviando sua pergunta ao Assistente CPAM...');
- try{
-  // Se uma conversa anterior continha identificadores, não a encaminhar ao provedor.
-  // A pergunta atual, já validada acima, continua podendo ser respondida normalmente.
-  const historicoTemDadoIdentificavel=cpamAssistantHistorico.some(m=>m.role==='user'&&contemDadoIdentificavel(String(m.content||'')));
-  const mensagens=historicoTemDadoIdentificavel?[{role:'user',content:pergunta}]:cpamAssistantHistorico.slice(-10);
-  const {data,error}=await supabaseClient.functions.invoke('cpam-assistant',{body:{messages:mensagens}});
-  if(error){let detalhe=error.message||'Não foi possível obter uma resposta do assistente.';let statusHttp=0;try{statusHttp=error.context?.status||0;const contexto=error.context;if(contexto?.clone){const corpo=await contexto.clone().json();if(corpo?.error)detalhe=corpo.error;}}catch(_e){}if(statusHttp===503)detalhe='O serviço de IA continua desativado no servidor. A conversa ainda não pode ser iniciada até a liberação da configuração de privacidade.';else if(statusHttp===403)detalhe='O servidor não autorizou o acesso. Confirme se sua sessão está ativa e se seu perfil é administrador.';else if(!statusHttp&&/fetch|network|load failed/i.test(detalhe))detalhe='Falha de comunicação com o Supabase. Atualize a página e tente novamente; se persistir, informe ao administrador para verificar a configuração CORS e os registros da Edge Function.';throw new Error(detalhe);}
-  const resposta=String(data?.reply||'').trim();
-  if(!data?.ok||!resposta)throw new Error(data?.error||'O serviço não retornou uma resposta válida.');
-  cpamAssistantHistorico.push({role:'assistant',content:resposta});
-  cpamAssistantAdicionarMensagem('assistant',resposta);
-  informar('Resposta recebida. Nenhuma operação foi executada.');
- }catch(error){
-  cpamAssistantHistorico.pop();
-  console.warn('Assistente CPAM:',error);informar(error.message||'Não foi possível utilizar o assistente.','erro');
- }finally{
-  if(botao){delete botao.dataset.loading;botao.removeAttribute('aria-busy');const autorizado=perfilAtual?.role==='administrador'&&perfilAtual?.active!==false;botao.disabled=!autorizado;botao.innerHTML=autorizado?'<i class="fa-solid fa-paper-plane"></i>Enviar pergunta':'<i class="fa-solid fa-lock"></i>Acesso restrito';}
- }
 }
 function buscarProcedimentosRegular(){
             const campo=document.getElementById('regularBuscaProcedimento'),box=document.getElementById('regularResultadosProcedimento'),termo=campo.value.trim();
@@ -13401,7 +13223,7 @@ async function renderizarPacientesAgendadosHoje(){
             else if(destino==='vinculosProfissionais'){document.getElementById('secVinculosProfissionais').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarVinculosProfissionais());}
             const btnPacientesReguladosPesquisa=document.getElementById('btnPacientesReguladosPesquisa');if(btnPacientesReguladosPesquisa)btnPacientesReguladosPesquisa.classList.toggle('hidden',!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role));
             document.querySelectorAll('#menuLateral [data-nav]').forEach(function(btn){const ativo=btn.getAttribute('data-nav')===destino;btn.classList.toggle('nav-ativo',ativo);btn.setAttribute('aria-current',ativo?'page':'false');});
-            fecharMenuLateral();cpamUltimoDestinoVisivel=destino;cpamAssistantAtualizarAcesso();const cpamScrollSalvo=cpamScrollTelas.get(cpamUsuarioCache+':'+destino);if(typeof cpamScrollSalvo==='number')window.scrollTo({top:cpamScrollSalvo,behavior:'auto'});else window.scrollTo({top:0,behavior:'smooth'});
+            fecharMenuLateral();cpamUltimoDestinoVisivel=destino;const cpamScrollSalvo=cpamScrollTelas.get(cpamUsuarioCache+':'+destino);if(typeof cpamScrollSalvo==='number')window.scrollTo({top:cpamScrollSalvo,behavior:'auto'});else window.scrollTo({top:0,behavior:'smooth'});
         }
         function alternarPainelUsuarios(){
             if(!perfilAtual||perfilAtual.role!=='administrador')return;
