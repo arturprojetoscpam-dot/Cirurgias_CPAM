@@ -11350,7 +11350,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 if(rota.legado){void abrirCadastroPaciente(rota.id,true);return;}
                 // A rota do paciente deve ser restaurada isoladamente: nenhuma outra tela,
                 // inclusive o Acesso Rápido, pode permanecer visível após um F5.
-                ['secInicio','cpamAssistantPanel','secAdminCriarUsuario','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>{
+                ['secInicio','cpamAssistantPanel','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>{
                     const tela=document.getElementById(id);if(tela)tela.classList.add('hidden');
                 });
                 const inicio=document.getElementById('secInicio');if(inicio)inicio.style.setProperty('display','none','important');
@@ -11383,7 +11383,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 return;
             }
             if(caminho.startsWith('/cirurgias/agendamento/')||caminho.startsWith('/pendenciarespostabloco/')){
-                ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPendenciasBloco','secPacientesAgendadosHoje','secMapaCirurgico','secGastro'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+                ['secInicio','cpamAssistantPanel','secAdminCriarUsuario','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPendenciasBloco','secPacientesAgendadosHoje','secMapaCirurgico','secGastro'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
                 const idAgendamento=decodeURIComponent(caminho.startsWith('/pendenciarespostabloco/')?caminho.split('/')[2]||'':caminho.split('/')[3]||'');
                 if(!perfilAtual||!['administrador','bloco'].includes(perfilAtual.role)){definirRota('/agendamentos-eletivos',true);navegarSistema('agendamentos',false);return;}
                 void (async function(){try{
