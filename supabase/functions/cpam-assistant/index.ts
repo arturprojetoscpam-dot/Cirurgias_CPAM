@@ -285,8 +285,11 @@ Deno.serve(async (req: Request) => {
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       body: JSON.stringify({
         model: GROQ_MODEL,
-        temperature: 0.2,
-        max_completion_tokens: 1000,
+        temperature: 0.6,
+        top_p: 0.95,
+        reasoning_effort: "low",
+        include_reasoning: false,
+        max_completion_tokens: 2048,
         messages: [
           {
             role: "system",
@@ -310,9 +313,26 @@ Deno.serve(async (req: Request) => {
     }
 
     const payload = await completion.json();
-    const reply = payload?.choices?.[0]?.message?.content;
+    const choice = payload?.choices?.[0];
+    const message = choice?.message;
+    const reply = message?.content;
+
     if (typeof reply !== "string" || !reply.trim()) {
-      throw new Error("O provedor não retornou uma resposta textual.");
+      // Registra somente metadados técnicos; nunca registra pergunta, resposta ou raciocínio.
+      console.error("cpam-assistant empty provider output:", JSON.stringify({
+        model: payload?.model || GROQ_MODEL,
+        finish_reason: choice?.finish_reason || null,
+        message_keys: message && typeof message === "object" ? Object.keys(message) : [],
+        content_type: typeof reply,
+        has_reasoning: typeof message?.reasoning === "string" && message.reasoning.length > 0,
+        completion_tokens: payload?.usage?.completion_tokens ?? null,
+        prompt_tokens: payload?.usage?.prompt_tokens ?? null,
+      }));
+      return json(req, {
+        error: choice?.finish_reason === "length"
+          ? "A resposta excedeu o limite interno de geração. Tente novamente com uma pergunta mais curta."
+          : "O provedor de IA concluiu a solicitação sem retornar texto. A falha foi registrada para diagnóstico.",
+      }, 502);
     }
 
     return json(req, { ok: true, reply: reply.trim().slice(0, 6000) });
