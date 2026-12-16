@@ -7550,9 +7550,9 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
       <div class="max-w-[92%] rounded-xl border border-emerald-100 bg-white p-3 text-xs leading-relaxed text-slate-700">Olá! Sou o Assistente Geral do CPAM. Posso esclarecer dúvidas e preparar uma regulação a partir de um pedido em linguagem natural. O CPAM pesquisa o paciente no cadastro local e, se necessário, usa a pesquisa SISREG existente. Posso adiantar campos, mas nunca salvo, finalizo ou envio operações.</div>
     </div>
     <label for="cpamAssistantCommand" class="label-cirurgia">Sua pergunta</label>
-    <textarea id="cpamAssistantCommand" rows="3" maxlength="1200" class="campo-cirurgia !rounded-xl !px-3 !py-3" placeholder="Ex.: Como faço para registrar uma cirurgia? Quais etapas devo conferir antes de finalizar uma regulação?"></textarea>
+    <textarea id="cpamAssistantCommand" rows="3" maxlength="1200" class="campo-cirurgia !rounded-xl !px-3 !py-3" placeholder="Ex.: Quero regular o paciente [nome], CPF [número], para o procedimento [nome], com o médico [nome], no dia [data]."></textarea>
     <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-[10px] text-slate-500">A IA responde somente com orientações em texto. Todas as ações continuam sob responsabilidade do usuário.</p>
+      <p class="text-[10px] text-slate-500">O assistente pode preparar campos na tela oficial. Confira tudo: somente você pode salvar ou enviar.</p>
       <div class="flex flex-wrap gap-2">
         <button type="button" onclick="cpamAssistantLimparConversa()" class="inline-flex min-h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50">Limpar conversa</button>
         <button id="btnCpamAssistantInterpret" type="button" onclick="cpamAssistantEnviar()" disabled title="Acesso exclusivo ao administrador" class="inline-flex min-h-10 cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 px-5 py-2 text-xs font-extrabold text-slate-500"><i class="fa-solid fa-lock"></i>Acesso restrito</button>
@@ -11646,7 +11646,7 @@ async function regularSalvarOrientacaoProcedimento(){
 function cpamAssistNorm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim().replace(/^DR\.?\s+/,'');}
 function cpamAssistExtrairRegulacao(raw){
  const t=String(raw||''),d=t.match(/\b(?:CPF|CNS|CART[AÃ]O\s+(?:DO\s+)?SUS)\s*[:#-]?\s*([\d.\s-]{11,24})/i),id=d?d[1].replace(/\D/g,''):'';
- const n=t.match(/\bpaciente\s+(.+?)(?=\s*(?:,|;)?\s*(?:com\s+)?(?:CPF|CNS|CART[AÃ]O\s+(?:DO\s+)?SUS)\b)/i),p=t.match(/\bprocedimento\s+(.+?)(?=\s*(?:,|;)?\s*(?:para\s+)?(?:o\s+)?m[eé]dico\b|\s*(?:,|;)?\s*(?:no\s+)?dia\b|\s*(?:,|;)?\s*data\b|$)/i),m=t.match(/\bm[eé]dico\s+(.+?)(?=\s*(?:,|;)?\s*(?:no\s+)?dia\b|\s*(?:,|;)?\s*data\b|$)/i),dt=t.match(/\b(?:dia|data)\s*(?:[:#-])?\s*(\d{2}\/\d{2}\/\d{4}|\d{4}-\d{2}-\d{2})/i),tm=t.match(/\bturno\s*(?:[:#-])?\s*(manh[ãa]|tarde|noite|madrugada)\b/i);
+ const n=t.match(/\bpaciente\s+(.+?)(?=\s*(?:,|;)?\s*(?:com\s+)?(?:CPF|CNS|CART[AÃ]O\s+(?:DO\s+)?SUS)\b)/i),p=t.match(/\bprocedimento\s+(.+?)(?=\s*(?:,|;)?\s*(?:para\s+)?(?:o\s+)?m[eé]dico\b|\s*(?:,|;)?\s*(?:e\s+)?(?:no\s+)?dia\b|\s*(?:,|;)?\s*data\b|$)/i),m=t.match(/\bm[eé]dico\s+(.+?)(?=\s*(?:,|;)?\s*(?:e\s+)?(?:no\s+)?dia\b|\s*(?:,|;)?\s*data\b|$)/i),dt=t.match(/\b(?:dia|data)\s*(?:[:#-])?\s*(\d{2}\/\d{2}\/\d{4}|\d{4}-\d{2}-\d{2})/i),tm=t.match(/\bturno\s*(?:[:#-])?\s*(manh[ãa]|tarde|noite|madrugada)\b/i);
  return {id,tipo:id.length===11?'cpf':id.length===15?'cns':'',nome:n?n[1].replace(/[,\s]+$/,'').trim():'',procedimento:p?p[1].replace(/[,\s]+$/,'').trim():'',medico:m?m[1].replace(/[,\s]+$/,'').trim():'',data:dt?(/^\d{4}-/.test(dt[1])?dt[1]:dt[1].split('/').reverse().join('-')):'',turno:tm?(cpamAssistNorm(tm[1])==='MANHA'?'MANHÃ':tm[1].toUpperCase()):''};
 }
 async function cpamAssistantPrepararRegulacao(raw){
