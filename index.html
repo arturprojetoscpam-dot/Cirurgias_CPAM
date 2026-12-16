@@ -7540,14 +7540,14 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   <div class="flex flex-wrap items-start justify-between gap-3 bg-[#E2ECE4] px-4 py-4 sm:px-5">
     <div class="flex min-w-0 items-start gap-3">
       <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#123C32] text-lg text-white"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
-      <div><p class="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#315F43]">CPAM · ASSISTENTE GERAL</p><h3 class="mt-1 text-base font-extrabold text-slate-900">Como posso ajudar?</h3><p class="mt-1 text-xs text-slate-600">Tire dúvidas sobre o sistema e receba orientações. A IA não executa nenhuma operação.</p></div>
+      <div><p class="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#315F43]">CPAM · ASSISTENTE GERAL</p><h3 class="mt-1 text-base font-extrabold text-slate-900">Como posso ajudar?</h3><p class="mt-1 text-xs text-slate-600">Tire dúvidas e peça preparação de regulações em linguagem natural. O assistente preenche, mas nunca salva ou envia.</p></div>
     </div>
     <span id="cpamAssistantBadge" class="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1.5 text-[10px] font-extrabold text-amber-800"><i class="fa-solid fa-lock"></i> Serviço aguardando liberação</span>
   </div>
   <div class="space-y-3 p-4 sm:p-5">
-    <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-950"><strong>Privacidade:</strong> não informe nomes, CPF, CNS, BE, prontuários, telefones, dados pessoais ou informações clínicas identificáveis. Use apenas perguntas gerais sobre o sistema e seus procedimentos.</div>
+    <div class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-950"><strong>Privacidade:</strong> nos pedidos de preparação de regulação, os identificadores do paciente são processados pelo próprio CPAM e não são enviados ao provedor externo de IA. Evite compartilhar dados clínicos desnecessários.</div>
     <div id="cpamAssistantMessages" class="max-h-[420px] min-h-[150px] space-y-3 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-3" role="log" aria-live="polite">
-      <div class="max-w-[92%] rounded-xl border border-emerald-100 bg-white p-3 text-xs leading-relaxed text-slate-700">Olá! Sou o Assistente Geral do CPAM. Posso esclarecer dúvidas sobre telas, regras e fluxos, além de orientar como realizar uma Regulação ou um pré-registro cirúrgico. Eu apenas converso e oriento: não consulto pacientes, não preencho formulários e não faço alterações no sistema.</div>
+      <div class="max-w-[92%] rounded-xl border border-emerald-100 bg-white p-3 text-xs leading-relaxed text-slate-700">Olá! Sou o Assistente Geral do CPAM. Posso esclarecer dúvidas e preparar uma regulação a partir de um pedido em linguagem natural. O CPAM pesquisa o paciente no cadastro local e, se necessário, usa a pesquisa SISREG existente. Posso adiantar campos, mas nunca salvo, finalizo ou envio operações.</div>
     </div>
     <label for="cpamAssistantCommand" class="label-cirurgia">Sua pergunta</label>
     <textarea id="cpamAssistantCommand" rows="3" maxlength="1200" class="campo-cirurgia !rounded-xl !px-3 !py-3" placeholder="Ex.: Como faço para registrar uma cirurgia? Quais etapas devo conferir antes de finalizar uma regulação?"></textarea>
@@ -11696,7 +11696,7 @@ function cpamAssistantAtualizarAcesso(){
  }
  if(botao&&!botao.dataset.loading){
   botao.disabled=!autorizado;
-  botao.title=autorizado?'Enviar uma pergunta geral ao Assistente CPAM.':'Acesso exclusivo ao administrador';
+  botao.title=autorizado?'Enviar uma dúvida ou preparar uma regulação.':'Acesso exclusivo ao administrador';
   botao.className=autorizado?'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-2 text-xs font-extrabold text-white hover:bg-emerald-800':'inline-flex min-h-10 cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-200 px-5 py-2 text-xs font-extrabold text-slate-500';
   botao.innerHTML=autorizado?'<i class="fa-solid fa-paper-plane"></i>Enviar pergunta':'<i class="fa-solid fa-lock"></i>Acesso restrito';
  }
