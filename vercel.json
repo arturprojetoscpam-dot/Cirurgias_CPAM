@@ -58,6 +58,15 @@
           "value": "DENY"
         }
       ]
+    },
+    {
+      "source": "/assets/app-main.20261216.v3.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ],
   "buildCommand": "npm install --no-audit --no-fund && npm run build",
