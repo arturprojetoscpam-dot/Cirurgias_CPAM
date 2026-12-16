@@ -26,9 +26,9 @@
     <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- FontAwesome 6 -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
     <!-- Google Fonts Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
         body { font-family: 'Inter', sans-serif; }
 
@@ -5037,9 +5037,9 @@ body #toastContainer>*{pointer-events:auto!important}
   #appShell #gastroPainelPrincipal .gastro-filter-secondary{grid-template-columns:minmax(0,1fr) minmax(220px,.42fr)!important;}
 }
 </style>
-    <link rel="stylesheet" href="evolucao-medica.css?v=20261201-4">
-    <link rel="stylesheet" href="laudo-internacao.css?v=20261208-03"> 
-    <link rel="stylesheet" href="laudo-apac.css?v=20261208-02">
+
+
+
 <style id="cpam-mobile-pesquisa-fixes">@media(max-width:640px){#secPacientes>div:first-child>div:first-child{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}#secPacientes>div:first-child>div:first-child>div:first-child{width:100%;min-width:0;text-align:left!important}#secPacientes>div:first-child>div:first-child h2{margin:0!important;text-align:left!important;line-height:1.3!important}#secPacientes>div:first-child>div:first-child p{margin-top:5px!important;text-align:left!important;line-height:1.5!important}#secPacientes>div:first-child>div:first-child>div:last-child{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;gap:8px!important}#secPacientes>div:first-child>div:first-child>div:last-child button{width:100%!important;min-width:0!important;justify-content:center!important;white-space:normal!important}#secPacientes>div:first-child>div:nth-child(2){display:flex!important;flex-direction:column!important;align-items:stretch!important}#secPacientes>div:first-child>div:nth-child(2)>div{width:100%!important}#secPacientes>div:first-child>div:nth-child(2)>button{width:100%!important}#secPacientes>div:first-child>div:nth-child(3){display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important}#secPacientes>div:first-child>div:nth-child(3)>div{width:100%!important;max-width:none!important;text-align:left!important}#secPacientes label,#secPacientes input,#secPacientes select{text-align:left!important}}</style><style id="cpam-home-sequence">
 /* Acesso rápido CPAM: grade única, cards acionáveis e indicadores operacionais. */
 #secInicio{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important;gap:16px!important}
@@ -7197,7 +7197,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
       <div class="login-brand-photo" aria-hidden="true"></div>
       <div class="login-brand-content">
         <div class="login-logo" aria-label="Complexo Pediátrico Arlinda Marques">
-          <img src="/logo-cpam-w.webp" alt="Complexo Pediátrico Arlinda Marques" width="270" height="78" loading="eager" fetchpriority="high" decoding="async">
+          <img src="/logo-cpam-w.webp" alt="Complexo Pediátrico Arlinda Marques" width="540" height="156" loading="eager" fetchpriority="high" decoding="async">
         </div>
         <p class="login-institution">CPAM - GESTÃO HOSPITALAR</p>
         <h1>Sistema de Registro de Cirurgias</h1>
@@ -7216,7 +7216,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
       <div class="login-form-wrap">
         <div class="login-mobile-brand-card">
         <div class="login-card-logo" aria-label="Logo CPAM">
-          <img src="/logo-cpam-w.webp" alt="Complexo Pediátrico Arlinda Marques" width="270" height="78" loading="eager" fetchpriority="high" decoding="async">
+          <img src="/logo-cpam-w.webp" alt="Complexo Pediátrico Arlinda Marques" width="540" height="156" loading="eager" fetchpriority="high" decoding="async">
         </div>
         <div class="login-mobile-institution" aria-label="Identificação do sistema">
           Sistema de Registro de Cirurgia <span>CPAM Gestão Hospitalar</span>
@@ -8738,6 +8738,47 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
             document.getElementById('appShell').classList.add('hidden');document.getElementById('authScreen').classList.remove('hidden');
             document.getElementById('authLogin').classList.remove('hidden');document.getElementById('authCadastro').classList.add('hidden');document.getElementById('authGoogleNickname').classList.add('hidden');document.getElementById('authRecuperarSenha').classList.add('hidden');document.getElementById('authNovaSenha').classList.add('hidden');ocultarMensagemAuth();
         }
+<script>
+/* Carrega os módulos clínicos somente depois da autenticação. */
+let cpamModulosClinicosPromise=null;
+async function cpamCarregarModulosClinicos(){
+  if(window.__cpamModulosClinicosCarregados)return;
+  if(cpamModulosClinicosPromise)return cpamModulosClinicosPromise;
+  cpamModulosClinicosPromise=(async()=>{
+    const estilos=['evolucao-medica.css?v=20261201-4','laudo-internacao.css?v=20261208-03','laudo-apac.css?v=20261208-02'];
+    await Promise.all(estilos.map(href=>new Promise((resolve,reject)=>{
+      if(document.querySelector('link[data-cpam-modulo-style="'+href+'"]'))return resolve();
+      const link=document.createElement('link');
+      link.rel='stylesheet';link.href=href;link.dataset.cpamModuloStyle=href;
+      link.onload=resolve;link.onerror=()=>{link.remove();reject(new Error('Falha ao carregar estilo clínico: '+href));};
+      document.head.appendChild(link);
+    })));
+    const scripts=[
+      '/evolucao-medica.js?v=20261211-04',
+      '/checklist-cirurgia-segura.js?v=20261211-02',
+      '/laudo-internacao.js?v=20261209-06',
+      '/laudo-apac.js?v=20261209-02',
+      '/receituario-medico.js?v=20261204-03',
+      '/controle-biopsias.js?v=20261214-04'
+    ];
+    for(const src of scripts){
+      if(window.__cpamScriptsClinicos&&window.__cpamScriptsClinicos[src])continue;
+      await new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src=src;script.async=false;script.dataset.cpamModulo=src;
+        script.onload=()=>{
+          window.__cpamScriptsClinicos=window.__cpamScriptsClinicos||{};
+          window.__cpamScriptsClinicos[src]=true;resolve();
+        };
+        script.onerror=()=>{script.remove();reject(new Error('Falha ao carregar módulo clínico: '+src));};
+        document.body.appendChild(script);
+      });
+    }
+    window.__cpamModulosClinicosCarregados=true;
+  })().catch(error=>{cpamModulosClinicosPromise=null;throw error;});
+  return cpamModulosClinicosPromise;
+}
+</script>
         async function ativarSessao(usuario){
             if(carregandoPerfil||(usuarioAtual&&usuarioAtual.id===usuario.id&&perfilAtual))return;
             if(!cpamStartSessionControl(usuario.id,false)){
@@ -8754,6 +8795,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
                 if(!perfil.nickname&&(usuario.app_metadata?.provider==='google'||usuario.identities?.some(function(identidade){return identidade.provider==='google';}))){mostrarConfiguracaoNicknameGoogle(usuario);return;}
                 if(!perfil.active){await supabaseClient.auth.signOut();mostrarLogin();mostrarMensagemAuth('Seu cadastro foi recebido, mas seu acesso ainda não está liberado. Para solicitar a autorização, avise o administrador do sistema ou a coordenação do seu setor. Informe seu nome e o e-mail usado no cadastro. Você só poderá entrar após a liberação.',true);return;}
                 usuarioAtual=usuario;perfilAtual=perfil;await atualizarAcessoGastro();await cpamCarregarPermissoesUsuario();regularAtualizarPermissaoGerenciarOrientacoes();
+                try{await cpamCarregarModulosClinicos();}catch(erroModulos){console.error('Não foi possível carregar um ou mais módulos clínicos:',erroModulos);}
                 if(caminhoAtual()==='/'||caminhoAtual()==='/login')definirRota('/inicio',true);
                 document.getElementById('authScreen').classList.add('hidden');document.getElementById('appShell').classList.remove('hidden');
                 const nomeExibicao=perfil.full_name||usuario.user_metadata?.full_name||usuario.email||perfil.email||'Usuário';
@@ -14624,12 +14666,12 @@ window.alternarVisibilidadeSenha = function (campoId, botao) {
   campo.focus({ preventScroll: true });
 };
 </script>
-<script src="/evolucao-medica.js?v=20261211-04"></script>
-<script src="/checklist-cirurgia-segura.js?v=20261211-02"></script>
-    <script src="/laudo-internacao.js?v=20261209-06"></script> 
-    <script src="/laudo-apac.js?v=20261209-02"></script>
-    <script src="/receituario-medico.js?v=20261204-03"></script>
-<script src="/controle-biopsias.js?v=20261214-04"></script>
+
+
+
+
+
+
 
 <script id="cpam-permissoes-individuais">
 const CPAM_MODULOS_PERMISSAO=[
