@@ -248,7 +248,6 @@ async function cpamCarregarModulosClinicos(){
                 if(!perfil.nickname&&(usuario.app_metadata?.provider==='google'||usuario.identities?.some(function(identidade){return identidade.provider==='google';}))){mostrarConfiguracaoNicknameGoogle(usuario);return;}
                 if(!perfil.active){await supabaseClient.auth.signOut();mostrarLogin();mostrarMensagemAuth('Seu cadastro foi recebido, mas seu acesso ainda não está liberado. Para solicitar a autorização, avise o administrador do sistema ou a coordenação do seu setor. Informe seu nome e o e-mail usado no cadastro. Você só poderá entrar após a liberação.',true);return;}
                 usuarioAtual=usuario;perfilAtual=perfil;await atualizarAcessoGastro();await cpamCarregarPermissoesUsuario();regularAtualizarPermissaoGerenciarOrientacoes();
-                try{await cpamCarregarModulosClinicos();}catch(erroModulos){console.error('Não foi possível carregar um ou mais módulos clínicos:',erroModulos);}
                 if(caminhoAtual()==='/'||caminhoAtual()==='/login')definirRota('/inicio',true);
                 document.getElementById('authScreen').classList.add('hidden');document.getElementById('appShell').classList.remove('hidden');
                 const nomeExibicao=perfil.full_name||usuario.user_metadata?.full_name||usuario.email||perfil.email||'Usuário';
@@ -4603,6 +4602,19 @@ function renderizarPacientesAgendadosHoje(){
         }
 
         function navegarSistema(destino,atualizarHistorico=true){
+            // Módulos clínicos não bloqueiam o login nem a abertura do Acesso Rápido.
+            // Carregá-los somente quando o usuário entrar em uma área clínica que os utiliza.
+            const destinosClinicosComModulos=['controleBiopsias','pendenciasBloco','gastro','gastroPacientes'];
+            if(destinosClinicosComModulos.includes(destino)&&!window.__cpamModulosClinicosCarregados){
+                if(!window.__cpamCarregamentoClinicoEmCurso){
+                    window.__cpamCarregamentoClinicoEmCurso=cpamCarregarModulosClinicos().catch(erro=>{console.error('Falha ao carregar módulos clínicos sob demanda:',erro);exibirToast('Não foi possível carregar um recurso clínico. Tente novamente.','erro');}).finally(()=>{window.__cpamCarregamentoClinicoEmCurso=null;});
+                }
+                if(window.__cpamCarregamentoClinicoEmCurso){
+                    const destinoSolicitado=destino;
+                    void window.__cpamCarregamentoClinicoEmCurso.then(()=>{if(cpamUltimoDestinoVisivel===destinoSolicitado||!cpamUltimoDestinoVisivel)navegarSistema(destinoSolicitado,atualizarHistorico);});
+                    return;
+                }
+            }
             const cpamUsuarioCache=cpamTelasGarantirUsuario();
             const cpamAcompanharTarefa=(acao,tempoMinimo=500,subchave='')=>cpamTelasExecutarUmaVez(destino+(subchave?':'+subchave:''),acao,tempoMinimo);
             const podeEditar=perfilAtual&&(cpamTemCapacidade('coordenacao')||cpamTemCapacidade('cadastro'));
