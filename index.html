@@ -11643,6 +11643,44 @@ async function regularSalvarOrientacaoProcedimento(){
  const p=regularOrientacaoProcedimentoAtual,editor=document.getElementById('regularOrientacaoTextoEditor'),btn=document.getElementById('regularOrientacaoSalvar'),status=document.getElementById('regularOrientacaoEditorStatus');if(!p||!editor||!editor.value.trim()){status.textContent='Digite as orientações antes de salvar.';return;}btn.disabled=true;status.textContent='Salvando orientação...';
  try{const payload={cod_procedimento:p.cod_proced,procedimento_nome:p.procedimento,orientacoes:editor.value.trim(),ativo:true,criado_por:perfilAtual?.user_id||null,atualizado_por:perfilAtual?.user_id||null,atualizado_em:new Date().toISOString()};const {error}=await supabaseClient.from('orientacoes_preparo_procedimentos').upsert(payload,{onConflict:'cod_procedimento'});if(error)throw error;status.textContent='Orientação salva e disponível na Regulação.';if(document.getElementById('regularProcedimentoCodigo')?.value===p.cod_proced)await regularCarregarOrientacoesPreparo();}catch(error){console.error(error);status.textContent=mensagemErroAmigavel(error,'Não foi possível salvar a orientação. Verifique sua permissão e tente novamente.');}finally{btn.disabled=false;}
 }
+function cpamAssistNorm(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim().replace(/^DR\.?\s+/,'');}
+function cpamAssistExtrairRegulacao(raw){
+ const t=String(raw||''),d=t.match(/\b(?:CPF|CNS|CART[AÃ]O\s+(?:DO\s+)?SUS)\s*[:#-]?\s*([\d.\s-]{11,24})/i),id=d?d[1].replace(/\D/g,''):'';
+ const n=t.match(/\bpaciente\s+(.+?)(?=\s*(?:,|;)?\s*(?:com\s+)?(?:CPF|CNS|CART[AÃ]O\s+(?:DO\s+)?SUS)\b)/i),p=t.match(/\bprocedimento\s+(.+?)(?=\s*(?:,|;)?\s*(?:para\s+)?(?:o\s+)?m[eé]dico\b|\s*(?:,|;)?\s*(?:no\s+)?dia\b|\s*(?:,|;)?\s*data\b|$)/i),m=t.match(/\bm[eé]dico\s+(.+?)(?=\s*(?:,|;)?\s*(?:no\s+)?dia\b|\s*(?:,|;)?\s*data\b|$)/i),dt=t.match(/\b(?:dia|data)\s*(?:[:#-])?\s*(\d{2}\/\d{2}\/\d{4}|\d{4}-\d{2}-\d{2})/i),tm=t.match(/\bturno\s*(?:[:#-])?\s*(manh[ãa]|tarde|noite|madrugada)\b/i);
+ return {id,tipo:id.length===11?'cpf':id.length===15?'cns':'',nome:n?n[1].replace(/[,\s]+$/,'').trim():'',procedimento:p?p[1].replace(/[,\s]+$/,'').trim():'',medico:m?m[1].replace(/[,\s]+$/,'').trim():'',data:dt?(/^\d{4}-/.test(dt[1])?dt[1]:dt[1].split('/').reverse().join('-')):'',turno:tm?(cpamAssistNorm(tm[1])==='MANHA'?'MANHÃ':tm[1].toUpperCase()):''};
+}
+async function cpamAssistantPrepararRegulacao(raw){
+ const status=document.getElementById('cpamAssistantStatus'),info=(m,err=false)=>{if(status){status.textContent=m;status.className='rounded-lg border p-3 text-xs '+(err?'border-rose-200 bg-rose-50 text-rose-800':'border-slate-200 bg-slate-50 text-slate-700');status.classList.remove('hidden');}};
+ const d=cpamAssistExtrairRegulacao(raw);
+ if(!d.tipo){info('Informe um CPF com 11 dígitos ou CNS com 15 dígitos para localizar o paciente.',true);return;}
+ if(d.tipo==='cpf'&&!cpfRegularValido(d.id)){info('O CPF informado é inválido. Confira o número.',true);return;}
+ if(d.tipo==='cns'&&!cnsRegularValido(d.id)){info('O CNS informado é inválido. Confira o número.',true);return;}
+ const ok=await confirmarDialogo({titulo:'Pesquisar e preparar regulação?',mensagem:'O CPAM pesquisará primeiro no cadastro local e, se não encontrar o paciente, utilizará a pesquisa SISREG existente.',detalhes:'Os identificadores ficam no próprio sistema e não são enviados ao provedor externo de IA. O assistente poderá preencher campos, mas nunca salvará ou enviará a regulação.',tipo:'atencao',textoConfirmar:'Pesquisar e preparar',textoCancelar:'Voltar'});if(!ok)return;
+ cpamAssistantAdicionarMensagem('user','Solicitação de preparação de regulação recebida. Os identificadores foram mantidos fora do provedor externo.');
+ info('Abrindo a Regulação...');
+ try{
+  navegarSistema('regularCirurgia');
+  await cpamTelasExecutarUmaVez('regularCirurgia',()=>{inicializarFormularioRegular();regularAtualizarResumoProcedimento();},0);
+  await cpamTelasExecutarUmaVez('regularCirurgiaMedicos',()=>gastroAtualizarMedicoRegular(),0);
+  const busca=document.getElementById('regularBuscaPaciente');if(!busca)throw new Error('Campo de pesquisa da Regulação indisponível.');busca.value=d.id;await consultarPacienteSISREG();
+  const nome=document.getElementById('regularNomePaciente');if(d.nome&&nome&&!nome.value.trim())nome.value=d.nome;
+  if(d.nome&&nome&&nome.value.trim()&&cpamAssistNorm(nome.value)!==cpamAssistNorm(d.nome))info('A pesquisa encontrou um nome diferente do informado. Confira a identidade presencialmente antes de continuar.',true);
+  if(d.tipo==='cpf'){const el=document.getElementById('regularCPF');if(el&&!el.value)el.value=formatarCPFRegular(d.id);}else{const el=document.getElementById('regularCNS');if(el&&!el.value)el.value=formatarCNSRegular(d.id);}
+  const resumo=[];
+  if(d.procedimento){
+   const campo=document.getElementById('regularBuscaProcedimento');if(campo)campo.value=d.procedimento;
+   const q=await supabaseClient.from('procedimentos').select('cod_proced,procedimento,especialidade').ilike('procedimento','%'+d.procedimento+'%').order('procedimento',{ascending:true}).limit(30);if(q.error)throw q.error;
+   const exact=(q.data||[]).filter(x=>cpamAssistNorm(x.procedimento)===cpamAssistNorm(d.procedimento));
+   if(exact.length===1){const x=exact[0];document.getElementById('regularProcedimentoCodigo').value=x.cod_proced;document.getElementById('regularProcedimentoNome').value=x.procedimento;document.getElementById('regularCodigoOrigem').value=x.cod_proced;if(campo)campo.value=x.procedimento;const el=document.getElementById('regularProcedimentoSelecionado');if(el){el.textContent='Preparado pelo assistente · confira: '+x.procedimento+' · '+x.cod_proced;el.classList.remove('hidden');}await regularCarregarOrientacoesPreparo();resumo.push('procedimento localizado no catálogo');}
+   else{if(campo)buscarProcedimentosRegular();resumo.push(exact.length?'procedimento ambíguo; escolha manualmente':'procedimento sem correspondência exata; confira o catálogo');}
+  }
+  if(d.medico){await gastroAtualizarMedicoRegular();const found=(gastroMedicosRegulacaoCache||[]).filter(x=>cpamAssistNorm(x.nome)===cpamAssistNorm(d.medico));if(found.length===1){document.getElementById('regularGastroMedico').value=found[0].id;await regularAoSelecionarMedico();resumo.push('médico localizado');}else resumo.push(found.length?'médico ambíguo; escolha manualmente':'médico não localizado por nome exato; escolha manualmente');}
+  if(d.data){const el=document.getElementById('regularDataPrevista');if(d.data>=regularAgendaHojeISO()&&document.getElementById('regularGastroMedico')?.value){el.value=d.data;regularDataManualAlterada();resumo.push('data preparada; disponibilidade ainda não confirmada');}else resumo.push(d.data<regularAgendaHojeISO()?'data no passado não preenchida':'data aguardando seleção do médico');}
+  if(d.turno){const el=document.getElementById('regularTurnoCirurgico');if(el&&Array.from(el.options).some(o=>o.value===d.turno))el.value=d.turno;}
+  const pend=[];if(!d.nome)pend.push('nome do paciente');if(!d.procedimento)pend.push('procedimento');if(!d.medico)pend.push('médico');if(!d.data)pend.push('data');
+  const msg='Preparação concluída sem salvar. '+resumo.join('; ')+(pend.length?'. Ainda não informado: '+pend.join(', '):'')+'. Confira a identidade, os campos, OPME e disponibilidade. Salvar e enviar continuam sendo ações exclusivamente suas.';info(msg);cpamAssistantAdicionarMensagem('assistant',msg);
+ }catch(e){console.error('Assistente CPAM preparação:',e);info('Não foi possível concluir a preparação: '+(e.message||'erro inesperado')+'. Nenhuma regulação foi salva.',true);}
+}
 var cpamAssistantHistorico=[];
 function cpamAssistantAtualizarAcesso(){
  const painel=document.getElementById('cpamAssistantPanel');
@@ -11682,7 +11720,12 @@ async function cpamAssistantEnviar(){
  if(botao?.dataset.loading==='true')return;
  if(!perfilAtual||perfilAtual.role!=='administrador'||perfilAtual.active===false){informar('Acesso exclusivo ao administrador.','erro');return;}
  if(!pergunta){informar('Digite sua pergunta antes de enviar.');campo?.focus();return;}
- const identificadores=/\b(cpf|cns|cart[aã]o\s+(do\s+)?sus|prontu[aá]rio|nome\s+da\s+m[aã]e|telefone|n[uú]mero\s+be|data\s+de\s+nascimento|\bBE\s*[:#-]?\s*\d+)\b/i;
+ if(/\b(regule|regular|regularizar|regulação|regulacao)\b/i.test(pergunta)&&/\b(?:CPF|CNS|cart[aã]o\s+(?:do\s+)?SUS)\b/i.test(pergunta)){
+   campo.value='';botao.dataset.loading='true';botao.disabled=true;botao.setAttribute('aria-busy','true');botao.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>Preparando...';
+   try{await cpamAssistantPrepararRegulacao(pergunta);}finally{delete botao.dataset.loading;botao.removeAttribute('aria-busy');cpamAssistantAtualizarAcesso();}
+   return;
+  }
+  const identificadores=/\b(cpf|cns|cart[aã]o\s+(do\s+)?sus|prontu[aá]rio|nome\s+da\s+m[aã]e|telefone|n[uú]mero\s+be|data\s+de\s+nascimento|\bBE\s*[:#-]?\s*\d+)\b/i;
  const cpf=/\b\d{3}[.\s]?\d{3}[.\s]?\d{3}[-\s]?\d{2}\b/,cns=/\b\d{3}\s?\d{4}\s?\d{4}\s?\d{4}\b/;
  if(identificadores.test(pergunta)||cpf.test(pergunta)||cns.test(pergunta)){informar('Mensagem não enviada: remova identificadores e dados pessoais ou clínicos de pacientes. Faça uma pergunta geral sobre o sistema.','erro');return;}
  const confirmar=await confirmarDialogo({titulo:'Enviar pergunta ao Assistente CPAM?',mensagem:'A pergunta será enviada ao provedor externo de IA. Confirme que não contém dados pessoais nem informações clínicas identificáveis.',detalhes:'O assistente é exclusivamente consultivo: não consulta cadastros, não preenche campos e não executa operações.',tipo:'atencao',textoConfirmar:'Enviar pergunta',textoCancelar:'Voltar'});
