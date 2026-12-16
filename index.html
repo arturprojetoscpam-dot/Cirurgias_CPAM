@@ -11664,6 +11664,7 @@ async function cpamAssistantPrepararRegulacao(raw){
   await cpamTelasExecutarUmaVez('regularCirurgiaMedicos',()=>gastroAtualizarMedicoRegular(),0);
   await limparFormularioRegular(false);
   await gastroAtualizarMedicoRegular();
+  const colunaDocumento=d.tipo==='cpf'?'cpf':'cns',verificacao=await supabaseClient.from('pacientes').select('id').eq(colunaDocumento,d.id).limit(2);if(verificacao.error)throw verificacao.error;if((verificacao.data||[]).length>1)throw new Error('O identificador corresponde a mais de um cadastro local. A preparação foi interrompida para evitar selecionar o paciente errado.');
   const busca=document.getElementById('regularBuscaPaciente');if(!busca)throw new Error('Campo de pesquisa da Regulação indisponível.');busca.value=d.id;await consultarPacienteSISREG();
   const nome=document.getElementById('regularNomePaciente');if(d.nome&&nome&&!nome.value.trim())nome.value=d.nome;
   if(d.nome&&nome&&nome.value.trim()&&cpamAssistNorm(nome.value)!==cpamAssistNorm(d.nome)){info('A pesquisa encontrou um nome diferente do informado. Confira a identidade presencialmente antes de continuar.',true);throw new Error('A identidade retornada diverge do nome informado. A preparação foi interrompida.');}
