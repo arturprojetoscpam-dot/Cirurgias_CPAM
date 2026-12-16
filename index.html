@@ -7248,18 +7248,25 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 
 <style id="cpam-eletivos-mobile-contrast">
 @media (max-width: 767px) {
-  #secAgendamentosEletivos #pacientesHojeTabela .cpam-agenda-eletiva-resumo {
+  /* A tela correta é secPacientesAgendadosHoje; não secAgendamentosEletivos. */
+  #appShell #secPacientesAgendadosHoje #pacientesHojeTabela .cpam-agenda-eletiva-resumo {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
     background: #173B63 !important;
     background-color: #173B63 !important;
-    border-color: #173B63 !important;
+    background-image: none !important;
+    border: 1px solid #173B63 !important;
     color: #FFFFFF !important;
   }
-  #secAgendamentosEletivos #pacientesHojeTabela .cpam-agenda-eletiva-resumo,
-  #secAgendamentosEletivos #pacientesHojeTabela .cpam-agenda-eletiva-resumo * {
+  #appShell #secPacientesAgendadosHoje #pacientesHojeTabela .cpam-agenda-eletiva-resumo,
+  #appShell #secPacientesAgendadosHoje #pacientesHojeTabela .cpam-agenda-eletiva-resumo * {
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
   }
-  #secAgendamentosEletivos #pacientesHojeTabela .cpam-agenda-eletiva-resumo i {
+  #appShell #secPacientesAgendadosHoje #pacientesHojeTabela .cpam-agenda-eletiva-resumo i {
     color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
   }
 }
 </style>
