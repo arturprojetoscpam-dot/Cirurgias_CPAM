@@ -7185,20 +7185,62 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 
 <style id="cpam-mobile-quick-access-fix">
 @media(max-width:767px){
+  #appShell>header.cpam-main-header .header-inner{
+    flex-wrap:nowrap!important;
+  }
+  #appShell>header.cpam-main-header .header-brand-group{
+    flex:1 1 auto!important;
+    min-width:0!important;
+  }
+  #appShell>header.cpam-main-header .header-actions{
+    display:flex!important;
+    order:2!important;
+    flex:0 0 auto!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:7px!important;
+    width:auto!important;
+    min-width:max-content!important;
+    margin-left:auto!important;
+  }
   #appShell>header.cpam-main-header .header-actions>button[onclick*="navegarSistema('inicio')"]{
-    order:2!important;display:inline-flex!important;visibility:visible!important;
-    flex:0 0 42px!important;width:42px!important;min-width:42px!important;
-    height:42px!important;min-height:42px!important;align-items:center!important;
-    justify-content:center!important;margin:0 0 0 auto!important;padding:0!important;
-    border:1px solid #D9E9DF!important;border-radius:12px!important;
-    background:#FFFFFF!important;color:#174A35!important;
+    display:inline-flex!important;
+    visibility:visible!important;
+    opacity:1!important;
+    flex:0 0 40px!important;
+    width:40px!important;
+    min-width:40px!important;
+    height:40px!important;
+    min-height:40px!important;
+    align-items:center!important;
+    justify-content:center!important;
+    margin:0!important;
+    padding:0!important;
+    border:1px solid #D9E9DF!important;
+    border-radius:11px!important;
+    background:#FFFFFF!important;
+    color:#174A35!important;
     box-shadow:0 2px 5px rgba(0,0,0,.12)!important;
   }
   #appShell>header.cpam-main-header .header-actions>button[onclick*="navegarSistema('inicio')"] i{
-    display:inline-block!important;font-size:17px!important;color:#174A35!important;
+    display:inline-block!important;
+    font-size:17px!important;
+    color:#174A35!important;
   }
   #appShell>header.cpam-main-header .header-actions>button[onclick*="navegarSistema('inicio')"] span{
     display:none!important;
+  }
+  #appShell>header.cpam-main-header #headerProfileWrap{
+    display:block!important;
+    order:3!important;
+    flex:0 0 auto!important;
+    margin:0!important;
+  }
+  #appShell>header.cpam-main-header #headerProfileButton{
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:54px!important;
   }
 }
 </style>
