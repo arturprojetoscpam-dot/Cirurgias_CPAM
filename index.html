@@ -7182,6 +7182,27 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   .regulados-card .regulados-nome-paciente { font-size:25pt !important; color:#111827 !important; }
 }
 </style>
+
+<style id="cpam-mobile-quick-access-fix">
+@media(max-width:767px){
+  #appShell>header.cpam-main-header .header-actions>button[onclick*="navegarSistema('inicio')"]{
+    order:2!important;display:inline-flex!important;visibility:visible!important;
+    flex:0 0 42px!important;width:42px!important;min-width:42px!important;
+    height:42px!important;min-height:42px!important;align-items:center!important;
+    justify-content:center!important;margin:0 0 0 auto!important;padding:0!important;
+    border:1px solid #D9E9DF!important;border-radius:12px!important;
+    background:#FFFFFF!important;color:#174A35!important;
+    box-shadow:0 2px 5px rgba(0,0,0,.12)!important;
+  }
+  #appShell>header.cpam-main-header .header-actions>button[onclick*="navegarSistema('inicio')"] i{
+    display:inline-block!important;font-size:17px!important;color:#174A35!important;
+  }
+  #appShell>header.cpam-main-header .header-actions>button[onclick*="navegarSistema('inicio')"] span{
+    display:none!important;
+  }
+}
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
