@@ -11683,6 +11683,30 @@ async function cpamAssistantPrepararRegulacao(raw){
   const msg='Preparação concluída sem salvar. '+resumo.join('; ')+(pend.length?'. Ainda não informado: '+pend.join(', '):'')+'. Confira a identidade, os campos, OPME e disponibilidade. Salvar e enviar continuam sendo ações exclusivamente suas.';info(msg);cpamAssistantAdicionarMensagem('assistant',msg);
  }catch(e){console.error('Assistente CPAM preparação:',e);info('Não foi possível concluir a preparação: '+(e.message||'erro inesperado')+'. Nenhuma regulação foi salva.',true);}
 }
+async function cpamAssistantPrepararNovoRegistro(raw){
+ const status=document.getElementById('cpamAssistantStatus'),info=(m,e=false)=>{if(status){status.textContent=m;status.className='rounded-lg border p-3 text-xs '+(e?'border-rose-200 bg-rose-50 text-rose-800':'border-slate-200 bg-slate-50 text-slate-700');status.classList.remove('hidden');}};
+ const d=cpamAssistExtrairRegulacao(raw);
+ if(!d.tipo){info('Informe CPF ou CNS para localizar o paciente.',true);return;}
+ if(d.tipo==='cpf'&&!cpfRegularValido(d.id)||d.tipo==='cns'&&!cnsRegularValido(d.id)){info('O CPF ou CNS informado é inválido. Confira o número.',true);return;}
+ const ok=await confirmarDialogo({titulo:'Preparar novo registro cirúrgico?',mensagem:'O CPAM pesquisará o paciente na base local e abrirá o formulário oficial.',detalhes:'Os identificadores não serão enviados ao provedor externo de IA. Nenhum registro será salvo; você deverá conferir e concluir manualmente.',tipo:'atencao',textoConfirmar:'Pesquisar e preparar',textoCancelar:'Voltar'});if(!ok)return;
+ cpamAssistantAdicionarMensagem('user','Solicitação de preparação de novo registro recebida. Identificadores mantidos fora do provedor externo.');
+ info('Pesquisando o paciente no cadastro local...');
+ try{
+  const col=d.tipo==='cpf'?'cpf':'cns',q=await supabaseClient.from('pacientes').select('id,nome_paciente').eq(col,d.id).limit(2);if(q.error)throw q.error;
+  if(!q.data?.length)throw new Error('Paciente não localizado no cadastro local. Localize ou cadastre o paciente pelo fluxo oficial antes do novo registro.');
+  if(q.data.length!==1)throw new Error('Identificador com correspondência ambígua. Confira o paciente manualmente.');
+  const paciente=q.data[0];if(d.nome&&cpamAssistNorm(d.nome)!==cpamAssistNorm(paciente.nome_paciente))throw new Error('O nome informado diverge do cadastro localizado. Confira a identidade antes de continuar.');
+  await abrirHistoricoPaciente(paciente.id);await abrirModalCirurgia(null);
+  const data=document.getElementById('cir_data');if(data)data.value='';
+  const resumo=[];
+  if(d.procedimento){const campo=document.getElementById('cir_procedimento');if(campo)campo.value=d.procedimento;const qproc=await supabaseClient.from('procedimentos').select('cod_proced,procedimento').ilike('procedimento','%'+d.procedimento+'%').order('procedimento',{ascending:true}).limit(30);if(qproc.error)throw qproc.error;const exact=(qproc.data||[]).filter(x=>cpamAssistNorm(x.procedimento)===cpamAssistNorm(d.procedimento));if(exact.length===1){const x=exact[0];campo.value=x.procedimento;document.getElementById('cir_codigo').value=x.cod_proced;document.getElementById('cir_procedimento_catalogo_codigo').value=x.cod_proced;resumo.push('procedimento localizado no catálogo');}else{buscarProcedimentosCatalogo();resumo.push(exact.length?'procedimento ambíguo; escolha manualmente':'procedimento sem correspondência exata; confira o catálogo');}}
+  if(d.medico){const qm=await supabaseClient.from('profissionais').select('id,nome,crm,especialidade,grupo').eq('ativo',true).eq('grupo','Cirurgiao').ilike('nome',d.medico).limit(10);if(qm.error)throw qm.error;const exact=(qm.data||[]).filter(x=>cpamAssistNorm(x.nome)===cpamAssistNorm(d.medico));if(exact.length===1){profissionaisBusca['cir_cirurgiao']=exact;selecionarProfissionalCampo('cir_cirurgiao',0);resumo.push('cirurgião localizado');}else{const el=document.getElementById('cir_cirurgiao');if(el)el.value=d.medico;resumo.push(exact.length?'cirurgião ambíguo; escolha manualmente':'cirurgião não localizado por nome exato; escolha manualmente');}}
+  if(d.data){if(d.data<=cpamHojeLocalISO()){if(data)data.value=d.data;resumo.push('data preparada');}else resumo.push('data futura não preenchida em registro cirúrgico');}
+  if(d.turno){const el=document.getElementById('cir_turno_cirurgico');if(el&&Array.from(el.options).some(o=>o.value===d.turno))el.value=d.turno;}
+  const msg='Formulário de novo registro aberto para o paciente localizado. '+resumo.join('; ')+'. Os demais campos obrigatórios permanecem para sua conferência. Nenhum registro foi salvo; somente você pode salvar.';
+  info(msg);cpamAssistantAdicionarMensagem('assistant',msg);
+ }catch(e){console.error('Assistente CPAM novo registro:',e);info('Não foi possível preparar o novo registro: '+(e.message||'erro inesperado')+'. Nenhum registro foi salvo.',true);}
+}
 var cpamAssistantHistorico=[];
 function cpamAssistantAtualizarAcesso(){
  const painel=document.getElementById('cpamAssistantPanel');
@@ -11725,6 +11749,11 @@ async function cpamAssistantEnviar(){
  if(/\b(regule|regular|regularizar|regulação|regulacao)\b/i.test(pergunta)&&/\b(?:CPF|CNS|cart[aã]o\s+(?:do\s+)?SUS)\b/i.test(pergunta)){
    campo.value='';botao.dataset.loading='true';botao.disabled=true;botao.setAttribute('aria-busy','true');botao.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>Preparando...';
    try{await cpamAssistantPrepararRegulacao(pergunta);}finally{delete botao.dataset.loading;botao.removeAttribute('aria-busy');cpamAssistantAtualizarAcesso();}
+   return;
+  }
+  if(/\b(novo\s+registro|registrar\s+(?:uma\s+)?cirurgia|registro\s+de\s+cirurgia|nova\s+cirurgia)\b/i.test(pergunta)&&/\b(?:CPF|CNS|cart[aã]o\s+(?:do\s+)?SUS)\b/i.test(pergunta)){
+   campo.value='';botao.dataset.loading='true';botao.disabled=true;botao.setAttribute('aria-busy','true');botao.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>Preparando...';
+   try{await cpamAssistantPrepararNovoRegistro(pergunta);}finally{delete botao.dataset.loading;botao.removeAttribute('aria-busy');cpamAssistantAtualizarAcesso();}
    return;
   }
   const identificadores=/\b(cpf|cns|cart[aã]o\s+(do\s+)?sus|prontu[aá]rio|nome\s+da\s+m[aã]e|telefone|n[uú]mero\s+be|data\s+de\s+nascimento|\bBE\s*[:#-]?\s*\d+)\b/i;
