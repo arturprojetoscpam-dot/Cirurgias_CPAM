@@ -566,3 +566,7 @@ Esta regra vale para todas as telas, módulos, rotas, componentes, consultas ao 
 - Validar que a tela funciona no primeiro acesso (inclusive com cache vazio), em retornos à tela, após atualização manual e ao alternar rapidamente entre telas; impedir respostas antigas de sobrescrever a tela atual.
 
 **Critério de revisão:** se um dado ou recurso não é utilizado pela tela/ação atual, ele não deve ser carregado naquele momento.
+
+- **Integridade dos dados por tela:** as versões desktop e mobile de uma mesma tela devem consumir a mesma fonte/cache de dados carregados para aquele contexto. Não usar caches globais de outra tela quando a consulta sob demanda mantém dados em caches próprios.
+- Antes de exibir registros, carregar e associar todas as informações necessárias por chave correta (por exemplo, paciente e profissional responsável); validar os vínculos e oferecer fallback apenas para campos equivalentes da própria solicitação ou registro cirúrgico. Não apresentar nome ou médico como ausente apenas porque a versão mobile consultou um cache diferente.
+- Ao alterar a estratégia de carregamento, revisar todos os caminhos de renderização (desktop, mobile, impressão e ações) para garantir paridade de dados, sem ampliar consultas para outras telas.
