@@ -395,7 +395,7 @@ O administrador autorizou expressamente que o Assistente CPAM interprete pedidos
 - O médico só é selecionado quando há correspondência exata e única na lista de profissionais cirurgiões ativos.
 - A data só é preenchida quando está no futuro e após a seleção do médico; isso não confirma disponibilidade.
 - A rotina não chama \`salvarAgendamentoRegular\`, não submete o formulário e não chama o RPC \`regulacao_agendamento_criar\`.
-- A preparação de novos registros cirúrgicos além da Regulação é a próxima etapa, após mapear o modal/formulário e suas validações.
+- Para novo registro cirúrgico, a preparação pesquisa o paciente por CPF/CNS somente na base local, interrompe diante de ausência ou ambiguidade, abre o prontuário e o formulário oficial, e prepara apenas procedimento/médico com correspondência exata e data explicitamente informada. Não cria paciente nem salva cirurgia.
 
 ### Testes obrigatórios
 - CPF/CNS válido: conferir busca local e fallback SISREG sem que o identificador apareça na requisição ao Groq.
@@ -404,5 +404,6 @@ O administrador autorizou expressamente que o Assistente CPAM interprete pedidos
 - Médico inexistente ou ambíguo: não selecionar automaticamente.
 - Data no passado: não preencher.
 - Identidade divergente: alertar e exigir conferência presencial.
+- Para novo registro, confirmar que a busca local é inequívoca, que procedimento e cirurgião só são selecionados com correspondência exata e que campos obrigatórios não informados permanecem vazios.
 - Confirmar que nenhum comando dispara salvamento, RPC, submissão ou envio.
 - Confirmar que VITAI e SISREG permanecem inalterados e que o acesso continua restrito ao administrador ativo.
