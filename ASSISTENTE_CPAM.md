@@ -371,6 +371,8 @@ Esta regra complementa e prevalece sobre qualquer trecho histórico que permita 
 
 ## 20. Autorização do pré-preenchimento pelo administrador (15/12/2026)
 
+Esta seção atualiza e prevalece sobre a seção 19 somente quanto à autorização de preparação e pré-preenchimento dos formulários. Permanecem válidas as proibições de inventar dados, enviar identificadores ao provedor externo, gravar sem ação humana e executar operações definitivas.
+
 O administrador autorizou expressamente que o Assistente CPAM interprete pedidos em linguagem natural e prepare campos dos formulários existentes. **Preparar não significa gravar:** salvar, finalizar, cancelar, excluir ou enviar continuam sendo ações exclusivas do usuário.
 
 ### Regras atualizadas
