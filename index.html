@@ -11757,9 +11757,15 @@ async function cpamAssistantEnviar(){
    try{await cpamAssistantPrepararNovoRegistro(pergunta);}finally{delete botao.dataset.loading;botao.removeAttribute('aria-busy');cpamAssistantAtualizarAcesso();}
    return;
   }
-  const identificadores=/\b(cpf|cns|cart[aã]o\s+(do\s+)?sus|prontu[aá]rio|nome\s+da\s+m[aã]e|telefone|n[uú]mero\s+be|data\s+de\s+nascimento|\bBE\s*[:#-]?\s*\d+)\b/i;
- const cpf=/\b\d{3}[.\s]?\d{3}[.\s]?\d{3}[-\s]?\d{2}\b/,cns=/\b\d{3}\s?\d{4}\s?\d{4}\s?\d{4}\b/;
- if(identificadores.test(pergunta)||cpf.test(pergunta)||cns.test(pergunta)){informar('Mensagem não enviada: remova identificadores e dados pessoais ou clínicos de pacientes. Faça uma pergunta geral sobre o sistema.','erro');return;}
+  // Bloquear valores identificáveis, não a simples menção a campos como CPF ou prontuário.
+ const contemDadoIdentificavel=(texto)=>{
+  const rotuloComValor=/\\b(?:cpf|cns|cart[aã]o\\s+(?:do\\s+)?sus|prontu[aá]rio|nome\\s+da\\s+m[aã]e|telefone|data\\s+de\\s+nascimento|BE)\\s*[:=#-]\\s*\\S+/i;
+  const cpfReal=/\\b\\d{3}[.\\s]?\\d{3}[.\\s]?\\d{3}[-\\s]?\\d{2}\\b/;
+  const cnsReal=/\\b\\d{3}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}\\b/;
+  const beReal=/\\bBE\\s*[:#-]?\\s*\\d{3,12}\\b/i;
+  return rotuloComValor.test(texto)||cpfReal.test(texto)||cnsReal.test(texto)||beReal.test(texto);
+ };
+ if(contemDadoIdentificavel(pergunta)){informar('Mensagem não enviada: remova valores identificáveis ou dados clínicos de pacientes. Perguntas gerais sobre o sistema são permitidas.','erro');return;}
  const confirmar=await confirmarDialogo({titulo:'Enviar pergunta ao Assistente CPAM?',mensagem:'A pergunta será enviada ao provedor externo de IA. Confirme que não contém dados pessoais nem informações clínicas identificáveis.',detalhes:'O assistente é exclusivamente consultivo: não consulta cadastros, não preenche campos e não executa operações.',tipo:'atencao',textoConfirmar:'Enviar pergunta',textoCancelar:'Voltar'});
  if(!confirmar)return;
  cpamAssistantHistorico.push({role:'user',content:pergunta});
@@ -11767,7 +11773,10 @@ async function cpamAssistantEnviar(){
  botao.dataset.loading='true';botao.disabled=true;botao.setAttribute('aria-busy','true');botao.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i>Enviando...';
  informar('Enviando sua pergunta ao Assistente CPAM...');
  try{
-  const mensagens=cpamAssistantHistorico.slice(-10);
+  // Se uma conversa anterior continha identificadores, não a encaminhar ao provedor.
+  // A pergunta atual, já validada acima, continua podendo ser respondida normalmente.
+  const historicoTemDadoIdentificavel=cpamAssistantHistorico.some(m=>m.role==='user'&&contemDadoIdentificavel(String(m.content||'')));
+  const mensagens=historicoTemDadoIdentificavel?[{role:'user',content:pergunta}]:cpamAssistantHistorico.slice(-10);
   const {data,error}=await supabaseClient.functions.invoke('cpam-assistant',{body:{messages:mensagens}});
   if(error){let detalhe=error.message||'Não foi possível obter uma resposta do assistente.';let statusHttp=0;try{statusHttp=error.context?.status||0;const contexto=error.context;if(contexto?.clone){const corpo=await contexto.clone().json();if(corpo?.error)detalhe=corpo.error;}}catch(_e){}if(statusHttp===503)detalhe='O serviço de IA continua desativado no servidor. A conversa ainda não pode ser iniciada até a liberação da configuração de privacidade.';else if(statusHttp===403)detalhe='O servidor não autorizou o acesso. Confirme se sua sessão está ativa e se seu perfil é administrador.';else if(!statusHttp&&/fetch|network|load failed/i.test(detalhe))detalhe='Falha de comunicação com o Supabase. Atualize a página e tente novamente; se persistir, informe ao administrador para verificar a configuração CORS e os registros da Edge Function.';throw new Error(detalhe);}
   const resposta=String(data?.reply||'').trim();
