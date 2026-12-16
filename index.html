@@ -11350,7 +11350,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 if(rota.legado){void abrirCadastroPaciente(rota.id,true);return;}
                 // A rota do paciente deve ser restaurada isoladamente: nenhuma outra tela,
                 // inclusive o Acesso Rápido, pode permanecer visível após um F5.
-                ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>{
+                ['secInicio','cpamAssistantPanel','secAdminCriarUsuario','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>{
                     const tela=document.getElementById(id);if(tela)tela.classList.add('hidden');
                 });
                 const inicio=document.getElementById('secInicio');if(inicio)inicio.style.setProperty('display','none','important');
@@ -11714,7 +11714,7 @@ function cpamAssistantAtualizarAcesso(){
  const botao=document.getElementById('btnCpamAssistantInterpret');
  const card=document.getElementById('homeCardAssistenteIA');
  const autorizado=perfilAtual?.role==='administrador'&&perfilAtual?.active!==false;
- if(painel)painel.classList.toggle('hidden',!autorizado);
+ if(painel)painel.classList.toggle('hidden',!autorizado||cpamUltimoDestinoVisivel!=='inicio');
  if(card)card.classList.toggle('hidden',!autorizado);
  const badge=document.getElementById('cpamAssistantBadge');
  if(badge&&autorizado){
@@ -13392,7 +13392,7 @@ async function renderizarPacientesAgendadosHoje(){
             else if(destino==='vinculosProfissionais'){document.getElementById('secVinculosProfissionais').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarVinculosProfissionais());}
             const btnPacientesReguladosPesquisa=document.getElementById('btnPacientesReguladosPesquisa');if(btnPacientesReguladosPesquisa)btnPacientesReguladosPesquisa.classList.toggle('hidden',!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role));
             document.querySelectorAll('#menuLateral [data-nav]').forEach(function(btn){const ativo=btn.getAttribute('data-nav')===destino;btn.classList.toggle('nav-ativo',ativo);btn.setAttribute('aria-current',ativo?'page':'false');});
-            fecharMenuLateral();cpamUltimoDestinoVisivel=destino;const cpamScrollSalvo=cpamScrollTelas.get(cpamUsuarioCache+':'+destino);if(typeof cpamScrollSalvo==='number')window.scrollTo({top:cpamScrollSalvo,behavior:'auto'});else window.scrollTo({top:0,behavior:'smooth'});
+            fecharMenuLateral();cpamUltimoDestinoVisivel=destino;cpamAssistantAtualizarAcesso();const cpamScrollSalvo=cpamScrollTelas.get(cpamUsuarioCache+':'+destino);if(typeof cpamScrollSalvo==='number')window.scrollTo({top:cpamScrollSalvo,behavior:'auto'});else window.scrollTo({top:0,behavior:'smooth'});
         }
         function alternarPainelUsuarios(){
             if(!perfilAtual||perfilAtual.role!=='administrador')return;
