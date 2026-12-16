@@ -4603,15 +4603,17 @@ function renderizarPacientesAgendadosHoje(){
 
         function navegarSistema(destino,atualizarHistorico=true){
             // Módulos clínicos não bloqueiam o login nem a abertura do Acesso Rápido.
-            // Carregá-los somente quando o usuário entrar em uma área clínica que os utiliza.
-            const destinosClinicosComModulos=['controleBiopsias','pendenciasBloco','gastro','gastroPacientes'];
+            // Carregá-los somente quando o usuário entrar em uma área que depende deles.
+            window.__cpamDestinoSolicitado=destino;
+            const destinosClinicosComModulos=['controleBiopsias','pendenciasBloco'];
             if(destinosClinicosComModulos.includes(destino)&&!window.__cpamModulosClinicosCarregados){
                 if(!window.__cpamCarregamentoClinicoEmCurso){
-                    window.__cpamCarregamentoClinicoEmCurso=cpamCarregarModulosClinicos().catch(erro=>{console.error('Falha ao carregar módulos clínicos sob demanda:',erro);exibirToast('Não foi possível carregar um recurso clínico. Tente novamente.','erro');}).finally(()=>{window.__cpamCarregamentoClinicoEmCurso=null;});
+                    window.__cpamCarregamentoClinicoEmCurso=cpamCarregarModulosClinicos().catch(erro=>{console.error('Falha ao carregar módulos clínicos sob demanda:',erro);exibirToast('Não foi possível carregar um recurso clínico. Tente novamente.','erro');return false;}).finally(()=>{window.__cpamCarregamentoClinicoEmCurso=null;});
                 }
-                if(window.__cpamCarregamentoClinicoEmCurso){
+                const carregamento=window.__cpamCarregamentoClinicoEmCurso;
+                if(carregamento){
                     const destinoSolicitado=destino;
-                    void window.__cpamCarregamentoClinicoEmCurso.then(()=>{if(cpamUltimoDestinoVisivel===destinoSolicitado||!cpamUltimoDestinoVisivel)navegarSistema(destinoSolicitado,atualizarHistorico);});
+                    void carregamento.then(resultado=>{if(resultado!==false&&window.__cpamModulosClinicosCarregados&&window.__cpamDestinoSolicitado===destinoSolicitado)navegarSistema(destinoSolicitado,atualizarHistorico);});
                     return;
                 }
             }
