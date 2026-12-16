@@ -4,7 +4,8 @@ module.exports = {
     './index.html',
     './*.js',
     './*.html',
-    './docs/**/*.html'
+    './docs/**/*.html',
+    './assets/**/*.js'
   ],
   theme: {
     extend: {
