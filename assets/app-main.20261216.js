@@ -3617,7 +3617,7 @@ function inicializarPacientesAgendadosHoje(){const campo=document.getElementById
 function renderizarPacientesAgendadosHoje(){
  const tabela=document.getElementById('pacientesHojeTabela'),campo=document.getElementById('pacientesHojeData');
  if(!tabela||!campo)return;
- const seq=++pacientesHojeConsultaRealizadasSeq;
+ 
  const iso=campo.value||dataLocalISOAgenda(new Date()),data=new Date(iso+'T12:00:00');
  const dataExtenso=data.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
  const titulo=document.getElementById('pacientesHojeTitulo'),dia=document.getElementById('pacientesHojeDiaSemana');
