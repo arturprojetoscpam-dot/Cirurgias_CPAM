@@ -11759,10 +11759,10 @@ async function cpamAssistantEnviar(){
   }
   // Bloquear valores identificáveis, não a simples menção a campos como CPF ou prontuário.
  const contemDadoIdentificavel=(texto)=>{
-  const rotuloComValor=/\\b(?:cpf|cns|cart[aã]o\\s+(?:do\\s+)?sus|prontu[aá]rio|nome\\s+da\\s+m[aã]e|telefone|data\\s+de\\s+nascimento|BE)\\s*[:=#-]\\s*\\S+/i;
-  const cpfReal=/\\b\\d{3}[.\\s]?\\d{3}[.\\s]?\\d{3}[-\\s]?\\d{2}\\b/;
-  const cnsReal=/\\b\\d{3}\\s?\\d{4}\\s?\\d{4}\\s?\\d{4}\\b/;
-  const beReal=/\\bBE\\s*[:#-]?\\s*\\d{3,12}\\b/i;
+  const rotuloComValor=/\b(?:cpf|cns|cart[aã]o\s+(?:do\s+)?sus|prontu[aá]rio|nome\s+da\s+m[aã]e|telefone|data\s+de\s+nascimento|BE)\s*[:=#-]\s*\S+/i;
+  const cpfReal=/\b\d{3}[.\s]?\d{3}[.\s]?\d{3}[-\s]?\d{2}\b/;
+  const cnsReal=/\b\d{3}\s?\d{4}\s?\d{4}\s?\d{4}\b/;
+  const beReal=/\bBE\s*[:#-]?\s*\d{3,12}\b/i;
   return rotuloComValor.test(texto)||cpfReal.test(texto)||cnsReal.test(texto)||beReal.test(texto);
  };
  if(contemDadoIdentificavel(pergunta)){informar('Mensagem não enviada: remova valores identificáveis ou dados clínicos de pacientes. Perguntas gerais sobre o sistema são permitidas.','erro');return;}
