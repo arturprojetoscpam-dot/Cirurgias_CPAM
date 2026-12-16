@@ -1,0 +1,29 @@
+name: Teste de build Tailwind
+
+on:
+  push:
+    branches:
+      - test/performance-tailwind-build
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-tailwind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependências
+        run: npm install --no-audit --no-fund
+      - name: Compilar CSS
+        run: npm run build
+      - name: Verificar CSS gerado e ausência do CDN
+        run: |
+          test -s assets/tailwind.generated.css
+          ! grep -q 'cdn.tailwindcss.com' index.html
+          echo "CSS compilado: $(wc -c < assets/tailwind.generated.css) bytes"
