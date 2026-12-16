@@ -11662,9 +11662,11 @@ async function cpamAssistantPrepararRegulacao(raw){
   navegarSistema('regularCirurgia');
   await cpamTelasExecutarUmaVez('regularCirurgia',()=>{inicializarFormularioRegular();regularAtualizarResumoProcedimento();},0);
   await cpamTelasExecutarUmaVez('regularCirurgiaMedicos',()=>gastroAtualizarMedicoRegular(),0);
+  await limparFormularioRegular(false);
+  await gastroAtualizarMedicoRegular();
   const busca=document.getElementById('regularBuscaPaciente');if(!busca)throw new Error('Campo de pesquisa da Regulação indisponível.');busca.value=d.id;await consultarPacienteSISREG();
   const nome=document.getElementById('regularNomePaciente');if(d.nome&&nome&&!nome.value.trim())nome.value=d.nome;
-  if(d.nome&&nome&&nome.value.trim()&&cpamAssistNorm(nome.value)!==cpamAssistNorm(d.nome))info('A pesquisa encontrou um nome diferente do informado. Confira a identidade presencialmente antes de continuar.',true);
+  if(d.nome&&nome&&nome.value.trim()&&cpamAssistNorm(nome.value)!==cpamAssistNorm(d.nome)){info('A pesquisa encontrou um nome diferente do informado. Confira a identidade presencialmente antes de continuar.',true);throw new Error('A identidade retornada diverge do nome informado. A preparação foi interrompida.');}
   if(d.tipo==='cpf'){const el=document.getElementById('regularCPF');if(el&&!el.value)el.value=formatarCPFRegular(d.id);}else{const el=document.getElementById('regularCNS');if(el&&!el.value)el.value=formatarCNSRegular(d.id);}
   const resumo=[];
   if(d.procedimento){
