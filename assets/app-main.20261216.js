@@ -1183,7 +1183,7 @@ async function entrar(evento){
             const destinos={detalhes:'secDetalhesCirurgia',cadastroPaciente:'secCadastroPaciente',historico:'secHistoricoCirurgias',pesquisa:'secPacientes',pacientesHoje:'secPacientesAgendadosHoje',secAgendamentosEletivos:'secAgendamentosEletivos',secPacientesRegulados:'secPacientesRegulados',secPendenciasBloco:'secPendenciasBloco'};
             const secao=document.getElementById(destinos[telaAnteriorCirurgia]||'secHistoricoCirurgias');
             secao?.classList.remove('hidden');
-            if(telaAnteriorCirurgia==='pacientesHoje'){if(typeof carregarDadosAgendaEletiva==='function')carregarDadosAgendaEletiva();if(typeof renderizarPacientesAgendadosHoje==='function')renderizarPacientesAgendadosHoje();}
+            if(telaAnteriorCirurgia==='pacientesHoje'){if(typeof carregarDadosPacientesAgendadosDia==='function')void carregarDadosPacientesAgendadosDia();}
             window.scrollTo({top:0,behavior:'auto'});
         }
         let cancelamentosCache=[];
@@ -2017,9 +2017,9 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             const rotaResposta='/pendenciarespostabloco/'+encodeURIComponent(id);
             if(caminhoAtual()!==rotaResposta){definirRota(rotaResposta,false);resolverRotaAtual();return;}
             if(!['administrador','bloco'].includes(perfilAtual?.role)){exibirToast('Apenas o Bloco ou o administrador pode responder à solicitação.','erro');return;}
-            const registro=(agendaEletivaRegistros||[]).find(x=>String(x.id)===String(id))||(pendenciasBlocoRegistros||[]).find(x=>String(x.id)===String(id));
+            const registro=(agendaEletivaRegistros||[]).find(x=>String(x.id)===String(id))||(pendenciasBlocoRegistros||[]).find(x=>String(x.id)===String(id))||(pacientesHojeRegistros||[]).find(x=>String(x.id)===String(id));
             if(!registro){exibirToast('Solicitação não encontrada na programação. Atualize a agenda.','erro');return;}
-            const paciente=agendaEletivaPacientes[registro.paciente_id]||pendenciasBlocoPacientes[registro.paciente_id];
+            const paciente=agendaEletivaPacientes[registro.paciente_id]||pendenciasBlocoPacientes[registro.paciente_id]||pacientesHojePacientes[registro.paciente_id];
             if(!paciente){exibirToast('Não foi possível carregar os dados completos do paciente. Atualize a agenda.','erro');return;}
             try{
                 let existente=await supabaseClient.from('cirurgias').select('*').eq('agendamento_eletivo_id',registro.id).maybeSingle();
@@ -2059,7 +2059,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 preencherCampo('cir_opme_necessaria',registro.opme_necessaria==null?'':String(registro.opme_necessaria));
                 preencherCampo('cir_opme_descricao',registro.opme_descricao||'');
                 document.getElementById('cir_opme_descricao').classList.toggle('hidden',registro.opme_necessaria!==true);
-                const profissional=registro.profissional_responsavel_id?(agendaEletivaProfissionais[registro.profissional_responsavel_id]||pendenciasBlocoProfissionais[registro.profissional_responsavel_id]):null;
+                const profissional=registro.profissional_responsavel_id?(agendaEletivaProfissionais[registro.profissional_responsavel_id]||pendenciasBlocoProfissionais[registro.profissional_responsavel_id]||pacientesHojeProfissionais[registro.profissional_responsavel_id]):null;
                 if(profissional){preencherCampo('cir_cirurgiao',profissional.nome||profissional.nome_abreviado||'');preencherCampo('cir_cirurgiao_profissional_id',profissional.id);preencherCampo('cir_crm_cir',profissional.crm||'');}
                 const cabecalhoResposta=document.querySelector('#secCadastroCirurgia .cpam-sticky-context');
                 cabecalhoResposta?.classList.add('cpam-resposta-bloco-header');
@@ -3348,7 +3348,7 @@ async function carregarDadosAgendaEletiva(){
   atualizarBadgesAcessoRapido();
   cpamLoadingAtualizar(90,'Organizando programação','Atualizando agenda, pendências e cirurgias do dia');
   agendaEletivaCarregando=false;
-  atualizarSemanaAgendaEletiva();renderizarPacientesAgendadosHoje();renderizarPendenciasBloco();
+  atualizarSemanaAgendaEletiva();renderizarPendenciasBloco();
   cpamLoadingAtualizar(95,'Agenda pronta','Programação e pendências atualizadas');
  }catch(error){
   if(token!==agendaEletivaRequestToken)return;
@@ -3585,30 +3585,37 @@ function mapaCirurgicoRenderizar(){const box=document.getElementById('mapaCirurg
 async function mapaCirurgicoSalvar(id){if(!['administrador','bloco'].includes(perfilAtual?.role)){exibirToast('Somente o Bloco ou o administrador pode editar os dados do mapa cirúrgico.','erro');return;}const turno=document.getElementById('mapa-turno-'+id)?.value||null,local=document.getElementById('mapa-local-'+id)?.value||null,opmeSim=document.getElementById('mapa-opme-sim-'+id)?.checked===true,opmeNao=document.getElementById('mapa-opme-nao-'+id)?.checked===true,opmeResposta=opmeSim?true:(opmeNao?false:null),opme=opmeSim?((document.getElementById('mapa-opme-descricao-'+id)?.value||'').trim()||null):null,obs=(document.getElementById('mapa-observacao-'+id)?.value||'').trim()||null,b=document.getElementById('mapa-salvar-'+id);if(b){b.disabled=true;b.textContent='Salvando...';}try{const {data,error}=await supabaseClient.from('agendamentos_eletivos').update({turno_cirurgico:turno,local:local,opme_necessaria:opmeResposta,opme_descricao:opme,observacao_bloco:obs}).eq('id',id).select('id').single();if(error)throw error;if(!data)throw new Error('Nenhuma alteração foi confirmada.');const r=agendaEletivaRegistros.find(x=>String(x.id)===String(id));if(r)Object.assign(r,{turno_cirurgico:turno,local:local,opme_necessaria:opmeResposta,opme_descricao:opme,observacao_bloco:obs});exibirToast('Dados do mapa cirúrgico salvos.','sucesso');mapaCirurgicoRenderizar();}catch(e){console.error(e);exibirToast('Não foi possível salvar: '+(e.message||'erro inesperado'),'erro');if(b){b.disabled=false;b.textContent='Salvar dados do mapa';}}}
 function mapaCirurgicoImprimir(){const c=document.getElementById('filtroDataAgendaEletiva');if(!c){exibirToast('A impressão da programação não está disponível.','erro');return;}c.value=mapaCirurgicoDataISO();agendaEletivaImprimirProgramacaoDia();}
 function pacientesHojeDataISO(){const campo=document.getElementById('pacientesHojeData');return campo?.value||dataLocalISOAgenda(new Date());}
-function pacientesHojeNavegarData(dias){
- const campo=document.getElementById('pacientesHojeData');if(!campo)return;
- const data=new Date(pacientesHojeDataISO()+'T12:00:00');data.setDate(data.getDate()+dias);
- campo.value=dataLocalISOAgenda(data);renderizarPacientesAgendadosHoje();
+let pacientesHojeRegistros=[],pacientesHojePacientes={},pacientesHojeProfissionais={},pacientesHojeCirurgias=[],pacientesHojeCarregando=false,pacientesHojeRequestToken=0;
+async function carregarDadosPacientesAgendadosDia(dataISO=pacientesHojeDataISO()){
+ const tabela=document.getElementById('pacientesHojeTabela');if(!tabela)return;
+ const token=++pacientesHojeRequestToken,iso=String(dataISO||pacientesHojeDataISO()).slice(0,10);
+ pacientesHojeCarregando=true;pacientesHojeRegistros=[];pacientesHojePacientes={};pacientesHojeProfissionais={};pacientesHojeCirurgias=[];
+ tabela.innerHTML='<div class="py-10 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando procedimentos do dia...</div>';
+ try{
+  const dataBR=iso.split('-').reverse().join('/');
+  const [agendaResult,cirurgiasResult]=await Promise.all([
+   supabaseClient.from('agendamentos_eletivos').select('id,paciente_id,profissional_responsavel_id,procedimento_nome,procedimento_catalogo_codigo,procedimento_codigo_origem,data_prevista,turno_atend,turno_cirurgico,local,situacao,respondido_por,respondido_em,prontuario_legado,identificacao_origem,nova_data_sugerida,dados_origem,opme_necessaria,opme_descricao,observacao_bloco,classificacao_bloco,agendamento_anterior_id,cirurgia_id,orientacoes_preparo').eq('data_prevista',iso).order('data_prevista',{ascending:true}).limit(500),
+   supabaseClient.from('cirurgias').select('id,paciente_id,agendamento_eletivo_id,Data_da_Cirurgia,prontuario,Nome_Paciente,Procedimento1,Procedimento2,Procedimento3,Especialidade,Situaçao,Medico,turno_cirurgico,sala_cirurgica').or('Data_da_Cirurgia.eq.'+dataBR+',Data_da_Cirurgia.eq.'+iso).order('Nome_Paciente',{ascending:true}).limit(500)
+  ]);
+  if(agendaResult.error)throw agendaResult.error;if(cirurgiasResult.error)throw cirurgiasResult.error;if(token!==pacientesHojeRequestToken)return;
+  const registros=agendaResult.data||[],ids=[...new Set(registros.map(x=>x.paciente_id).filter(Boolean))],profissionaisIds=[...new Set(registros.map(x=>x.profissional_responsavel_id).filter(Boolean))];
+  const [vinculadas,pacientesResult,profissionaisResult]=await Promise.all([
+   agendaEletivaCarregarCirurgiasVinculadas(registros),
+   ids.length?supabaseClient.from('pacientes').select('id,nome_paciente,data_nascimento,codigo_paciente,cns,cpf,nome_mae,numero_cadastro_ambulatorio,telefone,municipio,endereco,bairro,cep,numero,sexo').in('id',ids):Promise.resolve({data:[],error:null}),
+   profissionaisIds.length?supabaseClient.from('profissionais').select('id,nome,nome_abreviado,crm,especialidade').in('id',profissionaisIds):Promise.resolve({data:[],error:null})
+  ]);
+  if(pacientesResult.error)throw pacientesResult.error;if(profissionaisResult.error)throw profissionaisResult.error;if(token!==pacientesHojeRequestToken)return;
+  for(const registro of registros){registro.cirurgia_vinculada=vinculadas[String(registro.cirurgia_id)]||vinculadas[String(registro.id)]||null;if(registro.cirurgia_vinculada){registro.cirurgia_id=registro.cirurgia_vinculada.id;const situacao=agendaEletivaSituacaoDaCirurgia(registro.cirurgia_vinculada);if(situacao)registro.situacao=situacao;else if(registro.respondido_em||registro.respondido_por||registro.cirurgia_vinculada)registro.situacao='respondida';}}
+  const pacientes={},profissionais={};for(const p of pacientesResult.data||[])pacientes[p.id]=p;for(const p of profissionaisResult.data||[])profissionais[p.id]=p;
+  const idsVinculados=new Set(registros.map(r=>String(r.cirurgia_id||'')).filter(Boolean)),agendasVinculadas=new Set(registros.map(r=>String(r.id||'')).filter(Boolean));
+  pacientesHojeRegistros=registros;pacientesHojePacientes=pacientes;pacientesHojeProfissionais=profissionais;
+  pacientesHojeCirurgias=(cirurgiasResult.data||[]).filter(c=>!idsVinculados.has(String(c.id))&&!(c.agendamento_eletivo_id&&agendasVinculadas.has(String(c.agendamento_eletivo_id))));
+  pacientesHojeCarregando=false;renderizarPacientesAgendadosHoje();
+ }catch(error){if(token!==pacientesHojeRequestToken)return;console.error('Cirurgias do Dia:',error);pacientesHojeCarregando=false;tabela.innerHTML='<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700">Não foi possível carregar os procedimentos desta data: '+escaparHtml(error.message||'Erro inesperado')+'</p>';}
 }
-function inicializarPacientesAgendadosHoje(){
- const campo=document.getElementById('pacientesHojeData');if(!campo)return;
- if(!campo.value)campo.value=dataLocalISOAgenda(new Date());
- const tabela=document.getElementById('pacientesHojeTabela');
- if(tabela)tabela.innerHTML='<div class="py-10 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando procedimentos...</div>';
- const carregamento=carregarDadosAgendaEletiva();
- renderizarPacientesAgendadosHoje();
- return carregamento;
-}
-function pacientesHojeAdicionarUrgencia(){
- return cpamExecutarComLoading(async()=>{
-  if(!perfilAtual||!['administrador','coordenacao','cadastro'].includes(perfilAtual.role)){
-   exibirToast('Seu perfil não possui permissão para abrir o cadastro e a pesquisa de BE do VITAI. Solicite acesso à Coordenação.','erro');return;
-  }
-  navegarSistema('novoPaciente');
- },1000).catch(erro=>console.error('Erro ao abrir registro de urgência:',erro));
-}
-let pacientesHojeConsultaRealizadasSeq=0;
-async function renderizarPacientesAgendadosHoje(){
+function pacientesHojeNavegarData(dias){const campo=document.getElementById('pacientesHojeData');if(!campo)return;const data=new Date(pacientesHojeDataISO()+'T12:00:00');data.setDate(data.getDate()+dias);campo.value=dataLocalISOAgenda(data);void carregarDadosPacientesAgendadosDia(campo.value);}
+function inicializarPacientesAgendadosHoje(){const campo=document.getElementById('pacientesHojeData');if(!campo)return Promise.resolve();if(!campo.value)campo.value=dataLocalISOAgenda(new Date());return carregarDadosPacientesAgendadosDia(campo.value);}
+function renderizarPacientesAgendadosHoje(){
  const tabela=document.getElementById('pacientesHojeTabela'),campo=document.getElementById('pacientesHojeData');
  if(!tabela||!campo)return;
  const seq=++pacientesHojeConsultaRealizadasSeq;
@@ -3617,34 +3624,16 @@ async function renderizarPacientesAgendadosHoje(){
  const titulo=document.getElementById('pacientesHojeTitulo'),dia=document.getElementById('pacientesHojeDiaSemana');
  if(titulo)titulo.textContent='Cirurgias programadas para o dia '+data.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric'});
  if(dia)dia.textContent=dataExtenso;
- if(agendaEletivaCarregando){
+ if(pacientesHojeCarregando){
   tabela.innerHTML='<div class="py-10 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando procedimentos...</div>';return;
  }
- const registros=(agendaEletivaRegistros||[]).filter(r=>String(r.data_prevista||'').slice(0,10)===iso);
+ const registros=pacientesHojeRegistros;
  tabela.innerHTML='<div class="py-6 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando cirurgias realizadas...</div>';
- let realizadas=[];
- try{
-  const dataBR=iso.split('-').reverse().join('/');
-  const consulta=await supabaseClient.from('cirurgias')
-   .select('id,paciente_id,agendamento_eletivo_id,Data_da_Cirurgia,prontuario,Nome_Paciente,Procedimento1,Procedimento2,Procedimento3,Especialidade,Situaçao,Medico,turno_cirurgico,sala_cirurgica')
-   .or('Data_da_Cirurgia.eq.'+dataBR+',Data_da_Cirurgia.eq.'+iso)
-   .order('Nome_Paciente',{ascending:true}).limit(500);
-  if(consulta.error)throw consulta.error;
-  if(seq!==pacientesHojeConsultaRealizadasSeq)return;
-  const idsVinculados=new Set(registros.map(r=>String(r.cirurgia_id||'')).filter(Boolean));
-  const agendasVinculadas=new Set(registros.map(r=>String(r.id||'')).filter(Boolean));
-  realizadas=(consulta.data||[]).filter(c=>!idsVinculados.has(String(c.id))&&!(c.agendamento_eletivo_id&&agendasVinculadas.has(String(c.agendamento_eletivo_id))));
- }catch(error){
-  if(seq!==pacientesHojeConsultaRealizadasSeq)return;
-  console.error('Falha ao consultar cirurgias realizadas na programação diária:',error);
-  tabela.innerHTML='<p class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-700">Não foi possível carregar as cirurgias já realizadas: '+escaparHtml(error.message||'Erro inesperado')+'</p>';
-  return;
- }
- if(seq!==pacientesHojeConsultaRealizadasSeq)return;
+ const realizadas=pacientesHojeCirurgias;
  let html='';
  if(registros.length){
   const linhas=registros.map((r,index)=>{
-   const paciente=agendaEletivaPacientes[r.paciente_id]||{},medico=agendaEletivaProfissionais[r.profissional_responsavel_id]||{},cirurgia=r.cirurgia_vinculada||null;
+   const paciente=pacientesHojePacientes[r.paciente_id]||{},medico=pacientesHojeProfissionais[r.profissional_responsavel_id]||{},cirurgia=r.cirurgia_vinculada||null;
    const codigo=paciente.codigo_paciente!==null&&paciente.codigo_paciente!==undefined&&String(paciente.codigo_paciente).trim()!==''?'#'+String(paciente.codigo_paciente).padStart(7,'0'):'—';
    const nome=paciente.nome_paciente||'Paciente não identificado',procedimento=cirurgia?(cirurgia.Procedimento1||''):r.procedimento_nome||'Procedimento não informado';
    const profissional=cirurgia?.Medico||medico.nome_abreviado||medico.nome||'Não informado',turno=cirurgia?.turno_cirurgico||r.turno_cirurgico||r.turno_atend||'A definir',local=cirurgia?.sala_cirurgica||r.local||'A definir';
