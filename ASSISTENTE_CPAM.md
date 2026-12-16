@@ -1,3 +1,5 @@
+> **ARQUIVO HISTÓRICO — PROJETO DESCONTINUADO EM 15/12/2026.** Este documento não autoriza implementação, reativação ou uso do Assistente CPAM. As orientações abaixo registram o planejamento anterior e devem ser consideradas inativas. O serviço foi bloqueado no servidor e sua interface removida. Qualquer retomada exige nova autorização expressa do responsável pelo sistema.
+
 # Assistente CPAM — Regras permanentes e plano de integração
 
 > Documento de referência obrigatório para qualquer implementação, manutenção ou evolução do Assistente CPAM no repositório `Cirurgias_CPAM`.
