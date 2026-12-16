@@ -10,7 +10,7 @@ const REQUEST_TIMEOUT_MS = 25000;
 
 const ALLOWED_ORIGINS = new Set(["https://cirurgiascpam.vercel.app"]);
 
-const SYSTEM_PROMPT = \`
+const SYSTEM_PROMPT = `
 Você é o Assistente Geral do CPAM, um consultor administrativo e técnico para usuários autorizados do Cirurgias CPAM.
 
 OBJETIVO:
@@ -50,7 +50,7 @@ RESPOSTA:
 - Analise o que foi perguntado e entregue o máximo de ajuda segura.
 - Faça uma única pergunta objetiva quando faltar informação essencial.
 - Não invente respostas para preencher lacunas.
-\`.trim();
+`.trim();
 
 function corsHeaders(req: Request): Headers {
   const origin = req.headers.get("Origin") || "";
