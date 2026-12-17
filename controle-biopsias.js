@@ -21,6 +21,11 @@
       (cpamTemCapacidade('bloco') || cpamTemCapacidade('coordenacao')));
   }
 
+  function podeEditarDadosBiopsia() {
+    return !!(typeof cpamTemCapacidade === 'function' &&
+      (cpamTemCapacidade('cadastro') || cpamTemCapacidade('bloco') || cpamTemCapacidade('coordenacao')));
+  }
+
   function podeSame() {
     return !!(typeof cpamTemCapacidade === 'function' && cpamTemCapacidade('same'));
   }
@@ -366,7 +371,7 @@
 
     const existente = await obterPorCirurgia(dados.cirurgia_id);
     if (existente) {
-      if (!podeBloco()) throw new Error('Já existe uma solicitação de biópsia vinculada a esta cirurgia, mas seu perfil não tem permissão para alterá-la. Os dados existentes foram preservados.');
+      if (!podeEditarDadosBiopsia()) throw new Error('Já existe uma solicitação de biópsia vinculada a esta cirurgia, mas seu perfil não tem permissão para alterá-la. Os dados existentes foram preservados.');
       if (existente.enviado_em) throw new Error('A biópsia já foi enviada ao laboratório e seus dados não podem mais ser alterados.');
       const { data, error } = await supabaseClient.from('cpam_biopsias')
         .update(payload).eq('id', existente.id).select('id').single();
