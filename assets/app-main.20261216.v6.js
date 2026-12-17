@@ -1760,7 +1760,7 @@ async function entrar(evento){
             const campo=document.getElementById('cir_biopsia'),area=document.getElementById('areaCamposBiopsiaResposta'),peca=document.getElementById('cir_biopsia_peca'),laboratorio=document.getElementById('cir_biopsia_laboratorio'),nomeLaboratorio=document.getElementById('cir_biopsia_laboratorio_nome'),areaNomeLaboratorio=document.getElementById('areaNomeLaboratorioParticular'),existente=window.cpamBiopsiaRespostaAtual||null;
             if(!campo||!area||!peca||!laboratorio||!nomeLaboratorio||!areaNomeLaboratorio)return;
             if(existente)campo.value='true';
-            const sim=campo.value==='true',travada=!!(existente&&(existente.enviado_em||!(typeof cpamTemCapacidade==='function'&&(cpamTemCapacidade('bloco')||cpamTemCapacidade('coordenacao'))))),particular=laboratorio.value==='PARTICULAR';
+            const sim=campo.value==='true',travada=!!(existente&&(existente.enviado_em||!(typeof cpamTemCapacidade==='function'&&(cpamTemCapacidade('cadastro')||cpamTemCapacidade('bloco')||cpamTemCapacidade('coordenacao'))))),particular=laboratorio.value==='PARTICULAR';
             area.classList.toggle('hidden',!sim);
             areaNomeLaboratorio.classList.toggle('hidden',!sim||!particular);
             campo.disabled=!!existente;
