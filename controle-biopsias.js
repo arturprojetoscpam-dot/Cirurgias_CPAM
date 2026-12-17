@@ -341,7 +341,7 @@
   async function obterPorCirurgia(cirurgiaId) {
     if (!cirurgiaId) return null;
     const { data, error } = await supabaseClient.from('cpam_biopsias')
-      .select('id,cirurgia_id,paciente_id,peca_retirada,laboratorio,enviado_em,entregue_same_em,entregue_bloco_em,documento_pendente')
+      .select('id,cirurgia_id,paciente_id,peca_retirada,laboratorio,laboratorio_nome,enviado_em,entregue_same_em,entregue_bloco_em,documento_pendente')
       .eq('cirurgia_id', cirurgiaId).maybeSingle();
     if (error) throw error;
     return data || null;
@@ -363,11 +363,22 @@
     if (!['CEDC', 'CEDAPP', 'PARTICULAR'].includes(payload.laboratorio)) throw new Error('Selecione o laboratório de destino.');
     payload.laboratorio_nome = payload.laboratorio === 'PARTICULAR' ? String(dados.laboratorio_nome || '').trim() : null;
     if (payload.laboratorio === 'PARTICULAR' && !payload.laboratorio_nome) throw new Error('Informe o nome do laboratório particular.');
+
     const existente = await obterPorCirurgia(dados.cirurgia_id);
-    if (existente && !podeBloco()) return existente;
+    if (existente) {
+      if (!podeBloco()) throw new Error('Já existe uma solicitação de biópsia vinculada a esta cirurgia, mas seu perfil não tem permissão para alterá-la. Os dados existentes foram preservados.');
+      if (existente.enviado_em) throw new Error('A biópsia já foi enviada ao laboratório e seus dados não podem mais ser alterados.');
+      const { data, error } = await supabaseClient.from('cpam_biopsias')
+        .update(payload).eq('id', existente.id).select('id').single();
+      if (error) throw error;
+      if (!data?.id) throw new Error('A solicitação de biópsia não foi confirmada pelo banco de dados.');
+      return data;
+    }
+
     const { data, error } = await supabaseClient.from('cpam_biopsias')
-      .upsert(payload, { onConflict: 'cirurgia_id' }).select('id').single();
+      .insert(payload).select('id').single();
     if (error) throw error;
+    if (!data?.id) throw new Error('A solicitação de biópsia não foi confirmada pelo banco de dados.');
     return data;
   }
 
