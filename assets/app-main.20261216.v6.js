@@ -4693,7 +4693,7 @@ function renderizarPacientesAgendadosHoje(){
             window.__cpamDestinoSolicitado=destino;
             // O formulário dedicado só pode ficar visível durante abrirModalCirurgia().
             // Ocultá-lo antes de qualquer retorno antecipado (inclusive carga sob demanda).
-            if(destino!=='__registroCirurgiaModal')document.getElementById('secCadastroCirurgia')?.classList.add('hidden');
+            document.getElementById('secCadastroCirurgia')?.classList.add('hidden');
             const destinosClinicosComModulos=['controleBiopsias','pendenciasBloco'];
             if(destinosClinicosComModulos.includes(destino)&&!window.__cpamModulosClinicosCarregados){
                 if(!window.__cpamCarregamentoClinicoEmCurso){
