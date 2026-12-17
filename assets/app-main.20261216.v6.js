@@ -213,7 +213,7 @@ async function cpamCarregarModulosClinicos(){
       '/laudo-internacao.js?v=20261209-06',
       '/laudo-apac.js?v=20261209-02',
       '/receituario-medico.js?v=20261204-03',
-      '/controle-biopsias.js?v=20261217-01'
+      '/controle-biopsias.js?v=20261217-02'
     ];
     await Promise.all(scripts.map(src=>{
       if(window.__cpamScriptsClinicos&&window.__cpamScriptsClinicos[src])return Promise.resolve();
