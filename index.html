@@ -5074,22 +5074,27 @@ body #toastContainer>*{pointer-events:auto!important}
 #secInicio .cpam-home-description{display:block!important;width:100%!important;min-width:0!important;flex:1 1 auto!important;color:#64736a!important;font-size:12px!important;line-height:1.55!important;overflow-wrap:anywhere!important}
 #secInicio .cpam-home-badge{display:inline-flex;align-items:center;align-self:flex-start;gap:6px;max-width:100%;margin-top:auto;padding:6px 9px;border:1px solid #dce8df;border-radius:8px;background:#f3f8f4;color:#245b3b;font-size:10px;font-weight:800;line-height:1.25}
 #secInicio .cpam-home-badge[hidden]{display:none!important}
-#secInicio .cpam-home-group-blue .cpam-home-card{border-left-color:#1d4ed8!important}
-#secInicio .cpam-home-group-blue .cpam-home-icon{background:#eaf1ff!important;color:#1d4ed8!important}
-#secInicio .cpam-home-group-orange .cpam-home-card{border-left-color:#c2410c!important}
-#secInicio .cpam-home-group-orange .cpam-home-icon{background:#fff1e8!important;color:#c2410c!important}
-#secInicio .cpam-home-card[data-home-tone="blue"]{border-left-color:#1d4ed8!important}
-#secInicio .cpam-home-card[data-home-tone="blue"] .cpam-home-icon{background:#eaf1ff!important;color:#1d4ed8!important}
-#secInicio .cpam-home-card[data-home-tone="orange"]{border-left-color:#c2410c!important}
-#secInicio .cpam-home-card[data-home-tone="orange"] .cpam-home-icon{background:#fff1e8!important;color:#c2410c!important}
-#secInicio .cpam-home-card[data-home-tone="blue"]{border-left-color:#1d4ed8!important}
-#secInicio .cpam-home-card[data-home-tone="blue"] .cpam-home-icon{background:#eaf1ff!important;color:#1d4ed8!important}
-#secInicio .cpam-home-card[data-home-tone="purple"]{border-left-color:#7e22ce!important}
-#secInicio .cpam-home-card[data-home-tone="purple"] .cpam-home-icon{background:#f3eaff!important;color:#7e22ce!important}
-#secInicio .cpam-home-card[data-home-tone="green"] .cpam-home-badge{background:#e8f4eb;border-color:#c9dfce;color:#1e6039}
-#secInicio .cpam-home-card[data-home-tone="blue"] .cpam-home-badge{background:#edf4ff;border-color:#d3e2fb;color:#1d4ed8}
-#secInicio .cpam-home-card[data-home-tone="orange"] .cpam-home-badge{background:#fff1e8;border-color:#f5d2bd;color:#a63a0b}
-#secInicio .cpam-home-card[data-home-tone="purple"] .cpam-home-badge{background:#f7f0ff;border-color:#e7d7fb;color:#6b21a8}
+/* Paleta operacional do Acesso Rápido: borda lateral, ícone e badge usam a mesma família. */
+#secInicio .cpam-home-card[data-home-tone="green"]{border-left:5px solid #166534!important}
+#secInicio .cpam-home-card[data-home-tone="green"] .cpam-home-icon{background:#dcfce7!important;color:#14532d!important}
+#secInicio .cpam-home-card[data-home-tone="green"]:hover{border-color:#bbf7d0!important;border-left-color:#14532d!important;background:#f0fdf4!important}
+#secInicio .cpam-home-card[data-home-tone="green"] .cpam-home-badge{background:#dcfce7;border-color:#bbf7d0;color:#14532d}
+#secInicio .cpam-home-card[data-home-tone="orange"]{border-left:5px solid #c2410c!important}
+#secInicio .cpam-home-card[data-home-tone="orange"] .cpam-home-icon{background:#ffedd5!important;color:#c2410c!important}
+#secInicio .cpam-home-card[data-home-tone="orange"]:hover{border-color:#fed7aa!important;border-left-color:#c2410c!important;background:#fffaf5!important}
+#secInicio .cpam-home-card[data-home-tone="orange"] .cpam-home-badge{background:#ffedd5;border-color:#fed7aa;color:#9a3412}
+#secInicio .cpam-home-card[data-home-tone="blue"]{border-left:5px solid #1d4ed8!important}
+#secInicio .cpam-home-card[data-home-tone="blue"] .cpam-home-icon{background:#dbeafe!important;color:#1d4ed8!important}
+#secInicio .cpam-home-card[data-home-tone="blue"]:hover{border-color:#bfdbfe!important;border-left-color:#1d4ed8!important;background:#f8fbff!important}
+#secInicio .cpam-home-card[data-home-tone="blue"] .cpam-home-badge{background:#dbeafe;border-color:#bfdbfe;color:#1e40af}
+#secInicio .cpam-home-card[data-home-tone="red"]{border-left:5px solid #b91c1c!important}
+#secInicio .cpam-home-card[data-home-tone="red"] .cpam-home-icon{background:#fee2e2!important;color:#b91c1c!important}
+#secInicio .cpam-home-card[data-home-tone="red"]:hover{border-color:#fecaca!important;border-left-color:#b91c1c!important;background:#fffafa!important}
+#secInicio .cpam-home-card[data-home-tone="red"] .cpam-home-badge{background:#fee2e2;border-color:#fecaca;color:#991b1b}
+#secInicio .cpam-home-card[data-home-tone="purple"]{border-left:5px solid #6d28d9!important}
+#secInicio .cpam-home-card[data-home-tone="purple"] .cpam-home-icon{background:#ede9fe!important;color:#6d28d9!important}
+#secInicio .cpam-home-card[data-home-tone="purple"]:hover{border-color:#ddd6fe!important;border-left-color:#6d28d9!important;background:#faf9ff!important}
+#secInicio .cpam-home-card[data-home-tone="purple"] .cpam-home-badge{background:#ede9fe;border-color:#ddd6fe;color:#5b21b6}
 @media(min-width:768px){#secInicio{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
 @media(min-width:1280px){#secInicio{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}}
 @media(max-width:639px){
@@ -7619,7 +7624,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     <span class="cpam-home-title">Regulação de Cirurgias</span><span class="cpam-home-description">Pesquise pacientes regulados e acompanhe os agendamentos encaminhados ao Bloco.</span>
     <span id="homeBadgeRegulacao" class="cpam-home-badge" hidden><i class="fa-solid fa-inbox"></i><span></span></span>
   </a>
-  <a id="homeCardBiopsias" href="#" onclick="event.preventDefault();navegarSistema('controleBiopsias')" class="cpam-home-card group" data-home-tone="green" aria-label="Abrir Controle de Biópsias">
+  <a id="homeCardBiopsias" href="#" onclick="event.preventDefault();navegarSistema('controleBiopsias')" class="cpam-home-card group" data-home-tone="red" aria-label="Abrir Controle de Biópsias">
     <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-microscope" aria-hidden="true"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
     <span class="cpam-home-title">Controle de Biópsias</span><span class="cpam-home-description">Acompanhe solicitações, envio de amostras e resultados anatomopatológicos.</span>
   </a>
