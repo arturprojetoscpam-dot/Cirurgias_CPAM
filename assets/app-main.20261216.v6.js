@@ -1931,7 +1931,7 @@ async function entrar(evento){
             // telas antes de qualquer consulta assíncrona (catálogos/VITAI/biópsia).
             ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
             const telaRegistro=document.getElementById('secCadastroCirurgia');
-            telaRegistro?.classList.remove('hidden');
+            if(telaRegistro){telaRegistro.classList.remove('hidden');telaRegistro.style.removeProperty('display');}
             if(!telaRegistro){exibirToast('A tela de registro não foi encontrada. Atualize a página e tente novamente.','erro');return;}
             telaAnteriorCirurgia=origemVisivel==='secDetalhesCirurgia'?'detalhes':origemVisivel==='secCadastroPaciente'?'cadastroPaciente':origemVisivel==='secHistoricoCirurgias'?'historico':origemVisivel==='secPacientesAgendadosHoje'?'pacientesHoje':origemVisivel;
             const rotaRegistroAtual=caminhoAtual();
@@ -4693,7 +4693,7 @@ function renderizarPacientesAgendadosHoje(){
             window.__cpamDestinoSolicitado=destino;
             // O formulário dedicado só pode ficar visível durante abrirModalCirurgia().
             // Ocultá-lo antes de qualquer retorno antecipado (inclusive carga sob demanda).
-            document.getElementById('secCadastroCirurgia')?.classList.add('hidden');
+            const formularioCirurgiaOcultar=document.getElementById('secCadastroCirurgia');if(formularioCirurgiaOcultar){formularioCirurgiaOcultar.classList.add('hidden');formularioCirurgiaOcultar.style.setProperty('display','none','important');}
             const destinosClinicosComModulos=['controleBiopsias','pendenciasBloco'];
             if(destinosClinicosComModulos.includes(destino)&&!window.__cpamModulosClinicosCarregados){
                 if(!window.__cpamCarregamentoClinicoEmCurso){
