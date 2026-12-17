@@ -1926,13 +1926,13 @@ async function entrar(evento){
         async function abrirModalCirurgia(registro){
             if(!pacienteHistoricoAtual){exibirToast('Abra o histórico de um paciente antes de registrar uma cirurgia.','aviso');return;}
             const secoesOrigem=['secDetalhesCirurgia','secCadastroPaciente','secHistoricoCirurgias','secPacientes','secPacientesAgendadosHoje','secAgendamentosEletivos','secPacientesRegulados','secPendenciasBloco'];
+            const origemVisivel=secoesOrigem.find(id=>{const el=document.getElementById(id);return el&&!el.classList.contains('hidden')&&getComputedStyle(el).display!=='none';})||'secHistoricoCirurgias';
             // A página de registro é exclusiva: ocultar imediatamente todas as demais
             // telas antes de qualquer consulta assíncrona (catálogos/VITAI/biópsia).
             ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
             const telaRegistro=document.getElementById('secCadastroCirurgia');
             telaRegistro?.classList.remove('hidden');
             if(!telaRegistro){exibirToast('A tela de registro não foi encontrada. Atualize a página e tente novamente.','erro');return;}
-            const origemVisivel=secoesOrigem.find(id=>{const el=document.getElementById(id);return el&&!el.classList.contains('hidden')&&getComputedStyle(el).display!=='none';})||'secHistoricoCirurgias';
             telaAnteriorCirurgia=origemVisivel==='secDetalhesCirurgia'?'detalhes':origemVisivel==='secCadastroPaciente'?'cadastroPaciente':origemVisivel==='secHistoricoCirurgias'?'historico':origemVisivel==='secPacientesAgendadosHoje'?'pacientesHoje':origemVisivel;
             const rotaRegistroAtual=caminhoAtual();
             const rotaEspecial=rotaRegistroAtual.startsWith('/pendenciarespostabloco/')||/\/cirurgias\/[^/]+\/editar$/.test(rotaRegistroAtual);
