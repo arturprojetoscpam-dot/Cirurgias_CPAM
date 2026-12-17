@@ -1924,8 +1924,14 @@ async function entrar(evento){
             },320);
         }
         async function abrirModalCirurgia(registro){
-            if(!pacienteHistoricoAtual)return;
+            if(!pacienteHistoricoAtual){exibirToast('Abra o histórico de um paciente antes de registrar uma cirurgia.','aviso');return;}
             const secoesOrigem=['secDetalhesCirurgia','secCadastroPaciente','secHistoricoCirurgias','secPacientes','secPacientesAgendadosHoje','secAgendamentosEletivos','secPacientesRegulados','secPendenciasBloco'];
+            // A página de registro é exclusiva: ocultar imediatamente todas as demais
+            // telas antes de qualquer consulta assíncrona (catálogos/VITAI/biópsia).
+            ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+            const telaRegistro=document.getElementById('secCadastroCirurgia');
+            telaRegistro?.classList.remove('hidden');
+            if(!telaRegistro){exibirToast('A tela de registro não foi encontrada. Atualize a página e tente novamente.','erro');return;}
             const origemVisivel=secoesOrigem.find(id=>{const el=document.getElementById(id);return el&&!el.classList.contains('hidden')&&getComputedStyle(el).display!=='none';})||'secHistoricoCirurgias';
             telaAnteriorCirurgia=origemVisivel==='secDetalhesCirurgia'?'detalhes':origemVisivel==='secCadastroPaciente'?'cadastroPaciente':origemVisivel==='secHistoricoCirurgias'?'historico':origemVisivel==='secPacientesAgendadosHoje'?'pacientesHoje':origemVisivel;
             const rotaRegistroAtual=caminhoAtual();
@@ -1948,7 +1954,7 @@ async function entrar(evento){
             const nomePacienteContexto=p.nome_paciente||'Paciente não identificado',codigoPacienteContexto=formatarCodigoPaciente(p.codigo_paciente),dataCirurgiaContexto=normalizarDataParaInput(r.Data_da_Cirurgia)||'',dataCirurgiaLegivel=dataCirurgiaContexto?formatarData(dataCirurgiaContexto):'Data não informada',nomeProcedimentoContexto=(procedimentoResolvido||r.Procedimento1||'Procedimento não informado').trim();
             document.getElementById('tituloModalCirurgia').textContent=registro?'Editando Cirurgia: '+nomeProcedimentoContexto:'Registro de Cirurgia';
             document.getElementById('subtituloModalCirurgia').textContent=registro?'Data: '+dataCirurgiaLegivel:'Registro de procedimento realizado';
-            ['secPacientes','secHistoricoCirurgias','secCadastroPaciente','secProfissionais','secCadastroProfissional','secDetalhesCirurgia','secFormulario','secCancelamentos','secDashboards'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));document.getElementById('secCadastroCirurgia').classList.remove('hidden');atualizarBotaoChecklistBloco();window.scrollTo({top:0,behavior:'auto'});aoMudarStatusCirurgiaModal();
+            atualizarBotaoChecklistBloco();window.scrollTo({top:0,behavior:'auto'});aoMudarStatusCirurgiaModal();
         }
         async function salvarCirurgiaModal(evento){
             evento.preventDefault();if(!pacienteHistoricoAtual||!perfilAtual||!['administrador','coordenacao','cadastro','bloco'].includes(perfilAtual.role))return;if(salvamentoCirurgiaEmConfirmacao)return;const formulario=document.getElementById('formModalCirurgia');if(formulario&&!formulario.reportValidity())return;
