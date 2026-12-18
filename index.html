@@ -10099,6 +10099,13 @@ async function cpamRemoverPermissaoSelecionada(key){
  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease!important;
 }
 #secInicio .cpam-home-card:hover{transform:translateY(-2px)!important;box-shadow:0 6px 16px rgba(15,23,42,.09)!important}
+#secInicio .cpam-home-card[href="/pesquisar-paciente"]:hover,
+#secInicio .cpam-home-card[href="/pacientes-agendados-hoje"]:hover,
+#secInicio .cpam-home-card[href="/mapa-cirurgico"]:hover{background:#f0fdf4!important;border-color:#bbf7d0!important;border-left-color:#166534!important}
+#secInicio .cpam-home-card[href="/pendencias-bloco"]:hover{background:#fff7ed!important;border-color:#fed7aa!important;border-left-color:#c2410c!important}
+#secInicio .cpam-home-card[href="/pacientes-regulados"]:hover{background:#eff6ff!important;border-color:#bfdbfe!important;border-left-color:#1d4ed8!important}
+#secInicio #homeCardBiopsias:hover{background:#fef2f2!important;border-color:#fecaca!important;border-left-color:#b91c1c!important}
+#secInicio #homeCardGastro:hover{background:#f5f3ff!important;border-color:#ddd6fe!important;border-left-color:#6d28d9!important}
 #secInicio .cpam-home-card:focus-visible{outline:3px solid #86b99a!important;outline-offset:3px!important}
 #secInicio .cpam-home-card .cpam-home-top{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:10px!important;width:100%!important;min-width:0!important}
 #secInicio .cpam-home-icon{display:flex!important;flex:0 0 40px!important;width:40px!important;height:40px!important;min-width:40px!important;align-items:center!important;justify-content:center!important;margin:0!important;border:1px solid #d1fae5!important;border-radius:10px!important;background:#ecfdf5!important;color:#166534!important;font-size:16px!important}
@@ -10108,18 +10115,18 @@ async function cpamRemoverPermissaoSelecionada(key){
 #secInicio .cpam-home-badge{margin-top:2px!important}
 #secInicio .cpam-home-card[href="/pesquisar-paciente"]{border-left-color:#166534!important}
 #secInicio .cpam-home-card[href="/pesquisar-paciente"] .cpam-home-icon{background:#ecfdf5!important;border-color:#bbf7d0!important;color:#166534!important}
-#secInicio .cpam-home-card[href="/pacientes-agendados-hoje"]{border-left-color:#0284c7!important}
-#secInicio .cpam-home-card[href="/pacientes-agendados-hoje"] .cpam-home-icon{background:#f0f9ff!important;border-color:#bae6fd!important;color:#0284c7!important}
-#secInicio .cpam-home-card[href="/mapa-cirurgico"]{border-left-color:#4f46e5!important}
-#secInicio .cpam-home-card[href="/mapa-cirurgico"] .cpam-home-icon{background:#eef2ff!important;border-color:#c7d2fe!important;color:#4f46e5!important}
-#secInicio .cpam-home-card[href="/pendencias-bloco"]{border-left-color:#d97706!important}
-#secInicio .cpam-home-card[href="/pendencias-bloco"] .cpam-home-icon{background:#fffbeb!important;border-color:#fde68a!important;color:#d97706!important}
-#secInicio .cpam-home-card[href="/pacientes-regulados"]{border-left-color:#0d9488!important}
-#secInicio .cpam-home-card[href="/pacientes-regulados"] .cpam-home-icon{background:#f0fdfa!important;border-color:#99f6e4!important;color:#0d9488!important}
-#secInicio #homeCardBiopsias{border-left-color:#e11d48!important}
-#secInicio #homeCardBiopsias .cpam-home-icon{background:#fff1f2!important;border-color:#fecdd3!important;color:#e11d48!important}
-#secInicio #homeCardGastro{border-left-color:#7c3aed!important}
-#secInicio #homeCardGastro .cpam-home-icon{background:#f5f3ff!important;border-color:#ddd6fe!important;color:#7c3aed!important}
+#secInicio .cpam-home-card[href="/pacientes-agendados-hoje"]{border-left-color:#166534!important}
+#secInicio .cpam-home-card[href="/pacientes-agendados-hoje"] .cpam-home-icon{background:#f0fdf4!important;border-color:#bbf7d0!important;color:#166534!important}
+#secInicio .cpam-home-card[href="/mapa-cirurgico"]{border-left-color:#166534!important}
+#secInicio .cpam-home-card[href="/mapa-cirurgico"] .cpam-home-icon{background:#f0fdf4!important;border-color:#bbf7d0!important;color:#166534!important}
+#secInicio .cpam-home-card[href="/pendencias-bloco"]{border-left-color:#c2410c!important}
+#secInicio .cpam-home-card[href="/pendencias-bloco"] .cpam-home-icon{background:#ffedd5!important;border-color:#fed7aa!important;color:#c2410c!important}
+#secInicio .cpam-home-card[href="/pacientes-regulados"]{border-left-color:#1d4ed8!important}
+#secInicio .cpam-home-card[href="/pacientes-regulados"] .cpam-home-icon{background:#dbeafe!important;border-color:#bfdbfe!important;color:#1d4ed8!important}
+#secInicio #homeCardBiopsias{border-left-color:#b91c1c!important}
+#secInicio #homeCardBiopsias .cpam-home-icon{background:#fee2e2!important;border-color:#fecaca!important;color:#b91c1c!important}
+#secInicio #homeCardGastro{border-left-color:#6d28d9!important}
+#secInicio #homeCardGastro .cpam-home-icon{background:#ede9fe!important;border-color:#ddd6fe!important;color:#6d28d9!important}
 @media(min-width:640px){#secInicio{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(min-width:1024px){#secInicio{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}}
 @media(max-width:639px){
