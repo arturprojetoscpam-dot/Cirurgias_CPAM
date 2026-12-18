@@ -7277,9 +7277,12 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 </style>
 
     <style id="cpam-isolamento-tela-registro">
-      /* Os dois formulários só aparecem quando a própria seção recebe autorização explícita. */
-      #appShell #secCadastroCirurgia:not(.cpam-registro-autorizado),
-      #appShell #secFormulario:not(.cpam-registro-autorizado){display:none!important;visibility:hidden!important;}
+      /* Bloqueio global: nenhum módulo pode exibir os formulários por acidente.
+         A abertura explícita adiciona cpam-cirurgia-aberta ao body. */
+      body:not(.cpam-cirurgia-aberta) #secCadastroCirurgia,
+      body:not(.cpam-cirurgia-aberta) #secFormulario,
+      #secCadastroCirurgia:not(.cpam-registro-autorizado),
+      #secFormulario:not(.cpam-registro-autorizado){display:none!important;visibility:hidden!important;}
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
