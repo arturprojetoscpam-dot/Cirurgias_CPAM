@@ -7276,6 +7276,10 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 }
 </style>
 
+    <style id="cpam-isolamento-tela-registro">
+      /* O registro de cirurgia não pode vazar para nenhuma outra tela. */
+      body:not(.cpam-cirurgia-aberta) #appShell #secCadastroCirurgia{display:none!important;visibility:hidden!important;}
+    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
