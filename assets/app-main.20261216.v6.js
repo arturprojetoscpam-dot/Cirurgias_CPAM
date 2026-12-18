@@ -233,6 +233,7 @@ async function cpamCarregarModulosClinicos(){
   return cpamModulosClinicosPromise;
 }
         function cpamOcultarFormulariosDeRegistroInicial(){
+            document.body.classList.remove('cpam-cirurgia-aberta');
             // O registro de cirurgia nunca integra a página inicial. Só abrirModalCirurgia()
             // pode exibi-lo, após uma ação explícita do usuário.
             ['secCadastroCirurgia','secFormulario'].forEach(id=>{
@@ -1196,6 +1197,7 @@ async function entrar(evento){
             abrirModalCirurgia(null);
         }
         function fecharModalCirurgia(preservarHistorico=false){
+            document.body.classList.remove('cpam-cirurgia-aberta');
             const estado=history.state||{},rota=caminhoAtual();
             const podeVoltarHistorico=estado.cpamModalCirurgia===true||
                 (typeof estado.rotaAnterior==='string'&&estado.rotaAnterior.startsWith('/')&&estado.rotaAnterior!=='/login'&&
@@ -1948,7 +1950,7 @@ async function entrar(evento){
             // telas antes de qualquer consulta assíncrona (catálogos/VITAI/biópsia).
             ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
             const telaRegistro=document.getElementById('secCadastroCirurgia');
-            if(telaRegistro){telaRegistro.classList.remove('hidden');telaRegistro.style.removeProperty('display');telaRegistro.setAttribute('aria-hidden','false');}
+            if(telaRegistro){document.body.classList.add('cpam-cirurgia-aberta');telaRegistro.classList.remove('hidden');telaRegistro.style.removeProperty('display');telaRegistro.setAttribute('aria-hidden','false');}
             if(!telaRegistro){exibirToast('A tela de registro não foi encontrada. Atualize a página e tente novamente.','erro');return;}
             telaAnteriorCirurgia=origemVisivel==='secDetalhesCirurgia'?'detalhes':origemVisivel==='secCadastroPaciente'?'cadastroPaciente':origemVisivel==='secHistoricoCirurgias'?'historico':origemVisivel==='secPacientesAgendadosHoje'?'pacientesHoje':origemVisivel;
             const rotaRegistroAtual=caminhoAtual();
@@ -4708,6 +4710,8 @@ function renderizarPacientesAgendadosHoje(){
         }
 
         function navegarSistema(destino,atualizarHistorico=true){
+            // Ao trocar de módulo, o registro de cirurgia deixa de ter autorização para aparecer.
+            document.body.classList.remove('cpam-cirurgia-aberta');
             // Módulos clínicos não bloqueiam o login nem a abertura do Acesso Rápido.
             // Carregá-los somente quando o usuário entrar em uma área que depende deles.
             window.__cpamDestinoSolicitado=destino;
