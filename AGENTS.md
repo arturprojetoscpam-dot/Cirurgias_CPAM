@@ -334,6 +334,21 @@ Estas regras são obrigatórias para a criação e edição de registros na Regu
 - Antes de mudar consultas ou gravações no banco, entenda os relacionamentos e o impacto sobre registros existentes.
 - Em caso de conflito entre uma melhoria visual e o fluxo operacional, preserve o fluxo operacional.
 
+
+### 6.2. Classificação dos procedimentos cirúrgicos e obrigatoriedade da regulação
+
+O Cirurgias_CPAM deve utilizar **somente três modalidades de procedimento**: **Eletiva**, **Urgência** e **Emergência**. A modalidade identifica a natureza/prioridade do procedimento, e não a origem ou a situação de internação do paciente. Não criar categorias adicionais como “internado”, “hospitalar”, “SISREG” ou equivalentes para substituir essas três modalidades.
+
+- **Eletiva:** todo procedimento classificado como eletivo deve obrigatoriamente passar pelo fluxo de **Regulação de Cirurgias** antes de seguir para a programação/realização. Não permitir que um procedimento eletivo seja tratado como cadastro direto, fora da regulação. A demanda pode ter origem no próprio hospital, ambulatório ou outra unidade; essa origem não elimina a obrigatoriedade da regulação.
+- **Urgência:** pode ser cadastrada diretamente no fluxo do hospital, sem exigir passagem pela Regulação de Cirurgias eletivas.
+- **Emergência:** pode ser cadastrada diretamente no fluxo do hospital, sem exigir passagem pela Regulação de Cirurgias eletivas.
+
+A condição de paciente internado, proveniente do ambulatório ou admitido pela emergência **não determina, por si só, a modalidade**. Um paciente internado pode ter procedimento eletivo, de urgência ou de emergência; se o procedimento for eletivo, a regulação continua obrigatória.
+
+As três modalidades devem integrar a mesma gestão do Bloco Cirúrgico e o prontuário único do paciente. A ausência de vínculo com SISREG/regulação não pode ser usada como motivo para rejeitar ou classificar incorretamente procedimentos de urgência e emergência. Da mesma forma, a origem hospitalar de uma demanda não autoriza dispensar a regulação de um procedimento eletivo.
+
+Toda tela, formulário, validação, relatório, consulta e alteração futura que envolva classificação ou fluxo cirúrgico deve respeitar esta regra. Não alterar fluxos existentes automaticamente apenas por incluir esta orientação documental; mudanças funcionais exigem solicitação e análise próprias.
+
 ## 7. Cuidados especiais com arquivos e alterações de código
 
 - Faça mudanças pequenas, isoladas e fáceis de revisar.
