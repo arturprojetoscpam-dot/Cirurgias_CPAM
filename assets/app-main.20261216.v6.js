@@ -3278,14 +3278,14 @@ function buscarProcedimentosRegular(){
 
         function agendaEletivaStatusInfo(status){
             const mapa={
-                aguardando_bloco:['Não respondida','bg-amber-50 text-amber-800 border-amber-200'],
-                nao_respondida:['Não respondida','bg-amber-50 text-amber-800 border-amber-200'],
-                realizada:['Realizada','bg-emerald-50 text-emerald-800 border-emerald-200'],
-                cancelada:['Cancelada','bg-rose-50 text-rose-800 border-rose-200'],
-                respondida:['Respondida pelo Bloco','bg-sky-50 text-sky-800 border-sky-200'],
-                remarcada:['Remarcada','bg-sky-50 text-sky-800 border-sky-200']
+                aguardando_bloco:['Não respondida','bg-amber-50 text-amber-800 border-amber-500'],
+                nao_respondida:['Não respondida','bg-amber-50 text-amber-800 border-amber-500'],
+                realizada:['Realizada','bg-emerald-50 text-emerald-800 border-emerald-600'],
+                cancelada:['Cancelada','bg-rose-50 text-rose-800 border-rose-600'],
+                respondida:['Respondida pelo Bloco','bg-sky-50 text-sky-800 border-sky-600'],
+                remarcada:['Remarcada','bg-sky-50 text-sky-800 border-sky-600']
             };
-            return mapa[status]||[status||'Não informado','bg-slate-100 text-slate-700 border-slate-200'];
+            return mapa[String(status||'').toLowerCase()]||[status||'Não informado','bg-slate-100 text-slate-700 border-slate-500'];
         }
         function agendaEletivaEhGastro(registro,profissional){
             const texto=[profissional?.especialidade,registro?.procedimento_nome].filter(Boolean).join(' ').toLocaleLowerCase('pt-BR');
@@ -3717,7 +3717,7 @@ function renderizarPacientesAgendadosHoje(){
    const codigo=paciente.codigo_paciente!==null&&paciente.codigo_paciente!==undefined&&String(paciente.codigo_paciente).trim()!==''?'#'+String(paciente.codigo_paciente).padStart(7,'0'):'—';
    const nome=paciente.nome_paciente||'Paciente não identificado',procedimento=cirurgia?(cirurgia.Procedimento1||''):r.procedimento_nome||'Procedimento não informado';
    const profissional=cirurgia?.Medico||medico.nome_abreviado||medico.nome||'Não informado',especialidadeMedico=medico.especialidade||cirurgia?.Especialidade||'',turno=cirurgia?.turno_cirurgico||r.turno_cirurgico||r.turno_atend||'A definir',local=cirurgia?.sala_cirurgica||r.local||'A definir';
-   const pendente=!cirurgia&&!r.respondido_em&&!r.respondido_por&&r.situacao==='aguardando_bloco',situacaoExibida=agendaEletivaSituacaoDaCirurgia(cirurgia)||(pendente?'nao_respondida':'nao_respondida'),status=agendaEletivaStatusInfo(situacaoExibida);
+   const pendente=!cirurgia&&!r.respondido_em&&!r.respondido_por&&r.situacao==='aguardando_bloco',situacaoExibida=agendaEletivaSituacaoDaCirurgia(cirurgia)||(cirurgia?.Situaçao|| (pendente?'nao_respondida':r.situacao||'nao_respondida')),status=agendaEletivaStatusInfo(situacaoExibida);
    const acao=pendente
     ?'<button type="button" onclick="abrirRegistroCirurgiaDoAgendamento(&quot;'+escaparHtml(r.id)+'&quot;)" class="inline-flex min-h-11 max-w-full items-center justify-center gap-2 whitespace-normal rounded-lg border border-emerald-700 bg-emerald-50 px-4 py-3 text-sm font-extrabold leading-tight text-emerald-900 shadow-sm transition hover:bg-emerald-100"><i class="fa-solid fa-clipboard-check"></i>Resposta do Bloco</button>'
     :(r.cirurgia_id&&['administrador','coordenacao','cadastro'].includes(perfilAtual?.role)
@@ -3732,7 +3732,7 @@ function renderizarPacientesAgendadosHoje(){
    const codigo=paciente.codigo_paciente!==null&&paciente.codigo_paciente!==undefined&&String(paciente.codigo_paciente).trim()!==''?'#'+String(paciente.codigo_paciente).padStart(7,'0'):'—';
    const nome=paciente.nome_paciente||'Paciente não identificado',procedimento=cirurgia?(cirurgia.Procedimento1||''):r.procedimento_nome||'Procedimento não informado';
    const profissional=cirurgia?.Medico||medico.nome_abreviado||medico.nome||'Não informado',especialidadeMedico=medico.especialidade||cirurgia?.Especialidade||'',turno=cirurgia?.turno_cirurgico||r.turno_cirurgico||r.turno_atend||'A definir',local=cirurgia?.sala_cirurgica||r.local||'A definir';
-   const pendente=!cirurgia&&!r.respondido_em&&!r.respondido_por&&r.situacao==='aguardando_bloco',situacaoExibida=agendaEletivaSituacaoDaCirurgia(cirurgia)||(pendente?'nao_respondida':'nao_respondida'),status=agendaEletivaStatusInfo(situacaoExibida);
+   const pendente=!cirurgia&&!r.respondido_em&&!r.respondido_por&&r.situacao==='aguardando_bloco',situacaoExibida=agendaEletivaSituacaoDaCirurgia(cirurgia)||(cirurgia?.Situaçao|| (pendente?'nao_respondida':r.situacao||'nao_respondida')),status=agendaEletivaStatusInfo(situacaoExibida);
    const acao=pendente
     ?'<button type="button" onclick="abrirRegistroCirurgiaDoAgendamento(&quot;'+escaparHtml(r.id)+'&quot;)" class="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border border-emerald-700 bg-emerald-50 px-4 py-3 text-sm font-extrabold text-emerald-900 shadow-sm transition hover:bg-emerald-100"><i class="fa-solid fa-clipboard-check"></i>Resposta do Bloco</button>'
     :(r.cirurgia_id&&['administrador','coordenacao','cadastro'].includes(perfilAtual?.role)
