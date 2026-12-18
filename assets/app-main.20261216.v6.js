@@ -1211,7 +1211,7 @@ async function entrar(evento){
             const estado=history.state||{},rota=caminhoAtual();
             const podeVoltarHistorico=estado.cpamModalCirurgia===true||
                 (typeof estado.rotaAnterior==='string'&&estado.rotaAnterior.startsWith('/')&&estado.rotaAnterior!=='/login'&&
-                ( /\\/cirurgias\\/[^/]+\\/editar$/.test(rota)||rota.startsWith('/pendenciarespostabloco/') ));
+                ( /\/cirurgias\/[^/]+\/editar$/.test(rota)||rota.startsWith('/pendenciarespostabloco/') ));
             if(podeVoltarHistorico&&!preservarHistorico){history.back();return;}
             document.getElementById('avisoAgendamentoVinculado')?.remove();
             agendamentoEletivoAtual=null;
