@@ -2895,6 +2895,9 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         }
         function resolverRotaAtual(){
             const caminho=caminhoAtual();
+            // Toda mudança/restauração de rota começa fechando os formulários de cirurgia.
+            // As rotas especiais de edição/resposta reabrem o modal somente após validar o registro.
+            cpamOcultarFormulariosDeRegistroInicial();
             // Em qualquer rota interna diferente da página inicial, o Acesso Rápido deve ficar oculto.
             if(perfilAtual && caminho!=='/' && caminho!=='/login' && caminho!=='/inicio'){
                 const inicio=document.getElementById('secInicio');
