@@ -5074,27 +5074,22 @@ body #toastContainer>*{pointer-events:auto!important}
 #secInicio .cpam-home-description{display:block!important;width:100%!important;min-width:0!important;flex:1 1 auto!important;color:#64736a!important;font-size:12px!important;line-height:1.55!important;overflow-wrap:anywhere!important}
 #secInicio .cpam-home-badge{display:inline-flex;align-items:center;align-self:flex-start;gap:6px;max-width:100%;margin-top:auto;padding:6px 9px;border:1px solid #dce8df;border-radius:8px;background:#f3f8f4;color:#245b3b;font-size:10px;font-weight:800;line-height:1.25}
 #secInicio .cpam-home-badge[hidden]{display:none!important}
-/* Paleta operacional do Acesso Rápido: borda lateral, ícone e badge usam a mesma família. */
-#secInicio .cpam-home-card[data-home-tone="green"]{border-left:5px solid #166534!important}
-#secInicio .cpam-home-card[data-home-tone="green"] .cpam-home-icon{background:#dcfce7!important;color:#14532d!important}
-#secInicio .cpam-home-card[data-home-tone="green"]:hover{border-color:#bbf7d0!important;border-left-color:#14532d!important;background:#f0fdf4!important}
-#secInicio .cpam-home-card[data-home-tone="green"] .cpam-home-badge{background:#dcfce7;border-color:#bbf7d0;color:#14532d}
-#secInicio .cpam-home-card[data-home-tone="orange"]{border-left:5px solid #c2410c!important}
-#secInicio .cpam-home-card[data-home-tone="orange"] .cpam-home-icon{background:#ffedd5!important;color:#c2410c!important}
-#secInicio .cpam-home-card[data-home-tone="orange"]:hover{border-color:#fed7aa!important;border-left-color:#c2410c!important;background:#fffaf5!important}
-#secInicio .cpam-home-card[data-home-tone="orange"] .cpam-home-badge{background:#ffedd5;border-color:#fed7aa;color:#9a3412}
-#secInicio .cpam-home-card[data-home-tone="blue"]{border-left:5px solid #1d4ed8!important}
-#secInicio .cpam-home-card[data-home-tone="blue"] .cpam-home-icon{background:#dbeafe!important;color:#1d4ed8!important}
-#secInicio .cpam-home-card[data-home-tone="blue"]:hover{border-color:#bfdbfe!important;border-left-color:#1d4ed8!important;background:#f8fbff!important}
-#secInicio .cpam-home-card[data-home-tone="blue"] .cpam-home-badge{background:#dbeafe;border-color:#bfdbfe;color:#1e40af}
-#secInicio .cpam-home-card[data-home-tone="red"]{border-left:5px solid #b91c1c!important}
-#secInicio .cpam-home-card[data-home-tone="red"] .cpam-home-icon{background:#fee2e2!important;color:#b91c1c!important}
-#secInicio .cpam-home-card[data-home-tone="red"]:hover{border-color:#fecaca!important;border-left-color:#b91c1c!important;background:#fffafa!important}
-#secInicio .cpam-home-card[data-home-tone="red"] .cpam-home-badge{background:#fee2e2;border-color:#fecaca;color:#991b1b}
-#secInicio .cpam-home-card[data-home-tone="purple"]{border-left:5px solid #6d28d9!important}
-#secInicio .cpam-home-card[data-home-tone="purple"] .cpam-home-icon{background:#ede9fe!important;color:#6d28d9!important}
-#secInicio .cpam-home-card[data-home-tone="purple"]:hover{border-color:#ddd6fe!important;border-left-color:#6d28d9!important;background:#faf9ff!important}
-#secInicio .cpam-home-card[data-home-tone="purple"] .cpam-home-badge{background:#ede9fe;border-color:#ddd6fe;color:#5b21b6}
+#secInicio .cpam-home-group-blue .cpam-home-card{border-left-color:#1d4ed8!important}
+#secInicio .cpam-home-group-blue .cpam-home-icon{background:#eaf1ff!important;color:#1d4ed8!important}
+#secInicio .cpam-home-group-orange .cpam-home-card{border-left-color:#c2410c!important}
+#secInicio .cpam-home-group-orange .cpam-home-icon{background:#fff1e8!important;color:#c2410c!important}
+#secInicio .cpam-home-card[data-home-tone="blue"]{border-left-color:#1d4ed8!important}
+#secInicio .cpam-home-card[data-home-tone="blue"] .cpam-home-icon{background:#eaf1ff!important;color:#1d4ed8!important}
+#secInicio .cpam-home-card[data-home-tone="orange"]{border-left-color:#c2410c!important}
+#secInicio .cpam-home-card[data-home-tone="orange"] .cpam-home-icon{background:#fff1e8!important;color:#c2410c!important}
+#secInicio .cpam-home-card[data-home-tone="blue"]{border-left-color:#1d4ed8!important}
+#secInicio .cpam-home-card[data-home-tone="blue"] .cpam-home-icon{background:#eaf1ff!important;color:#1d4ed8!important}
+#secInicio .cpam-home-card[data-home-tone="purple"]{border-left-color:#7e22ce!important}
+#secInicio .cpam-home-card[data-home-tone="purple"] .cpam-home-icon{background:#f3eaff!important;color:#7e22ce!important}
+#secInicio .cpam-home-card[data-home-tone="green"] .cpam-home-badge{background:#e8f4eb;border-color:#c9dfce;color:#1e6039}
+#secInicio .cpam-home-card[data-home-tone="blue"] .cpam-home-badge{background:#edf4ff;border-color:#d3e2fb;color:#1d4ed8}
+#secInicio .cpam-home-card[data-home-tone="orange"] .cpam-home-badge{background:#fff1e8;border-color:#f5d2bd;color:#a63a0b}
+#secInicio .cpam-home-card[data-home-tone="purple"] .cpam-home-badge{background:#f7f0ff;border-color:#e7d7fb;color:#6b21a8}
 @media(min-width:768px){#secInicio{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}}
 @media(min-width:1280px){#secInicio{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px!important}}
 @media(max-width:639px){
@@ -7276,14 +7271,6 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 }
 </style>
 
-    <style id="cpam-isolamento-tela-registro">
-      /* Bloqueio global: nenhum módulo pode exibir os formulários por acidente.
-         A abertura explícita adiciona cpam-cirurgia-aberta ao body. */
-      body:not(.cpam-cirurgia-aberta) #secCadastroCirurgia,
-      body:not(.cpam-cirurgia-aberta) #secFormulario,
-      #secCadastroCirurgia:not(.cpam-registro-autorizado),
-      #secFormulario:not(.cpam-registro-autorizado){display:none!important;visibility:hidden!important;}
-    </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -7632,7 +7619,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     <span class="cpam-home-title">Regulação de Cirurgias</span><span class="cpam-home-description">Pesquise pacientes regulados e acompanhe os agendamentos encaminhados ao Bloco.</span>
     <span id="homeBadgeRegulacao" class="cpam-home-badge" hidden><i class="fa-solid fa-inbox"></i><span></span></span>
   </a>
-  <a id="homeCardBiopsias" href="#" onclick="event.preventDefault();navegarSistema('controleBiopsias')" class="cpam-home-card group" data-home-tone="red" aria-label="Abrir Controle de Biópsias">
+  <a id="homeCardBiopsias" href="#" onclick="event.preventDefault();navegarSistema('controleBiopsias')" class="cpam-home-card group" data-home-tone="green" aria-label="Abrir Controle de Biópsias">
     <span class="cpam-home-top"><span class="cpam-home-icon"><i class="fa-solid fa-microscope" aria-hidden="true"></i></span><span class="cpam-home-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></span>
     <span class="cpam-home-title">Controle de Biópsias</span><span class="cpam-home-description">Acompanhe solicitações, envio de amostras e resultados anatomopatológicos.</span>
   </a>
@@ -7645,7 +7632,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 
 
 <!-- RESUMO DE PACIENTES -->
-        <section id="homePatientSummary" class="mb-2 hidden" style="display:none!important" aria-hidden="true"><div class="inline-flex items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
+        <section id="homePatientSummary" class="mb-2"><div class="inline-flex items-center gap-4 rounded-2xl border border-slate-200 bg-white px-5 py-4 shadow-sm">
             <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-xl text-teal-700"><i class="fa-solid fa-users"></i></div>
             <div><p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pacientes cadastrados</p><h3 id="dashTotal" class="mt-1 text-2xl font-bold text-slate-800">0</h3></div>
         </div></section>
@@ -7702,7 +7689,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 
 
         <!-- FORMULÁRIO COMPLETO DE CADASTRO -->
-        <section id="secFormulario" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-md p-6 transition-all duration-300" style="display:none!important" aria-hidden="true">
+        <section id="secFormulario" class="hidden bg-white rounded-2xl border border-slate-200/90 shadow-md p-6 transition-all duration-300">
             <div class="flex justify-between items-center border-b border-slate-100 pb-4 mb-6">
                 <div>
                     <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
@@ -8371,7 +8358,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
       </div>
     </section>
     <!-- PÁGINA DEDICADA DE REGISTRO E EDIÇÃO DE CIRURGIA -->
-    <section id="secCadastroCirurgia" class="hidden w-full space-y-4" style="display:none!important" aria-hidden="true" aria-labelledby="tituloModalCirurgia">
+    <section id="secCadastroCirurgia" class="hidden w-full space-y-4" aria-labelledby="tituloModalCirurgia">
       <div class="w-full rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div class="cpam-sticky-context cpam-compact-page-header">
           <div class="cpam-page-heading">
@@ -8411,13 +8398,14 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
               <div class="lg:col-span-3"><label for="cir_fim" class="label-cirurgia">Horário Fim</label><input id="cir_fim" type="time" class="campo-cirurgia"></div>
               <div class="lg:col-span-4"><label for="cir_sala" class="label-cirurgia">Local da Cirurgia</label><select id="cir_sala" class="campo-cirurgia"><option value="">Selecione</option><option value="BLOCO CIRÚRGICO">Bloco Cirúrgico</option><option value="PEQUENAS CIRURGIAS">Pequenas Cirurgias</option></select></div>
               <div class="lg:col-span-4"><label for="cir_turno_cirurgico" class="label-cirurgia">Turno</label><select id="cir_turno_cirurgico" class="campo-cirurgia"><option value="">Selecione</option><option value="MANHÃ">Manhã</option><option value="TARDE">Tarde</option><option value="NOITE">Noite</option><option value="MADRUGADA">Madrugada</option></select></div>
-              <div class="lg:col-span-4"><label for="cir_opme_necessaria" class="label-cirurgia">OPME necessária?</label><select id="cir_opme_necessaria" class="campo-cirurgia" onchange="document.getElementById('cir_opme_descricao_wrap').classList.toggle('hidden',this.value!=='true')"><option value="">Não informado</option><option value="true">Sim</option><option value="false">Não</option></select></div>
-              <div id="cir_opme_descricao_wrap" class="hidden lg:col-span-12"><label for="cir_opme_descricao" class="label-cirurgia">Descrição da OPME</label><textarea id="cir_opme_descricao" rows="2" class="campo-cirurgia min-h-[4.5rem] resize-y" placeholder="Descreva os materiais / OPME necessários"></textarea></div>
+              <div class="lg:col-span-4"><label for="cir_opme_necessaria" class="label-cirurgia">OPME necessária?</label><select id="cir_opme_necessaria" class="campo-cirurgia" onchange="document.getElementById('cir_opme_descricao').classList.toggle('hidden',this.value!=='true')"><option value="">Não informado</option><option value="true">Sim</option><option value="false">Não</option></select></div>
+              <div class="hidden lg:col-span-12"><label for="cir_opme_descricao" class="label-cirurgia">Descrição da OPME</label><input id="cir_opme_descricao" class="campo-cirurgia" placeholder="Materiais / OPME"></div>
               <div class="lg:col-span-4"><label for="cir_especialidade" class="label-cirurgia">Especialidade Médica *</label><select id="cir_especialidade" required class="campo-cirurgia"><option value="">Selecione</option><option>CIRURGIA GERAL</option><option>PEQUENAS CIRURGIAS</option><option>ORTOPEDIA</option><option>OTORRINOLARINGOLOGIA</option><option>NEUROCIRURGIA</option><option>ODONTOLOGIA</option><option>PLÁSTICA</option><option>OFTALMOLOGIA</option><option>VASCULAR</option><option>OUTRA</option></select></div>
               <div class="lg:col-span-4"><label for="cir_carater" class="label-cirurgia">Caráter da Cirurgia *</label><select id="cir_carater" required class="campo-cirurgia"><option value="">Selecione</option><option value="ELETIVA">Eletiva</option><option value="URGENCIA">Urgência</option><option value="EMERGENCIA">Emergência</option></select></div>
-              <div class="lg:col-span-4">
-                <label for="cir_status" class="label-cirurgia font-bold text-slate-800">Status da Cirurgia *</label>
-                <select id="cir_status" required onchange="aoMudarStatusCirurgiaModal()" class="campo-cirurgia border border-slate-300 bg-white font-semibold focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"><option value="">Selecione</option><option value="REALIZADA">Realizada</option><option value="CANCELADA">Cancelada</option></select>
+              <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3 lg:col-span-4">
+                <label for="cir_status" class="label-cirurgia font-extrabold text-slate-900">Status da Cirurgia *</label>
+                <select id="cir_status" required onchange="aoMudarStatusCirurgiaModal()" class="campo-cirurgia border-2 border-amber-300 bg-white font-bold shadow-sm focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"><option value="">Selecione</option><option value="REALIZADA">Realizada</option><option value="CANCELADA">Cancelada</option></select>
+                <p class="mt-1 text-[10px] font-medium text-slate-600">Selecione o desfecho do procedimento.</p>
               </div>
               <div class="lg:col-span-8 relative"><label for="cir_procedimento" class="label-cirurgia">Procedimento Realizado *</label><input id="cir_procedimento" required class="campo-cirurgia" placeholder="Digite o nome ou código para pesquisar no catálogo" autocomplete="off" oninput="buscarProcedimentosCatalogo()"><input type="hidden" id="cir_procedimento_catalogo_codigo"><div id="resultadosProcedimentosCatalogo" class="hidden absolute z-[120] mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl"></div><p class="mt-1 text-[10px] text-slate-500">Pesquise pelo nome ou código. Se não encontrar, você pode informar o procedimento manualmente.</p></div>
               <div class="lg:col-span-4"><label for="cir_codigo" class="label-cirurgia">Código TUSS / SUS</label><input id="cir_codigo" class="campo-cirurgia" placeholder="Código" oninput="document.getElementById('cir_procedimento_catalogo_codigo').value=''"></div>
@@ -8681,7 +8669,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
 
     <!-- SCRIPT DE LÓGICA E INTEGRAÇÃO -->
 
-    <script src="/assets/app-main.20261216.v6.js?v=20261217-16"></script>
+    <script src="/assets/app-main.20261216.v6.js?v=20261217-04"></script>
 
     <script>
       /* Expande o cabeçalho no topo e o compacta após iniciar a rolagem. */
@@ -10129,31 +10117,20 @@ async function cpamRemoverPermissaoSelecionada(key){
 #secInicio .cpam-home-title{display:-webkit-box!important;width:100%!important;min-width:0!important;margin:0!important;overflow:hidden!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;color:#1e293b!important;font-size:16px!important;font-weight:600!important;line-height:1.3!important;letter-spacing:0!important;overflow-wrap:anywhere!important}
 #secInicio .cpam-home-description{display:block!important;width:100%!important;min-width:0!important;flex:1 1 auto!important;color:#64748b!important;font-size:12px!important;line-height:1.5!important;overflow-wrap:anywhere!important}
 #secInicio .cpam-home-badge{margin-top:2px!important}
-/* Paleta definitiva do Acesso Rápido — seletor mais específico que neutraliza estilos legados. */
-#secInicio .cpam-home-card[data-home-tone="green"],
-#secInicio .cpam-home-card[href="/pesquisar-paciente"],
-#secInicio .cpam-home-card[href="/pacientes-agendados-hoje"],
-#secInicio .cpam-home-card[href="/mapa-cirurgico"]{border-left:5px solid #166534!important}
-#secInicio .cpam-home-card[data-home-tone="green"] .cpam-home-icon,
-#secInicio .cpam-home-card[href="/pesquisar-paciente"] .cpam-home-icon,
-#secInicio .cpam-home-card[href="/pacientes-agendados-hoje"] .cpam-home-icon,
-#secInicio .cpam-home-card[href="/mapa-cirurgico"] .cpam-home-icon{background:#dcfce7!important;border:1px solid #bbf7d0!important;color:#14532d!important}
-#secInicio .cpam-home-card[href="/pendencias-bloco"]{border-left:5px solid #c2410c!important}
-#secInicio .cpam-home-card[href="/pendencias-bloco"] .cpam-home-icon{background:#ffedd5!important;border:1px solid #fed7aa!important;color:#9a3412!important}
-#secInicio .cpam-home-card[href="/pacientes-regulados"]{border-left:5px solid #1d4ed8!important}
-#secInicio .cpam-home-card[href="/pacientes-regulados"] .cpam-home-icon{background:#dbeafe!important;border:1px solid #bfdbfe!important;color:#1e40af!important}
-#secInicio #homeCardBiopsias{border-left:5px solid #b91c1c!important}
-#secInicio #homeCardBiopsias .cpam-home-icon{background:#fee2e2!important;border:1px solid #fecaca!important;color:#991b1b!important}
-#secInicio #homeCardGastro{border-left:5px solid #6d28d9!important}
-#secInicio #homeCardGastro .cpam-home-icon{background:#ede9fe!important;border:1px solid #ddd6fe!important;color:#5b21b6!important}
-#secInicio .cpam-home-card[data-home-tone="green"]:hover{border-left-color:#14532d!important}
-#secInicio .cpam-home-card[href="/pendencias-bloco"]:hover{border-left-color:#9a3412!important}
-#secInicio .cpam-home-card[href="/pacientes-regulados"]:hover{border-left-color:#1e40af!important}
-#secInicio #homeCardBiopsias:hover{border-left-color:#991b1b!important}
-#secInicio #homeCardGastro:hover{border-left-color:#5b21b6!important}
-/* Uma seção oculta nunca pode reaparecer por regras de layout internas. */
-#secCadastroCirurgia.hidden{display:none!important}
-#secInicio.hidden{display:none!important}
+#secInicio .cpam-home-card[href="/pesquisar-paciente"]{border-left-color:#166534!important}
+#secInicio .cpam-home-card[href="/pesquisar-paciente"] .cpam-home-icon{background:#ecfdf5!important;border-color:#bbf7d0!important;color:#166534!important}
+#secInicio .cpam-home-card[href="/pacientes-agendados-hoje"]{border-left-color:#0284c7!important}
+#secInicio .cpam-home-card[href="/pacientes-agendados-hoje"] .cpam-home-icon{background:#f0f9ff!important;border-color:#bae6fd!important;color:#0284c7!important}
+#secInicio .cpam-home-card[href="/mapa-cirurgico"]{border-left-color:#4f46e5!important}
+#secInicio .cpam-home-card[href="/mapa-cirurgico"] .cpam-home-icon{background:#eef2ff!important;border-color:#c7d2fe!important;color:#4f46e5!important}
+#secInicio .cpam-home-card[href="/pendencias-bloco"]{border-left-color:#d97706!important}
+#secInicio .cpam-home-card[href="/pendencias-bloco"] .cpam-home-icon{background:#fffbeb!important;border-color:#fde68a!important;color:#d97706!important}
+#secInicio .cpam-home-card[href="/pacientes-regulados"]{border-left-color:#0d9488!important}
+#secInicio .cpam-home-card[href="/pacientes-regulados"] .cpam-home-icon{background:#f0fdfa!important;border-color:#99f6e4!important;color:#0d9488!important}
+#secInicio #homeCardBiopsias{border-left-color:#e11d48!important}
+#secInicio #homeCardBiopsias .cpam-home-icon{background:#fff1f2!important;border-color:#fecdd3!important;color:#e11d48!important}
+#secInicio #homeCardGastro{border-left-color:#7c3aed!important}
+#secInicio #homeCardGastro .cpam-home-icon{background:#f5f3ff!important;border-color:#ddd6fe!important;color:#7c3aed!important}
 @media(min-width:640px){#secInicio{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(min-width:1024px){#secInicio{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}}
 @media(max-width:639px){

@@ -232,19 +232,6 @@ async function cpamCarregarModulosClinicos(){
   })().catch(error=>{cpamModulosClinicosPromise=null;throw error;});
   return cpamModulosClinicosPromise;
 }
-        function cpamOcultarFormulariosDeRegistroInicial(){
-            document.body.classList.remove('cpam-cirurgia-aberta');
-            // O registro de cirurgia nunca integra a página inicial. Só abrirModalCirurgia()
-            // pode exibi-lo, após uma ação explícita do usuário.
-            ['secCadastroCirurgia','secFormulario'].forEach(id=>{
-                const tela=document.getElementById(id);
-                if(!tela)return;
-                tela.classList.remove('cpam-registro-autorizado');
-                tela.classList.add('hidden');
-                tela.style.setProperty('display','none','important');
-                tela.setAttribute('aria-hidden','true');
-            });
-        }
         async function ativarSessao(usuario){
             if(carregandoPerfil||(usuarioAtual&&usuarioAtual.id===usuario.id&&perfilAtual))return;
             if(!cpamStartSessionControl(usuario.id,false)){
@@ -260,9 +247,7 @@ async function cpamCarregarModulosClinicos(){
                 if(!perfil)throw new Error('Seu cadastro de acesso existe, mas o perfil ainda não foi criado. Solicite ao administrador a sincronização do seu usuário.');
                 if(!perfil.nickname&&(usuario.app_metadata?.provider==='google'||usuario.identities?.some(function(identidade){return identidade.provider==='google';}))){mostrarConfiguracaoNicknameGoogle(usuario);return;}
                 if(!perfil.active){await supabaseClient.auth.signOut();mostrarLogin();mostrarMensagemAuth('Seu cadastro foi recebido, mas seu acesso ainda não está liberado. Para solicitar a autorização, avise o administrador do sistema ou a coordenação do seu setor. Informe seu nome e o e-mail usado no cadastro. Você só poderá entrar após a liberação.',true);return;}
-                usuarioAtual=usuario;perfilAtual=perfil;await cpamCarregarPermissoesUsuario();regularAtualizarPermissaoGerenciarOrientacoes();
-                // A consulta de vínculo Gastro não bloqueia a abertura do sistema; o menu é atualizado assim que o resultado chegar.
-                void atualizarAcessoGastro();
+                usuarioAtual=usuario;perfilAtual=perfil;await atualizarAcessoGastro();await cpamCarregarPermissoesUsuario();regularAtualizarPermissaoGerenciarOrientacoes();
                 if(caminhoAtual()==='/'||caminhoAtual()==='/login')definirRota('/inicio',true);
                 document.getElementById('authScreen').classList.add('hidden');document.getElementById('appShell').classList.remove('hidden');
                 const nomeExibicao=perfil.full_name||usuario.user_metadata?.full_name||usuario.email||perfil.email||'Usuário';
@@ -287,11 +272,7 @@ async function cpamCarregarModulosClinicos(){
                 cpamAplicarPermissoesMenu();
                 document.getElementById('secPacientes').classList.add('hidden');document.getElementById('secHistoricoCirurgias').classList.add('hidden');
                 document.getElementById('secCadastroPaciente').classList.add('hidden');document.getElementById('secFormulario').classList.add('hidden');
-                atualizarBadgeConexao(true,'Sessão autenticada');atualizarBadgeVITAI('desconhecido','VERIFICAÇÃO NÃO SOLICITADA');
-                // Limpeza síncrona antes de resolver a rota evita qualquer flash do formulário
-                // durante a restauração da sessão e a montagem do Acesso Rápido.
-                cpamOcultarFormulariosDeRegistroInicial();
-                resolverRotaAtual();
+                atualizarBadgeConexao(true,'Sessão autenticada');atualizarBadgeVITAI('desconhecido','VERIFICAÇÃO NÃO SOLICITADA');resolverRotaAtual();
             }catch(error){console.error(error);await supabaseClient.auth.signOut();mostrarLogin();mostrarMensagemAuth('Não foi possível validar seu perfil: '+error.message);}
             finally{carregandoPerfil=false;}
         }
@@ -1198,21 +1179,12 @@ async function entrar(evento){
             abrirModalCirurgia(null);
         }
         function fecharModalCirurgia(preservarHistorico=false){
-            document.body.classList.remove('cpam-cirurgia-aberta');
-            // Fechar visualmente ANTES de history.back(): a navegação pode restaurar
-            // uma tela anterior sem executar novamente o restante desta função.
-            const secaoRegistroFechar=document.getElementById('secCadastroCirurgia');
-            if(secaoRegistroFechar){
-                secaoRegistroFechar.classList.remove('cpam-registro-autorizado');
-                secaoRegistroFechar.classList.add('hidden');
-                secaoRegistroFechar.style.setProperty('display','none','important');
-                secaoRegistroFechar.setAttribute('aria-hidden','true');
-            }
             const estado=history.state||{},rota=caminhoAtual();
             const podeVoltarHistorico=estado.cpamModalCirurgia===true||
                 (typeof estado.rotaAnterior==='string'&&estado.rotaAnterior.startsWith('/')&&estado.rotaAnterior!=='/login'&&
                 ( /\/cirurgias\/[^/]+\/editar$/.test(rota)||rota.startsWith('/pendenciarespostabloco/') ));
             if(podeVoltarHistorico&&!preservarHistorico){history.back();return;}
+            document.getElementById('secCadastroCirurgia').classList.add('hidden');
             document.getElementById('avisoAgendamentoVinculado')?.remove();
             agendamentoEletivoAtual=null;
             const destinos={detalhes:'secDetalhesCirurgia',cadastroPaciente:'secCadastroPaciente',historico:'secHistoricoCirurgias',pesquisa:'secPacientes',pacientesHoje:'secPacientesAgendadosHoje',secAgendamentosEletivos:'secAgendamentosEletivos',secPacientesRegulados:'secPacientesRegulados',secPendenciasBloco:'secPendenciasBloco'};
@@ -1959,7 +1931,7 @@ async function entrar(evento){
             // telas antes de qualquer consulta assíncrona (catálogos/VITAI/biópsia).
             ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
             const telaRegistro=document.getElementById('secCadastroCirurgia');
-            if(telaRegistro){telaRegistro.classList.add('cpam-registro-autorizado');document.body.classList.add('cpam-cirurgia-aberta');telaRegistro.classList.remove('hidden');telaRegistro.style.removeProperty('display');telaRegistro.setAttribute('aria-hidden','false');}
+            telaRegistro?.classList.remove('hidden');
             if(!telaRegistro){exibirToast('A tela de registro não foi encontrada. Atualize a página e tente novamente.','erro');return;}
             telaAnteriorCirurgia=origemVisivel==='secDetalhesCirurgia'?'detalhes':origemVisivel==='secCadastroPaciente'?'cadastroPaciente':origemVisivel==='secHistoricoCirurgias'?'historico':origemVisivel==='secPacientesAgendadosHoje'?'pacientesHoje':origemVisivel;
             const rotaRegistroAtual=caminhoAtual();
@@ -2474,20 +2446,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         }
         function toggleFormulario(){
             if(!perfilAtual||!['administrador','coordenacao','cadastro'].includes(perfilAtual.role))return;
-            const sec=document.getElementById('secFormulario');if(!sec)return;
-            const abrir=sec.classList.contains('hidden')||getComputedStyle(sec).display==='none';
-            if(abrir){
-                sec.classList.add('cpam-registro-autorizado');
-                document.body.classList.add('cpam-cirurgia-aberta');
-                sec.classList.remove('hidden');sec.style.removeProperty('display');
-                sec.setAttribute('aria-hidden','false');
-                sec.scrollIntoView({behavior:'smooth'});
-            }else{
-                sec.classList.remove('cpam-registro-autorizado');
-                sec.classList.add('hidden');sec.style.setProperty('display','none','important');
-                sec.setAttribute('aria-hidden','true');
-                document.body.classList.remove('cpam-cirurgia-aberta');
-            }
+            const sec=document.getElementById('secFormulario');sec.classList.toggle('hidden');if(!sec.classList.contains('hidden'))sec.scrollIntoView({behavior:'smooth'});
         }
         function aoMudarSituacao(){
             const cancelada=document.getElementById('Situaçao').value==='CANCELADA';
@@ -2895,9 +2854,6 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         }
         function resolverRotaAtual(){
             const caminho=caminhoAtual();
-            // Toda mudança/restauração de rota começa fechando os formulários de cirurgia.
-            // As rotas especiais de edição/resposta reabrem o modal somente após validar o registro.
-            cpamOcultarFormulariosDeRegistroInicial();
             // Em qualquer rota interna diferente da página inicial, o Acesso Rápido deve ficar oculto.
             if(perfilAtual && caminho!=='/' && caminho!=='/login' && caminho!=='/inicio'){
                 const inicio=document.getElementById('secInicio');
@@ -4732,22 +4688,9 @@ function renderizarPacientesAgendadosHoje(){
         }
 
         function navegarSistema(destino,atualizarHistorico=true){
-            // Ao trocar de módulo, o registro de cirurgia deixa de ter autorização para aparecer.
-            document.body.classList.remove('cpam-cirurgia-aberta');
             // Módulos clínicos não bloqueiam o login nem a abertura do Acesso Rápido.
             // Carregá-los somente quando o usuário entrar em uma área que depende deles.
             window.__cpamDestinoSolicitado=destino;
-            // O formulário dedicado só pode ficar visível durante abrirModalCirurgia().
-            // Ocultá-lo antes de qualquer retorno antecipado (inclusive carga sob demanda).
-            ['secCadastroCirurgia','secFormulario'].forEach(id=>{
-                const formulario=document.getElementById(id);
-                if(formulario){
-                    formulario.classList.remove('cpam-registro-autorizado');
-                    formulario.classList.add('hidden');
-                    formulario.style.setProperty('display','none','important');
-                    formulario.setAttribute('aria-hidden','true');
-                }
-            });
             const destinosClinicosComModulos=['controleBiopsias','pendenciasBloco'];
             if(destinosClinicosComModulos.includes(destino)&&!window.__cpamModulosClinicosCarregados){
                 if(!window.__cpamCarregamentoClinicoEmCurso){
@@ -4812,8 +4755,8 @@ function renderizarPacientesAgendadosHoje(){
                 if(resultadoSISREG)resultadoSISREG.classList.add('hidden');
             }
             if(cpamUltimoDestinoVisivel&&cpamUltimoDestinoVisivel!==destino)cpamScrollTelas.set(cpamUsuarioCache+':'+cpamUltimoDestinoVisivel,window.scrollY);
-            ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias','homePatientSummary'].forEach(function(id){const el=document.getElementById(id);if(el){el.classList.add('hidden');if(['secFormulario','secCadastroCirurgia','homePatientSummary'].includes(id))el.style.setProperty('display','none','important');}});
-            if(destino==='inicio'){cpamOcultarFormulariosDeRegistroInicial();document.getElementById('secInicio').classList.remove('hidden');document.getElementById('secInicio').style.removeProperty('display');if(agendaEletivaRegistros.length)atualizarBadgesAcessoRapido();}
+            ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(function(id){const el=document.getElementById(id);if(el)el.classList.add('hidden');});
+            if(destino==='inicio'){document.getElementById('secInicio').classList.remove('hidden');if(agendaEletivaRegistros.length)atualizarBadgesAcessoRapido();}
             else if(destino==='agendamentos'){document.getElementById('secAgendamentosEletivos').classList.remove('hidden');cpamAcompanharTarefa(()=>inicializarAgendaEletiva());}
             else if(destino==='pacientesAgendadosHoje'){document.getElementById('secPacientesAgendadosHoje').classList.remove('hidden');cpamExecutarComLoading(()=>inicializarPacientesAgendadosHoje(),0).catch(erro=>console.error('Erro ao atualizar as cirurgias do dia:',erro));}
             else if(destino==='pendenciasBloco'){document.getElementById('secPendenciasBloco').classList.remove('hidden');pendenciasBlocoPagina=1;const tabela=document.getElementById('pendenciasBlocoTabela');if(tabela)tabela.innerHTML='<div class="py-8 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando pendências...</div>';void cpamExecutarComLoading(()=>carregarPendenciasBloco(),150).catch(erro=>{console.error('Falha ao iniciar Pendências do Bloco:',erro);const lista=document.getElementById('pendenciasBlocoTabela');if(lista)lista.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><strong>Não foi possível carregar as pendências.</strong><p class="mt-1 text-xs">'+escaparHtml(erro?.message||'Tente atualizar a tela.')+'</p></div>';});if(typeof window.cpamBiopsiasCarregarPendenciasBloco==='function')void window.cpamBiopsiasCarregarPendenciasBloco();}
@@ -4832,7 +4775,7 @@ function renderizarPacientesAgendadosHoje(){
             else if(destino==='agendaProcedimentos'){document.getElementById('secAgendaProcedimentos').classList.remove('hidden');cpamAcompanharTarefa(()=>agendaProcedimentosInicializar());}
             else if(destino==='gastro'){document.getElementById('secGastro').classList.remove('hidden');document.getElementById('gastroPainelPrincipal').classList.remove('hidden');document.getElementById('gastroPesquisaPacientes').classList.add('hidden');document.getElementById('gastroProntuarioPaciente').classList.add('hidden');document.getElementById('gastroListaPacientesRoute').classList.remove('hidden');document.getElementById('gastroAdminVinculos').classList.remove('hidden');document.getElementById('gastroFluxoTrabalho').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarGastro());const laudoRota=new URLSearchParams(location.search).get('laudo');if(laudoRota)cpamAcompanharTarefa(()=>gastroAbrirEditorLaudo(laudoRota));}
             else if(destino==='gastroPacientes'){document.getElementById('secGastro').classList.remove('hidden');document.getElementById('gastroPainelPrincipal').classList.add('hidden');document.getElementById('gastroPesquisaPacientes').classList.remove('hidden');document.getElementById('gastroProntuarioPaciente').classList.add('hidden');document.getElementById('gastroListaPacientesRoute').classList.remove('hidden');document.getElementById('gastroEditorLaudo').classList.add('hidden');document.getElementById('gastroEditorEDA').classList.add('hidden');document.getElementById('gastroEditorColon').classList.add('hidden');document.getElementById('gastroTodosDocumentos').classList.add('hidden');document.getElementById('gastroArquivoHistorico').classList.add('hidden');document.getElementById('gastroAdminVinculos').classList.add('hidden');document.getElementById('gastroFluxoTrabalho').classList.add('hidden');cpamAcompanharTarefa(()=>gastroCarregarPacientesPesquisa());}
-            else if(destino==='registro'){const formulario=document.getElementById('secFormulario');formulario.classList.remove('hidden');formulario.style.removeProperty('display');}
+            else if(destino==='registro'){document.getElementById('secFormulario').classList.remove('hidden');}
             else if(destino==='medicos'){document.getElementById('secProfissionais').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarProfissionais());}
             else if(destino==='pesquisa'){document.getElementById('secPacientes').classList.remove('hidden');cpamExecutarComLoading(()=>carregarPacientes(),1000).catch(erro=>console.error('Erro ao carregar a pesquisa de pacientes:',erro));}
             else if(destino==='novoPaciente'){cpamTelasExecutarUmaVez('novoPaciente',()=>{pacienteHistoricoAtual=null;return abrirCadastroPaciente();},0);}
