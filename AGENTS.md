@@ -584,3 +584,50 @@ Esta regra vale para todas as telas, módulos, rotas, componentes, consultas ao 
 - **Integridade dos dados por tela:** as versões desktop e mobile de uma mesma tela devem consumir a mesma fonte/cache de dados carregados para aquele contexto. Não usar caches globais de outra tela quando a consulta sob demanda mantém dados em caches próprios.
 - Antes de exibir registros, carregar e associar todas as informações necessárias por chave correta (por exemplo, paciente e profissional responsável); validar os vínculos e oferecer fallback apenas para campos equivalentes da própria solicitação ou registro cirúrgico. Não apresentar nome ou médico como ausente apenas porque a versão mobile consultou um cache diferente.
 - Ao alterar a estratégia de carregamento, revisar todos os caminhos de renderização (desktop, mobile, impressão e ações) para garantir paridade de dados, sem ampliar consultas para outras telas.
+
+## Protocolo obrigatório: erros que um agente não pode cometer
+
+Estas regras são obrigatórias para qualquer alteração no Cirurgias_CPAM. O objetivo é impedir que uma correção localizada provoque falhas em outras telas ou comprometa o funcionamento geral do sistema.
+
+### Erros proibidos
+
+1. **Não alterar a aplicação inteira para corrigir uma tela.** Nunca usar seletores CSS globais, manipulações amplas do DOM, regras genéricas ou mudanças em componentes compartilhados sem comprovar que o escopo é realmente compartilhado e avaliar todas as telas que dependem dele.
+2. **Não fazer correções por tentativa e erro em produção.** Não inserir CSS, JavaScript, regex ou substituições automáticas sem localizar a causa, entender o trecho completo e conferir o resultado da alteração.
+3. **Não usar regex ou substituição textual ampla como substituto de análise de código.** Antes de editar, identificar a função, o componente, o ciclo de vida e os limites exatos do trecho. Conferir o diff para detectar alterações inesperadas.
+4. **Não deixar formulários, modais ou componentes de uma tela aparecerem em outras rotas.** Respeitar o roteamento e o ciclo de montagem/desmontagem. Não mover elementos para contêineres globais, não duplicar nós e não manter componentes ocultos ou ativos fora da tela a que pertencem, salvo arquitetura explicitamente existente e validada.
+5. **Não inicializar a mesma funcionalidade mais de uma vez.** Evitar listeners, observers, timers, consultas, inicializações e handlers duplicados. Ao sair de uma tela, limpar somente os recursos que ela criou e impedir que respostas assíncronas antigas atualizem outra tela.
+6. **Não alterar regras de negócio, permissões, RLS, dados, integrações ou fluxos clínicos para resolver um problema visual ou de navegação.** A correção deve permanecer no nível responsável pelo defeito.
+7. **Não remover, sobrescrever ou simplificar código funcional sem necessidade comprovada.** Não substituir arquivos inteiros quando uma alteração localizada for suficiente. Não apagar histórico, validações, campos ou ações existentes.
+8. **Não fazer várias mudanças independentes no mesmo ciclo de correção.** Separar os problemas, fazer uma alteração pequena por vez e validar antes de iniciar a próxima.
+9. **Não publicar sem verificar a integridade da alteração.** Conferir sintaxe, imports, referências, eventos, fluxo de navegação, diff completo e ausência de erros introduzidos. Executar os testes disponíveis e não declarar testes que não foram realizados.
+10. **Não presumir que um commit na branch main significa que a produção já foi atualizada.** Confirmar o estado do deploy antes de afirmar que a versão está publicada ou disponível.
+11. **Não fazer rollback para um ponto incerto nem apagar histórico.** Identificar o commit exato solicitado, preservar o histórico e conferir o conteúdo restaurado antes de atualizar a branch. Se o alvo não estiver claro, perguntar antes de agir.
+12. **Não declarar uma correção concluída apenas porque o código foi alterado.** Distinguir claramente: alteração feita, commit enviado, deploy concluído e comportamento verificado no navegador. São etapas diferentes.
+
+### Protocolo obrigatório para alterações em rotas, telas e formulários
+
+Antes de editar:
+- Mapear a rota afetada, o componente/formulário responsável por sua renderização e os pontos de entrada compartilhados.
+- Pesquisar todas as referências ao identificador do componente, às funções de montagem, aos seletores e aos eventos envolvidos.
+- Verificar se o componente é inserido por HTML estático, renderização dinâmica, modal, portal ou inicialização global.
+- Identificar como a tela é desmontada e como listeners, estados e requisições são encerrados.
+
+Depois de editar:
+- Conferir o diff linha por linha e confirmar que a mudança ficou restrita ao escopo planejado.
+- Validar a rota corrigida e também outras rotas que compartilham o layout, o script ou os componentes afetados.
+- Navegar entre módulos em sequência e verificar que o formulário da cirurgia só aparece na tela correta, não reaparece após trocar de rota e não é duplicado ao retornar.
+- Testar atualização direta da página, primeiro acesso, retorno à tela e navegação rápida entre módulos.
+- Verificar console, erros de carregamento e funcionamento dos botões principais. Se não for possível executar a verificação no navegador, informar essa limitação explicitamente.
+
+### Regra especial após incidente crítico
+
+Se uma alteração causar tela em branco, crash, formulário aparecendo em todas as rotas, perda de navegação ou falha generalizada:
+- Interromper imediatamente novas tentativas de correção sobre o código instável.
+- Não empilhar novos remendos CSS/JavaScript nem fazer alterações adicionais por suposição.
+- Identificar o último commit comprovadamente estável e o primeiro commit que introduziu o problema, comparando os diffs.
+- Se for necessário restaurar, confirmar com o responsável o ponto de restauração quando houver qualquer ambiguidade; preservar o histórico e verificar o conteúdo restaurado.
+- Só retomar a correção depois de confirmar que a aplicação voltou ao estado estável e de localizar a causa original.
+- Fazer a correção mínima, em etapa isolada, e validar rotas afetadas e não afetadas antes de publicar.
+
+**Princípio inegociável:** nenhuma correção é aceitável se resolver uma tela à custa de quebrar outra. Na dúvida, interromper, investigar e pedir confirmação — nunca improvisar em produção.
+
