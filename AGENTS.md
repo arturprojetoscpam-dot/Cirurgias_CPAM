@@ -631,3 +631,81 @@ Se uma alteração causar tela em branco, crash, formulário aparecendo em todas
 
 **Princípio inegociável:** nenhuma correção é aceitável se resolver uma tela à custa de quebrar outra. Na dúvida, interromper, investigar e pedir confirmação — nunca improvisar em produção.
 
+
+
+## Erros críticos que não podem ser cometidos
+
+Estas regras são obrigatórias para qualquer agente que altere o Cirurgias_CPAM. O objetivo é impedir que uma correção localizada provoque falhas em outras telas, perda de dados, indisponibilidade ou regressões em funcionalidades já aprovadas.
+
+### 1. Nunca comprometer a versão estável
+- A versão funcional mais recente é sempre a referência para qualquer alteração.
+- Antes de editar, identificar e preservar o estado atual de `main`.
+- Nunca substituir uma versão funcional por uma cópia antiga ou incompleta.
+- Não realizar alterações experimentais diretamente em produção sem análise de impacto e possibilidade de reversão.
+- Não executar rollback sem identificar precisamente a versão de destino e confirmar o que será perdido ou restaurado.
+- Preservar o histórico de commits. Não reescrever o histórico da branch `main`.
+
+### 2. Nunca permitir que uma tela interfira em outra
+- Cada rota deve exibir exclusivamente os componentes pertencentes àquela rota.
+- Não inserir formulários, modais, cards ou seções de um módulo em contêineres globais compartilhados.
+- Não utilizar seletores CSS genéricos para esconder ou exibir componentes de outros módulos.
+- Não resolver problemas de navegação com regras globais de CSS, manipulação indiscriminada do DOM ou ocultação visual de elementos.
+- Antes de alterar a montagem de uma tela, identificar quem cria, remove, oculta e exibe seus componentes.
+- Ao sair de uma rota, impedir que carregamentos assíncronos antigos modifiquem a tela atual.
+- Formulários de cadastro e edição devem aparecer somente nas rotas e condições autorizadas.
+
+### 3. Nunca fazer correções sem identificar a causa
+- Não aplicar correções por tentativa e erro em produção.
+- Não adicionar CSS, JavaScript, expressões regulares ou observadores de DOM apenas para contornar um sintoma.
+- Investigar a origem do problema antes de modificar o código.
+- Identificar todos os pontos que controlam a funcionalidade, inclusive eventos, estado, navegação, carregamento assíncrono e persistência.
+- Não considerar uma correção concluída apenas porque o erro deixou de aparecer em uma tela.
+
+### 4. Nunca alterar mais do que foi solicitado
+- Fazer alterações pequenas, localizadas e com escopo definido.
+- Não refatorar módulos não relacionados à solicitação.
+- Não substituir arquivos inteiros quando for possível alterar somente os trechos necessários.
+- Não duplicar funções, eventos, componentes, consultas ou regras de negócio.
+- Não modificar componentes compartilhados sem verificar o impacto em todas as telas que os utilizam.
+- Não remover campos, permissões, validações, integrações ou funcionalidades existentes sem autorização expressa.
+
+### 5. Nunca comprometer salvamento ou integridade dos dados
+- Não informar que um registro foi salvo antes de confirmar o resultado da persistência no banco.
+- Não limpar formulários antes de confirmar o salvamento.
+- Não permitir que uma segunda tentativa de salvamento gere duplicidade.
+- Preservar os dados preenchidos quando ocorrer erro de gravação.
+- Não alterar estruturas, tabelas, políticas RLS ou funções do banco sem avaliar os fluxos dependentes.
+- Não substituir dados existentes por valores vazios ou presumidos.
+- Preservar histórico, autoria, datas, auditoria e rastreabilidade.
+
+### 6. Nunca prejudicar o desempenho para corrigir uma tela
+- Não carregar módulos inteiros antecipadamente.
+- Não criar consultas repetitivas, polling ou atualizações automáticas sem necessidade.
+- Não buscar grandes volumes de dados quando a tela precisa de apenas uma parte.
+- Não criar caches globais que misturem dados de usuários, módulos ou contextos diferentes.
+- Cancelar ou ignorar respostas assíncronas que já não correspondam à tela ou aos filtros atuais.
+
+### 7. Verificações obrigatórias antes de publicar
+Antes de considerar uma alteração pronta:
+1. Verificar a sintaxe e a integridade dos arquivos modificados.
+2. Conferir se a aplicação inicia e se o login continua funcionando.
+3. Abrir a rota modificada diretamente e também pela navegação interna.
+4. Percorrer os demais módulos para verificar se nenhum componente indevido apareceu.
+5. Testar desktop e dispositivos móveis.
+6. Testar abertura, fechamento, edição e salvamento dos componentes afetados.
+7. Confirmar que os dados persistem após sair e retornar à tela.
+8. Verificar o console e as requisições com erros.
+9. Comparar o comportamento com a versão estável anterior.
+10. Confirmar o resultado da publicação antes de informar que a produção foi atualizada.
+
+Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou restaurar a versão estável.
+
+### 8. Regra especial para alterações de navegação, rotas e montagem de componentes
+- Alterações no roteamento, contêineres globais, inicialização da aplicação, menus, carregamento de módulos e montagem/desmontagem de componentes são consideradas de alto risco.
+- Antes de executá-las, mapear os pontos de entrada e saída de cada rota afetada.
+- Não modificar simultaneamente o roteamento e a estrutura de formulários de vários módulos.
+- Não utilizar um único estado global para controlar a abertura de formulários pertencentes a telas diferentes.
+- Garantir que cada formulário tenha controle de abertura, fechamento e ciclo de vida compatível com sua própria rota.
+- Testar a navegação entre todos os módulos após qualquer alteração nessa estrutura.
+
+**Regra final: uma correção nunca pode causar um problema maior do que aquele que pretende resolver. Preservar a versão estável, investigar a causa, alterar o mínimo possível e validar o sistema antes de publicar.**
