@@ -1199,12 +1199,20 @@ async function entrar(evento){
         }
         function fecharModalCirurgia(preservarHistorico=false){
             document.body.classList.remove('cpam-cirurgia-aberta');
+            // Fechar visualmente ANTES de history.back(): a navegação pode restaurar
+            // uma tela anterior sem executar novamente o restante desta função.
+            const secaoRegistroFechar=document.getElementById('secCadastroCirurgia');
+            if(secaoRegistroFechar){
+                secaoRegistroFechar.classList.remove('cpam-registro-autorizado');
+                secaoRegistroFechar.classList.add('hidden');
+                secaoRegistroFechar.style.setProperty('display','none','important');
+                secaoRegistroFechar.setAttribute('aria-hidden','true');
+            }
             const estado=history.state||{},rota=caminhoAtual();
             const podeVoltarHistorico=estado.cpamModalCirurgia===true||
                 (typeof estado.rotaAnterior==='string'&&estado.rotaAnterior.startsWith('/')&&estado.rotaAnterior!=='/login'&&
-                ( /\/cirurgias\/[^/]+\/editar$/.test(rota)||rota.startsWith('/pendenciarespostabloco/') ));
+                ( /\\/cirurgias\\/[^/]+\\/editar$/.test(rota)||rota.startsWith('/pendenciarespostabloco/') ));
             if(podeVoltarHistorico&&!preservarHistorico){history.back();return;}
-            const secaoRegistroFechar=document.getElementById('secCadastroCirurgia');secaoRegistroFechar.classList.remove('cpam-registro-autorizado');secaoRegistroFechar.classList.add('hidden');secaoRegistroFechar.style.setProperty('display','none','important');secaoRegistroFechar.setAttribute('aria-hidden','true');
             document.getElementById('avisoAgendamentoVinculado')?.remove();
             agendamentoEletivoAtual=null;
             const destinos={detalhes:'secDetalhesCirurgia',cadastroPaciente:'secCadastroPaciente',historico:'secHistoricoCirurgias',pesquisa:'secPacientes',pacientesHoje:'secPacientesAgendadosHoje',secAgendamentosEletivos:'secAgendamentosEletivos',secPacientesRegulados:'secPacientesRegulados',secPendenciasBloco:'secPendenciasBloco'};
@@ -2468,8 +2476,18 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             if(!perfilAtual||!['administrador','coordenacao','cadastro'].includes(perfilAtual.role))return;
             const sec=document.getElementById('secFormulario');if(!sec)return;
             const abrir=sec.classList.contains('hidden')||getComputedStyle(sec).display==='none';
-            if(abrir){sec.classList.remove('hidden');sec.style.removeProperty('display');sec.scrollIntoView({behavior:'smooth'});}
-            else{sec.classList.add('hidden');sec.style.setProperty('display','none','important');}
+            if(abrir){
+                sec.classList.add('cpam-registro-autorizado');
+                document.body.classList.add('cpam-cirurgia-aberta');
+                sec.classList.remove('hidden');sec.style.removeProperty('display');
+                sec.setAttribute('aria-hidden','false');
+                sec.scrollIntoView({behavior:'smooth'});
+            }else{
+                sec.classList.remove('cpam-registro-autorizado');
+                sec.classList.add('hidden');sec.style.setProperty('display','none','important');
+                sec.setAttribute('aria-hidden','true');
+                document.body.classList.remove('cpam-cirurgia-aberta');
+            }
         }
         function aoMudarSituacao(){
             const cancelada=document.getElementById('Situaçao').value==='CANCELADA';
@@ -4718,7 +4736,15 @@ function renderizarPacientesAgendadosHoje(){
             window.__cpamDestinoSolicitado=destino;
             // O formulário dedicado só pode ficar visível durante abrirModalCirurgia().
             // Ocultá-lo antes de qualquer retorno antecipado (inclusive carga sob demanda).
-            const formularioCirurgiaOcultar=document.getElementById('secCadastroCirurgia');if(formularioCirurgiaOcultar){formularioCirurgiaOcultar.classList.remove('cpam-registro-autorizado');formularioCirurgiaOcultar.classList.add('hidden');formularioCirurgiaOcultar.style.setProperty('display','none','important');formularioCirurgiaOcultar.setAttribute('aria-hidden','true');}
+            ['secCadastroCirurgia','secFormulario'].forEach(id=>{
+                const formulario=document.getElementById(id);
+                if(formulario){
+                    formulario.classList.remove('cpam-registro-autorizado');
+                    formulario.classList.add('hidden');
+                    formulario.style.setProperty('display','none','important');
+                    formulario.setAttribute('aria-hidden','true');
+                }
+            });
             const destinosClinicosComModulos=['controleBiopsias','pendenciasBloco'];
             if(destinosClinicosComModulos.includes(destino)&&!window.__cpamModulosClinicosCarregados){
                 if(!window.__cpamCarregamentoClinicoEmCurso){
