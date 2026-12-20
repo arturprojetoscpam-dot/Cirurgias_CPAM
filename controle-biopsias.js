@@ -367,8 +367,12 @@
     // Usuários autorizados a cadastrar/editar cirurgia também podem corrigir os dados
     // da solicitação enquanto a peça ainda não foi enviada ao laboratório.
     const { data, error } = await supabaseClient.from('cpam_biopsias')
-      .upsert(payload, { onConflict: 'cirurgia_id' }).select('id').single();
+      .upsert(payload, { onConflict: 'cirurgia_id' })
+      .select('id,cirurgia_id,peca_retirada,laboratorio,laboratorio_nome').single();
     if (error) throw error;
+    if (!data || data.cirurgia_id !== dados.cirurgia_id || data.peca_retirada !== payload.peca_retirada || data.laboratorio !== payload.laboratorio || (data.laboratorio_nome || null) !== (payload.laboratorio_nome || null)) {
+      throw new Error('A solicitação foi enviada, mas os dados da peça ou do laboratório não foram confirmados no banco.');
+    }
     return data;
   }
 
