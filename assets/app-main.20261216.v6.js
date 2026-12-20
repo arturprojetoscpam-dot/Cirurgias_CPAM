@@ -3769,6 +3769,7 @@ async function mapaCirurgicoInicializar(){const c=document.getElementById('mapaC
 function mapaCirurgicoAlternarOPME(id){const sim=document.getElementById('mapa-opme-sim-'+id),area=document.getElementById('mapa-opme-area-'+id);if(area)area.classList.toggle('hidden',!sim?.checked);}
 function renderizarPendenciasBloco(){
  const tabela=document.getElementById('pendenciasBlocoTabela'),total=document.getElementById('pendenciasBlocoTotal');if(!tabela)return;
+ const PENDENCIAS_BLOCO_POR_PAGINA=50;
  if(pendenciasBlocoCarregando){tabela.innerHTML='<div class="py-8 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando pendências...</div>';if(total)total.textContent='…';return;}
  const hojeLocal=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const termo=(document.getElementById('pendenciasBlocoBusca')?.value||'').trim().toLocaleLowerCase('pt-BR');
