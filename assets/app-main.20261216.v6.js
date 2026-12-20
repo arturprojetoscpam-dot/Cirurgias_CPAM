@@ -1931,7 +1931,7 @@ async function entrar(evento){
             const origemVisivel=secoesOrigem.find(id=>{const el=document.getElementById(id);return el&&!el.classList.contains('hidden')&&getComputedStyle(el).display!=='none';})||'secHistoricoCirurgias';
             telaAnteriorCirurgia=origemVisivel==='secDetalhesCirurgia'?'detalhes':origemVisivel==='secCadastroPaciente'?'cadastroPaciente':origemVisivel==='secHistoricoCirurgias'?'historico':origemVisivel==='secPacientesAgendadosHoje'?'pacientesHoje':origemVisivel;
             const rotaRegistroAtual=caminhoAtual();
-            const rotaEspecial=rotaRegistroAtual.startsWith('/pendenciarespostabloco/')||/\\/cirurgias\\/[^/]+\\/editar$/.test(rotaRegistroAtual)||/^\/pacientes\\/id\\/[^/]+\\/cirurgias\\/nova$/.test(rotaRegistroAtual);
+                        const rotaEspecial=rotaRegistroAtual.startsWith('/pendenciarespostabloco/')||/\/cirurgias\/[^/]+\/editar$/.test(rotaRegistroAtual)||/^\/pacientes\/id\/[^/]+\/cirurgias\/nova$/.test(rotaRegistroAtual);
             if(!agendamentoEletivoAtual&&!rotaEspecial){
                 history.pushState({...(history.state||{}),rota:rotaRegistroAtual,cpam:true,cpamModalCirurgia:true,telaAnteriorCirurgia},'',location.href);
             }
