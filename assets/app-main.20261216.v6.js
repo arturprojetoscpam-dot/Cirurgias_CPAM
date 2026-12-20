@@ -1182,6 +1182,7 @@ async function entrar(evento){
         }
         function fecharModalCirurgia(preservarHistorico=false){
             const estado=history.state||{},rota=caminhoAtual();
+            if(rota.startsWith('/pacientes/id/')&&rota.endsWith('/cirurgias/nova-urgencia')&&!(typeof estado.rotaAnterior==='string'&&estado.rotaAnterior.startsWith('/')&&estado.rotaAnterior!=='/login')){definirRota('/pacientes-agendados-hoje',true);navegarSistema('pacientesAgendadosHoje',false);return;}
             const podeVoltarHistorico=estado.cpamModalCirurgia===true||
                 (typeof estado.rotaAnterior==='string'&&estado.rotaAnterior.startsWith('/')&&estado.rotaAnterior!=='/login'&&
                 ( /\/cirurgias\/[^/]+\/editar$/.test(rota)||rota.startsWith('/pendenciarespostabloco/')||/^\/pacientes\/id\/[^/]+\/cirurgias\/nova(?:-urgencia)?$/.test(rota) ));
