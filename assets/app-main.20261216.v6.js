@@ -905,7 +905,7 @@ async function entrar(evento){
                 await carregarHistoricoPacienteModal(resposta.data.id);await carregarPacientes();
                 cpamBotaoMostrarSucesso(botao,eraEdicao?'Atualizado':'Salvo','<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cadastro');
                 exibirToast(eraEdicao?'Cadastro do paciente atualizado com sucesso.':'Paciente cadastrado com sucesso.','sucesso');
-                if(pacientesHojeUrgenciaCadastroAtivo&&!eraEdicao)await pacientesHojeContinuarComPacienteUrgencia(resposta.data);
+                if(pacientesHojeUrgenciaCadastroAtivo&&!eraEdicao)await pacientesHojePrepararRegistroUrgencia(resposta.data);
             }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível salvar o cadastro do paciente. Confira os dados e tente novamente.'),'erro');}
             finally{if(!botao.dataset.cpamSucesso){botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cadastro';}}
         }
@@ -1184,7 +1184,7 @@ async function entrar(evento){
             const estado=history.state||{},rota=caminhoAtual();
             const podeVoltarHistorico=estado.cpamModalCirurgia===true||
                 (typeof estado.rotaAnterior==='string'&&estado.rotaAnterior.startsWith('/')&&estado.rotaAnterior!=='/login'&&
-                ( /\/cirurgias\/[^/]+\/editar$/.test(rota)||rota.startsWith('/pendenciarespostabloco/')||/^\/pacientes\/id\/[^/]+\/cirurgias\/nova$/.test(rota) ));
+                ( /\/cirurgias\/[^/]+\/editar$/.test(rota)||rota.startsWith('/pendenciarespostabloco/')||/^\/pacientes\/id\/[^/]+\/cirurgias\/nova(?:-urgencia)?$/.test(rota) ));
             if(podeVoltarHistorico&&!preservarHistorico){history.back();return;}
             document.getElementById('secCadastroCirurgia').classList.add('hidden');
             document.getElementById('avisoAgendamentoVinculado')?.remove();
@@ -1715,7 +1715,7 @@ async function entrar(evento){
                     if(localizados&&localizados.length===1){
                         const existente=localizados[0];
                         const usarExistente=await confirmarDialogo({titulo:'Paciente já cadastrado no CPAM',mensagem:'A BE informada já pertence a um paciente cadastrado.',detalhes:(existente.nome_paciente||'Paciente')+' · Prontuário interno '+formatarCodigoPaciente(existente.codigo_paciente)+'\n\nDeseja utilizar este cadastro para continuar o registro da cirurgia de urgência?'});
-                        if(usarExistente){await pacientesHojeContinuarComPacienteUrgencia(existente);}
+                        if(usarExistente){await pacientesHojePrepararRegistroUrgencia(existente);}
                         else{box.classList.remove('hidden');box.innerHTML='<p class="text-sm font-bold text-amber-800">Paciente já cadastrado. Confira o cadastro existente antes de prosseguir; não será criado um segundo registro para esta BE.</p>';}
                         return;
                     }
@@ -1931,7 +1931,7 @@ async function entrar(evento){
             const origemVisivel=secoesOrigem.find(id=>{const el=document.getElementById(id);return el&&!el.classList.contains('hidden')&&getComputedStyle(el).display!=='none';})||'secHistoricoCirurgias';
             telaAnteriorCirurgia=origemVisivel==='secDetalhesCirurgia'?'detalhes':origemVisivel==='secCadastroPaciente'?'cadastroPaciente':origemVisivel==='secHistoricoCirurgias'?'historico':origemVisivel==='secPacientesAgendadosHoje'?'pacientesHoje':origemVisivel;
             const rotaRegistroAtual=caminhoAtual();
-                        const rotaEspecial=rotaRegistroAtual.startsWith('/pendenciarespostabloco/')||/\/cirurgias\/[^/]+\/editar$/.test(rotaRegistroAtual)||/^\/pacientes\/id\/[^/]+\/cirurgias\/nova$/.test(rotaRegistroAtual);
+                        const rotaEspecial=rotaRegistroAtual.startsWith('/pendenciarespostabloco/')||/\/cirurgias\/[^/]+\/editar$/.test(rotaRegistroAtual)||/^\/pacientes\/id\/[^/]+\/cirurgias\/nova(?:-urgencia)?$/.test(rotaRegistroAtual);
             if(!agendamentoEletivoAtual&&!rotaEspecial){
                 history.pushState({...(history.state||{}),rota:rotaRegistroAtual,cpam:true,cpamModalCirurgia:true,telaAnteriorCirurgia},'',location.href);
             }
@@ -2070,26 +2070,65 @@ async function entrar(evento){
         let pacientesHojeUrgenciaEmAbertura=false;
         let pacientesHojeUrgenciaCadastroAtivo=false;
         let pacientesHojeUrgenciaBeConsultada='';
-        async function pacientesHojeContinuarComPacienteUrgencia(paciente){
-            if(!paciente)return;
-            definirRota('/pacientes/id/'+encodeURIComponent(paciente.id)+'/cirurgias/nova',true);
+        let pacientesHojeUrgenciaPendente=null;
+        try{pacientesHojeUrgenciaPendente=JSON.parse(sessionStorage.getItem('cpamUrgenciaPacientePendente')||'null');}catch(_){pacientesHojeUrgenciaPendente=null;}
+        async function pacientesHojePrepararRegistroUrgencia(paciente){
+            if(!paciente?.id)return;
+            pacientesHojeUrgenciaPendente={id:String(paciente.id),nome:String(paciente.nome_paciente||'Paciente'),codigo:String(paciente.codigo_paciente||'')};
+            try{sessionStorage.setItem('cpamUrgenciaPacientePendente',JSON.stringify(pacientesHojeUrgenciaPendente));}catch(_){}
             pacienteHistoricoAtual=paciente;
             pacienteModalAtual=null;
             pacientesHojeUrgenciaCadastroAtivo=false;
             pacientesHojeUrgenciaBeConsultada='';
             document.getElementById('secCadastroPaciente')?.classList.add('hidden');
+            document.getElementById('secCadastroCirurgia')?.classList.add('hidden');
             document.getElementById('secPacientes')?.classList.add('hidden');
             document.getElementById('secHistoricoCirurgias')?.classList.add('hidden');
             document.getElementById('secPacientesAgendadosHoje')?.classList.remove('hidden');
-            await abrirModalCirurgia(null);
-            preencherCampo('cir_be_vitai',paciente.numero_be_vitai||'');
-            preencherCampo('cir_data',cpamHojeLocalISO());
-            preencherCampo('cir_carater','URGENCIA');
-            preencherCampo('cir_status','REALIZADA');
-            const titulo=document.getElementById('tituloModalCirurgia');
-            const subtitulo=document.getElementById('subtituloModalCirurgia');
-            if(titulo)titulo.textContent='Registrar cirurgia de urgência';
-            if(subtitulo)subtitulo.textContent='Paciente localizado ou cadastrado pela tela VITAI';
+            definirRota('/pacientes-agendados-hoje',true);
+            navegarSistema('pacientesAgendadosHoje',false);
+            exibirToast('Paciente salvo. Clique em “Registrar novo procedimento” para abrir a cirurgia de urgência.','sucesso');
+        }
+        async function pacientesHojeAbrirNovaRotaUrgencia(pacienteId){
+            const id=String(pacienteId||pacientesHojeUrgenciaPendente?.id||'').trim();
+            if(!id){exibirToast('Não foi possível identificar o paciente para registrar a cirurgia.','erro');return;}
+            if(!perfilAtual||!['administrador','coordenacao','cadastro','bloco'].includes(perfilAtual.role)){
+                exibirToast('Seu perfil não permite registrar cirurgias de urgência.','erro');return;
+            }
+            const rota='/pacientes/id/'+encodeURIComponent(id)+'/cirurgias/nova-urgencia';
+            if(caminhoAtual()!==rota)definirRota(rota,false);
+            await pacientesHojeRestaurarRotaNovaUrgencia(id);
+        }
+        async function pacientesHojeRestaurarRotaNovaUrgencia(pacienteId){
+            if(pacientesHojeUrgenciaEmAbertura)return;
+            pacientesHojeUrgenciaEmAbertura=true;
+            try{
+                const id=String(pacienteId||'').trim();
+                if(!id)throw new Error('Identificação do paciente ausente na rota.');
+                if(!perfilAtual||!['administrador','coordenacao','cadastro','bloco'].includes(perfilAtual.role))throw new Error('Seu perfil não permite registrar cirurgias de urgência.');
+                ['secInicio','secPacientes','secHistoricoCirurgias','secPacientesAgendadosHoje','secCadastroPaciente','secCadastroCirurgia','secDetalhesCirurgia','secPacientesRegulados','secPendenciasBloco'].forEach(idTela=>document.getElementById(idTela)?.classList.add('hidden'));
+                const consulta=await supabaseClient.from('pacientes').select(CAMPOS_PACIENTE_MODAL).eq('id',id).single();
+                if(consulta.error||!consulta.data)throw consulta.error||new Error('Paciente não encontrado.');
+                pacienteHistoricoAtual=consulta.data;
+                pacienteModalAtual=null;
+                await abrirModalCirurgia(null);
+                preencherCampo('cir_be_vitai',consulta.data.numero_be_vitai||'');
+                preencherCampo('cir_data',cpamHojeLocalISO());
+                preencherCampo('cir_carater','URGENCIA');
+                preencherCampo('cir_status','REALIZADA');
+                const titulo=document.getElementById('tituloModalCirurgia');
+                const subtitulo=document.getElementById('subtituloModalCirurgia');
+                if(titulo)titulo.textContent='Registrar cirurgia de urgência';
+                if(subtitulo)subtitulo.textContent='Paciente localizado ou cadastrado pela tela VITAI';
+                pacientesHojeUrgenciaPendente=null;
+                try{sessionStorage.removeItem('cpamUrgenciaPacientePendente');}catch(_){}
+                window.scrollTo({top:0,behavior:'auto'});
+            }catch(error){
+                console.error('Falha ao restaurar a rota de cirurgia de urgência:',error);
+                exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o registro da cirurgia de urgência.'),'erro');
+                definirRota('/pacientes-agendados-hoje',true);
+                navegarSistema('pacientesAgendadosHoje',false);
+            }finally{pacientesHojeUrgenciaEmAbertura=false;}
         }
         async function pacientesHojeAbrirCadastroUrgenciaPelaRota(){
             if(pacientesHojeUrgenciaEmAbertura)return;
@@ -2913,6 +2952,12 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             if(caminho==='/login'||caminho==='/'){
                 if(perfilAtual){definirRota('/inicio',true);navegarSistema('inicio',false);}
                 else mostrarLogin(false);
+                return;
+            }
+            const rotaNovaUrgencia=caminho.match(new RegExp('^/pacientes/id/([^/]+)/cirurgias/nova-urgencia$'));
+            if(rotaNovaUrgencia){
+                if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
+                void pacientesHojeRestaurarRotaNovaUrgencia(decodeURIComponent(rotaNovaUrgencia[1]));
                 return;
             }
             if(caminho==='/pacientes/novo/cirurgia-urgencia'){
@@ -3845,6 +3890,10 @@ function renderizarPacientesAgendadosHoje(){
   html+='<div class="space-y-3 md:hidden">'+cardsRealizadas+'</div>';
  }else{
   html+='<div class="mt-6 rounded-xl border border-dashed border-emerald-200 bg-emerald-50/40 px-4 py-5 text-center"><p class="text-xs font-semibold text-slate-600">Nenhuma cirurgia cadastrada diretamente para esta data.</p></div>';
+ }
+ if(pacientesHojeUrgenciaPendente?.id){
+  const pendente=pacientesHojeUrgenciaPendente;
+  html='<section class="cpam-urgencia-pendente relative mb-5 overflow-hidden rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-4 shadow-sm sm:px-5" aria-live="polite"><div class="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left"><div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-800"><i class="fa-solid fa-user-check text-lg"></i></div><div class="min-w-0 flex-1"><p class="text-sm font-extrabold text-emerald-950">Paciente pronto para o registro da urgência</p><p class="mt-1 text-xs font-semibold text-emerald-800">'+escaparHtml(pendente.nome||'Paciente')+(pendente.codigo?' · Prontuário '+escaparHtml(pendente.codigo):'')+'</p><p class="mt-1 text-xs text-emerald-800">Clique abaixo para iniciar o registro do novo procedimento.</p></div><button type="button" onclick="pacientesHojeAbrirNovaRotaUrgencia(&quot;'+escaparHtml(pendente.id)+'&quot;)" class="group inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-3 rounded-full border border-emerald-800 bg-emerald-700 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-4 focus:ring-emerald-300 sm:w-auto"><i class="fa-solid fa-arrow-right cpam-urgencia-seta text-base"></i><span>Clique aqui para registrar um novo procedimento</span></button></div><style>@keyframes cpamUrgenciaSeta{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}.cpam-urgencia-seta{animation:cpamUrgenciaSeta 1.15s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.cpam-urgencia-seta{animation:none}}</style></section>'+html;
  }
  tabela.innerHTML=html;
 }
