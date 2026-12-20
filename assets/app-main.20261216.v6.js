@@ -1184,7 +1184,7 @@ async function entrar(evento){
             const estado=history.state||{},rota=caminhoAtual();
             const podeVoltarHistorico=estado.cpamModalCirurgia===true||
                 (typeof estado.rotaAnterior==='string'&&estado.rotaAnterior.startsWith('/')&&estado.rotaAnterior!=='/login'&&
-                ( /\/cirurgias\/[^/]+\/editar$/.test(rota)||rota.startsWith('/pendenciarespostabloco/')||/^\\/pacientes\\/id\\/[^/]+\\/cirurgias\\/nova$/.test(rota) ));
+                ( /\/cirurgias\/[^/]+\/editar$/.test(rota)||rota.startsWith('/pendenciarespostabloco/')||/^\/pacientes\\/id\\/[^/]+\\/cirurgias\\/nova$/.test(rota) ));
             if(podeVoltarHistorico&&!preservarHistorico){history.back();return;}
             document.getElementById('secCadastroCirurgia').classList.add('hidden');
             document.getElementById('avisoAgendamentoVinculado')?.remove();
@@ -1931,7 +1931,7 @@ async function entrar(evento){
             const origemVisivel=secoesOrigem.find(id=>{const el=document.getElementById(id);return el&&!el.classList.contains('hidden')&&getComputedStyle(el).display!=='none';})||'secHistoricoCirurgias';
             telaAnteriorCirurgia=origemVisivel==='secDetalhesCirurgia'?'detalhes':origemVisivel==='secCadastroPaciente'?'cadastroPaciente':origemVisivel==='secHistoricoCirurgias'?'historico':origemVisivel==='secPacientesAgendadosHoje'?'pacientesHoje':origemVisivel;
             const rotaRegistroAtual=caminhoAtual();
-            const rotaEspecial=rotaRegistroAtual.startsWith('/pendenciarespostabloco/')||/\\/cirurgias\\/[^/]+\\/editar$/.test(rotaRegistroAtual)||/^\\/pacientes\\/id\\/[^/]+\\/cirurgias\\/nova$/.test(rotaRegistroAtual);
+            const rotaEspecial=rotaRegistroAtual.startsWith('/pendenciarespostabloco/')||/\\/cirurgias\\/[^/]+\\/editar$/.test(rotaRegistroAtual)||/^\/pacientes\\/id\\/[^/]+\\/cirurgias\\/nova$/.test(rotaRegistroAtual);
             if(!agendamentoEletivoAtual&&!rotaEspecial){
                 history.pushState({...(history.state||{}),rota:rotaRegistroAtual,cpam:true,cpamModalCirurgia:true,telaAnteriorCirurgia},'',location.href);
             }
@@ -2978,7 +2978,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível confirmar o registro cirúrgico.'),'erro');definirRota('/agendamentos-eletivos',true);navegarSistema('agendamentos',false);}})();
                 return;
             }
-            const rotaNovaCirurgia=caminho.match(/^\\/pacientes\\/id\\/([^/]+)\\/cirurgias\\/nova$/);
+            const rotaNovaCirurgia=caminho.match(/^\/pacientes\\/id\\/([^/]+)\\/cirurgias\\/nova$/);
             if(rotaNovaCirurgia){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
                 void (async function(){
@@ -2997,7 +2997,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 })();
                 return;
             }
-            const rotaChecklist=caminho.match(/^\\/cirurgias\\/([^/]+)\\/checklist$/);
+            const rotaChecklist=caminho.match(/^\/cirurgias\\/([^/]+)\\/checklist$/);
             if(rotaChecklist){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
                 void (async function(){
