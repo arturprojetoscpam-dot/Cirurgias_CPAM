@@ -7340,6 +7340,30 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 }
 #txtBusca::placeholder{color:#94a3b8!important;opacity:1!important;font-weight:400!important}
 </style>
+
+<style id="cpam-cir-procedure-layout">
+  #formModalCirurgia .cpam-cir-procedure-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem;align-items:start}
+  #formModalCirurgia .cpam-cir-procedure-grid>[class*="cpam-cir-span-"]{min-width:0}
+  #formModalCirurgia .cpam-cir-span-2{grid-column:span 2}
+  #formModalCirurgia .cpam-cir-span-3{grid-column:span 3}
+  #formModalCirurgia .cpam-cir-span-4{grid-column:span 4}
+  #formModalCirurgia .cpam-cir-span-5{grid-column:span 5}
+  #formModalCirurgia .cpam-cir-span-7{grid-column:span 7}
+  #formModalCirurgia .cpam-cir-span-9{grid-column:span 9}
+  #formModalCirurgia .cpam-cir-span-full{grid-column:1/-1}
+  #formModalCirurgia .cpam-opme-textarea{min-height:112px!important;width:100%;resize:vertical}
+  #formModalCirurgia .cpam-cir-procedure-grid .campo-cirurgia:focus-visible{outline:2px solid #176B43!important;outline-offset:2px;border-color:#176B43!important}
+  #formModalCirurgia .cpam-cir-procedure-grid label{display:block;margin-bottom:.35rem;color:#172b23;font-weight:650}
+  @media(min-width:701px) and (max-width:1023px){
+    #formModalCirurgia .cpam-cir-procedure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #formModalCirurgia .cpam-cir-procedure-grid>[class*="cpam-cir-span-"]{grid-column:span 1}
+    #formModalCirurgia .cpam-cir-procedure-grid>.cpam-cir-span-full{grid-column:1/-1}
+  }
+  @media(max-width:700px){
+    #formModalCirurgia .cpam-cir-procedure-grid{grid-template-columns:minmax(0,1fr);gap:.85rem}
+    #formModalCirurgia .cpam-cir-procedure-grid>[class*="cpam-cir-span-"]{grid-column:1/-1}
+  }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -8460,21 +8484,25 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
           </div>
           <section class="space-y-4">
             <div class="flex items-center gap-2 border-b border-slate-200 pb-2"><i class="fa-solid fa-file-medical text-teal-700"></i><h3 class="text-sm font-bold text-slate-800">1. Dados do Procedimento</h3></div>
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-12">
-              <div class="md:col-span-4"><label for="cir_be_vitai" class="label-cirurgia">Nº da BE VITAI (deste procedimento)</label><input id="cir_be_vitai" class="campo-cirurgia" placeholder="Identificação BE VITAI do procedimento"></div>
-<div class="md:col-span-4"><label for="cir_data" class="label-cirurgia">Data da Cirurgia *</label><input id="cir_data" type="date" required class="campo-cirurgia"></div>
-              <div class="md:col-span-2"><label for="cir_inicio" class="label-cirurgia">Horário Início</label><input id="cir_inicio" type="time" class="campo-cirurgia"></div>
-              <div class="md:col-span-2"><label for="cir_fim" class="label-cirurgia">Horário Fim</label><input id="cir_fim" type="time" class="campo-cirurgia"></div>
-              <div class="md:col-span-3"><label for="cir_sala" class="label-cirurgia">Local da Cirurgia</label><select id="cir_sala" class="campo-cirurgia"><option value="">Selecione</option><option value="BLOCO CIRÚRGICO">Bloco Cirúrgico</option><option value="PEQUENAS CIRURGIAS">Pequenas Cirurgias</option></select></div>
-              <div class="md:col-span-3"><label for="cir_turno_cirurgico" class="label-cirurgia">Turno</label><select id="cir_turno_cirurgico" class="campo-cirurgia"><option value="">Selecione</option><option value="MANHÃ">Manhã</option><option value="TARDE">Tarde</option><option value="NOITE">Noite</option><option value="MADRUGADA">Madrugada</option></select></div>
-              <div class="md:col-span-3"><label for="cir_opme_necessaria" class="label-cirurgia">OPME necessária?</label><select id="cir_opme_necessaria" class="campo-cirurgia" onchange="document.getElementById('cir_opme_descricao').classList.toggle('hidden',this.value!=='true')"><option value="">Não informado</option><option value="true">Sim</option><option value="false">Não</option></select></div>
-              <div class="md:col-span-3"><label for="cir_opme_descricao" class="label-cirurgia">Descrição da OPME</label><input id="cir_opme_descricao" class="campo-cirurgia" placeholder="Materiais / OPME"></div>
-              <div class="md:col-span-4"><label for="cir_especialidade" class="label-cirurgia">Especialidade Médica *</label><select id="cir_especialidade" required class="campo-cirurgia"><option value="">Selecione</option><option>CIRURGIA GERAL</option><option>PEQUENAS CIRURGIAS</option><option>ORTOPEDIA</option><option>OTORRINOLARINGOLOGIA</option><option>NEUROCIRURGIA</option><option>ODONTOLOGIA</option><option>PLÁSTICA</option><option>OFTALMOLOGIA</option><option>VASCULAR</option><option>OUTRA</option></select></div>
-              <div class="md:col-span-4"><label for="cir_carater" class="label-cirurgia">Caráter da Cirurgia *</label><select id="cir_carater" required class="campo-cirurgia"><option value="">Selecione</option><option value="ELETIVA">Eletiva</option><option value="URGENCIA">Urgência</option><option value="EMERGENCIA">Emergência</option></select></div>
-              <div class="md:col-span-4"><label for="cir_status" class="label-cirurgia">Status da Cirurgia *</label><select id="cir_status" required onchange="aoMudarStatusCirurgiaModal()" class="campo-cirurgia"><option value="">Selecione</option><option value="REALIZADA">Realizada</option><option value="CANCELADA">Cancelada</option></select></div>
-              <div class="md:col-span-8 relative"><label for="cir_procedimento" class="label-cirurgia">Procedimento Realizado *</label><input id="cir_procedimento" required class="campo-cirurgia" placeholder="Digite o nome ou código para pesquisar no catálogo" autocomplete="off" oninput="buscarProcedimentosCatalogo()"><input type="hidden" id="cir_procedimento_catalogo_codigo"><div id="resultadosProcedimentosCatalogo" class="hidden absolute z-[120] mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl"></div><p class="mt-1 text-[10px] text-slate-500">Pesquise pelo nome ou código. Se não encontrar, você pode informar o procedimento manualmente.</p></div>
-              <div class="md:col-span-4"><label for="cir_codigo" class="label-cirurgia">Código TUSS / SUS</label><input id="cir_codigo" class="campo-cirurgia" placeholder="Código" oninput="document.getElementById('cir_procedimento_catalogo_codigo').value=''"></div>
-              <div class="md:col-span-12 relative">
+            <div class="cpam-cir-procedure-grid">
+              <div class="cpam-cir-span-5"><label for="cir_be_vitai" class="label-cirurgia">Nº da BE VITAI (deste procedimento)</label><input id="cir_be_vitai" class="campo-cirurgia" placeholder="Identificação BE VITAI do procedimento"></div>
+              <div class="cpam-cir-span-3"><label for="cir_data" class="label-cirurgia">Data da Cirurgia *</label><input id="cir_data" type="date" required class="campo-cirurgia"></div>
+              <div class="cpam-cir-span-2"><label for="cir_inicio" class="label-cirurgia">Horário Início</label><input id="cir_inicio" type="time" class="campo-cirurgia"></div>
+              <div class="cpam-cir-span-2"><label for="cir_fim" class="label-cirurgia">Horário Fim</label><input id="cir_fim" type="time" class="campo-cirurgia"></div>
+
+              <div class="cpam-cir-span-3"><label for="cir_sala" class="label-cirurgia">Local da Cirurgia</label><select id="cir_sala" class="campo-cirurgia"><option value="">Selecione</option><option value="BLOCO CIRÚRGICO">Bloco Cirúrgico</option><option value="PEQUENAS CIRURGIAS">Pequenas Cirurgias</option></select></div>
+              <div class="cpam-cir-span-2"><label for="cir_turno_cirurgico" class="label-cirurgia">Turno</label><select id="cir_turno_cirurgico" class="campo-cirurgia"><option value="">Selecione</option><option value="MANHÃ">Manhã</option><option value="TARDE">Tarde</option><option value="NOITE">Noite</option><option value="MADRUGADA">Madrugada</option></select></div>
+              <div class="cpam-cir-span-3"><label for="cir_carater" class="label-cirurgia">Caráter da Cirurgia *</label><select id="cir_carater" required class="campo-cirurgia"><option value="">Selecione</option><option value="ELETIVA">Eletiva</option><option value="URGENCIA">Urgência</option><option value="EMERGENCIA">Emergência</option></select></div>
+              <div class="cpam-cir-span-4"><label for="cir_status" class="label-cirurgia">Status da Cirurgia *</label><select id="cir_status" required onchange="aoMudarStatusCirurgiaModal()" class="campo-cirurgia"><option value="">Selecione</option><option value="REALIZADA">Realizada</option><option value="CANCELADA">Cancelada</option></select></div>
+
+              <div class="cpam-cir-span-7"><label for="cir_especialidade" class="label-cirurgia">Especialidade Médica *</label><select id="cir_especialidade" required class="campo-cirurgia"><option value="">Selecione</option><option>CIRURGIA GERAL</option><option>PEQUENAS CIRURGIAS</option><option>ORTOPEDIA</option><option>OTORRINOLARINGOLOGIA</option><option>NEUROCIRURGIA</option><option>ODONTOLOGIA</option><option>PLÁSTICA</option><option>OFTALMOLOGIA</option><option>VASCULAR</option><option>OUTRA</option></select></div>
+              <div class="cpam-cir-span-5"><label for="cir_opme_necessaria" class="label-cirurgia">OPME necessária?</label><select id="cir_opme_necessaria" class="campo-cirurgia" onchange="document.getElementById('cir_opme_descricao').classList.toggle('hidden',this.value!=='true')"><option value="">Não informado</option><option value="true">Sim</option><option value="false">Não</option></select></div>
+              <div class="cpam-cir-span-full hidden" id="cir_opme_descricao_wrap"><label for="cir_opme_descricao" class="label-cirurgia">Descrição da OPME</label><textarea id="cir_opme_descricao" rows="4" maxlength="2000" class="campo-cirurgia cpam-opme-textarea resize-y" placeholder="Descreva materiais, implantes, próteses ou códigos necessários..."></textarea></div>
+
+              <div class="cpam-cir-span-9 relative"><label for="cir_procedimento" class="label-cirurgia">Procedimento Realizado *</label><input id="cir_procedimento" required class="campo-cirurgia" placeholder="Digite o nome ou código para pesquisar no catálogo" autocomplete="off" oninput="buscarProcedimentosCatalogo()"><input type="hidden" id="cir_procedimento_catalogo_codigo"><div id="resultadosProcedimentosCatalogo" class="hidden absolute z-[120] mt-1 max-h-64 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl"></div><p class="mt-1 text-[10px] text-slate-500">Pesquise pelo nome ou código. Se não encontrar, você pode informar o procedimento manualmente.</p></div>
+              <div class="cpam-cir-span-3"><label for="cir_codigo" class="label-cirurgia">Código TUSS / SUS</label><input id="cir_codigo" class="campo-cirurgia" placeholder="Código" oninput="document.getElementById('cir_procedimento_catalogo_codigo').value=''"></div>
+
+              <div class="cpam-cir-span-full relative">
                 <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
                   <label for="cir_cid10_busca" class="label-cirurgia">Diagnóstico / CID-10 <span class="font-normal text-slate-500">(opcional)</span></label>
                   <div class="flex items-center gap-2">
