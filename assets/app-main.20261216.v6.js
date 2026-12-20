@@ -209,7 +209,7 @@ async function cpamCarregarModulosClinicos(){
     })));
     const scripts=[
       '/evolucao-medica.js?v=20261211-04',
-      '/checklist-cirurgia-segura.js?v=20261211-02',
+      '/checklist-cirurgia-segura.js?v=20261220-01',
       '/laudo-internacao.js?v=20261209-06',
       '/laudo-apac.js?v=20261209-02',
       '/receituario-medico.js?v=20261204-03',
