@@ -2079,16 +2079,18 @@ async function entrar(evento){
             try{sessionStorage.setItem('cpamUrgenciaPacientePendente',JSON.stringify(pacientesHojeUrgenciaPendente));}catch(_){}
             pacienteHistoricoAtual=paciente;
             pacienteModalAtual=null;
-            pacientesHojeUrgenciaCadastroAtivo=false;
-            pacientesHojeUrgenciaBeConsultada='';
-            document.getElementById('secCadastroPaciente')?.classList.add('hidden');
-            document.getElementById('secCadastroCirurgia')?.classList.add('hidden');
-            document.getElementById('secPacientes')?.classList.add('hidden');
-            document.getElementById('secHistoricoCirurgias')?.classList.add('hidden');
-            document.getElementById('secPacientesAgendadosHoje')?.classList.remove('hidden');
-            definirRota('/pacientes-agendados-hoje',true);
-            navegarSistema('pacientesAgendadosHoje',false);
-            exibirToast('Paciente salvo. Clique em “Registrar novo procedimento” para abrir a cirurgia de urgência.','sucesso');
+            const secaoCadastro=document.getElementById('secCadastroPaciente');
+            if(secaoCadastro){
+                secaoCadastro.querySelector('#cpamUrgenciaPacienteSalvo')?.remove();
+                const destaque=document.createElement('section');
+                destaque.id='cpamUrgenciaPacienteSalvo';
+                destaque.className='mx-auto mb-5 flex w-full max-w-5xl flex-col items-center justify-between gap-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 px-4 py-4 shadow-md sm:flex-row';
+                destaque.setAttribute('role','status');
+                destaque.setAttribute('aria-live','polite');
+                destaque.innerHTML='<div class="flex min-w-0 items-center gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check text-xl"></i></span><div class="min-w-0"><p class="text-sm font-extrabold text-emerald-950">Paciente salvo e pronto para a urgência</p><p class="mt-1 text-xs font-semibold text-emerald-800">'+escaparHtml(paciente.nome_paciente||'Paciente')+(paciente.codigo_paciente?' · Prontuário '+escaparHtml(formatarCodigoPaciente(paciente.codigo_paciente)):'')+'</p><p class="mt-1 text-xs text-emerald-800">Clique para registrar o novo procedimento.</p></div></div><button type="button" onclick="pacientesHojeAbrirNovaRotaUrgencia(&quot;'+escaparHtml(paciente.id)+'&quot;)" class="group inline-flex min-h-12 w-full shrink-0 animate-pulse items-center justify-center gap-3 rounded-full border-2 border-emerald-800 bg-emerald-700 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 sm:w-auto"><i class="fa-solid fa-arrow-right animate-bounce"></i>Registrar novo procedimento</button>';
+                secaoCadastro.insertBefore(destaque,secaoCadastro.firstChild);
+            }
+            exibirToast('Paciente salvo. Permaneça nesta tela e clique em “Registrar novo procedimento” para continuar.','sucesso');
         }
         async function pacientesHojeAbrirNovaRotaUrgencia(pacienteId){
             const id=String(pacienteId||pacientesHojeUrgenciaPendente?.id||'').trim();
@@ -2161,13 +2163,11 @@ async function entrar(evento){
             }finally{pacientesHojeUrgenciaEmAbertura=false;}
         }
         async function pacientesHojeAdicionarUrgencia(){
-            if(pacientesHojeUrgenciaEmAbertura)return;
             if(!perfilAtual||!['administrador','coordenacao','cadastro','bloco'].includes(perfilAtual.role)){
                 exibirToast('Seu perfil não permite registrar cirurgias de urgência.','erro');return;
             }
-            const rota='/pacientes/novo/cirurgia-urgencia';
-            if(caminhoAtual()!==rota)definirRota(rota,false);
-            await pacientesHojeAbrirCadastroUrgenciaPelaRota();
+            // Sempre inicia uma sessão limpa do formulário, inclusive quando a rota já está aberta.
+            window.location.assign('/pacientes/novo/cirurgia-urgencia');
         }
         function abrirRegistroCirurgiaDoAgendamento(id){
             // A mudança de rota inicia o carregamento; o indicador é controlado
