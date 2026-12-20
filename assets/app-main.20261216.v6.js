@@ -898,7 +898,7 @@ async function entrar(evento){
                 let resposta;if(pacienteModalAtual)resposta=await supabaseClient.from('pacientes').update(payload).eq('id',pacienteModalAtual.id).select(CAMPOS_PACIENTE_MODAL).single();
                 else resposta=await supabaseClient.from('pacientes').insert([payload]).select(CAMPOS_PACIENTE_MODAL).single();
                 if(resposta.error)throw resposta.error;
-                pacienteModalAtual=resposta.data;pacienteHistoricoAtual=resposta.data;if(!eraEdicao)definirRota('/pacientes/'+encodeURIComponent(resposta.data.codigo_paciente)+'/editar',true);preencherCampo('paciente_codigo',formatarCodigoPaciente(resposta.data.codigo_paciente));document.getElementById('tituloModalPaciente').textContent='Edição';document.getElementById('subtituloModalPaciente').textContent='(Cadastro de paciente)';document.getElementById('pacienteDadosContexto').textContent=' (Paciente: '+(resposta.data.nome_paciente||'Paciente')+' - Nº '+formatarCodigoPaciente(resposta.data.codigo_paciente)+')';
+                pacienteModalAtual=resposta.data;pacienteHistoricoAtual=resposta.data;if(!eraEdicao&&!pacientesHojeUrgenciaCadastroAtivo)definirRota('/pacientes/'+encodeURIComponent(resposta.data.codigo_paciente)+'/editar',true);preencherCampo('paciente_codigo',formatarCodigoPaciente(resposta.data.codigo_paciente));document.getElementById('tituloModalPaciente').textContent='Edição';document.getElementById('subtituloModalPaciente').textContent='(Cadastro de paciente)';document.getElementById('pacienteDadosContexto').textContent=' (Paciente: '+(resposta.data.nome_paciente||'Paciente')+' - Nº '+formatarCodigoPaciente(resposta.data.codigo_paciente)+')';
                 pacientesPagina=pacientesPagina.map(p=>p.id===resposta.data.id?resposta.data:p);
                 pacientesEncontrados=pacientesEncontrados.map(p=>p.id===resposta.data.id?resposta.data:p);
                 if(pacienteHistoricoAtual&&pacienteHistoricoAtual.id===resposta.data.id){pacienteHistoricoAtual=resposta.data;atualizarResumoPacienteHistorico(resposta.data);}
@@ -2072,6 +2072,7 @@ async function entrar(evento){
         let pacientesHojeUrgenciaBeConsultada='';
         async function pacientesHojeContinuarComPacienteUrgencia(paciente){
             if(!paciente)return;
+            definirRota('/pacientes/id/'+encodeURIComponent(paciente.id)+'/cirurgias/nova',true);
             pacienteHistoricoAtual=paciente;
             pacienteModalAtual=null;
             pacientesHojeUrgenciaCadastroAtivo=false;
@@ -2090,16 +2091,18 @@ async function entrar(evento){
             if(titulo)titulo.textContent='Registrar cirurgia de urgência';
             if(subtitulo)subtitulo.textContent='Paciente localizado ou cadastrado pela tela VITAI';
         }
-        async function pacientesHojeAdicionarUrgencia(){
+        async function pacientesHojeAbrirCadastroUrgenciaPelaRota(){
             if(pacientesHojeUrgenciaEmAbertura)return;
             if(!perfilAtual||!['administrador','coordenacao','cadastro','bloco'].includes(perfilAtual.role)){
-                exibirToast('Seu perfil não permite registrar cirurgias de urgência.','erro');return;
+                exibirToast('Seu perfil não permite registrar cirurgias de urgência.','erro');
+                definirRota('/pacientes-agendados-hoje',true);
+                return;
             }
             pacientesHojeUrgenciaEmAbertura=true;
             pacientesHojeUrgenciaCadastroAtivo=true;
             pacientesHojeUrgenciaBeConsultada='';
             try{
-                document.getElementById('secPacientesAgendadosHoje')?.classList.add('hidden');
+                ['secInicio','secPacientes','secHistoricoCirurgias','secPacientesAgendadosHoje','secCadastroCirurgia','secDetalhesCirurgia','secPacientesRegulados','secPendenciasBloco'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
                 await abrirCadastroPaciente(null,false);
                 if(document.getElementById('secCadastroPaciente')?.classList.contains('hidden')){
                     pacientesHojeUrgenciaCadastroAtivo=false;
@@ -2112,9 +2115,21 @@ async function entrar(evento){
                 const contexto=document.getElementById('pacienteDadosContexto');
                 if(contexto)contexto.textContent=' (Informe a BE do VITAI para localizar ou reutilizar o cadastro existente)';
             }catch(error){
+                pacientesHojeUrgenciaCadastroAtivo=false;
                 console.error('Falha ao abrir cadastro VITAI para urgência:',error);
                 exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o cadastro de paciente para a cirurgia de urgência.'),'erro');
+                definirRota('/pacientes-agendados-hoje',true);
+                navegarSistema('pacientesAgendadosHoje',false);
             }finally{pacientesHojeUrgenciaEmAbertura=false;}
+        }
+        async function pacientesHojeAdicionarUrgencia(){
+            if(pacientesHojeUrgenciaEmAbertura)return;
+            if(!perfilAtual||!['administrador','coordenacao','cadastro','bloco'].includes(perfilAtual.role)){
+                exibirToast('Seu perfil não permite registrar cirurgias de urgência.','erro');return;
+            }
+            const rota='/pacientes/novo/cirurgia-urgencia';
+            if(caminhoAtual()!==rota)definirRota(rota,false);
+            await pacientesHojeAbrirCadastroUrgenciaPelaRota();
         }
         function abrirRegistroCirurgiaDoAgendamento(id){
             // A mudança de rota inicia o carregamento; o indicador é controlado
@@ -2898,6 +2913,11 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             if(caminho==='/login'||caminho==='/'){
                 if(perfilAtual){definirRota('/inicio',true);navegarSistema('inicio',false);}
                 else mostrarLogin(false);
+                return;
+            }
+            if(caminho==='/pacientes/novo/cirurgia-urgencia'){
+                if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
+                void pacientesHojeAbrirCadastroUrgenciaPelaRota();
                 return;
             }
             if(caminho==='/pacientes'||caminho.startsWith('/pacientes/')||caminho.startsWith('/prontuariopacientes/')){
