@@ -56,7 +56,7 @@ function render(body){
 async function save(finish,body){
  if(!podeEditar())return;if(!cir?.id||!pac?.id)return;
  const d=answersRead(body),n=Object.keys(d.answers).length,pct=Math.round(n/20*100);
- if(finish&&n!==20){if(typeof confirmarDialogo==='function')await confirmarDialogo({titulo:'Checklist incompleto',mensagem:'Responda os 20 itens antes de finalizar.',detalhes:'Preenchidos: '+n+' de 20 ('+pct+'%). Você pode salvar como rascunho e continuar depois.',tipo:'atencao'});else alert('Responda os 20 itens antes de finalizar.');return;}let janelaImpressao=null;if(finish){const ok=typeof confirmarDialogo==='function'?await confirmarDialogo({titulo:'Finalizar checklist?',mensagem:'Deseja finalizar o checklist?',tipo:'atencao',textoConfirmar:'Sim, finalizar',textoCancelar:'Não, revisar'}):window.confirm('Deseja finalizar o checklist?');if(!ok)return;}
+ if(finish&&n!==20){if(typeof confirmarDialogo==='function')await confirmarDialogo({titulo:'Checklist incompleto',mensagem:'Responda os 20 itens antes de finalizar.',detalhes:'Preenchidos: '+n+' de 20 ('+pct+'%). Você pode salvar como rascunho e continuar depois.',tipo:'atencao'});else alert('Responda os 20 itens antes de finalizar.');return;}let janelaImpressao=null;if(finish){const ok=typeof confirmarDialogo==='function'?await confirmarDialogo({titulo:'Finalizar checklist?',mensagem:'Deseja finalizar o checklist?',tipo:'atencao',textoConfirmar:'Sim, finalizar',textoCancelar:'Não, revisar'}):window.confirm('Deseja finalizar o checklist?');if(!ok)return;janelaImpressao=window.open('about:blank','_blank');if(!janelaImpressao){if(typeof exibirToast==='function')exibirToast('Permita pop-ups para abrir a impressão do checklist.','erro');return;}}
  const user=await supabaseClient.auth.getUser(),uid=user.data?.user?.id||usuarioAtual?.id;if(!uid){try{janelaImpressao?.close();}catch(_){}alert('Usuário autenticado não identificado.');return;}
  const payload={cirurgia_id:cir.id,paciente_id:pac.id,status:finish?'finalizado':'rascunho',percentual_preenchimento:pct,respostas:d.answers,identificacao:d.identificacao,atualizado_por:uid,finalizado_em:finish?new Date().toISOString():null,finalizado_por:finish?uid:null};if(!ck)payload.criado_por=uid;
  const btn=body.querySelector(finish?'[data-finish]':'[data-save]');if(btn){btn.disabled=true;const label=btn.querySelector('span');if(label)label.textContent='Salvando...';else btn.textContent='Salvando...';}
@@ -81,7 +81,7 @@ async function save(finish,body){
    if(syncError)exibirToast('Checklist finalizado. A atualização do indicador da cirurgia ficou pendente: '+(syncError.message||''),'atencao');
    else exibirToast(finish?'Checklist finalizado com sucesso.':'Rascunho do checklist salvo.','sucesso');
   }
-  if(finish){cir.checklist_cirurgia_segura=true;print(body);await sairDaRotaChecklist(true,true);}else{await sairDaRotaChecklist(true,true);}
+  if(finish){cir.checklist_cirurgia_segura=true;print(body,janelaImpressao);await sairDaRotaChecklist(true,true);}else{await sairDaRotaChecklist(true,true);}
   if(typeof window.cpamChecklistRenderizarHistorico==='function'){
    try{await window.cpamChecklistRenderizarHistorico();}
    catch(refreshError){console.error('Checklist salvo, mas o histórico não pôde ser atualizado:',refreshError);}
