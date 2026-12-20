@@ -7271,87 +7271,43 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 }
 </style>
 
-<style id="cpam-biopsias-busca-borda-unica">
-/* Campo de busca: o wrapper é a única superfície com borda. */
+
+
+
+
+<style id="cpam-biopsias-busca-padrao-pesquisa">
+/* Mesmo padrão aprovado em Pesquisa de Pacientes: wrapper sem borda e input como única caixa. */
 #secControleBiopsias .cpam-biopsia-search{
-  box-sizing:border-box!important;
-  display:flex!important;align-items:center!important;
-  width:100%!important;height:46px!important;min-height:46px!important;
-  gap:10px!important;padding:0 14px!important;
-  border:1.5px solid #334155!important;border-radius:14px!important;
-  background:#fff!important;box-shadow:none!important;
-  transition:border-color .15s ease,box-shadow .15s ease!important;
+  position:relative!important;display:block!important;width:100%!important;min-width:0!important;
+  min-height:46px!important;height:46px!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;box-sizing:border-box!important;
 }
 #secControleBiopsias .cpam-biopsia-search:focus-within{
-  border-color:#166534!important;
-  box-shadow:0 0 0 3px rgba(22,101,52,.16)!important;
+  border:0!important;box-shadow:none!important;
 }
 #secControleBiopsias .cpam-biopsia-search>i{
-  flex:0 0 auto!important;margin:0!important;
-  color:#334155!important;font-size:15px!important;
+  position:absolute!important;z-index:2!important;left:14px!important;top:50%!important;
+  display:inline-flex!important;width:16px!important;height:16px!important;
+  align-items:center!important;justify-content:center!important;transform:translateY(-50%)!important;
+  color:#94a3b8!important;pointer-events:none!important;
 }
-#secControleBiopsias .cpam-biopsia-search input,
-#secControleBiopsias .cpam-biopsia-search input[type="search"]{
-  box-sizing:border-box!important;display:block!important;
-  flex:1 1 auto!important;width:100%!important;min-width:0!important;
-  height:42px!important;min-height:42px!important;
-  margin:0!important;padding:0 4px!important;
-  border:0!important;border-width:0!important;border-style:none!important;
-  border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;outline:0!important;
-  --tw-ring-offset-shadow:0 0 #0000!important;
-  --tw-ring-shadow:0 0 #0000!important;
-  --tw-ring-offset-width:0px!important;--tw-ring-offset-color:transparent!important;
-  --tw-ring-color:transparent!important;
-  appearance:none!important;-webkit-appearance:none!important;
-  color:#0f172a!important;font-size:13px!important;line-height:1.4!important;
+#appShell #secControleBiopsias .cpam-biopsia-search>input{
+  display:block!important;width:100%!important;min-width:0!important;height:46px!important;min-height:46px!important;
+  margin:0!important;padding:0 14px 0 42px!important;box-sizing:border-box!important;
+  border:1px solid #cbd5e1!important;border-radius:10px!important;background:#fff!important;
+  outline:0!important;box-shadow:none!important;color:#0f172a!important;text-indent:0!important;
+  font:500 14px/1.35 'Inter',sans-serif!important;appearance:none!important;-webkit-appearance:none!important;
 }
-#secControleBiopsias .cpam-biopsia-search input:focus,
-#secControleBiopsias .cpam-biopsia-search input:focus-visible{
-  border:0!important;outline:0!important;box-shadow:none!important;
-  --tw-ring-shadow:0 0 #0000!important;
+#appShell #secControleBiopsias .cpam-biopsia-search>input:focus{
+  border-color:#0d9488!important;outline:0!important;box-shadow:0 0 0 3px rgba(13,148,136,.12)!important;
 }
-#secControleBiopsias .cpam-biopsia-search input::placeholder{
-  color:#64748b!important;opacity:1!important;
+#appShell #secControleBiopsias .cpam-biopsia-search>input::placeholder{
+  color:#94a3b8!important;opacity:1!important;font-weight:400!important;
 }
-#secControleBiopsias #cpamBiopsiasFiltro{
-  box-sizing:border-box!important;height:46px!important;min-height:46px!important;
-  align-self:stretch!important;
-}
-</style>
-
-<style id="cpam-biopsias-input-sem-borda-final">
-/* O input é transparente e sem qualquer contorno; a borda pertence só ao wrapper. */
-#secControleBiopsias .cpam-biopsia-search #cpamBiopsiasBusca{
-  all:unset!important;
-  box-sizing:border-box!important;
-  display:block!important;
-  flex:1 1 0%!important;
-  width:0!important;
-  min-width:0!important;
-  height:42px!important;
-  margin:0!important;
-  padding:0 4px!important;
-  border:0!important;
-  border-width:0!important;
-  border-style:none!important;
-  border-color:transparent!important;
-  border-radius:0!important;
-  outline:0!important;
-  background:transparent!important;
-  background-image:none!important;
-  box-shadow:none!important;
-  appearance:none!important;
-  -webkit-appearance:none!important;
-  color:#0f172a!important;
-  font:400 13px/1.4 Inter,system-ui,sans-serif!important;
-}
-#secControleBiopsias .cpam-biopsia-search #cpamBiopsiasBusca:focus,
-#secControleBiopsias .cpam-biopsia-search #cpamBiopsiasBusca:focus-visible{
-  border:0!important;outline:0!important;box-shadow:none!important;
-}
-#secControleBiopsias .cpam-biopsia-search #cpamBiopsiasBusca::placeholder{
-  color:#64748b!important;opacity:1!important;
+#appShell #secControleBiopsias #cpamBiopsiasFiltro{
+  height:46px!important;min-height:46px!important;box-sizing:border-box!important;
+  border-radius:10px!important;
 }
 </style>
 </head>
@@ -8311,7 +8267,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   </div>
   <section class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
     <div class="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_260px] md:items-end">
-      <label class="block min-w-0"><span class="cpam-biopsia-filter-label">Pesquisar biópsia</span><div class="cpam-biopsia-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="cpamBiopsiasBusca" type="text" oninput="cpamBiopsiasAplicarFiltro()" placeholder="Nome, prontuário ou peça..." autocomplete="off" class="min-h-10 min-w-0 flex-1 bg-transparent py-2 pr-3 text-xs"></div></label>
+      <label class="block min-w-0"><span class="cpam-biopsia-filter-label">Pesquisar biópsia</span><div class="cpam-biopsia-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="cpamBiopsiasBusca" type="text" oninput="cpamBiopsiasAplicarFiltro()" placeholder="Nome, prontuário ou peça..." autocomplete="off"></div></label>
       <label class="block min-w-0"><span class="cpam-biopsia-filter-label">Situação</span><select id="cpamBiopsiasFiltro" onchange="cpamBiopsiasAplicarFiltro()" class="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"><option value="todas">Todas as biópsias</option><option value="envio">Aguardando envio</option><option value="entrega">Aguardando entrega</option><option value="concluidas">Concluídas</option><option value="documentos">Pendências de documentos</option></select></label>
     </div>
   </section>
