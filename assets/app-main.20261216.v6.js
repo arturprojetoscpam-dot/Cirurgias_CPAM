@@ -2225,7 +2225,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 preencherCampo('cir_turno_cirurgico',registro.turno_cirurgico||'');
                 preencherCampo('cir_opme_necessaria',registro.opme_necessaria==null?'':String(registro.opme_necessaria));
                 preencherCampo('cir_opme_descricao',registro.opme_descricao||'');
-                document.getElementById('cir_opme_descricao').classList.toggle('hidden',registro.opme_necessaria!==true);
+                document.getElementById('cir_opme_descricao_wrap').classList.toggle('hidden',registro.opme_necessaria!==true);
                 const profissional=registro.profissional_responsavel_id?(agendaEletivaProfissionais[registro.profissional_responsavel_id]||pendenciasBlocoProfissionais[registro.profissional_responsavel_id]||pacientesHojeProfissionais[registro.profissional_responsavel_id]):null;
                 if(profissional){preencherCampo('cir_cirurgiao',profissional.nome||profissional.nome_abreviado||'');preencherCampo('cir_cirurgiao_profissional_id',profissional.id);preencherCampo('cir_crm_cir',profissional.crm||'');}
                 const cabecalhoResposta=document.querySelector('#secCadastroCirurgia .cpam-sticky-context');
