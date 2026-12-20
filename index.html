@@ -8452,22 +8452,46 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
  </div>
  <p id="dashFonteInfo" class="text-[10px] text-slate-400">Os indicadores consideram os registros do mês selecionado a partir de janeiro de 2025.</p>
 </section>
-<section id="secConfirmacaoCirurgia" class="hidden w-full max-w-3xl mx-auto py-8 sm:py-14" aria-labelledby="tituloConfirmacaoCirurgia">
-      <div class="rounded-2xl border border-emerald-200 bg-white p-6 text-center shadow-sm sm:p-10">
-        <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><i class="fa-solid fa-check text-3xl"></i></div>
-        <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">Registro concluído</p>
-        <h1 id="tituloConfirmacaoCirurgia" class="mt-2 text-2xl font-extrabold text-slate-900">Cirurgia salva com sucesso!</h1>
-        <p class="mt-2 text-sm text-slate-600">O registro foi gravado no prontuário do paciente e vinculado à solicitação da agenda.</p>
-        <div class="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left"><div class="grid gap-4 sm:grid-cols-2">
-          <div><span class="block text-[10px] font-bold uppercase text-slate-500">Paciente</span><strong id="confirmacaoCirurgiaPaciente" class="mt-1 block text-sm text-slate-900">-</strong></div>
-          <div><span class="block text-[10px] font-bold uppercase text-slate-500">Prontuário Bloco</span><strong id="confirmacaoCirurgiaCodigo" class="mt-1 block text-sm text-slate-900">-</strong></div>
-          <div><span class="block text-[10px] font-bold uppercase text-slate-500">Procedimento</span><strong id="confirmacaoCirurgiaProcedimento" class="mt-1 block text-sm text-slate-900">-</strong></div>
-          <div><span class="block text-[10px] font-bold uppercase text-slate-500">Data</span><strong id="confirmacaoCirurgiaData" class="mt-1 block text-sm text-slate-900">-</strong></div>
-          <div class="sm:col-span-2"><span class="block text-[10px] font-bold uppercase text-slate-500">Situação</span><strong id="confirmacaoCirurgiaSituacao" class="mt-1 block text-sm text-emerald-800">-</strong></div>
-        </div></div>
-        <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row"><button id="btnVerCirurgiaConfirmada" type="button" class="rounded-lg bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800"><i class="fa-solid fa-file-medical mr-2"></i>Visualizar registro</button><button id="btnImprimirCancelamentoConfirmado" type="button" onclick="imprimirCancelamentoDaConfirmacao()" class="hidden rounded-lg border border-rose-300 bg-rose-50 px-5 py-3 text-sm font-bold text-rose-800 hover:bg-rose-100"><i class="fa-solid fa-file-circle-exclamation mr-2"></i>Imprimir cancelamento</button><button id="btnVoltarProgramacaoConfirmada" type="button" class="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-calendar-days mr-2"></i>Ir para cirurgias do dia</button></div>
+<section id="secConfirmacaoCirurgia" class="hidden w-full max-w-5xl mx-auto py-6 sm:py-10" aria-labelledby="tituloConfirmacaoCirurgia">
+  <div class="rounded-2xl border border-emerald-200 bg-white p-5 shadow-sm sm:p-8">
+    <div class="flex flex-col items-center text-center">
+      <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"><i class="fa-solid fa-check text-3xl"></i></div>
+      <p class="text-xs font-bold uppercase tracking-widest text-emerald-700">CPAM · BLOCO CIRÚRGICO</p>
+      <h1 id="tituloConfirmacaoCirurgia" class="mt-2 text-2xl font-extrabold text-slate-900">Cirurgia salva com sucesso!</h1>
+      <p class="mt-2 max-w-2xl text-sm text-slate-600">O procedimento foi salvo. Escolha abaixo a próxima ação; você poderá retornar a esta central sempre que precisar.</p>
+    </div>
+    <div class="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 class="text-sm font-bold text-slate-800">Identificação do procedimento</h2><span id="confirmacaoCirurgiaSituacao" class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Registrada</span></div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div><span class="block text-[10px] font-bold uppercase text-slate-500">ID Cirurgia</span><strong id="confirmacaoCirurgiaId" class="mt-1 block font-mono text-xl font-extrabold text-emerald-800">000000</strong></div>
+        <div><span class="block text-[10px] font-bold uppercase text-slate-500">BE VITAI</span><strong id="confirmacaoCirurgiaBe" class="mt-1 block font-mono text-sm text-slate-900">-</strong></div>
+        <div><span class="block text-[10px] font-bold uppercase text-slate-500">Prontuário Bloco</span><strong id="confirmacaoCirurgiaCodigo" class="mt-1 block font-mono text-sm text-slate-900">-</strong></div>
+        <div class="sm:col-span-2 lg:col-span-3"><span class="block text-[10px] font-bold uppercase text-slate-500">Paciente</span><strong id="confirmacaoCirurgiaPaciente" class="mt-1 block text-sm font-bold text-slate-900">-</strong></div>
+        <div class="sm:col-span-2"><span class="block text-[10px] font-bold uppercase text-slate-500">Procedimento</span><strong id="confirmacaoCirurgiaProcedimento" class="mt-1 block text-sm text-slate-900">-</strong></div>
+        <div><span class="block text-[10px] font-bold uppercase text-slate-500">Data</span><strong id="confirmacaoCirurgiaData" class="mt-1 block text-sm text-slate-900">-</strong></div>
       </div>
-    </section>
+    </div>
+    <div class="mt-7">
+      <h2 class="mb-3 text-sm font-bold text-slate-800">Ações do procedimento</h2>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <button id="btnFinalizacaoChecklist" type="button" class="flex min-h-[86px] items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-left transition hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-700"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-800"><i class="fa-solid fa-clipboard-check text-xl"></i></span><span><strong class="block text-sm text-slate-900">Checklist Cirurgia Segura</strong><small class="mt-1 block text-xs text-slate-600">Preencher ou consultar o checklist vinculado.</small></span><i class="fa-solid fa-chevron-right ml-auto text-slate-500"></i></button>
+        <button id="btnFinalizacaoEditar" type="button" class="flex min-h-[86px] items-center gap-3 rounded-xl border border-sky-200 bg-sky-50 p-4 text-left transition hover:bg-sky-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-700"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-800"><i class="fa-solid fa-pen-to-square text-xl"></i></span><span><strong class="block text-sm text-slate-900">Editar procedimento</strong><small class="mt-1 block text-xs text-slate-600">Abrir o formulário de edição deste registro.</small></span><i class="fa-solid fa-chevron-right ml-auto text-slate-500"></i></button>
+      </div>
+      <div id="confirmacaoBiopsiaAcoes" class="mt-5 hidden">
+        <h2 class="mb-3 text-sm font-bold text-slate-800">Documentos da biópsia</h2>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <button id="btnFinalizacaoApac" type="button" class="flex min-h-[86px] items-center gap-3 rounded-xl border border-violet-200 bg-violet-50 p-4 text-left transition hover:bg-violet-100"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-800"><i class="fa-solid fa-file-medical text-xl"></i></span><span><strong class="block text-sm text-slate-900">Laudo APAC para biópsia</strong><small class="mt-1 block text-xs text-slate-600">Abrir o formulário APAC no prontuário do paciente.</small></span><i class="fa-solid fa-chevron-right ml-auto text-slate-500"></i></button>
+          <button id="btnFinalizacaoPotinhos" type="button" disabled aria-disabled="true" class="flex min-h-[86px] cursor-not-allowed items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-left opacity-80"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-800"><i class="fa-solid fa-vials text-xl"></i></span><span><strong class="block text-sm text-slate-900">Ficha de identificação dos potinhos</strong><small class="mt-1 block text-xs text-slate-600">Modelo HTML será integrado posteriormente.</small></span><span class="ml-auto rounded-full bg-amber-100 px-2 py-1 text-[10px] font-bold text-amber-900">Em preparação</span></button>
+          <button id="btnFinalizacaoOrientacoes" type="button" disabled aria-disabled="true" class="flex min-h-[86px] cursor-not-allowed items-center gap-3 rounded-xl border border-orange-200 bg-orange-50 p-4 text-left opacity-80 sm:col-span-2"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-800"><i class="fa-solid fa-map-location-dot text-xl"></i></span><span><strong class="block text-sm text-slate-900">Orientações ao paciente — entrega da biópsia</strong><small class="mt-1 block text-xs text-slate-600">Modelo HTML com local de entrega e instruções será integrado posteriormente.</small></span><span class="ml-auto rounded-full bg-orange-100 px-2 py-1 text-[10px] font-bold text-orange-900">Em preparação</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="mt-7 flex flex-col justify-center gap-3 border-t border-slate-200 pt-5 sm:flex-row">
+      <button id="btnImprimirCancelamentoConfirmado" type="button" onclick="imprimirCancelamentoDaConfirmacao()" class="hidden rounded-lg border border-rose-300 bg-rose-50 px-5 py-3 text-sm font-bold text-rose-800 hover:bg-rose-100"><i class="fa-solid fa-file-circle-exclamation mr-2"></i>Imprimir cancelamento</button>
+      <button id="btnVoltarProgramacaoConfirmada" type="button" class="rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-700 transition hover:bg-slate-50"><i class="fa-solid fa-arrow-left mr-2"></i>Voltar ao prontuário</button>
+    </div>
+  </div>
+</section>
     <!-- PÁGINA DEDICADA DE REGISTRO E EDIÇÃO DE CIRURGIA -->
     <section id="secCadastroCirurgia" class="hidden w-full space-y-4" aria-labelledby="tituloModalCirurgia">
       <div class="w-full rounded-2xl border border-slate-200 bg-white shadow-sm">

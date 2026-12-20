@@ -724,3 +724,29 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Testar a navegação entre todos os módulos após qualquer alteração nessa estrutura.
 
 **Regra final: uma correção nunca pode causar um problema maior do que aquele que pretende resolver. Preservar a versão estável, investigar a causa, alterar o mínimo possível e validar o sistema antes de publicar.**
+
+
+## Central de Finalização e ID Cirurgia — regra obrigatória
+
+### Identificador sequencial do Bloco
+- A tabela `public.cirurgias` possui o campo `id_cirurgia` (`bigint`), exibido na interface como **ID Cirurgia**.
+- O UUID `cirurgias.id` continua sendo a chave técnica e de relacionamento. O ID Cirurgia não o substitui.
+- O ID Cirurgia também não substitui a BE VITAI (`NBE` / identificação do paciente) nem o Prontuário Bloco.
+- A numeração é sequencial permanente e global: não reinicia por ano, não depende da data, não pode ser editada manualmente e nunca deve ser reutilizada, inclusive após cancelamento.
+- A geração é feita exclusivamente pelo banco de dados, por sequência com valor padrão e índice UNIQUE. Nunca calcular o próximo número no navegador nem enviar um número manual no INSERT.
+- Os registros anteriores recebem identificadores no backfill da migration `20261220225252_add_unique_surgery_block_id.sql`. Novos registros recebem o próximo número pela sequência `public.cirurgias_id_cirurgia_seq`.
+- Na interface, exibir o número com seis dígitos, preenchendo zeros à esquerda (por exemplo, `000001`). Armazenar e consultar o valor numérico sem zeros.
+- Atualizações do registro preservam o ID Cirurgia original. Não alterar o identificador em edição, resposta de agenda, cancelamento ou correção de dados.
+
+### Central de Finalização
+- A rota canônica da central é `/cirurgias/[id]/finalizacao`, usando o UUID interno do procedimento no segmento `[id]`.
+- Após salvar ou atualizar o procedimento principal, abrir a Central de Finalização somente depois de a gravação no banco ser confirmada.
+- A rota antiga `/cirurgias/[id]/confirmacao` deve continuar compatível e renderizar a mesma central.
+- A central apresenta confirmação, ID Cirurgia, BE VITAI, Prontuário Bloco, paciente, procedimento e data.
+- Ações padrão: Checklist Cirurgia Segura e Editar procedimento.
+- O botão **Editar** em detalhes/cards/listas deve levar primeiro à Central de Finalização. A ação **Editar procedimento** dentro da central abre `/cirurgias/[id]/editar`.
+- Salvar a edição deve retornar à Central de Finalização do mesmo procedimento; nunca criar outro registro nem gerar novo ID Cirurgia.
+- O botão de APAC é exibido somente quando o procedimento tem biópsia e deve abrir a aba APAC do prontuário do paciente.
+- A ficha de identificação dos potinhos e as orientações ao paciente devem permanecer identificadas como em preparação e indisponíveis até que seus modelos HTML sejam entregues e integrados. Não simular impressão nem criar conteúdo clínico por conta própria.
+- Falha em uma etapa auxiliar (por exemplo, solicitação de biópsia) não pode ser apresentada como se a gravação principal tivesse falhado. A central deve manter o procedimento acessível e comunicar a pendência; nunca induzir novo INSERT.
+- A rota deve restaurar os dados pelo UUID em acesso direto/F5, não duplicar registros e respeitar as permissões existentes.

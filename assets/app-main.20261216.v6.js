@@ -959,7 +959,7 @@ async function entrar(evento){
             document.getElementById('btnNovaCirurgiaPacienteModal').classList.toggle('hidden',!(['administrador','coordenacao','cadastro'].includes(perfilAtual.role)||(pacientesHojeUrgenciaCadastroAtivo&&perfilAtual.role==='bloco')));
             corpo.innerHTML='<tr><td colspan="6" class="p-6 text-center text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando histórico...</td></tr>';
             try{
-                const campos='id,paciente_id,agendamento_eletivo_id,Identificação,Data_da_Cirurgia,prontuario,NBE,Nome_Paciente,CNS,Data_Nascimento,NOME_MAE,sexo,Especialidade,Procedimento1,Procedimento2,Procedimento3,Carater_Atendimento,Situaçao,Medico,CRM_CIR,Anestesista,CRM_ANEST,Anestesia1,Mot_Cancelam,id_cancelamento,responsabilidade_cancelamento,horario_inicio,horario_fim,sala_cirurgica,turno_cirurgico,opme_necessaria,opme_descricao,observacao_bloco,codigo_tuss_sus,medico_auxiliar,instrumentador_enfermagem,biopsia_encaminhada,encaminhado_uti,necessitou_hemoderivados,descricao_cirurgica,procedimento_catalogo_codigo,DIGITADO_POR,DIGITADO_EM';
+                const campos='id,id_cirurgia,paciente_id,agendamento_eletivo_id,Identificação,Data_da_Cirurgia,prontuario,NBE,Nome_Paciente,CNS,Data_Nascimento,NOME_MAE,sexo,Especialidade,Procedimento1,Procedimento2,Procedimento3,Carater_Atendimento,Situaçao,Medico,CRM_CIR,Anestesista,CRM_ANEST,Anestesia1,Mot_Cancelam,id_cancelamento,responsabilidade_cancelamento,horario_inicio,horario_fim,sala_cirurgica,turno_cirurgico,opme_necessaria,opme_descricao,observacao_bloco,codigo_tuss_sus,medico_auxiliar,instrumentador_enfermagem,biopsia_encaminhada,encaminhado_uti,necessitou_hemoderivados,descricao_cirurgica,procedimento_catalogo_codigo,DIGITADO_POR,DIGITADO_EM';
                 const {data,error}=await supabaseClient.from('cirurgias').select(campos).eq('paciente_id',id).order('Data_da_Cirurgia',{ascending:false}).order('Identificação',{ascending:true});
                 if(error)throw error;cirurgiasPacienteModal=data||[];
                 if(!cirurgiasPacienteModal.length){corpo.innerHTML='<tr><td colspan="6" class="p-6 text-center text-slate-500">Nenhuma cirurgia registrada para este paciente.</td></tr>';return;}
@@ -2023,7 +2023,17 @@ async function entrar(evento){
                     }
                 }
                 const idAgendamentoVinculado=agendamentosVinculados[0]?.id||idAgendamentoDireto||null;
-                const abriuRotaUrgenciaNova=caminhoAtual().startsWith('/pacientes/id/')&&caminhoAtual().endsWith('/cirurgias/nova-urgencia');if(abriuRotaUrgenciaNova){telaAnteriorCirurgia='pacientesHoje';pacientesHojeUrgenciaPendente=null;try{sessionStorage.removeItem('cpamUrgenciaPacientePendente');}catch(_){}}const abrirChecklistAposSalvar=abrirChecklistAoSalvar||(!cirurgiaModalAtual&&lerCampo('cir_checklist_segura')==='true');abrirChecklistAoSalvar=false;cpamBotaoMostrarSucesso(botao,cirurgiaModalAtual?'Atualizada':'Salva','<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia');const veioDaAgenda=!!agendamentoEletivoAtual&&!cirurgiaModalAtual;const editadaNaAgenda=!!agendamentoEletivoAtual&&!!cirurgiaModalAtual;const saiuDaRotaNovaCirurgia=caminhoAtual().startsWith('/pacientes/id/')&&caminhoAtual().endsWith('/cirurgias/nova');if(saiuDaRotaNovaCirurgia)definirRota('/pacientes/id/'+encodeURIComponent(p.id),true);if(veioDaAgenda){agendamentoEletivoAtual=null;definirRota('/cirurgias/'+encodeURIComponent(resposta.data.id)+'/confirmacao',false);resolverRotaAtual();}else{const rotaRetornoEdicao=editadaNaAgenda?(history.state?.rotaAnterior||''):'';fecharModalCirurgia(abrirChecklistAposSalvar||editadaNaAgenda);if(editadaNaAgenda&&rotaRetornoEdicao)definirRota(rotaRetornoEdicao,true);if(telaAnteriorCirurgia==='detalhes'&&!abrirChecklistAposSalvar)fecharModalDetalhes();if(avisosPosGravacao.length){exibirToast((cirurgiaModalAtual?'Cirurgia atualizada.':'Cirurgia registrada.')+' Atenção: '+[...new Set(avisosPosGravacao)].join('; ')+'. O registro principal foi salvo; confira as pendências antes de repetir qualquer operação.','aviso');}else{exibirToast(cirurgiaModalAtual?'Cirurgia atualizada com sucesso.':'Cirurgia registrada e vinculada ao paciente.','sucesso');}if(!abrirChecklistAposSalvar&&!editadaNaAgenda){if(telaAnteriorCirurgia==='cadastroPaciente'||(telaAnteriorCirurgia==='detalhes'&&telaAnteriorDetalhes==='cadastroPaciente')){await carregarHistoricoPacienteModal(p.id);document.getElementById('secCadastroPaciente').classList.remove('hidden');}else if(telaAnteriorCirurgia!=='pacientesHoje'){await abrirHistoricoPaciente(p.id);}}}if(idAgendamentoVinculado&&typeof carregarDadosAgendaEletiva==='function'){void carregarDadosAgendaEletiva();}if(abrirChecklistAposSalvar){try{if(typeof window.cpamChecklistAbrir==='function'){await window.cpamChecklistAbrir(resposta.data.id,p.id);}else{definirRota('/cirurgias/'+encodeURIComponent(resposta.data.id)+'/checklist',false);resolverRotaAtual();}}catch(erroChecklist){console.error('Cirurgia salva, mas não foi possível abrir automaticamente o checklist:',erroChecklist);definirRota('/cirurgias/'+encodeURIComponent(resposta.data.id)+'/checklist',false);resolverRotaAtual();}}
+                const veioDaAgenda=!!agendamentoEletivoAtual&&!cirurgiaModalAtual;
+                const abriuRotaUrgenciaNova=caminhoAtual().startsWith('/pacientes/id/')&&caminhoAtual().endsWith('/cirurgias/nova-urgencia');
+                if(abriuRotaUrgenciaNova){telaAnteriorCirurgia='pacientesHoje';pacientesHojeUrgenciaPendente=null;try{sessionStorage.removeItem('cpamUrgenciaPacientePendente');}catch(_){}}
+                abrirChecklistAoSalvar=false;
+                cpamBotaoMostrarSucesso(botao,cirurgiaModalAtual?'Atualizada':'Salva','<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia');
+                if(veioDaAgenda)agendamentoEletivoAtual=null;
+                definirRota('/cirurgias/'+encodeURIComponent(resposta.data.id)+'/finalizacao',false);
+                resolverRotaAtual();
+                if(avisosPosGravacao.length){exibirToast((cirurgiaModalAtual?'Cirurgia atualizada.':'Cirurgia registrada.')+' Atenção: '+[...new Set(avisosPosGravacao)].join('; ')+'. O registro principal foi salvo; confira as pendências antes de repetir qualquer operação.','aviso');}
+                else{exibirToast(cirurgiaModalAtual?'Cirurgia atualizada com sucesso.':'Cirurgia registrada e vinculada ao paciente.','sucesso');}
+                if(idAgendamentoVinculado&&typeof carregarDadosAgendaEletiva==='function'){void carregarDadosAgendaEletiva();}
             }catch(error){console.error(error);if(cirurgiaPersistidaId){cirurgiaModalAtual={...(cirurgiaModalAtual||{}),id:cirurgiaPersistidaId};exibirToast('A cirurgia foi gravada no banco, mas uma etapa posterior não foi concluída. O registro foi preservado; não cadastre novamente. Atualize a tela ou abra a cirurgia existente para conferir.','aviso');}else if(error?.code==='42501'||String(error?.message||'').toLowerCase().includes('permission denied')||String(error?.message||'').toLowerCase().includes('row-level security')){await confirmarDialogo({titulo:'Acesso não autorizado',mensagem:'Seu perfil não possui permissão para realizar esta ação. Se você acredita que deveria ter acesso, entre em contato com a Administração do sistema.',detalhes:'Sua conta permanece protegida pelas regras de segurança do CPAM.',tipo:'erro-formulario'});}else{exibirToast(mensagemErroAmigavel(error,'Não foi possível salvar o registro cirúrgico. Confira os dados e tente novamente.'),'erro');}}
             finally{salvamentoCirurgiaEmConfirmacao=false;if(!botao.dataset.cpamSucesso){botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cirurgia';}}
         }
@@ -2063,7 +2073,7 @@ async function entrar(evento){
             if(!['administrador','coordenacao','cadastro'].includes(perfilAtual?.role)){exibirToast('Seu perfil não possui permissão para editar este registro cirúrgico.','erro');return;}
             // Este atalho é acionado na tabela de Procedimentos Eletivos.
             telaAnteriorCirurgia='secAgendamentosEletivos';
-            definirRota('/cirurgias/'+encodeURIComponent(id)+'/editar',false);resolverRotaAtual();
+            definirRota('/cirurgias/'+encodeURIComponent(id)+'/finalizacao',false);resolverRotaAtual();
         }
         let pacientesHojeUrgenciaEmAbertura=false;
         let pacientesHojeUrgenciaCadastroAtivo=false;
@@ -2237,7 +2247,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 document.getElementById('formModalCirurgia').prepend(aviso);
             }catch(error){agendamentoEletivoAtual=null;console.error(error);exibirToast('Não foi possível abrir a solicitação: '+(error.message||''),'erro');}
         }
-        function editarCirurgiaDetalhe(atualizarHistorico=true){if(!cirurgiaModalAtual)return;if(!perfilAtual||!['administrador','coordenacao','cadastro'].includes(perfilAtual.role))return;if(atualizarHistorico&&cirurgiaModalAtual.id)definirRota('/cirurgias/'+encodeURIComponent(cirurgiaModalAtual.id)+'/editar',false);abrirModalCirurgia(cirurgiaModalAtual);}
+        function editarCirurgiaDetalhe(atualizarHistorico=true){if(!cirurgiaModalAtual?.id)return;if(!perfilAtual||!['administrador','coordenacao','cadastro'].includes(perfilAtual.role))return;definirRota('/cirurgias/'+encodeURIComponent(cirurgiaModalAtual.id)+'/finalizacao',false);resolverRotaAtual();}
 
         function formatarCodigoPaciente(codigo){return codigo==null||codigo===''?'':String(codigo).padStart(7,'0');}
         function dataInputParaBanco(valor){if(!valor)return '';const p=valor.split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:'';}
@@ -2301,7 +2311,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             document.getElementById('gridCirurgias').innerHTML='<tr><td colspan="6" class="p-8 text-center text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2 text-teal-600"></i>Carregando histórico...</td></tr>';
             document.getElementById('txtBusca').value='';document.getElementById('filtroEspecialidade').value='';document.getElementById('filtroCarater').value='';document.getElementById('filtroSituacao').value='';
             try{let todos=[];const lote=500;for(let inicio=0;;inicio+=lote){
-                const {data,error}=await supabaseClient.from('cirurgias').select('id,paciente_id,Identificação,Data_da_Cirurgia,prontuario,NBE,Nome_Paciente,TELEFONE,Telefone2,CNS,Data_Nascimento,NOME_MAE,MUNICIPIO,ENDERECO,BAIRRO,CEP,NUMERO,Especialidade,Especialidade_Medico,Sistema,Procedimento1,Procedimento2,Procedimento3,Carater_Atendimento,Situaçao,Medico,CRM_CIR,Anestesista,CRM_ANEST,Anestesia1,Anestesia2,Mot_Cancelam,id_cancelamento,responsabilidade_cancelamento,Obs_Cancelam_ANT,DIGITADO_POR,DIGITADO_EM,NEC_BIOPSIA,ESP_PEÇA_BIOP,sexo,crm_ass,medico_ass,especialidade_ass,Obs_Cancelam,horario_inicio,horario_fim,sala_cirurgica,codigo_tuss_sus,medico_auxiliar,instrumentador_enfermagem,biopsia_encaminhada,encaminhado_uti,necessitou_hemoderivados,descricao_cirurgica,procedimento_catalogo_codigo').eq('paciente_id',id).order('Data_da_Cirurgia',{ascending:false}).order('Identificação',{ascending:true}).range(inicio,inicio+lote-1);
+                const {data,error}=await supabaseClient.from('cirurgias').select('id,id_cirurgia,paciente_id,Identificação,Data_da_Cirurgia,prontuario,NBE,Nome_Paciente,TELEFONE,Telefone2,CNS,Data_Nascimento,NOME_MAE,MUNICIPIO,ENDERECO,BAIRRO,CEP,NUMERO,Especialidade,Especialidade_Medico,Sistema,Procedimento1,Procedimento2,Procedimento3,Carater_Atendimento,Situaçao,Medico,CRM_CIR,Anestesista,CRM_ANEST,Anestesia1,Anestesia2,Mot_Cancelam,id_cancelamento,responsabilidade_cancelamento,Obs_Cancelam_ANT,DIGITADO_POR,DIGITADO_EM,NEC_BIOPSIA,ESP_PEÇA_BIOP,sexo,crm_ass,medico_ass,especialidade_ass,Obs_Cancelam,horario_inicio,horario_fim,sala_cirurgica,codigo_tuss_sus,medico_auxiliar,instrumentador_enfermagem,biopsia_encaminhada,encaminhado_uti,necessitou_hemoderivados,descricao_cirurgica,procedimento_catalogo_codigo').eq('paciente_id',id).order('Data_da_Cirurgia',{ascending:false}).order('Identificação',{ascending:true}).range(inicio,inicio+lote-1);
                 if(error)throw error;if(requisicaoProntuario!==sequenciaAberturaProntuario)return;todos=todos.concat(data||[]);if(!data||data.length<lote)break;
             }if(requisicaoProntuario!==sequenciaAberturaProntuario)return;todosRegistros=todos;aplicarFiltros();}
             catch(error){if(requisicaoProntuario!==sequenciaAberturaProntuario)return;console.error(error);document.getElementById('gridCirurgias').innerHTML='<tr><td colspan="6" class="p-8 text-center text-rose-600">Falha ao buscar histórico: '+escaparHtml(error.message)+'</td></tr>';exibirToast(mensagemErroAmigavel(error,'Não foi possível carregar o histórico do paciente. Tente novamente.'),'erro');}
@@ -3021,25 +3031,46 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir esta solicitação.'),'erro');definirRota('/agendamentos-eletivos',true);navegarSistema('agendamentos',false);}})();
                 return;
             }
-            if(caminho.includes('/confirmacao')){
-                const partes=caminho.split('/');const idConfirmacao=decodeURIComponent(partes[2]||'');
+            const rotaFinalizacao=caminho.match(new RegExp('^/cirurgias/([^/]+)/(?:finalizacao|confirmacao)$'));
+            if(rotaFinalizacao){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
-                void (async function(){try{
-                    const {data:registro,error}=await supabaseClient.from('cirurgias').select('*').eq('id',idConfirmacao).single();
-                    if(error||!registro)throw error||new Error('Registro cirúrgico não encontrado.');
-                    const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente').eq('id',registro.paciente_id).single();
-                    if(erroPaciente||!paciente)throw erroPaciente||new Error('Paciente não encontrado.');
-                    ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secGastro'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
-                    document.getElementById('secConfirmacaoCirurgia').classList.remove('hidden');
-                    preencherTexto('confirmacaoCirurgiaPaciente',paciente.nome_paciente||'Paciente');preencherTexto('confirmacaoCirurgiaCodigo',formatarCodigoPaciente(paciente.codigo_paciente));preencherTexto('confirmacaoCirurgiaProcedimento',registro.Procedimento1||'Procedimento não informado');preencherTexto('confirmacaoCirurgiaData',formatarData(normalizarDataParaInput(registro.Data_da_Cirurgia))||'Data não informada');preencherTexto('confirmacaoCirurgiaSituacao',registro.Situaçao||'Registrada');
-                    const btnVer=document.getElementById('btnVerCirurgiaConfirmada');
-                    if(btnVer)btnVer.onclick=()=>{void abrirRegistroDaConfirmacao(registro.id);};
-                    const btnImprimir=document.getElementById('btnImprimirCancelamentoConfirmado');
-                    if(btnImprimir)btnImprimir.classList.toggle('hidden',String(registro.Situaçao||'').toUpperCase()!=='CANCELADA');
-                    const btnVoltar=document.getElementById('btnVoltarProgramacaoConfirmada');
-                    if(btnVoltar)btnVoltar.onclick=()=>irParaProgramacaoDoDia(registro.Data_da_Cirurgia);
-                    window.scrollTo({top:0,behavior:'auto'});
-                }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível confirmar o registro cirúrgico.'),'erro');definirRota('/agendamentos-eletivos',true);navegarSistema('agendamentos',false);}})();
+                void (async function(){
+                    try{
+                        const idFinalizacao=decodeURIComponent(rotaFinalizacao[1]);
+                        const {data:registro,error}=await supabaseClient.from('cirurgias').select('*').eq('id',idFinalizacao).single();
+                        if(error||!registro)throw error||new Error('Registro cirúrgico não encontrado.');
+                        const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente,numero_be_vitai').eq('id',registro.paciente_id).single();
+                        if(erroPaciente||!paciente)throw erroPaciente||new Error('Paciente não encontrado.');
+                        pacienteHistoricoAtual=paciente;pacienteComprovanteAtual=paciente;cirurgiaModalAtual=registro;
+                        ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secGastro','secControleBiopsias','secPendenciasBloco','secPacientesAgendadosHoje','secMapaCirurgico'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+                        document.getElementById('secConfirmacaoCirurgia').classList.remove('hidden');
+                        preencherTexto('confirmacaoCirurgiaPaciente',paciente.nome_paciente||'Paciente');
+                        preencherTexto('confirmacaoCirurgiaCodigo',formatarCodigoPaciente(paciente.codigo_paciente));
+                        preencherTexto('confirmacaoCirurgiaId',String(registro.id_cirurgia??'').padStart(6,'0'));
+                        preencherTexto('confirmacaoCirurgiaBe',registro.NBE||paciente.numero_be_vitai||'—');
+                        preencherTexto('confirmacaoCirurgiaProcedimento',registro.Procedimento1||'Procedimento não informado');
+                        preencherTexto('confirmacaoCirurgiaData',formatarData(normalizarDataParaInput(registro.Data_da_Cirurgia))||'Data não informada');
+                        preencherTexto('confirmacaoCirurgiaSituacao',registro.Situaçao||'Registrada');
+                        const temBiopsia=registro.biopsia_encaminhada===true;
+                        document.getElementById('confirmacaoBiopsiaAcoes')?.classList.toggle('hidden',!temBiopsia);
+                        const btnChecklist=document.getElementById('btnFinalizacaoChecklist');
+                        if(btnChecklist)btnChecklist.onclick=()=>{definirRota('/cirurgias/'+encodeURIComponent(registro.id)+'/checklist',false);resolverRotaAtual();};
+                        const btnEditar=document.getElementById('btnFinalizacaoEditar');
+                        if(btnEditar)btnEditar.onclick=()=>{if(!['administrador','coordenacao','cadastro'].includes(perfilAtual?.role)){exibirToast('Seu perfil não possui permissão para editar este procedimento.','erro');return;}definirRota('/cirurgias/'+encodeURIComponent(registro.id)+'/editar',false);resolverRotaAtual();};
+                        const btnApac=document.getElementById('btnFinalizacaoApac');
+                        if(btnApac){btnApac.classList.toggle('hidden',!temBiopsia);btnApac.onclick=async()=>{try{await abrirProntuarioUnico(paciente.id,true);if(typeof window.cpamProntuarioAbrirTela!=='function')throw new Error('A aba APAC do prontuário não foi inicializada.');window.cpamProntuarioAbrirTela('apac');}catch(error){console.error('Abertura do Laudo APAC a partir da finalização:',error);exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o Laudo APAC do paciente.'),'erro');}};}
+                        ['btnFinalizacaoPotinhos','btnFinalizacaoOrientacoes'].forEach(id=>{const btn=document.getElementById(id);if(btn){btn.disabled=true;btn.setAttribute('aria-disabled','true');}});
+                        const btnImprimir=document.getElementById('btnImprimirCancelamentoConfirmado');
+                        if(btnImprimir)btnImprimir.classList.toggle('hidden',String(registro.Situaçao||'').toUpperCase()!=='CANCELADA');
+                        const btnVoltar=document.getElementById('btnVoltarProgramacaoConfirmada');
+                        if(btnVoltar)btnVoltar.onclick=()=>{void abrirProntuarioUnico(paciente.id,true);};
+                        window.scrollTo({top:0,behavior:'auto'});
+                    }catch(error){
+                        console.error('Abertura da Central de Finalização:',error);
+                        exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir a Central de Finalização.'),'erro');
+                        definirRota('/pesquisar-paciente',true);navegarSistema('pesquisa',false);
+                    }
+                })();
                 return;
             }
                         const rotaNovaCirurgia=caminho.match(/^\/pacientes\/id\/([^/]+)\/cirurgias\/nova$/);
