@@ -209,11 +209,11 @@ async function cpamCarregarModulosClinicos(){
     })));
     const scripts=[
       '/evolucao-medica.js?v=20261211-04',
-      '/checklist-cirurgia-segura.js?v=20261220-03',
+      '/checklist-cirurgia-segura.js?v=20261220-04',
       '/laudo-internacao.js?v=20261209-06',
       '/laudo-apac.js?v=20261209-02',
       '/receituario-medico.js?v=20261204-03',
-      '/controle-biopsias.js?v=20261214-04'
+      '/controle-biopsias.js?v=20261220-01'
     ];
     await Promise.all(scripts.map(src=>{
       if(window.__cpamScriptsClinicos&&window.__cpamScriptsClinicos[src])return Promise.resolve();
@@ -1697,14 +1697,12 @@ async function entrar(evento){
             }
             const botao=document.getElementById('btnTimedConsultar'),controller=new AbortController();
             timedConsultaController=controller;botao.disabled=true;botao.textContent='Consultando...';campo.disabled=true;box.classList.remove('hidden');
-            box.innerHTML='<div class="flex flex-wrap items-center justify-between gap-2"><p class="text-xs font-semibold text-teal-800"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Aguardando informações do VITAI...</p><button type="button" id="btnTimedCancelar" onclick="cancelarConsultaTimedLocal()" class="rounded-lg border border-rose-300 bg-white px-3 py-2 text-[11px] font-bold text-rose-700 hover:bg-rose-50">Cancelar / Reiniciar</button></div><div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-label="Progresso estimado da consulta VITAI" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="timedLocalProgress" class="h-full rounded-full bg-teal-600" style="width:0%;transition:width .35s ease"></div></div><p id="timedLocalProgressLabel" class="mt-1 text-right text-[10px] text-slate-500">Iniciando consulta · 0%</p>';
-            const inicioCronometroVITAI=performance.now(),progress=document.getElementById('timedLocalProgress'),progressLabel=document.getElementById('timedLocalProgressLabel');
-            timedConsultaProgressTimer=setInterval(()=>{
-                if(timedConsultaController!==controller)return;
-                const percentual=Math.min(89,90*(1-Math.exp(-(performance.now()-inicioCronometroVITAI)/26000)));
-                if(progress){progress.style.width=percentual.toFixed(1)+'%';progress.parentElement.setAttribute('aria-valuenow',String(Math.round(percentual)));}
-                if(progressLabel)progressLabel.textContent='Aguardando retorno do VITAI · '+Math.floor(percentual)+'%';
-            },200);
+            box.innerHTML='<style>@keyframes timedVitaiIndeterminate{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}.timed-vitai-indeterminate{width:34%;animation:timedVitaiIndeterminate 1.35s ease-in-out infinite}</style><div class="flex flex-wrap items-center justify-between gap-2"><p class="text-xs font-semibold text-teal-800"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando informações no VITAI...</p><button type="button" id="btnTimedCancelar" onclick="cancelarConsultaTimedLocal()" class="rounded-lg border border-rose-300 bg-white px-3 py-2 text-[11px] font-bold text-rose-700 hover:bg-rose-50">Cancelar / Reiniciar</button></div><div class="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-100" aria-label="Consulta VITAI em andamento" aria-busy="true"><div id="timedLocalProgress" class="timed-vitai-indeterminate h-full rounded-full bg-teal-600" style="width:34%"></div></div><p id="timedLocalProgressLabel" class="mt-1 text-right text-[10px] text-slate-500">Consultando VITAI · aguardando retorno</p>';
+            const progress=document.getElementById('timedLocalProgress'),progressLabel=document.getElementById('timedLocalProgressLabel');
+            // A consulta não fornece progresso mensurável. Mantemos animação indeterminada
+            // até receber e validar os dados, evitando percentuais estimados que confundem.
+            if(progress){progress.style.width='34%';progress.classList.add('timed-vitai-indeterminate');progress.parentElement.removeAttribute('role');progress.parentElement.removeAttribute('aria-valuenow');progress.parentElement.setAttribute('aria-busy','true');}
+            if(progressLabel)progressLabel.textContent='Consultando VITAI · aguardando retorno';
             try{
                 const retorno=await chamarRelayVITAI('search','POST',{be},controller.signal);
                 const paciente=retorno.paciente||retorno.data?.paciente||retorno.result?.paciente||retorno.result?.data?.paciente||retorno.data||retorno.result||retorno;
@@ -1724,7 +1722,7 @@ async function entrar(evento){
                     pacientesHojeUrgenciaBeConsultada=be;
                 }
                 if(timedConsultaProgressTimer){clearInterval(timedConsultaProgressTimer);timedConsultaProgressTimer=null;}
-                if(progress){progress.style.width='100%';progress.parentElement.setAttribute('aria-valuenow','100');}
+                if(progress){progress.classList.remove('timed-vitai-indeterminate');progress.style.animation='none';progress.style.transform='none';progress.style.width='100%';progress.parentElement.removeAttribute('aria-busy');progress.parentElement.setAttribute('role','progressbar');progress.parentElement.setAttribute('aria-valuemin','0');progress.parentElement.setAttribute('aria-valuemax','100');progress.parentElement.setAttribute('aria-valuenow','100');}
                 if(progressLabel)progressLabel.textContent='Consulta concluída · 100%';
                 timedLocalResultado=paciente;renderizarResultadoTimedLocal(paciente);
                 if(pacientesHojeUrgenciaCadastroAtivo){const aviso=document.createElement('p');aviso.className='mt-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-900';aviso.textContent='A BE foi consultada no VITAI e não existe cadastro com esse número no banco do CPAM. Confira os dados preenchidos e clique em “Salvar Cadastro”; após salvar, o formulário da cirurgia de urgência será aberto automaticamente.';document.getElementById('timedLocalResultado')?.appendChild(aviso);}
