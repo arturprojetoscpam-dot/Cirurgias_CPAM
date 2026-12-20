@@ -1174,8 +1174,10 @@ async function entrar(evento){
             const w=window.open('','_blank');if(!w){exibirToast('Permita a abertura de janelas para imprimir a descrição cirúrgica.','erro');return;}w.document.open();w.document.write(html);w.document.close();
         }
         function abrirModalCirurgiaNova(){
-            if(!pacienteHistoricoAtual){exibirToast('Abra o histórico de um paciente antes de registrar uma cirurgia.','erro');return;}
+            if(!pacienteHistoricoAtual?.id){exibirToast('Abra o histórico de um paciente antes de registrar uma cirurgia.','erro');return;}
             if(!perfilAtual||!['administrador','coordenacao','cadastro'].includes(perfilAtual.role)){exibirToast('Seu perfil não permite registrar cirurgias.','erro');return;}
+            const rotaNova='/pacientes/id/'+encodeURIComponent(pacienteHistoricoAtual.id)+'/cirurgias/nova';
+            if(caminhoAtual()!==rotaNova)definirRota(rotaNova,false);
             abrirModalCirurgia(null);
         }
         function fecharModalCirurgia(preservarHistorico=false){
@@ -1972,6 +1974,11 @@ async function entrar(evento){
                 else{payload['Identificação']='REG_'+Date.now();resposta=await supabaseClient.from('cirurgias').insert([payload]).select('id').single();}
                 if(resposta.error)throw resposta.error;
                 cirurgiaPersistidaId=resposta.data?.id||cirurgiaModalAtual?.id||null;
+                const checklistSolicitadoAoSalvar=abrirChecklistAoSalvar||(!cirurgiaModalAtual&&lerCampo('cir_checklist_segura')==='true');
+                if(checklistSolicitadoAoSalvar||lerCampo('cir_biopsia')==='true'){
+                    try{await cpamCarregarModulosClinicos();}
+                    catch(erroModulos){console.error('Cirurgia salva; falha ao carregar módulos clínicos auxiliares:',erroModulos);}
+                }
                 // A partir daqui a cirurgia já está persistida. Falhas auxiliares não podem
                 // ser apresentadas como falha da gravação nem induzir um novo INSERT.
                 const avisosPosGravacao=[];
@@ -2971,11 +2978,38 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 }catch(error){console.error(error);exibirToast(mensagemErroAmigavel(error,'Não foi possível confirmar o registro cirúrgico.'),'erro');definirRota('/agendamentos-eletivos',true);navegarSistema('agendamentos',false);}})();
                 return;
             }
-            const rotaChecklist=caminho.match(/^\/cirurgias\/([^/]+)\/checklist$/);
+            const rotaNovaCirurgia=caminho.match(/^\\/pacientes\\/id\\/([^/]+)\\/cirurgias\\/nova$/);
+            if(rotaNovaCirurgia){
+                if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
+                void (async function(){
+                    try{
+                        const pacienteId=decodeURIComponent(rotaNovaCirurgia[1]);
+                        if(!pacienteHistoricoAtual||String(pacienteHistoricoAtual.id)!==String(pacienteId)){
+                            await abrirProntuarioUnico(pacienteId,true);
+                            if(String(pacienteHistoricoAtual?.id)!==String(pacienteId))throw new Error('Não foi possível carregar o paciente para a nova cirurgia.');
+                            definirRota('/pacientes/id/'+encodeURIComponent(pacienteId)+'/cirurgias/nova',false);
+                        }
+                        abrirModalCirurgia(null);
+                    }catch(error){
+                        console.error('Abertura da rota de nova cirurgia:',error);
+                        exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir uma nova cirurgia para este paciente.'),'erro');
+                    }
+                })();
+                return;
+            }
+            const rotaChecklist=caminho.match(/^\\/cirurgias\\/([^/]+)\\/checklist$/);
             if(rotaChecklist){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
-                if(typeof window.cpamChecklistAbrir==='function'){void window.cpamChecklistAbrir(decodeURIComponent(rotaChecklist[1]),null,true);}
-                else{exibirToast('O módulo de checklist ainda está carregando. Atualize a página.','aviso');}
+                void (async function(){
+                    try{
+                        if(typeof window.cpamChecklistAbrir!=='function')await cpamCarregarModulosClinicos();
+                        if(typeof window.cpamChecklistAbrir!=='function')throw new Error('O arquivo do checklist não disponibilizou a função de abertura.');
+                        await window.cpamChecklistAbrir(decodeURIComponent(rotaChecklist[1]),null,true);
+                    }catch(error){
+                        console.error('Falha ao carregar/abrir checklist pela rota:',error);
+                        exibirToast('A cirurgia está salva, mas o checklist não pôde ser carregado. Acesse novamente pelo prontuário; não é necessário cadastrar a cirurgia outra vez.','aviso');
+                    }
+                })();
                 return;
             }
             const rotaCirurgia=caminho.match(/^\/cirurgias\/([^/]+)(\/editar)?$/);
