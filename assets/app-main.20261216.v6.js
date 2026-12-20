@@ -835,7 +835,8 @@ async function entrar(evento){
         async function confirmarFecharModalPaciente(){
             const confirmou=await confirmarDialogo({titulo:'Sair do cadastro?',mensagem:'Deseja realmente cancelar e sair desta tela?',detalhes:'As informações que ainda não foram salvas serão perdidas.',tipo:'perigo',textoConfirmar:'Sim, sair',textoCancelar:'Continuar editando'});
             if(!confirmou)return;
-            fecharModalPaciente();
+            // Deixa o popstate restaurar a tela anterior pelo mesmo fluxo do botão Voltar do navegador.
+            history.back();
         }
         function fecharModalPaciente(limparRota=true){
             document.getElementById('secCadastroPaciente').classList.add('hidden');
@@ -955,7 +956,7 @@ async function entrar(evento){
         function preencherTexto(id,valor){const el=document.getElementById(id);if(el)el.textContent=valor||'-';}
         async function carregarHistoricoPacienteModal(id){
             const corpo=document.getElementById('gridHistoricoPacienteModal');if(!id){cirurgiasPacienteModal=[];corpo.innerHTML='<tr><td colspan="6" class="p-6 text-center text-slate-500">Salve o cadastro do paciente para registrar cirurgias.</td></tr>';document.getElementById('btnNovaCirurgiaPacienteModal').classList.add('hidden');return;}
-            document.getElementById('btnNovaCirurgiaPacienteModal').classList.toggle('hidden',!['administrador','coordenacao','cadastro'].includes(perfilAtual.role));
+            document.getElementById('btnNovaCirurgiaPacienteModal').classList.toggle('hidden',!(['administrador','coordenacao','cadastro'].includes(perfilAtual.role)||(pacientesHojeUrgenciaCadastroAtivo&&perfilAtual.role==='bloco')));
             corpo.innerHTML='<tr><td colspan="6" class="p-6 text-center text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando histórico...</td></tr>';
             try{
                 const campos='id,paciente_id,agendamento_eletivo_id,Identificação,Data_da_Cirurgia,prontuario,NBE,Nome_Paciente,CNS,Data_Nascimento,NOME_MAE,sexo,Especialidade,Procedimento1,Procedimento2,Procedimento3,Carater_Atendimento,Situaçao,Medico,CRM_CIR,Anestesista,CRM_ANEST,Anestesia1,Mot_Cancelam,id_cancelamento,responsabilidade_cancelamento,horario_inicio,horario_fim,sala_cirurgica,turno_cirurgico,opme_necessaria,opme_descricao,observacao_bloco,codigo_tuss_sus,medico_auxiliar,instrumentador_enfermagem,biopsia_encaminhada,encaminhado_uti,necessitou_hemoderivados,descricao_cirurgica,procedimento_catalogo_codigo,DIGITADO_POR,DIGITADO_EM';
@@ -2078,19 +2079,17 @@ async function entrar(evento){
             pacientesHojeUrgenciaPendente={id:String(paciente.id),nome:String(paciente.nome_paciente||'Paciente'),codigo:String(paciente.codigo_paciente||'')};
             try{sessionStorage.setItem('cpamUrgenciaPacientePendente',JSON.stringify(pacientesHojeUrgenciaPendente));}catch(_){}
             pacienteHistoricoAtual=paciente;
-            pacienteModalAtual=null;
-            const secaoCadastro=document.getElementById('secCadastroPaciente');
-            if(secaoCadastro){
-                secaoCadastro.querySelector('#cpamUrgenciaPacienteSalvo')?.remove();
-                const destaque=document.createElement('section');
-                destaque.id='cpamUrgenciaPacienteSalvo';
-                destaque.className='mx-auto mb-5 flex w-full max-w-5xl flex-col items-center justify-between gap-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 px-4 py-4 shadow-md sm:flex-row';
-                destaque.setAttribute('role','status');
-                destaque.setAttribute('aria-live','polite');
-                destaque.innerHTML='<div class="flex min-w-0 items-center gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check text-xl"></i></span><div class="min-w-0"><p class="text-sm font-extrabold text-emerald-950">Paciente salvo e pronto para a urgência</p><p class="mt-1 text-xs font-semibold text-emerald-800">'+escaparHtml(paciente.nome_paciente||'Paciente')+(paciente.codigo_paciente?' · Prontuário '+escaparHtml(formatarCodigoPaciente(paciente.codigo_paciente)):'')+'</p><p class="mt-1 text-xs text-emerald-800">Clique para registrar o novo procedimento.</p></div></div><button type="button" onclick="pacientesHojeAbrirNovaRotaUrgencia(&quot;'+escaparHtml(paciente.id)+'&quot;)" class="group inline-flex min-h-12 w-full shrink-0 animate-pulse items-center justify-center gap-3 rounded-full border-2 border-emerald-800 bg-emerald-700 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 sm:w-auto"><i class="fa-solid fa-arrow-right animate-bounce"></i>Registrar novo procedimento</button>';
-                secaoCadastro.insertBefore(destaque,secaoCadastro.firstChild);
+            pacienteModalAtual=paciente;
+            document.getElementById('cpamUrgenciaPacienteSalvo')?.remove();
+            const botao=document.getElementById('btnNovaCirurgiaPacienteModal');
+            if(botao){
+                botao.classList.remove('hidden');
+                botao.classList.add('animate-pulse','ring-4','ring-emerald-200','ring-offset-2');
+                botao.innerHTML='<i class="fa-solid fa-arrow-right mr-1 animate-bounce"></i>Registrar Nova Cirurgia';
+                botao.setAttribute('aria-label','Registrar nova cirurgia de urgência para este paciente');
+                botao.scrollIntoView({behavior:'smooth',block:'center'});
             }
-            exibirToast('Paciente salvo. Permaneça nesta tela e clique em “Registrar novo procedimento” para continuar.','sucesso');
+            exibirToast('Paciente salvo. O botão “Registrar Nova Cirurgia” está destacado no Histórico Cirúrgico.','sucesso');
         }
         async function pacientesHojeAbrirNovaRotaUrgencia(pacienteId){
             const id=String(pacienteId||pacientesHojeUrgenciaPendente?.id||'').trim();
