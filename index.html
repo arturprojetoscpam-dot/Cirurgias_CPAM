@@ -7319,6 +7319,41 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   align-self:stretch!important;
 }
 </style>
+
+<style id="cpam-biopsias-input-sem-borda-final">
+/* O input é transparente e sem qualquer contorno; a borda pertence só ao wrapper. */
+#secControleBiopsias .cpam-biopsia-search #cpamBiopsiasBusca{
+  all:unset!important;
+  box-sizing:border-box!important;
+  display:block!important;
+  flex:1 1 0%!important;
+  width:0!important;
+  min-width:0!important;
+  height:42px!important;
+  margin:0!important;
+  padding:0 4px!important;
+  border:0!important;
+  border-width:0!important;
+  border-style:none!important;
+  border-color:transparent!important;
+  border-radius:0!important;
+  outline:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  color:#0f172a!important;
+  font:400 13px/1.4 Inter,system-ui,sans-serif!important;
+}
+#secControleBiopsias .cpam-biopsia-search #cpamBiopsiasBusca:focus,
+#secControleBiopsias .cpam-biopsia-search #cpamBiopsiasBusca:focus-visible{
+  border:0!important;outline:0!important;box-shadow:none!important;
+}
+#secControleBiopsias .cpam-biopsia-search #cpamBiopsiasBusca::placeholder{
+  color:#64748b!important;opacity:1!important;
+}
+</style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -8276,7 +8311,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   </div>
   <section class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
     <div class="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_260px] md:items-end">
-      <label class="block min-w-0"><span class="cpam-biopsia-filter-label">Pesquisar biópsia</span><div class="cpam-biopsia-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="cpamBiopsiasBusca" type="search" oninput="cpamBiopsiasAplicarFiltro()" placeholder="Nome, prontuário ou peça..." class="min-h-10 min-w-0 flex-1 border-0 bg-transparent py-2 pr-3 text-xs outline-none focus:ring-0"></div></label>
+      <label class="block min-w-0"><span class="cpam-biopsia-filter-label">Pesquisar biópsia</span><div class="cpam-biopsia-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="cpamBiopsiasBusca" type="text" oninput="cpamBiopsiasAplicarFiltro()" placeholder="Nome, prontuário ou peça..." autocomplete="off" class="min-h-10 min-w-0 flex-1 bg-transparent py-2 pr-3 text-xs"></div></label>
       <label class="block min-w-0"><span class="cpam-biopsia-filter-label">Situação</span><select id="cpamBiopsiasFiltro" onchange="cpamBiopsiasAplicarFiltro()" class="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"><option value="todas">Todas as biópsias</option><option value="envio">Aguardando envio</option><option value="entrega">Aguardando entrega</option><option value="concluidas">Concluídas</option><option value="documentos">Pendências de documentos</option></select></label>
     </div>
   </section>
