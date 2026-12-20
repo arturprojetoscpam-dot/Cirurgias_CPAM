@@ -341,7 +341,7 @@
   async function obterPorCirurgia(cirurgiaId) {
     if (!cirurgiaId) return null;
     const { data, error } = await supabaseClient.from('cpam_biopsias')
-      .select('id,cirurgia_id,paciente_id,peca_retirada,laboratorio,enviado_em,entregue_same_em,entregue_bloco_em,documento_pendente')
+      .select('id,cirurgia_id,paciente_id,peca_retirada,laboratorio,laboratorio_nome,enviado_em,entregue_same_em,entregue_bloco_em,documento_pendente')
       .eq('cirurgia_id', cirurgiaId).maybeSingle();
     if (error) throw error;
     return data || null;
@@ -364,7 +364,8 @@
     payload.laboratorio_nome = payload.laboratorio === 'PARTICULAR' ? String(dados.laboratorio_nome || '').trim() : null;
     if (payload.laboratorio === 'PARTICULAR' && !payload.laboratorio_nome) throw new Error('Informe o nome do laboratório particular.');
     const existente = await obterPorCirurgia(dados.cirurgia_id);
-    if (existente && !podeBloco()) return existente;
+    // Usuários autorizados a cadastrar/editar cirurgia também podem corrigir os dados
+    // da solicitação enquanto a peça ainda não foi enviada ao laboratório.
     const { data, error } = await supabaseClient.from('cpam_biopsias')
       .upsert(payload, { onConflict: 'cirurgia_id' }).select('id').single();
     if (error) throw error;
