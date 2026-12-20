@@ -9822,7 +9822,37 @@ body{font-family:"Segoe UI",Arial,sans-serif;font-size:10pt;line-height:1.4;colo
 }
 `;
  janela.document.open();
- janela.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acompanhamento do agendamento</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>'+css+'</style></head><body><main class="print-sheet"><header class="print-header"><div class="marca">COMPLEXO PEDIÁTRICO ARLINDA MARQUES<div class="sub">Bloco Cirúrgico | CPAM · REGULAÇÃO DE CIRURGIAS</div></div></header><h1 class="print-title">Acompanhamento do agendamento</h1><div id="printCards"></div></main></body></html>');
+ janela.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acompanhamento do agendamento</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><style>'+css+'</style><style id="cpamAutocompleteContrastGlobal">
+/* Contraste compartilhado para resultados de autocomplete em todas as telas. */
+[role="listbox"] [role="option"]:is(:hover,:focus,:focus-visible,[aria-selected="true"],[data-highlighted]),
+[role="listbox"] [role="option"][data-highlighted="true"],
+[id$="_resultados"] > button:is(:hover,:focus,:focus-visible,:focus-visible),
+[id$="_resultados"] > button[aria-selected="true"],
+[id$="_resultados"] > button[data-highlighted],
+[id$="_resultados"] > button[data-highlighted="true"],
+[data-autocomplete-results] [data-autocomplete-option]:is(:hover,:focus,:focus-visible,[aria-selected="true"],[data-highlighted]),
+[data-autocomplete-results] [role="option"]:is(:hover,:focus,:focus-visible,[aria-selected="true"],[data-highlighted]){
+  background-color:#14532d!important;
+  color:#ffffff!important;
+  border-color:#0f5132!important;
+  outline-color:#86efac!important;
+}
+[role="listbox"] [role="option"]:is(:hover,:focus,:focus-visible,[aria-selected="true"],[data-highlighted]) *,
+[id$="_resultados"] > button:is(:hover,:focus,:focus-visible,[aria-selected="true"],[data-highlighted]) *,
+[data-autocomplete-results] [data-autocomplete-option]:is(:hover,:focus,:focus-visible,[aria-selected="true"],[data-highlighted]) *,
+[data-autocomplete-results] [role="option"]:is(:hover,:focus,:focus-visible,[aria-selected="true"],[data-highlighted]) *{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  border-color:rgba(255,255,255,.35)!important;
+}
+[role="listbox"] [role="option"]:is(:hover,:focus-visible,[aria-selected="true"],[data-highlighted]):focus-visible,
+[id$="_resultados"] > button:is(:hover,:focus-visible,[aria-selected="true"],[data-highlighted]):focus-visible,
+[data-autocomplete-results] :is([data-autocomplete-option],[role="option"]):is(:hover,:focus-visible,[aria-selected="true"],[data-highlighted]):focus-visible{
+  outline:3px solid #86efac!important;
+  outline-offset:-3px!important;
+}
+</style>
+</head><body><main class="print-sheet"><header class="print-header"><div class="marca">COMPLEXO PEDIÁTRICO ARLINDA MARQUES<div class="sub">Bloco Cirúrgico | CPAM · REGULAÇÃO DE CIRURGIAS</div></div></header><h1 class="print-title">Acompanhamento do agendamento</h1><div id="printCards"></div></main></body></html>');
  janela.document.close();
  janela.onload=()=>{
   const destino=janela.document.getElementById('printCards');
