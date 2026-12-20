@@ -9852,6 +9852,55 @@ body{font-family:"Segoe UI",Arial,sans-serif;font-size:10pt;line-height:1.4;colo
   outline-offset:-3px!important;
 }
 </style>
+
+<style id="cpam-biopsias-busca-borda-unica">
+/* Campo de busca: o wrapper é a única superfície com borda. */
+#secControleBiopsias .cpam-biopsia-search{
+  box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;
+  width:100%!important;height:46px!important;min-height:46px!important;
+  gap:10px!important;padding:0 14px!important;
+  border:1.5px solid #334155!important;border-radius:14px!important;
+  background:#fff!important;box-shadow:none!important;
+  transition:border-color .15s ease,box-shadow .15s ease!important;
+}
+#secControleBiopsias .cpam-biopsia-search:focus-within{
+  border-color:#166534!important;
+  box-shadow:0 0 0 3px rgba(22,101,52,.16)!important;
+}
+#secControleBiopsias .cpam-biopsia-search>i{
+  flex:0 0 auto!important;margin:0!important;
+  color:#334155!important;font-size:15px!important;
+}
+#secControleBiopsias .cpam-biopsia-search input,
+#secControleBiopsias .cpam-biopsia-search input[type="search"]{
+  box-sizing:border-box!important;display:block!important;
+  flex:1 1 auto!important;width:100%!important;min-width:0!important;
+  height:42px!important;min-height:42px!important;
+  margin:0!important;padding:0 4px!important;
+  border:0!important;border-width:0!important;border-style:none!important;
+  border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;outline:0!important;
+  --tw-ring-offset-shadow:0 0 #0000!important;
+  --tw-ring-shadow:0 0 #0000!important;
+  --tw-ring-offset-width:0px!important;--tw-ring-offset-color:transparent!important;
+  --tw-ring-color:transparent!important;
+  appearance:none!important;-webkit-appearance:none!important;
+  color:#0f172a!important;font-size:13px!important;line-height:1.4!important;
+}
+#secControleBiopsias .cpam-biopsia-search input:focus,
+#secControleBiopsias .cpam-biopsia-search input:focus-visible{
+  border:0!important;outline:0!important;box-shadow:none!important;
+  --tw-ring-shadow:0 0 #0000!important;
+}
+#secControleBiopsias .cpam-biopsia-search input::placeholder{
+  color:#64748b!important;opacity:1!important;
+}
+#secControleBiopsias #cpamBiopsiasFiltro{
+  box-sizing:border-box!important;height:46px!important;min-height:46px!important;
+  align-self:stretch!important;
+}
+</style>
 </head><body><main class="print-sheet"><header class="print-header"><div class="marca">COMPLEXO PEDIÁTRICO ARLINDA MARQUES<div class="sub">Bloco Cirúrgico | CPAM · REGULAÇÃO DE CIRURGIAS</div></div></header><h1 class="print-title">Acompanhamento do agendamento</h1><div id="printCards"></div></main></body></html>');
  janela.document.close();
  janela.onload=()=>{
