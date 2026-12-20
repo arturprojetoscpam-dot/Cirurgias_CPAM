@@ -8041,6 +8041,10 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
             <div class="overflow-x-auto"><table class="w-full min-w-[760px] border-collapse text-left text-xs"><thead class="bg-slate-100 text-[10px] font-bold uppercase tracking-wide text-slate-600"><tr><th class="p-3">Data da Cirurgia</th><th class="p-3">Procedimento</th><th class="p-3">Médico Cirurgião</th><th class="p-3">Caráter</th><th class="p-3">Status</th><th class="p-3 text-center">Ações</th></tr></thead><tbody id="gridHistoricoPacienteModal" class="divide-y divide-slate-100"><tr><td colspan="6" class="p-6 text-center text-slate-500">Salve o cadastro do paciente para registrar cirurgias.</td></tr></tbody></table></div>
           </section>
 
+          <section class="mt-7 space-y-3">
+            <div class="flex items-center gap-2 border-b border-slate-200 pb-2"><i class="fa-solid fa-clipboard-list text-teal-700"></i><h3 class="text-sm font-bold text-slate-800">4. Observação do Bloco</h3></div>
+            <textarea id="cir_obs_bloco" rows="2" class="campo-cirurgia resize-y" placeholder="Observações operacionais registradas na programação..."></textarea>
+          </section>
           <div class="mt-7 flex flex-col-reverse gap-2 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end">
             <button type="button" onclick="confirmarFecharModalPaciente()" class="rounded-xl border border-slate-300 px-5 py-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancelar / Voltar à pesquisa</button>
             <button id="btnSalvarPacienteModal" type="submit" class="rounded-xl bg-emerald-700 px-6 py-3 text-xs font-bold text-white shadow-sm hover:bg-emerald-800 disabled:opacity-60"><i class="fa-solid fa-floppy-disk mr-2"></i>Salvar Cadastro</button>
