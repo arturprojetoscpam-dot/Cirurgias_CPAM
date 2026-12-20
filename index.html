@@ -7311,36 +7311,34 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 }
 </style>
 
+
 <style id="cpam-historico-busca-padrao-pesquisa">
-/* Histórico de cirurgias: replica o campo aprovado em Pesquisa de Pacientes. */
-#appShell .cpam-historico-search.cpam-busca-principal{
+/* Ícone ocupa uma área própria; o texto começa depois dele. */
+.cpam-historico-search.cpam-busca-principal{
   position:relative!important;display:block!important;width:100%!important;min-width:0!important;
-  min-height:46px!important;height:46px!important;margin:0!important;padding:0!important;
-  border:0!important;border-radius:0!important;background:transparent!important;
-  box-shadow:none!important;box-sizing:border-box!important;
+  height:46px!important;min-height:46px!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  box-sizing:border-box!important;
 }
-#appShell .cpam-historico-search.cpam-busca-principal:focus-within{
-  border:0!important;box-shadow:none!important;
+.cpam-historico-search.cpam-busca-principal>i{
+  position:absolute!important;left:14px!important;top:50%!important;z-index:2!important;
+  display:flex!important;width:16px!important;height:16px!important;
+  align-items:center!important;justify-content:center!important;
+  transform:translateY(-50%)!important;color:#94a3b8!important;pointer-events:none!important;
 }
-#appShell .cpam-historico-search.cpam-busca-principal>i{
-  position:absolute!important;z-index:2!important;left:14px!important;top:50%!important;
-  display:inline-flex!important;width:16px!important;height:16px!important;
-  align-items:center!important;justify-content:center!important;transform:translateY(-50%)!important;
-  color:#94a3b8!important;pointer-events:none!important;
-}
-#appShell .cpam-historico-search.cpam-busca-principal>input{
+#txtBusca{
   display:block!important;width:100%!important;min-width:0!important;height:46px!important;min-height:46px!important;
-  margin:0!important;padding:0 14px 0 42px!important;box-sizing:border-box!important;
+  box-sizing:border-box!important;margin:0!important;padding:0 14px 0 42px!important;
   border:1px solid #cbd5e1!important;border-radius:10px!important;background:#fff!important;
-  outline:0!important;box-shadow:none!important;color:#0f172a!important;text-indent:0!important;
-  font:500 14px/1.35 'Inter',sans-serif!important;appearance:none!important;-webkit-appearance:none!important;
+  color:#0f172a!important;font:500 14px/1.35 'Inter',sans-serif!important;
+  text-indent:0!important;outline:0!important;box-shadow:none!important;
+  appearance:none!important;-webkit-appearance:none!important;
 }
-#appShell .cpam-historico-search.cpam-busca-principal>input:focus{
-  border-color:#0d9488!important;outline:0!important;box-shadow:0 0 0 3px rgba(13,148,136,.12)!important;
+#txtBusca:focus{
+  border-color:#0d9488!important;outline:0!important;
+  box-shadow:0 0 0 3px rgba(13,148,136,.12)!important;
 }
-#appShell .cpam-historico-search.cpam-busca-principal>input::placeholder{
-  color:#94a3b8!important;opacity:1!important;font-weight:400!important;
-}
+#txtBusca::placeholder{color:#94a3b8!important;opacity:1!important;font-weight:400!important}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
