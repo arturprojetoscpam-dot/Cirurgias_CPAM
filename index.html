@@ -8571,16 +8571,16 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
                 <select id="cir_biopsia" class="campo-cirurgia" onchange="cpamAtualizarCamposBiopsiaResposta()"><option value="">Selecione</option><option value="true">Sim</option><option value="false">Não</option></select>
               </div>
 
-              <div id="areaCamposBiopsiaResposta" class="hidden min-w-0 md:col-span-8 grid grid-cols-1 gap-4">
-                <div class="min-w-0">
+              <div id="areaCamposBiopsiaResposta" class="hidden min-w-0 md:col-span-12 md:contents">
+                <div class="min-w-0 md:col-start-5 md:col-span-8">
                   <label for="cir_biopsia_peca" class="label-cirurgia">Peça retirada</label>
                   <textarea id="cir_biopsia_peca" rows="2" class="campo-cirurgia resize-y" placeholder="Descreva livremente a peça retirada..."></textarea>
                 </div>
-                <div class="min-w-0">
+                <div class="min-w-0 md:col-span-4">
                   <label for="cir_biopsia_laboratorio" class="label-cirurgia">Laboratório de destino</label>
                   <select id="cir_biopsia_laboratorio" class="campo-cirurgia" onchange="cpamAtualizarCamposBiopsiaResposta()"><option value="">Selecione o laboratório</option><option value="CEDC">CEDC - CENTRO ESPECIALIZADO DE DIAGNÓSTICO DO CÂNCER</option><option value="CEDAPP">CEDAPP - Laboratório CEDAPP</option><option value="PARTICULAR">Particular</option></select>
                 </div>
-                <div id="areaNomeLaboratorioParticular" class="hidden min-w-0 sm:col-span-2">
+                <div id="areaNomeLaboratorioParticular" class="hidden min-w-0 md:col-start-5 md:col-span-8">
                   <label for="cir_biopsia_laboratorio_nome" class="label-cirurgia">Nome do laboratório particular *</label>
                   <input id="cir_biopsia_laboratorio_nome" type="text" maxlength="180" class="campo-cirurgia" placeholder="Informe o nome completo do laboratório">
                 </div>
