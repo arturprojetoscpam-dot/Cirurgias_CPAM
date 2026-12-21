@@ -3052,13 +3052,13 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                         preencherTexto('confirmacaoCirurgiaData',formatarData(normalizarDataParaInput(registro.Data_da_Cirurgia))||'Data não informada');
                         preencherTexto('confirmacaoCirurgiaSituacao',registro.Situaçao||'Registrada');
                         const temBiopsia=registro.biopsia_encaminhada===true;
-                        document.getElementById('confirmacaoBiopsiaAcoes')?.classList.toggle('hidden',!temBiopsia);
+                        document.getElementById('confirmacaoBiopsiaAcoes')?.classList.remove('hidden');
                         const btnChecklist=document.getElementById('btnFinalizacaoChecklist');
                         if(btnChecklist)btnChecklist.onclick=()=>{document.getElementById('secConfirmacaoCirurgia')?.classList.add('hidden');definirRota('/cirurgias/'+encodeURIComponent(registro.id)+'/checklist',false);resolverRotaAtual();};
                         const btnEditar=document.getElementById('btnFinalizacaoEditar');
                         if(btnEditar)btnEditar.onclick=()=>{if(!['administrador','coordenacao','cadastro'].includes(perfilAtual?.role)){exibirToast('Seu perfil não possui permissão para editar este procedimento.','erro');return;}document.getElementById('secConfirmacaoCirurgia')?.classList.add('hidden');definirRota('/cirurgias/'+encodeURIComponent(registro.id)+'/editar',false);resolverRotaAtual();};
                         const btnApac=document.getElementById('btnFinalizacaoApac');
-                        if(btnApac){btnApac.classList.toggle('hidden',!temBiopsia);btnApac.onclick=()=>{if(!temBiopsia)return;definirRota('/cirurgias/'+encodeURIComponent(registro.id)+'/laudo-apac',false);resolverRotaAtual();};}
+                        if(btnApac){btnApac.classList.remove('hidden');btnApac.onclick=async()=>{if(!temBiopsia){const podeEditar=['administrador','coordenacao','cadastro'].includes(perfilAtual?.role);const confirmou=await confirmarDialogo({titulo:'Biópsia não solicitada',mensagem:'Esta cirurgia não possui solicitação de biópsia registrada. Portanto, não há laboratório executante definido para preencher o Laudo APAC.',detalhes:podeEditar?'Se precisar emitir o APAC, edite a cirurgia e registre a solicitação de biópsia com o laboratório de destino.':'Peça a um usuário autorizado para editar a cirurgia e registrar a solicitação de biópsia.',tipo:'aviso',textoConfirmar:podeEditar?'Editar cirurgia':'Entendi',textoCancelar:podeEditar?'Voltar':''});if(confirmou&&podeEditar){definirRota('/cirurgias/'+encodeURIComponent(registro.id)+'/editar',false);resolverRotaAtual();}return;}definirRota('/cirurgias/'+encodeURIComponent(registro.id)+'/laudo-apac',false);resolverRotaAtual();};}
                         ['btnFinalizacaoPotinhos','btnFinalizacaoOrientacoes'].forEach(id=>{const btn=document.getElementById(id);if(btn){btn.disabled=true;btn.setAttribute('aria-disabled','true');}});
                         const btnImprimir=document.getElementById('btnImprimirCancelamentoConfirmado');
                         if(btnImprimir)btnImprimir.classList.toggle('hidden',String(registro.Situaçao||'').toUpperCase()!=='CANCELADA');
@@ -3092,7 +3092,8 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 })();
                 return;
             }
-                        const rotaLaudoApacCirurgia=caminho.match(/^\/cirurgias\/([^/]+)\/laudo-apac$/);
+                        window.cpamApacVoltarCirurgia=()=>{const id=window.cpamApacCirurgiaAtual?.id;if(!id)return;window.cpamApacModoCirurgia=false;window.cpamApacPacienteAtual=null;window.cpamApacCirurgiaAtual=null;const pane=document.getElementById('cpamApacConteudo');if(pane)pane.innerHTML='';definirRota('/cirurgias/'+encodeURIComponent(id)+'/finalizacao',false);resolverRotaAtual();};
+            const rotaLaudoApacCirurgia=caminho.match(/^\/cirurgias\/([^/]+)\/laudo-apac$/);
             if(rotaLaudoApacCirurgia){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
                 void (async function(){
@@ -3100,22 +3101,21 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                         const cirurgiaId=decodeURIComponent(rotaLaudoApacCirurgia[1]);
                         const {data:registro,error}=await supabaseClient.from('cirurgias').select('*').eq('id',cirurgiaId).single();
                         if(error||!registro)throw error||new Error('Cirurgia não encontrada.');
-                        if(registro.biopsia_encaminhada!==true)throw new Error('Esta cirurgia não possui solicitação de biópsia.');
+                        if(registro.biopsia_encaminhada!==true)throw new Error('Esta cirurgia não possui solicitação de biópsia. Volte à cirurgia e edite o registro para informar o laboratório de destino.');
                         const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select(CAMPOS_PACIENTE_MODAL).eq('id',registro.paciente_id).single();
                         if(erroPaciente||!paciente)throw erroPaciente||new Error('Paciente não encontrado.');
                         if(caminhoAtual()!=='/cirurgias/'+encodeURIComponent(cirurgiaId)+'/laudo-apac')return;
-                        pacienteHistoricoAtual=paciente;window.cpamApacPacienteAtual=paciente;window.cpamApacModoCirurgia=true;
+                        pacienteHistoricoAtual=paciente;window.cpamApacPacienteAtual=paciente;window.cpamApacModoCirurgia=true;window.cpamApacCirurgiaAtual=registro;
                         ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
                         document.getElementById('secLaudoApac').classList.remove('hidden');
                         const subtitulo=document.getElementById('secLaudoApacSubtitulo');
                         if(subtitulo)subtitulo.textContent=(paciente.nome_paciente||'Paciente')+' · Cirurgia '+String(registro.id_cirurgia??registro.id).padStart(6,'0');
                         if(typeof window.cpamApacNovo!=='function')await cpamCarregarModulosClinicos();
-                        if(typeof window.cpamApacNovo!=='function')throw new Error('O formulário APAC não foi carregado.');
-                        const key='cpam_apac_cirurgia_'+cirurgiaId;
-                        let apacId=sessionStorage.getItem(key);
-                        if(apacId){try{await window.cpamApacAbrir(apacId);return}catch(e){sessionStorage.removeItem(key);}}
-                        apacId=await window.cpamApacNovo();
-                        if(apacId)sessionStorage.setItem(key,String(apacId));
+                        if(typeof window.cpamApacPrepararCirurgia!=='function')throw new Error('O formulário APAC não disponibilizou a preparação do documento.');
+                        if(typeof window.cpamBiopsiasObterPorCirurgia!=='function')throw new Error('Não foi possível consultar o laboratório da biópsia.');
+                        const biopsia=await window.cpamBiopsiasObterPorCirurgia(cirurgiaId);
+                        if(!biopsia)throw new Error('A solicitação de biópsia desta cirurgia não foi localizada. Edite a cirurgia e confira os dados do laboratório.');
+                        await window.cpamApacPrepararCirurgia(cirurgiaId,registro,biopsia);
                     }catch(error){
                         console.error('Abertura do Laudo APAC vinculado à cirurgia:',error);
                         exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o Laudo APAC desta cirurgia.'),'erro');
