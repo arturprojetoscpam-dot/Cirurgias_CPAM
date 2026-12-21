@@ -3939,14 +3939,14 @@ async function abrirOrientacoesBiopsiaCirurgiaRealizada(cirurgiaId){
   const laboratorio=String(biopsia.laboratorio||'').trim().toUpperCase();
   if(!['CEDC','CEDAPP','PARTICULAR'].includes(laboratorio))throw new Error('O laboratório de destino desta biópsia não está definido corretamente. Confira o Controle de Biópsias.');
   if(laboratorio==='PARTICULAR'&&!String(biopsia.laboratorio_nome||'').trim())throw new Error('O nome do laboratório particular não foi informado. Corrija a solicitação no Controle de Biópsias.');
-  const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select('nome_paciente,data_nascimento,codigo_paciente,cpf').eq('id',registro.paciente_id).single();
+  const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select('nome_paciente,data_nascimento,codigo_paciente,numero_be_vitai,cpf').eq('id',registro.paciente_id).single();
   if(erroPaciente||!paciente)throw erroPaciente||new Error('Paciente não encontrado.');
   const dataProcedimento=normalizarDataParaInput(registro.Data_da_Cirurgia)||registro.Data_da_Cirurgia||'';
   if(laboratorio==='PARTICULAR'){
    const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
    const dataFormatada=dataProcedimento?formatarData(dataProcedimento):'Não informada';
    const nomeLaboratorio=String(biopsia.laboratorio_nome||'').trim();
-   const prontuario=String(registro.prontuario||paciente.codigo_paciente||'').trim();
+   const prontuario=String(paciente.numero_be_vitai||'').trim();
    const cpf=String(paciente.cpf||'').replace(/\D/g,'');
    const cpfFormatado=cpf.length===11?cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):(cpf||'Não informado');
    const html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Orientações de biópsia · Laboratório particular</title><style>'+
