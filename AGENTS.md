@@ -813,3 +813,12 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - A impressão reconstrói o formulário a partir dos dados confirmados no banco, restaura textos e marcações e atualiza os pentes antes de imprimir. O fluxo não imprime se o salvamento falhar.
 - A barra inferior fica fixa à viewport durante toda a edição, com espaço reservado no conteúdo para não encobrir campos; em celular, os botões ficam em grade compacta.
 - Escopo exclusivo: `laudo-apac.js`, `laudo-apac.css` e esta documentação. Não alterar outros módulos, modelos clínicos ou regras do banco.
+
+
+## Laudo APAC — correção definitiva da restauração e preservação de rascunho (2026-12-21)
+- Ao reabrir APAC vinculado a cirurgia, nunca enviar `dados: {}` em update. Atualizar apenas snapshot/profissional/autor e preservar integralmente o JSONB `dados` já gravado.
+- Na montagem do iframe, preencher defaults de paciente e estabelecimentos antes de restaurar os valores salvos; valores existentes no registro devem prevalecer sobre defaults.
+- A impressão não injeta script textual dentro do HTML. Deve aguardar o evento `load` da janela, acessar o DOM do modelo carregado, restaurar todos os campos de texto/textarea e checkboxes a partir de `dados._texts`/`dados._checks` (com fallback às chaves legadas), atualizar os pentes e só então chamar `print()`.
+- Cancelar a impressão com mensagem clara se o registro não tiver conteúdo salvo ou se a restauração não resultar em campos preenchidos. Não imprimir silenciosamente apenas o texto estático do estabelecimento.
+- Antes de confirmar salvamento, verificar se o retorno do Supabase contém arrays completos e com as mesmas quantidades de campos lidas do iframe.
+- Escopo restrito ao módulo Laudo APAC; preservar modelo, regras de autorização, status e fluxo de adendos.
