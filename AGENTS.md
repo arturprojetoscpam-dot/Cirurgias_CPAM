@@ -822,3 +822,9 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Cancelar a impressão com mensagem clara se o registro não tiver conteúdo salvo ou se a restauração não resultar em campos preenchidos. Não imprimir silenciosamente apenas o texto estático do estabelecimento.
 - Antes de confirmar salvamento, verificar se o retorno do Supabase contém arrays completos e com as mesmas quantidades de campos lidas do iframe.
 - Escopo restrito ao módulo Laudo APAC; preservar modelo, regras de autorização, status e fluxo de adendos.
+
+
+## Correção APAC — eventos entre documentos e impressão (21/12/2026)
+- Ao preencher o modelo APAC em iframe/janela de impressão, criar eventos com o construtor `Event` pertencente ao próprio documento de destino (`d.defaultView.Event`). Evitar despachar eventos da janela principal em elementos de outro contexto, pois isso pode interromper a hidratação do formulário.
+- Na impressão, após `document.write/close`, aguardar o documento atingir `readyState === 'complete'` com fallback limitado e dois frames de renderização antes de restaurar os campos. Não depender exclusivamente de um novo evento `load` em uma janela `about:blank`.
+- Manter os dados persistidos e validar a restauração antes de chamar `print()`. Escopo limitado ao Laudo APAC.
