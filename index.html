@@ -10226,6 +10226,7 @@ const CPAM_MODULOS_PERMISSAO=[
  {key:'regulacao',label:'Regulação de Cirurgias',nav:'navRegularCirurgia',roles:['administrador','regulacao','coordenacao']},
  {key:'cirurgias_dia',label:'Cirurgias do Dia (Bloco)',nav:'navPacientesAgendadosHoje',roles:['administrador','bloco','coordenacao']},
  {key:'mapa',label:'Mapa Cirúrgico',nav:'navMapaCirurgico',roles:['administrador','bloco','coordenacao']},
+ {key:'uti',label:'Gestão de UTI',nav:'navUTI',roles:['administrador','coordenacao','cadastro','consulta','regulacao','bloco','same']},
  {key:'pendencias',label:'Pendências (Bloco)',nav:'navPendenciasBloco',roles:['administrador','bloco','coordenacao']},
  {key:'biopsias',label:'Controle de Biópsias',nav:'navControleBiopsias',roles:['administrador','bloco','coordenacao','same']},
  {key:'gastro',label:'Gastroenterologia',nav:'navGastro',roles:['administrador']},
@@ -10253,7 +10254,7 @@ function cpamTemCapacidade(role){
  return override?override.enabled===true:perfilAtual.role===role;
 }
 function cpamModuloPorDestino(destino){
- const mapa={pesquisa:'pesquisa',pacientesRegulados:'regulacao',regularCirurgia:'regulacao',pacientesAgendadosHoje:'cirurgias_dia',mapaCirurgico:'mapa',pendenciasBloco:'pendencias',controleBiopsias:'biopsias',gastro:'gastro',gastroPacientes:'gastro',medicos:'profissionais',dashboards:'dashboards',agendaProcedimentos:'agenda',usuarios:'usuarios',auditoria:'auditoria',vinculosProfissionais:'vinculos',agendamentos:'regulacao'};
+ const mapa={pesquisa:'pesquisa',pacientesRegulados:'regulacao',regularCirurgia:'regulacao',pacientesAgendadosHoje:'cirurgias_dia',mapaCirurgico:'mapa',uti:'uti',pendenciasBloco:'pendencias',controleBiopsias:'biopsias',gastro:'gastro',gastroPacientes:'gastro',medicos:'profissionais',dashboards:'dashboards',agendaProcedimentos:'agenda',usuarios:'usuarios',auditoria:'auditoria',vinculosProfissionais:'vinculos',agendamentos:'regulacao'};
  return mapa[destino]||null;
 }
 function cpamModuloPadrao(modulo,perfil){
