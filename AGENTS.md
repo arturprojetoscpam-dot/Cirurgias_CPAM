@@ -757,3 +757,12 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - O fluxo de cadastro de urgência deve continuar acessível pelo botão “Adicionar Cirurgia de Urgência”. Não remover nem alterar as rotas e funções de cadastro/registro de urgência, nem a confirmação de salvamento ou os atalhos do prontuário.
 - A renderização dos procedimentos do dia deve exibir somente os conteúdos próprios da programação e dos registros cirúrgicos; o estado pendente de urgência não pode injetar um card nessa tela.
 - Alteração aplicada exclusivamente ao bundle ativo `assets/app-main.20261216.v6.js`, referenciado pelo `index.html`. Não alterar estilos globais nem outras telas.
+
+
+## Laudo APAC — rota independente
+- O Laudo APAC possui rota própria `/laudo-apac` e entrada no menu lateral.
+- A tela permite pesquisar pacientes por nome, BE, prontuário, CNS ou CPF e selecionar um paciente sem abrir o prontuário.
+- Após selecionar o paciente, reutiliza o formulário APAC existente, mantendo rascunhos, finalização, histórico, impressão e adendos.
+- O contexto do paciente do Laudo APAC é isolado em `window.cpamApacPacienteAtual`; não depende da navegação ou estado visual do prontuário.
+- O carregamento do módulo clínico é sob demanda, sem inicialização automática nem polling.
+- A alteração não muda o modelo do formulário nem a estrutura das tabelas Supabase.
