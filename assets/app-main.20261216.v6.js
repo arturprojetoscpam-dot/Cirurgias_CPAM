@@ -2955,6 +2955,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             if(caminho==='/pacientes-agendados-hoje'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pacientesAgendadosHoje',false);return;}
             if(caminho==='/pendencias-bloco'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pendenciasBloco',false);return;}
             if(caminho==='/controle-biopsias'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('controleBiopsias',false);return;}
+            if(caminho==='/uti'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('uti',false);return;}
             if(caminho==='/mapa-cirurgico'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('mapaCirurgico',false);return;}
              if(caminho==='/pacientes-regulados'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pacientesRegulados',false);return;}
             if(caminho==='/pesquisar-paciente'){if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}navegarSistema('pesquisa',false);return;}
@@ -2984,7 +2985,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 if(rota.legado){void abrirCadastroPaciente(rota.id,true);return;}
                 // A rota do paciente deve ser restaurada isoladamente: nenhuma outra tela,
                 // inclusive o Acesso Rápido, pode permanecer visível após um F5.
-                ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secGastro','secControleBiopsias'].forEach(id=>{
+                ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secUTI','secGastro','secControleBiopsias'].forEach(id=>{
                     const tela=document.getElementById(id);if(tela)tela.classList.add('hidden');
                 });
                 const inicio=document.getElementById('secInicio');if(inicio)inicio.style.setProperty('display','none','important');
@@ -3852,7 +3853,100 @@ function renderizarDadosAgendaEletiva(){
 function dataLocalISOAgenda(data){return data.getFullYear()+'-'+String(data.getMonth()+1).padStart(2,'0')+'-'+String(data.getDate()).padStart(2,'0');}
         function obterDataAgendaSelecionada(){const campo=document.getElementById('filtroDataAgendaEletiva');if(campo&&campo.value){const p=campo.value.split('-').map(Number);return new Date(p[0],p[1]-1,p[2],12);}return new Date();}
         function definirDataAgenda(data){const campo=document.getElementById('filtroDataAgendaEletiva');if(campo)campo.value=dataLocalISOAgenda(data);atualizarSemanaAgendaEletiva();}
-        function inicializarAgendaEletiva(){const campo=document.getElementById('filtroDataAgendaEletiva');if(!campo)return Promise.resolve();if(!campo.value)campo.value=dataLocalISOAgenda(new Date());atualizarSemanaAgendaEletiva();return carregarDadosAgendaEletiva();}
+        
+/* Gestão de UTI — leitura exclusiva da programação eletiva já existente. */
+let utiRegistros=[],utiPacientes={},utiProfissionais={},utiAno=new Date().getFullYear(),utiMes=new Date().getMonth(),utiVisao='semanal',utiSemanaIndice=0,utiRequestToken=0;
+const utiMeses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const utiDias=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];
+function utiDataISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function utiFormatarData(v){if(!v)return 'Não informada';const p=String(v).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:String(v);}
+function utiEsc(v){return escaparHtml(v==null?'':String(v));}
+function utiStatusCancelado(v){const s=String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();return s.includes('CANCEL');}
+function utiStatusRealizado(v){const s=String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();return s.includes('REALIZ');}
+function utiNecessitaVaga(r){const d=r?.dados_origem;if(d&&typeof d==='object')return d.necessidade_uti===true||d.payload?.necessidade_uti===true;return false;}
+async function utiCarregar(){
+ const token=++utiRequestToken,cal=document.getElementById('utiCalendario');if(!cal)return;
+ cal.innerHTML='<div class="py-12 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando cirurgias eletivas com necessidade de UTI...</div>';
+ try{
+  const {data,error}=await supabaseClient.from('agendamentos_eletivos').select('id,paciente_id,profissional_responsavel_id,procedimento_nome,data_prevista,turno_cirurgico,situacao,identificacao_origem,dados_origem,cirurgia_id,respondido_em,respondido_por').eq('identificacao_origem','REGULACAO').order('data_prevista',{ascending:true}).limit(2000);
+  if(error)throw error;if(token!==utiRequestToken)return;
+  const candidatos=(data||[]).filter(utiNecessitaVaga);
+  const ids=[...new Set(candidatos.map(x=>x.paciente_id).filter(Boolean))],profIds=[...new Set(candidatos.map(x=>x.profissional_responsavel_id).filter(Boolean))];
+  const [vinculadas,pacientesResult,profResult]=await Promise.all([
+   agendaEletivaCarregarCirurgiasVinculadas(candidatos),
+   ids.length?supabaseClient.from('pacientes').select('id,nome_paciente,telefone').in('id',ids):Promise.resolve({data:[],error:null}),
+   profIds.length?supabaseClient.from('profissionais').select('id,nome,nome_abreviado,crm').in('id',profIds):Promise.resolve({data:[],error:null})
+  ]);
+  if(pacientesResult.error)throw pacientesResult.error;if(profResult.error)throw profResult.error;if(token!==utiRequestToken)return;
+  const pacientes={};for(const p of pacientesResult.data||[])pacientes[p.id]=p;
+  const profissionais={};for(const p of profResult.data||[])profissionais[p.id]=p;
+  utiRegistros=candidatos.map(r=>({...r,cirurgia_vinculada:vinculadas[String(r.cirurgia_id)]||vinculadas[String(r.id)]||null}))
+   .filter(r=>!utiStatusCancelado(r.situacao)&&!utiStatusCancelado(r.cirurgia_vinculada?.Situaçao)&&!utiStatusRealizado(r.situacao)&&!utiStatusRealizado(r.cirurgia_vinculada?.Situaçao))
+   .filter(r=>r.data_prevista&&/^\d{4}-\d{2}-\d{2}$/.test(String(r.data_prevista).slice(0,10)));
+  utiPacientes=pacientes;utiProfissionais=profissionais;
+  utiAtualizarIndicadores();utiRenderizar();
+ }catch(e){if(token!==utiRequestToken)return;console.error('Gestão de UTI:',e);cal.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800"><strong>Não foi possível consultar a programação.</strong><p class="mt-1">'+utiEsc(e.message||'Tente novamente.')+'</p></div>';}
+}
+function utiAtualizarIndicadores(){
+ const total=document.getElementById('utiTotal'),mes=document.getElementById('utiMesTotal'),prox=document.getElementById('utiProxima');
+ if(total)total.textContent=String(utiRegistros.length);
+ if(mes)mes.textContent=String(utiRegistros.filter(r=>String(r.data_prevista).slice(0,7)===utiDataISO(new Date(utiAno,utiMes,1)).slice(0,7)).length);
+ const hoje=utiDataISO(new Date()),futuras=utiRegistros.filter(r=>String(r.data_prevista)>=hoje).sort((a,b)=>String(a.data_prevista).localeCompare(String(b.data_prevista)));
+ if(prox)prox.textContent=futuras.length?utiFormatarData(futuras[0].data_prevista)+' · '+(utiPacientes[futuras[0].paciente_id]?.nome_paciente||'Paciente'):'Nenhuma programada';
+}
+function utiMontarCelulas(){
+ const primeiro=new Date(utiAno,utiMes,1),offset=(primeiro.getDay()+6)%7,diasMes=new Date(utiAno,utiMes+1,0).getDate(),inicio=new Date(utiAno,utiMes,1-offset),total=Math.ceil((offset+diasMes)/7)*7;
+ return Array.from({length:total},(_,i)=>{const d=new Date(inicio);d.setDate(inicio.getDate()+i);return {data:utiDataISO(d),dia:d.getDate(),mes:d.getMonth(),noMes:d.getMonth()===utiMes};});
+}
+function utiRenderizar(){
+ const cal=document.getElementById('utiCalendario');if(!cal)return;
+ const titulo=document.getElementById('utiMesTitulo'),resumo=document.getElementById('utiMesResumo'),stats=utiRegistros.filter(r=>String(r.data_prevista).slice(0,7)===utiDataISO(new Date(utiAno,utiMes,1)).slice(0,7));
+ if(titulo)titulo.textContent=utiMeses[utiMes]+' '+utiAno;
+ if(resumo)resumo.textContent=stats.length+' cirurgia(s) com necessidade de UTI';
+ const celulas=utiMontarCelulas(),semanas=[];for(let i=0;i<celulas.length;i+=7)semanas.push(celulas.slice(i,i+7));
+ if(utiSemanaIndice>=semanas.length)utiSemanaIndice=semanas.length-1;
+ const nav=document.getElementById('utiSemanaNav');if(nav)nav.classList.toggle('hidden',utiVisao!=='semanal');
+ const sem=document.getElementById('utiVisaoSemanal'),men=document.getElementById('utiVisaoMensal');
+ if(sem){sem.className='rounded-lg px-3 py-2 text-xs font-bold '+(utiVisao==='semanal'?'bg-emerald-800 text-white':'text-slate-600 hover:bg-white');}
+ if(men){men.className='rounded-lg px-3 py-2 text-xs font-bold '+(utiVisao==='mensal'?'bg-emerald-800 text-white':'text-slate-600 hover:bg-white');}
+ let visiveis=utiVisao==='semanal'?semanas[utiSemanaIndice]:celulas;
+ if(utiVisao==='semanal'){
+  const rot= document.getElementById('utiSemanaRotulo');if(rot)rot.textContent=visiveis[0].data.split('-').reverse().slice(0,2).join('/')+' a '+visiveis[6].data.split('-').reverse().slice(0,2).join('/');
+  document.getElementById('utiSemanaAnterior').disabled=utiSemanaIndice===0;document.getElementById('utiProximaSemana').disabled=utiSemanaIndice===semanas.length-1;
+ }
+ const head=utiDias.map((d,i)=>'<div class="'+(i>4?'uti-weekend-head':'')+'">'+d+'</div>').join('');
+ const body=visiveis.map(c=>{
+  const regs=utiRegistros.filter(r=>String(r.data_prevista).slice(0,10)===c.data);
+  return '<div class="uti-day-card '+(!c.noMes?'uti-outside':'')+'"><div class="uti-day-top"><div><span class="uti-day-number">'+String(c.dia).padStart(2,'0')+'</span><span class="uti-day-month ml-1">'+['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'][c.mes]+'</span></div>'+(regs.length?'<span class="uti-day-count">'+regs.length+'</span>':'')+'</div>'+(regs.length?'<div class="uti-patient-list">'+regs.map(r=>{const p=utiPacientes[r.paciente_id]||{},nome=p.nome_paciente||'Paciente não identificado';return '<button type="button" class="uti-patient-link" onclick="utiAbrirPaciente(\''+utiEsc(r.id)+'\')" title="Consultar dados da cirurgia"><i class="fa-solid fa-user"></i><span class="min-w-0 truncate">'+utiEsc(nome)+'</span></button>';}).join('')+'</div>':'<div class="uti-empty-day">—</div>')+'</div>';
+ }).join('');
+ cal.innerHTML='<div class="uti-calendar-grid"><div class="uti-calendar-head">'+head+'</div><div class="uti-calendar-days">'+body+'</div></div>';
+ utiAtualizarIndicadores();
+}
+function utiMudarMes(delta){const d=new Date(utiAno,utiMes+delta,1);utiAno=d.getFullYear();utiMes=d.getMonth();utiSemanaIndice=0;utiRenderizar();}
+function utiIrHoje(){const d=new Date();utiAno=d.getFullYear();utiMes=d.getMonth();utiSemanaIndice=Math.floor((d.getDate()-1+(new Date(d.getFullYear(),d.getMonth(),1).getDay()+6)%7)/7);utiRenderizar();}
+function utiAbrirPaciente(id){
+ const r=utiRegistros.find(x=>String(x.id)===String(id));if(!r)return;
+ const p=utiPacientes[r.paciente_id]||{},prof=utiProfissionais[r.profissional_responsavel_id]||{},cir=r.cirurgia_vinculada||{};
+ const nomeMedico=prof.nome||prof.nome_abreviado||cir.Medico||'Não informado';
+ const procedimento=cir.Procedimento1||r.procedimento_nome||'Não informado';
+ const itens=[['Paciente',p.nome_paciente||'Não informado','fa-user'],['Data do procedimento',utiFormatarData(cir.Data_da_Cirurgia||r.data_prevista),'fa-calendar-day'],['Procedimento',procedimento,'fa-stethoscope'],['Médico responsável',nomeMedico,'fa-user-doctor'],['Telefone',p.telefone||'Não informado','fa-phone']];
+ const conteudo=document.getElementById('utiModalConteudo');if(!conteudo)return;
+ conteudo.innerHTML=itens.map(([label,value,icone])=>'<div class="rounded-xl border border-slate-200 bg-slate-50 p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500"><i class="fa-solid '+icone+' mr-1 text-emerald-700"></i>'+label+'</p><p class="mt-1 break-words text-sm font-bold text-slate-900">'+utiEsc(value)+'</p></div>').join('');
+ const modal=document.getElementById('utiModalPaciente');modal.classList.remove('hidden');modal.classList.add('flex');
+}
+function utiFecharPaciente(){const m=document.getElementById('utiModalPaciente');if(m){m.classList.add('hidden');m.classList.remove('flex');}}
+function utiConfigurarEventos(){
+ const bind=(id,fn)=>{const el=document.getElementById(id);if(el&&!el.dataset.utiBound){el.addEventListener('click',fn);el.dataset.utiBound='1';}};
+ bind('utiMesAnterior',()=>utiMudarMes(-1));bind('utiProximoMes',()=>utiMudarMes(1));bind('utiIrHoje',utiIrHoje);
+ bind('utiVisaoSemanal',()=>{utiVisao='semanal';utiRenderizar();});bind('utiVisaoMensal',()=>{utiVisao='mensal';utiRenderizar();});
+ bind('utiSemanaAnterior',()=>{if(utiSemanaIndice>0){utiSemanaIndice--;utiRenderizar();}});
+ bind('utiProximaSemana',()=>{const max=Math.ceil(utiMontarCelulas().length/7)-1;if(utiSemanaIndice<max){utiSemanaIndice++;utiRenderizar();}});
+ bind('utiImprimir',()=>window.print());
+ const modal=document.getElementById('utiModalPaciente');if(modal&&!modal.dataset.utiBound){modal.addEventListener('click',e=>{if(e.target===modal)utiFecharPaciente();});modal.dataset.utiBound='1';}
+}
+utiConfigurarEventos();
+
+function inicializarAgendaEletiva(){const campo=document.getElementById('filtroDataAgendaEletiva');if(!campo)return Promise.resolve();if(!campo.value)campo.value=dataLocalISOAgenda(new Date());atualizarSemanaAgendaEletiva();return carregarDadosAgendaEletiva();}
 
 function mapaCirurgicoHojeISO(){return dataLocalISOAgenda(new Date());}
 function mapaCirurgicoDataISO(){return document.getElementById('mapaCirurgicoData')?.value||dataLocalISOAgenda(new Date(Date.now()+86400000));}
@@ -5013,7 +5107,7 @@ function renderizarPacientesAgendadosHoje(){
             if(destino==='medicos'&&!podeEditar){exibirToast('Seu perfil não permite acessar os profissionais.','erro');return;}
             if(destino==='pesquisa'&&atualizarHistorico)definirRota('/pesquisar-paciente',false);
             if(destino==='novoPaciente'&&atualizarHistorico)definirRota('/pacientes/novo',false);
-            const rotasDestino={'vinculosProfissionais':'/vinculos-profissionais','inicio':'/inicio','pacientesAgendadosHoje':'/pacientes-agendados-hoje','pendenciasBloco':'/pendencias-bloco','controleBiopsias':'/controle-biopsias','agendamentos':'/agendamentos-eletivos','regularCirurgia':'/regular-cirurgia','pacientesRegulados':'/pacientes-regulados','agendaProcedimentos':'/agenda-procedimentos','gastro':'/gastroenterologia','gastroPacientes':'/gastroenterologia/pacientes','cancelamentos':'/cancelamentos','dashboards':'/dashboards','auditoria':'/auditoria','usuarios':'/usuarios','novoUsuarioAdmin':'/usuarios/novo','medicos':'/profissionais','mapaCirurgico':'/mapa-cirurgico'};
+            const rotasDestino={'vinculosProfissionais':'/vinculos-profissionais','inicio':'/inicio','pacientesAgendadosHoje':'/pacientes-agendados-hoje','pendenciasBloco':'/pendencias-bloco','controleBiopsias':'/controle-biopsias','agendamentos':'/agendamentos-eletivos','regularCirurgia':'/regular-cirurgia','pacientesRegulados':'/pacientes-regulados','agendaProcedimentos':'/agenda-procedimentos','gastro':'/gastroenterologia','gastroPacientes':'/gastroenterologia/pacientes','cancelamentos':'/cancelamentos','dashboards':'/dashboards','auditoria':'/auditoria','usuarios':'/usuarios','novoUsuarioAdmin':'/usuarios/novo','medicos':'/profissionais','mapaCirurgico':'/mapa-cirurgico','uti':'/uti'};
             if(atualizarHistorico&&rotasDestino[destino])definirRota(rotasDestino[destino],false);
             if(destino!=='novoPaciente'&&location.hash.startsWith('#/pacientes/novo'))history.replaceState({tela:'app'},'',location.pathname+location.search);
             if(destino==='registro'&&!(podeEditar||cpamTemCapacidade('bloco'))){exibirToast('Seu usuário não possui permissão para registrar cirurgias.','erro');fecharMenuLateral();return;}
@@ -5046,6 +5140,7 @@ function renderizarPacientesAgendadosHoje(){
             else if(destino==='pendenciasBloco'){document.getElementById('secPendenciasBloco').classList.remove('hidden');pendenciasBlocoPagina=1;const tabela=document.getElementById('pendenciasBlocoTabela');if(tabela)tabela.innerHTML='<div class="py-8 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando pendências...</div>';void cpamExecutarComLoading(()=>carregarPendenciasBloco(),150).catch(erro=>{console.error('Falha ao iniciar Pendências do Bloco:',erro);const lista=document.getElementById('pendenciasBlocoTabela');if(lista)lista.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><strong>Não foi possível carregar as pendências.</strong><p class="mt-1 text-xs">'+escaparHtml(erro?.message||'Tente atualizar a tela.')+'</p></div>';});if(typeof window.cpamBiopsiasCarregarPendenciasBloco==='function')void window.cpamBiopsiasCarregarPendenciasBloco();}
             else if(destino==='controleBiopsias'){document.getElementById('secControleBiopsias').classList.remove('hidden');cpamAcompanharTarefa(()=>window.cpamBiopsiasCarregar?.());}
             else if(destino==='mapaCirurgico'){document.getElementById('secMapaCirurgico').classList.remove('hidden');cpamAcompanharTarefa(()=>mapaCirurgicoInicializar());}
+            else if(destino==='uti'){document.getElementById('secUTI').classList.remove('hidden');cpamExecutarComLoading(()=>utiCarregar(),150).catch(erro=>{console.error('Falha ao carregar Gestão de UTI:',erro);const el=document.getElementById('utiCalendario');if(el)el.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800">Não foi possível carregar a programação de UTI. '+escaparHtml(erro?.message||'Tente atualizar a tela.')+'</div>';});}
             else if(destino==='regularCirurgia'){document.getElementById('secRegularCirurgia').classList.remove('hidden');cpamTelasExecutarUmaVez('regularCirurgia',()=>{inicializarFormularioRegular();regularAtualizarResumoProcedimento();},0);cpamTelasExecutarUmaVez('regularCirurgiaMedicos',()=>gastroAtualizarMedicoRegular(),0);if(!sisregStatusPromise){atualizarBadgeSISREG('verificando');void verificarStatusSISREG(true);}}
             else if(destino==='pacientesRegulados'){document.getElementById('secPacientesRegulados').classList.remove('hidden');
                 // Pacientes Regulados precisa consultar novamente ao entrar na tela.
