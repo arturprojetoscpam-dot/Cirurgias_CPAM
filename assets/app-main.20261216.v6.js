@@ -3040,7 +3040,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                         const idFinalizacao=decodeURIComponent(rotaFinalizacao[1]);
                         const {data:registro,error}=await supabaseClient.from('cirurgias').select('*').eq('id',idFinalizacao).single();
                         if(error||!registro)throw error||new Error('Registro cirúrgico não encontrado.');
-                        const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente,numero_be_vitai').eq('id',registro.paciente_id).single();
+                        const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente,numero_be_vitai,data_nascimento').eq('id',registro.paciente_id).single();
                         const {data:biopsiaOrientacao,error:erroBiopsiaOrientacao}=await supabaseClient.from('cpam_biopsias').select('laboratorio,laboratorio_nome').eq('cirurgia_id',registro.id).maybeSingle();
                         if(erroBiopsiaOrientacao)console.error('Falha ao consultar laboratório da biópsia para as orientações:',erroBiopsiaOrientacao);
                         if(erroPaciente||!paciente)throw erroPaciente||new Error('Paciente não encontrado.');
