@@ -834,3 +834,9 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - A rota `/cirurgias/:id/finalizacao` deve ocultar explicitamente `secLaudoApac` junto das demais seções, para impedir que o módulo APAC permaneça visível ao retornar da rota própria do laudo.
 - O botão inferior da Central de Finalização passa a se chamar “Voltar aos procedimentos do dia” e abre `/pacientes-agendados-hoje` com a data da cirurgia selecionada, por meio de `irParaProgramacaoDoDia(registro.Data_da_Cirurgia)`.
 - Não alterar o fluxo de gravação da cirurgia, checklist ou edição do procedimento.
+
+
+## Hierarquia visual da identificação na central de finalização (21/12/2026)
+- Na seção “Identificação do procedimento” da central de finalização, o nome do paciente aparece primeiro, em destaque tipográfico maior e mais forte.
+- O valor de BE VITAI recebe destaque verde institucional em fundo verde-claro sutil; ID Cirurgia, Prontuário Bloco, Procedimento e Data permanecem legíveis como informações secundárias.
+- Foram preservados os identificadores DOM, os dados exibidos, os comportamentos, os botões e o restante do layout da página. Alteração restrita ao bloco de identificação em `index.html`.
