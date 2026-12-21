@@ -908,3 +908,10 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Aumentar o destaque tipográfico do nome do mês no cabeçalho do calendário, mantendo adaptação para telas estreitas.
 - Manter espaçamento visual perceptível entre os controles de visualização Semanal e Mensal.
 - Escopo exclusivamente visual em `index.html`; não alterar navegação, dados, filtros ou comportamento do calendário.
+
+
+## 2026-12-21 — Marca-d'água fotográfica na tela de login
+- Adicionado o arquivo `/CPAMMENU.webp` como fotografia institucional de fundo da autenticação.
+- No painel verde desktop, a foto aparece com baixa opacidade e uma camada verde-clara translúcida para manter contraste e legibilidade.
+- No cabeçalho institucional mobile, a mesma foto aparece atrás de uma camada verde escura translúcida.
+- Escopo limitado a `#authScreen`; autenticação, formulários, sessão, recuperação de senha e demais módulos não foram alterados.
