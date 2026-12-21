@@ -891,3 +891,14 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Na seção "Cirurgias registradas diretamente", retirar o selo "Com biópsia"/"Sem biópsia" da célula do procedimento.
 - Exibir o selo em linha própria imediatamente abaixo do indicador de situação (por exemplo, "Realizada"), tanto na tabela desktop quanto no card mobile.
 - A consulta em lote a `cpam_biopsias`, a identificação por `cirurgia_id`, os menus Opções e os demais dados permanecem inalterados.
+
+
+## Módulo Gestão de UTI — rota /uti
+
+- O módulo é uma área independente, acessível pelo menu lateral e pelo Acesso rápido, com a rota `/uti`.
+- É exclusivamente de visualização. Não criar, editar, mover, copiar, reagendar ou excluir cirurgias/pacientes a partir desta tela.
+- Fonte única: registros existentes em `agendamentos_eletivos` com `identificacao_origem = 'REGULACAO'` e `dados_origem.necessidade_uti = true`. Não criar tabelas ou cadastros paralelos.
+- O calendário mensal/semanal adapta a referência `calendario_escala_v6.html`, mas remove dados de demonstração e todas as ações de alteração de escala. Preservar o layout institucional CPAM (verde, branco, cabeçalho e componentes existentes).
+- Ao clicar no paciente, exibir somente nome, data do procedimento, procedimento, médico responsável e telefone, consultados dos registros vinculados existentes.
+- Não interpretar o calendário como confirmação de leito disponível. Cancelamentos e cirurgias já realizadas não entram na programação ativa.
+- Não armazenar dados em localStorage nem alterar a programação de origem.
