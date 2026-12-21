@@ -3922,10 +3922,6 @@ function renderizarPacientesAgendadosHoje(){
  }else{
   html+='<div class="mt-6 rounded-xl border border-dashed border-emerald-200 bg-emerald-50/40 px-4 py-5 text-center"><p class="text-xs font-semibold text-slate-600">Nenhuma cirurgia cadastrada diretamente para esta data.</p></div>';
  }
- if(pacientesHojeUrgenciaPendente?.id){
-  const pendente=pacientesHojeUrgenciaPendente;
-  html='<section class="cpam-urgencia-pendente relative mb-5 overflow-hidden rounded-2xl border border-emerald-300 bg-emerald-50 px-4 py-4 shadow-sm sm:px-5" aria-live="polite"><div class="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left"><div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-800"><i class="fa-solid fa-user-check text-lg"></i></div><div class="min-w-0 flex-1"><p class="text-sm font-extrabold text-emerald-950">Paciente pronto para o registro da urgência</p><p class="mt-1 text-xs font-semibold text-emerald-800">'+escaparHtml(pendente.nome||'Paciente')+(pendente.codigo?' · Prontuário '+escaparHtml(pendente.codigo):'')+'</p><p class="mt-1 text-xs text-emerald-800">Clique abaixo para iniciar o registro do novo procedimento.</p></div><button type="button" onclick="pacientesHojeAbrirNovaRotaUrgencia(&quot;'+escaparHtml(pendente.id)+'&quot;)" class="group inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-3 rounded-full border border-emerald-800 bg-emerald-700 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-emerald-800 focus:outline-none focus:ring-4 focus:ring-emerald-300 sm:w-auto"><i class="fa-solid fa-arrow-right cpam-urgencia-seta text-base"></i><span>Clique aqui para registrar um novo procedimento</span></button></div><style>@keyframes cpamUrgenciaSeta{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}.cpam-urgencia-seta{animation:cpamUrgenciaSeta 1.15s ease-in-out infinite}@media(prefers-reduced-motion:reduce){.cpam-urgencia-seta{animation:none}}</style></section>'+html;
- }
  tabela.innerHTML=html;
 }
 
