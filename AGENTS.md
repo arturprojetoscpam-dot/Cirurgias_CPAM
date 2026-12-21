@@ -776,3 +776,11 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - O CNES do estabelecimento solicitante Complexo Pediátrico Arlinda Marques é `2399318`.
 - O estabelecimento executante é preenchido conforme o laboratório vinculado à solicitação na tabela `cpam_biopsias`: CEDC, CEDAPP ou nome do laboratório particular.
 - Não preencher CNES do estabelecimento executante sem um CNES confirmado para aquele laboratório.
+
+## Laudo APAC — salvamento, impressão e telefone (2026-12-20)
+
+- O botão **Salvar e imprimir** deve persistir primeiro os campos atuais do iframe em `cpam_laudos_apac` (somente enquanto o documento estiver em rascunho), confirmar o retorno do Supabase e só então montar a impressão com os dados salvos. Não imprimir diretamente um modelo vazio ou uma cópia anterior do rascunho.
+- A janela de impressão deve ser aberta diretamente na interação do usuário, antes de operações assíncronas, para evitar bloqueio de pop-up no navegador.
+- Manter as ações de salvar e imprimir acessíveis durante a rolagem do formulário por meio da barra inferior fixa/aderente.
+- O telefone celular do paciente deve ser preenchido pelo seletor `.telefone-celular input` (o wrapper já possui essa classe; não procurar outro `.pente-wrapper` dentro dele). Ao abrir laudos antigos, usar o snapshot do paciente para completar telefone ausente; ao imprimir, preservar o telefone do snapshot quando o campo salvo estiver vazio.
+- Não alterar o fluxo de finalização nem a regra de adendos dos laudos finalizados.
