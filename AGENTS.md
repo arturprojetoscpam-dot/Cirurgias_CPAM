@@ -902,3 +902,9 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Ao clicar no paciente, exibir somente nome, data do procedimento, procedimento, médico responsável e telefone, consultados dos registros vinculados existentes.
 - Não interpretar o calendário como confirmação de leito disponível. Cancelamentos e cirurgias já realizadas não entram na programação ativa.
 - Não armazenar dados em localStorage nem alterar a programação de origem.
+
+
+## Ajuste visual do calendário de UTI (21/12/2026)
+- Aumentar o destaque tipográfico do nome do mês no cabeçalho do calendário, mantendo adaptação para telas estreitas.
+- Manter espaçamento visual perceptível entre os controles de visualização Semanal e Mensal.
+- Escopo exclusivamente visual em `index.html`; não alterar navegação, dados, filtros ou comportamento do calendário.
