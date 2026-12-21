@@ -802,3 +802,5 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - A autorização da interface APAC deve ler o perfil autenticado pela função `window.cpamApacGetProfile()`, exposta pelo bundle principal e alimentada pelo mesmo `user_profiles.role` usado no restante do sistema.
 - Não inferir permissões pelo nome, e-mail, metadados do Auth ou nomes alternativos de campos. Perfis autorizados: `administrador`, `coordenacao` e `bloco`; o banco/RLS continua sendo a proteção final das operações.
 - Evitar cópias locais ou caches independentes de perfil no módulo APAC, para impedir divergência entre o cabeçalho do sistema e os controles de edição.
+
+- Permissão SQL corrigida na tabela `public.cpam_laudos_apac`: concedido `UPDATE` ao papel `authenticated`, mantendo RLS habilitada e as políticas existentes como controle de quais perfis/linhas podem ser alterados. A rotina de salvar rascunho e a de salvar antes de imprimir devem reutilizar `persistDraft(id)` para não divergirem.
