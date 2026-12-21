@@ -858,3 +858,10 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Orientações consultam `cpam_biopsias` sob demanda ao clicar, identificam CEDC/CEDAPP e carregam o HTML correspondente sem persistir o documento. Dados do paciente e datas são transmitidos por postMessage entre janelas da mesma origem.
 - A identificação dos potinhos permanece visível como opção desabilitada/em preparação, em conformidade com a Central de Finalização.
 - Não alterar a listagem de procedimentos eletivos/pendentes nem outras telas. A ação Resposta do Bloco permanece inalterada.
+
+
+## Aviso de biópsia e menus exclusivos na lista de cirurgias realizadas (21/12/2026)
+- Na seção "Cirurgias registradas diretamente" da programação do dia, exibir selo "Com biópsia" ou "Sem biópsia" na tabela desktop e nos cards mobile.
+- A presença de biópsia é consultada em lote na tabela `cpam_biopsias` usando `cirurgia_id` das cirurgias exibidas; a consulta ocorre no carregamento da lista e não faz polling.
+- Os menus Opções dessa seção funcionam como acordeão exclusivo: ao abrir um menu, os demais menus da mesma lista são fechados automaticamente.
+- Não aplicar essa interação nem os selos a outras seções ou telas.
