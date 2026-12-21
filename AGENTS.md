@@ -448,6 +448,14 @@ Estas regras se aplicam à resposta de cirurgia, à solicitação de material pa
 - Manter RLS ativo, sem política de exclusão para solicitações de biópsia.
 - Não criar consultas automáticas recorrentes ou polling para atualizar o controle. A atualização ocorre ao abrir a tela ou por ação explícita do usuário.
 
+### Documentos de orientação na tela Cirurgias do Dia
+- A ação **Orientações da biópsia**, no menu Opções de cada cirurgia registrada diretamente, deve consultar a solicitação vinculada ao UUID da cirurgia em `public.cpam_biopsias`. Não usar apenas o indicador visual da lista como prova da existência da solicitação.
+- Se não existir solicitação vinculada, fechar a janela de preparação e informar claramente que a cirurgia não possui biópsia registrada; não deixar uma página em branco nem apresentar erro genérico.
+- Para laboratório **CEDC**, abrir `/orientacoes-biopsia-cedc.html`; para **CEDAPP**, abrir `/orientacoes-biopsia-cedapp.html`. Preservar os modelos e o fluxo de preenchimento existentes.
+- Para laboratório **PARTICULAR**, gerar comprovante próprio com logotipo do CPAM e somente os dados necessários: paciente, prontuário quando disponível, data do procedimento, peça retirada e nome do laboratório em destaque, acompanhado da identificação **(PARTICULAR)**. Não reutilizar o texto de orientação do CEDC ou CEDAPP.
+- A janela de impressão deve mostrar estado de preparação enquanto os dados são consultados. Em falhas de consulta ou dados obrigatórios ausentes, fechar a janela e apresentar mensagem objetiva no sistema.
+- Na lista de Cirurgias do Dia, o acionador **Opções** deve usar ícone vertical de reticências, manter os mesmos itens, permissões e ações existentes e funcionar em desktop e dispositivos móveis.
+
 ### Validação obrigatória do fluxo de biópsias
 1. Registrar uma cirurgia com biópsia e confirmar que peça, laboratório, paciente e cirurgia aparecem vinculados no Controle de Biópsias.
 2. Confirmar que a solicitação registra data/hora e responsável automaticamente.
