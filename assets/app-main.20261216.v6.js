@@ -211,7 +211,7 @@ async function cpamCarregarModulosClinicos(){
       '/evolucao-medica.js?v=20261211-04',
       '/checklist-cirurgia-segura.js?v=20261220-04',
       '/laudo-internacao.js?v=20261209-06',
-      '/laudo-apac.js?v=20261220-01',
+      '/laudo-apac.js?v=20261220-02',
       '/receituario-medico.js?v=20261204-03',
       '/controle-biopsias.js?v=20261220-01'
     ];
@@ -3092,7 +3092,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 })();
                 return;
             }
-                        const rotaLaudoApacCirurgia=caminho.match(/^\\/cirurgias\\/([^/]+)\\/laudo-apac$/);
+                        const rotaLaudoApacCirurgia=caminho.match(/^\/cirurgias\/([^/]+)\/laudo-apac$/);
             if(rotaLaudoApacCirurgia){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
                 void (async function(){
