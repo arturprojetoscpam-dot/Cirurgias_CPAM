@@ -750,3 +750,10 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - A ficha de identificação dos potinhos e as orientações ao paciente devem permanecer identificadas como em preparação e indisponíveis até que seus modelos HTML sejam entregues e integrados. Não simular impressão nem criar conteúdo clínico por conta própria.
 - Falha em uma etapa auxiliar (por exemplo, solicitação de biópsia) não pode ser apresentada como se a gravação principal tivesse falhado. A central deve manter o procedimento acessível e comunicar a pendência; nunca induzir novo INSERT.
 - A rota deve restaurar os dados pelo UUID em acesso direto/F5, não duplicar registros e respeitar as permissões existentes.
+
+
+## Tela Cirurgias do Dia — aviso de urgência
+- Na tela `/pacientes-agendados-hoje` (seção `secPacientesAgendadosHoje`), não renderizar o card verde “Paciente pronto para o registro da urgência”, nem qualquer CTA equivalente baseado em `pacientesHojeUrgenciaPendente`.
+- O fluxo de cadastro de urgência deve continuar acessível pelo botão “Adicionar Cirurgia de Urgência”. Não remover nem alterar as rotas e funções de cadastro/registro de urgência, nem a confirmação de salvamento ou os atalhos do prontuário.
+- A renderização dos procedimentos do dia deve exibir somente os conteúdos próprios da programação e dos registros cirúrgicos; o estado pendente de urgência não pode injetar um card nessa tela.
+- Alteração aplicada exclusivamente ao bundle ativo `assets/app-main.20261216.v6.js`, referenciado pelo `index.html`. Não alterar estilos globais nem outras telas.
