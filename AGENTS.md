@@ -784,3 +784,13 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Manter as ações de salvar e imprimir acessíveis durante a rolagem do formulário por meio da barra inferior fixa/aderente.
 - O telefone celular do paciente deve ser preenchido pelo seletor `.telefone-celular input` (o wrapper já possui essa classe; não procurar outro `.pente-wrapper` dentro dele). Ao abrir laudos antigos, usar o snapshot do paciente para completar telefone ausente; ao imprimir, preservar o telefone do snapshot quando o campo salvo estiver vazio.
 - Não alterar o fluxo de finalização nem a regra de adendos dos laudos finalizados.
+
+## Laudo APAC — salvamento, impressão e experiência de uso
+- Manter o formulário APAC isolado no iframe e preservar o modelo oficial de uma página; não alterar outros formulários ou fluxos do prontuário ao corrigir esta tela.
+- O botão **Salvar rascunho** deve persistir todos os campos de texto, áreas de texto e marcações, incluindo os dados de contato, e confirmar o sucesso somente após o Supabase retornar o registro atualizado. Depois de salvar, manter o formulário aberto para revisão e continuidade do preenchimento.
+- O botão **Salvar e imprimir** deve primeiro persistir o estado atual do formulário e os dados atualizados do paciente; somente após confirmar o salvamento deve preparar e abrir a impressão. Nunca imprimir um documento com os campos em branco por depender de valores ainda não gravados.
+- A impressão deve reconstruir os valores no modelo oficial, atualizar os campos quadriculados (pentes) e preservar o telefone do paciente. Não fechar a janela de impressão em eventos de navegação da página; fechar apenas após o evento de impressão concluída, quando suportado.
+- O botão **Finalizar laudo** deve persistir os dados, confirmar a mudança de status e só então imprimir. Após finalizar, manter o documento bloqueado e usar adendos para correções, sem reabrir a edição do original.
+- Manter ações de salvar e imprimir acessíveis no topo e na barra inferior durante o preenchimento, com layout responsivo para celular. Exibir feedback claro de salvamento e impedir que falhas sejam tratadas como sucesso.
+- Ao abrir um laudo existente, preencher os campos a partir do registro salvo e não zerar dados válidos. Ao iniciar um novo laudo, manter os dados automáticos do paciente e do estabelecimento solicitante, incluindo CNES 2399318.
+- Validar manualmente: criar rascunho, preencher campos em diferentes seções e telefone, salvar, sair e reabrir; confirmar que os valores persistem; usar **Salvar e imprimir** e verificar que a impressão contém os mesmos valores; finalizar e confirmar bloqueio e impressão. Testar também em tela estreita de celular.
