@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orientações para retirada de biópsia</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:18px;background:#f8fafc;color:#1e293b;font:15px/1.5 Arial,sans-serif}.toolbar{max-width:760px;margin:0 auto 12px;text-align:right}.toolbar button{border:0;border-radius:8px;background:#14532d;color:#fff;padding:11px 18px;font-weight:700;cursor:pointer}.sheet{max-width:760px;margin:auto;background:#fff;border:1px solid #e2e8f0;border-top:5px solid #c45b19;border-radius:12px;padding:28px;box-shadow:0 4px 18px #0f172a10}.header{display:flex;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid #e2e8f0}.header img{width:92px;height:66px;object-fit:contain}.brand{font-size:30px;line-height:1;font-weight:900;letter-spacing:2px;color:#a9430b}.brand small{display:block;margin-top:7px;font-size:12px;letter-spacing:0;color:#64748b;font-weight:700}.title{margin-left:auto;text-align:right;font-size:18px;font-weight:800;color:#334155}.card{margin-top:20px;padding:18px;border:1px solid #fed7aa;border-radius:10px;background:#fffaf5}.label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#9a3412}.patient{margin-top:5px;font-size:19px;font-weight:800}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.value{margin-top:4px;font-weight:700}.section{margin-top:22px}.section h2{margin:0 0 9px;font-size:16px;color:#9a3412}.section p{margin:7px 0}.alert{padding:14px 16px;margin-top:18px;border-left:4px solid #c45b19;background:#fff7ed;border-radius:6px}.footer{margin-top:22px;padding-top:14px;border-top:1px solid #e2e8f0;font-size:13px;color:#475569}.footer strong{color:#1e293b}@media(max-width:560px){body{padding:8px}.sheet{padding:18px}.header{flex-wrap:wrap}.title{width:100%;margin:0;text-align:left}.grid{grid-template-columns:1fr}}@media print{body{padding:0;background:#fff}.toolbar{display:none}.sheet{border:0;border-top:4px solid #c45b19;border-radius:0;box-shadow:none;max-width:none;padding:12px}.card,.alert{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button type="button" onclick="window.print()">Imprimir orientações</button></div>
+<main class="sheet">
+<header class="header"><img src="cedc.webp" alt="Identidade visual CEDC"><div class="brand">CEDC<small>Orientações para retirada do resultado da biópsia</small></div><div class="title">Comprovante<br>de orientação</div></header>
+<section class="card">
+<div class="label">Paciente</div><div class="patient" id="paciente">—</div>
+<div class="grid"><div><div class="label">Data do procedimento</div><div class="value" id="dataProcedimento">—</div></div><div><div class="label">Data de nascimento</div><div class="value" id="dataNascimento">—</div></div></div>
+</section>
+<section class="section"><h2>Retirada do resultado</h2><p>O resultado da biópsia deverá ser retirado no <strong>SAME do Complexo Pediátrico Arlinda Marques</strong> (antigo Samaritano), na Av. Santa Júlia, 35, Torre.</p><p><strong>Prazo estimado:</strong> de 45 a 60 dias.</p><p><strong>Horário de atendimento:</strong> de segunda a sexta-feira, das 8h às 16h.</p></section>
+<div class="alert"><strong>Importante:</strong> ligue para o SAME antes de se deslocar para confirmar se o resultado já está disponível.</div>
+<footer class="footer"><strong>Telefone SAME: (83) 3255-8354</strong><br>Complexo Pediátrico Arlinda Marques — João Pessoa/PB</footer>
+</main>
+<script>
+(function(){
+ const fmt=v=>{if(!v)return '—';const s=String(v).slice(0,10);if(/^\d{4}-\d{2}-\d{2}$/.test(s)){const [y,m,d]=s.split('-');return d+'/'+m+'/'+y;}return s;};
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='CPAM_BIOPSIA_DATA')return;const d=e.data.dados||{};document.getElementById('paciente').textContent=d.paciente||'—';document.getElementById('dataProcedimento').textContent=fmt(d.dataProcedimento);document.getElementById('dataNascimento').textContent=fmt(d.dataNascimento);});
+ if(window.opener)window.opener.postMessage({type:'CPAM_BIOPSIA_READY'},location.origin);
+})();
+</script>
+</body></html>
