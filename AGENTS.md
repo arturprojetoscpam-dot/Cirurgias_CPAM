@@ -828,3 +828,9 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Ao preencher o modelo APAC em iframe/janela de impressão, criar eventos com o construtor `Event` pertencente ao próprio documento de destino (`d.defaultView.Event`). Evitar despachar eventos da janela principal em elementos de outro contexto, pois isso pode interromper a hidratação do formulário.
 - Na impressão, após `document.write/close`, aguardar o documento atingir `readyState === 'complete'` com fallback limitado e dois frames de renderização antes de restaurar os campos. Não depender exclusivamente de um novo evento `load` em uma janela `about:blank`.
 - Manter os dados persistidos e validar a restauração antes de chamar `print()`. Escopo limitado ao Laudo APAC.
+
+
+## Ajustes da Central de Finalização e retorno do Laudo APAC (21/12/2026)
+- A rota `/cirurgias/:id/finalizacao` deve ocultar explicitamente `secLaudoApac` junto das demais seções, para impedir que o módulo APAC permaneça visível ao retornar da rota própria do laudo.
+- O botão inferior da Central de Finalização passa a se chamar “Voltar aos procedimentos do dia” e abre `/pacientes-agendados-hoje` com a data da cirurgia selecionada, por meio de `irParaProgramacaoDoDia(registro.Data_da_Cirurgia)`.
+- Não alterar o fluxo de gravação da cirurgia, checklist ou edição do procedimento.
