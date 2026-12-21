@@ -877,3 +877,9 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - O selo "Com biópsia" / "Sem biópsia" deve ser renderizado exclusivamente na seção "Cirurgias registradas diretamente", abaixo do procedimento, na tabela desktop e nos cards mobile.
 - Não referenciar `c.id` nos mapas de procedimentos eletivos, que usam `r` e não representam a lista de cirurgias realizadas.
 - A consulta em lote de `cpam_biopsias` continua baseada nos IDs de `pacientesHojeCirurgias`; manter o restante do carregamento e das ações inalterados.
+
+
+## Selo de biópsia abaixo da situação da cirurgia (21/12/2026)
+- Na seção "Cirurgias registradas diretamente", retirar o selo "Com biópsia"/"Sem biópsia" da célula do procedimento.
+- Exibir o selo em linha própria imediatamente abaixo do indicador de situação (por exemplo, "Realizada"), tanto na tabela desktop quanto no card mobile.
+- A consulta em lote a `cpam_biopsias`, a identificação por `cirurgia_id`, os menus Opções e os demais dados permanecem inalterados.
