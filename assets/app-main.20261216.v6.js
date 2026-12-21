@@ -3041,6 +3041,8 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                         const {data:registro,error}=await supabaseClient.from('cirurgias').select('*').eq('id',idFinalizacao).single();
                         if(error||!registro)throw error||new Error('Registro cirúrgico não encontrado.');
                         const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente,numero_be_vitai').eq('id',registro.paciente_id).single();
+                        const {data:biopsiaOrientacao,error:erroBiopsiaOrientacao}=await supabaseClient.from('cpam_biopsias').select('laboratorio,laboratorio_nome').eq('cirurgia_id',registro.id).maybeSingle();
+                        if(erroBiopsiaOrientacao)console.error('Falha ao consultar laboratório da biópsia para as orientações:',erroBiopsiaOrientacao);
                         if(erroPaciente||!paciente)throw erroPaciente||new Error('Paciente não encontrado.');
                         pacienteHistoricoAtual=paciente;pacienteComprovanteAtual=paciente;cirurgiaModalAtual=registro;
                         ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secDetalhesCirurgia','secLaudoApac','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secGastro','secControleBiopsias','secPendenciasBloco','secPacientesAgendadosHoje','secMapaCirurgico'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
@@ -3061,7 +3063,34 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                         if(btnEditar)btnEditar.onclick=()=>{if(!['administrador','coordenacao','cadastro'].includes(perfilAtual?.role)){exibirToast('Seu perfil não possui permissão para editar este procedimento.','erro');return;}document.getElementById('secConfirmacaoCirurgia')?.classList.add('hidden');definirRota('/cirurgias/'+encodeURIComponent(registro.id)+'/editar',false);resolverRotaAtual();};
                         const btnApac=document.getElementById('btnFinalizacaoApac');
                         if(btnApac){btnApac.classList.remove('hidden');btnApac.onclick=async()=>{if(!temBiopsia){const podeEditar=['administrador','coordenacao','cadastro'].includes(perfilAtual?.role);const confirmou=await confirmarDialogo({titulo:'Biópsia não solicitada',mensagem:'Esta cirurgia não possui solicitação de biópsia registrada. Portanto, não há laboratório executante definido para preencher o Laudo APAC.',detalhes:podeEditar?'Se precisar emitir o APAC, edite a cirurgia e registre a solicitação de biópsia com o laboratório de destino.':'Peça a um usuário autorizado para editar a cirurgia e registrar a solicitação de biópsia.',tipo:'atencao',textoConfirmar:podeEditar?'Editar cirurgia':'Entendi',textoCancelar:'Voltar'});if(confirmou&&podeEditar){definirRota('/cirurgias/'+encodeURIComponent(registro.id)+'/editar',false);resolverRotaAtual();}return;}definirRota('/cirurgias/'+encodeURIComponent(registro.id)+'/laudo-apac',false);resolverRotaAtual();};}
-                        ['btnFinalizacaoPotinhos','btnFinalizacaoOrientacoes'].forEach(id=>{const btn=document.getElementById(id);if(btn){btn.disabled=true;btn.setAttribute('aria-disabled','true');}});
+                        const btnPotinhos=document.getElementById('btnFinalizacaoPotinhos');
+                        if(btnPotinhos){btnPotinhos.disabled=true;btnPotinhos.setAttribute('aria-disabled','true');}
+                        const btnOrientacoes=document.getElementById('btnFinalizacaoOrientacoes');
+                        if(btnOrientacoes){
+                            const laboratorioOrientacao=String(biopsiaOrientacao?.laboratorio||'').trim().toUpperCase();
+                            const modeloOrientacao=laboratorioOrientacao==='CEDC'?'cedc':laboratorioOrientacao==='CEDAPP'?'cedapp':'';
+                            const habilitarOrientacoes=!!biopsiaOrientacao&&!!modeloOrientacao&&!erroBiopsiaOrientacao;
+                            btnOrientacoes.disabled=!habilitarOrientacoes;
+                            btnOrientacoes.setAttribute('aria-disabled',String(!habilitarOrientacoes));
+                            btnOrientacoes.classList.toggle('cursor-not-allowed',!habilitarOrientacoes);
+                            btnOrientacoes.classList.toggle('opacity-80',!habilitarOrientacoes);
+                            const textoOrientacoes=btnOrientacoes.querySelector('small');
+                            const statusOrientacoes=btnOrientacoes.querySelector('span:last-child');
+                            if(textoOrientacoes)textoOrientacoes.textContent=habilitarOrientacoes?'Abrir o modelo de orientações correspondente ao laboratório '+laboratorioOrientacao+'.':biopsiaOrientacao?'Modelo disponível somente para CEDC ou CEDAPP. Laboratório registrado: '+(laboratorioOrientacao||'não informado')+'.':'Disponível quando houver registro de biópsia vinculado a esta cirurgia.';
+                            if(statusOrientacoes){statusOrientacoes.textContent=habilitarOrientacoes?laboratorioOrientacao:'Indisponível';statusOrientacoes.className=habilitarOrientacoes?'ml-auto rounded-full bg-orange-100 px-2 py-1 text-[10px] font-bold text-orange-900':'ml-auto rounded-full bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600';}
+                            btnOrientacoes.onclick=null;
+                            if(habilitarOrientacoes)btnOrientacoes.onclick=()=>{
+                                let janela=null;
+                                const aoReceberPronto=evento=>{
+                                    if(evento.origin!==window.location.origin||evento.source!==janela||evento.data?.type!=='CPAM_BIOPSIA_READY')return;
+                                    window.removeEventListener('message',aoReceberPronto);
+                                    janela.postMessage({type:'CPAM_BIOPSIA_DATA',dados:{paciente:paciente.nome_paciente||'',dataProcedimento:normalizarDataParaInput(registro.Data_da_Cirurgia)||registro.Data_da_Cirurgia||'',dataNascimento:normalizarDataParaInput(paciente.data_nascimento)||paciente.data_nascimento||''}},window.location.origin);
+                                };
+                                window.addEventListener('message',aoReceberPronto);
+                                janela=window.open('/orientacoes-biopsia-'+modeloOrientacao+'.html','_blank');
+                                if(!janela){window.removeEventListener('message',aoReceberPronto);exibirToast('O navegador bloqueou a nova janela. Permita pop-ups para abrir as orientações.','aviso');}
+                            };
+                        }
                         const btnImprimir=document.getElementById('btnImprimirCancelamentoConfirmado');
                         if(btnImprimir)btnImprimir.classList.toggle('hidden',String(registro.Situaçao||'').toUpperCase()!=='CANCELADA');
                         const btnVoltar=document.getElementById('btnVoltarProgramacaoConfirmada');
