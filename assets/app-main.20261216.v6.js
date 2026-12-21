@@ -3043,7 +3043,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                         const {data:paciente,error:erroPaciente}=await supabaseClient.from('pacientes').select('id,nome_paciente,codigo_paciente,numero_be_vitai').eq('id',registro.paciente_id).single();
                         if(erroPaciente||!paciente)throw erroPaciente||new Error('Paciente não encontrado.');
                         pacienteHistoricoAtual=paciente;pacienteComprovanteAtual=paciente;cirurgiaModalAtual=registro;
-                        ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secGastro','secControleBiopsias','secPendenciasBloco','secPacientesAgendadosHoje','secMapaCirurgico'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+                        ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secDetalhesCirurgia','secLaudoApac','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secGastro','secControleBiopsias','secPendenciasBloco','secPacientesAgendadosHoje','secMapaCirurgico'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
                         document.getElementById('secConfirmacaoCirurgia').classList.remove('hidden');
                         preencherTexto('confirmacaoCirurgiaPaciente',paciente.nome_paciente||'Paciente');
                         preencherTexto('confirmacaoCirurgiaCodigo',formatarCodigoPaciente(paciente.codigo_paciente));
@@ -3065,7 +3065,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                         const btnImprimir=document.getElementById('btnImprimirCancelamentoConfirmado');
                         if(btnImprimir)btnImprimir.classList.toggle('hidden',String(registro.Situaçao||'').toUpperCase()!=='CANCELADA');
                         const btnVoltar=document.getElementById('btnVoltarProgramacaoConfirmada');
-                        if(btnVoltar)btnVoltar.onclick=()=>{void abrirProntuarioUnico(paciente.id,true);};
+                        if(btnVoltar)btnVoltar.onclick=()=>{irParaProgramacaoDoDia(registro.Data_da_Cirurgia);};
                         window.scrollTo({top:0,behavior:'auto'});
                     }catch(error){
                         console.error('Abertura da Central de Finalização:',error);
