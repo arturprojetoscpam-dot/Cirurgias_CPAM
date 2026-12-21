@@ -767,3 +767,12 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - A rota abre diretamente o formulário APAC para preenchimento, sem passar pelo prontuário e sem exibir lista/pesquisa de pacientes.
 - A rota mantém um rascunho por cirurgia na sessão do navegador para evitar criar duplicatas ao atualizar a página. O documento continua salvo no módulo APAC e pode ser finalizado e impresso pelos controles do formulário.
 - O acesso antigo ao APAC pelo prontuário permanece preservado.
+
+
+## Laudo APAC para Biópsia — acesso pela cirurgia salva
+- O botão da Central de Finalização fica visível mesmo quando a cirurgia não tem biópsia solicitada; nesse caso, exibe aviso e oferece edição da cirurgia para registrar a solicitação.
+- O APAC abre em `/cirurgias/:id/laudo-apac`, com ação explícita de retorno à Central de Finalização da mesma cirurgia.
+- Ao reentrar, o rascunho associado à cirurgia é reiniciado com os campos do formulário limpos, preservando o mesmo registro para evitar rascunhos duplicados. Laudo já finalizado permanece bloqueado e não é apagado.
+- O CNES do estabelecimento solicitante Complexo Pediátrico Arlinda Marques é `2399318`.
+- O estabelecimento executante é preenchido conforme o laboratório vinculado à solicitação na tabela `cpam_biopsias`: CEDC, CEDAPP ou nome do laboratório particular.
+- Não preencher CNES do estabelecimento executante sem um CNES confirmado para aquele laboratório.
