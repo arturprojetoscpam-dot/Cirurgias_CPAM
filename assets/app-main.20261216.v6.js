@@ -200,7 +200,7 @@ async function cpamCarregarModulosClinicos(){
   if(window.__cpamModulosClinicosCarregados)return;
   if(cpamModulosClinicosPromise)return cpamModulosClinicosPromise;
   cpamModulosClinicosPromise=(async()=>{
-    const estilos=['/evolucao-medica.css?v=20261201-4','/laudo-internacao.css?v=20261208-03','/laudo-apac.css?v=20261208-02'];
+    const estilos=['/evolucao-medica.css?v=20261201-4','/laudo-internacao.css?v=20261208-03','/laudo-apac.css?v=20261221-01'];
     await Promise.all(estilos.map(href=>new Promise((resolve,reject)=>{
       if(document.querySelector('link[data-cpam-modulo-style="'+href+'"]'))return resolve();
       const link=document.createElement('link');
@@ -212,7 +212,7 @@ async function cpamCarregarModulosClinicos(){
       '/evolucao-medica.js?v=20261211-04',
       '/checklist-cirurgia-segura.js?v=20261220-04',
       '/laudo-internacao.js?v=20261209-06',
-      '/laudo-apac.js?v=20261220-05',
+      '/laudo-apac.js?v=20261221-01',
       '/receituario-medico.js?v=20261204-03',
       '/controle-biopsias.js?v=20261220-01'
     ];
