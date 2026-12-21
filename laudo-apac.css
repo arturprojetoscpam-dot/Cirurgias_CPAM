@@ -11,3 +11,30 @@
 .cpam-aih-footer-actions{position:sticky;bottom:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:12px;background:rgba(255,255,255,.97);border-top:1px solid #dce8df;box-shadow:0 -8px 18px rgba(15,23,42,.07)}
 .cpam-aih-footer-actions button{min-height:42px}
 @media(max-width:640px){.cpam-aih-footer-actions{display:grid;grid-template-columns:1fr;gap:8px}.cpam-aih-footer-actions button{width:100%}}
+
+
+/* Revisão de usabilidade APAC: ações sempre visíveis e hierarquia clara. */
+.cpam-aih-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #dce8df;border-radius:14px;padding:13px 15px;margin:12px 0}
+.cpam-aih-toolbar h4{margin:0 0 3px;color:#173b2b;font-size:15px;font-weight:800}
+.cpam-aih-toolbar p{margin:0;color:#64756a;font-size:12px;line-height:1.45}
+.cpam-aih-toolbar .cpam-aih-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cpam-aih-toolbar button,.cpam-aih-footer-actions button{min-height:42px;border-radius:10px;padding:10px 15px;font-size:12px;font-weight:750;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.cpam-aih-toolbar button:active,.cpam-aih-footer-actions button:active{transform:translateY(1px)}
+.cpam-aih-form{background:#eef2ef;border:1px solid #dce5de;border-radius:14px;padding:10px;overflow:hidden}
+.cpam-aih-footer-actions{justify-content:flex-end}
+.cpam-aih-footer-actions .cpam-aih-secondary{background:#fff;color:#24543a;border:1px solid #b9cdbf}
+.cpam-aih-footer-actions .cpam-aih-secondary:hover{background:#edf7f0;border-color:#6e9b7c}
+.cpam-aih-footer-actions .cpam-aih-primary:hover,.cpam-aih-toolbar .cpam-aih-primary:hover{filter:brightness(.96)}
+.cpam-aih-document{gap:12px}
+.cpam-aih-document p{line-height:1.5}
+.cpam-aih-status{display:inline-flex;align-items:center;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:850;letter-spacing:.04em;margin-left:8px}
+.cpam-aih-status.draft{background:#fff7df;color:#8a5a00}
+.cpam-aih-status.done{background:#e8f5ec;color:#17643a}
+@media(max-width:640px){
+ .cpam-aih-toolbar{padding:12px;gap:10px}
+ .cpam-aih-toolbar>div:first-child{width:100%}
+ .cpam-aih-toolbar .cpam-aih-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ .cpam-aih-toolbar .cpam-aih-actions button{width:100%;min-width:0}
+ .cpam-aih-form{padding:5px;border-radius:10px}
+ .cpam-aih-footer-actions{padding:10px 0 calc(12px + env(safe-area-inset-bottom))}
+}
