@@ -796,3 +796,9 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Validar manualmente: criar rascunho, preencher campos em diferentes seções e telefone, salvar, sair e reabrir; confirmar que os valores persistem; usar **Salvar e imprimir** e verificar que a impressão contém os mesmos valores; finalizar e confirmar bloqueio e impressão. Testar também em tela estreita de celular.
 
 - A autorização do Laudo APAC deve reconhecer o perfil administrativo tanto pelo campo `role` quanto pelos campos equivalentes de perfil (`perfil`, `tipo_perfil`, `nivel_acesso` ou `cargo`) disponíveis no contexto autenticado. Normalizar acentos e caixa e aceitar os identificadores administrativos `administrador`, `admin` e `administrator`; manter coordenação e bloco autorizados e consulta sem permissão de edição. Não conceder permissão com base apenas em nome ou e-mail.
+
+
+### Laudo APAC — fonte única de autorização do perfil
+- A autorização da interface APAC deve ler o perfil autenticado pela função `window.cpamApacGetProfile()`, exposta pelo bundle principal e alimentada pelo mesmo `user_profiles.role` usado no restante do sistema.
+- Não inferir permissões pelo nome, e-mail, metadados do Auth ou nomes alternativos de campos. Perfis autorizados: `administrador`, `coordenacao` e `bloco`; o banco/RLS continua sendo a proteção final das operações.
+- Evitar cópias locais ou caches independentes de perfil no módulo APAC, para impedir divergência entre o cabeçalho do sistema e os controles de edição.
