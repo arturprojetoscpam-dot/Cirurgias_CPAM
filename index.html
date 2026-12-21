@@ -8463,13 +8463,19 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     </div>
     <div class="mt-7 rounded-xl border border-slate-200 bg-slate-50 p-4 text-left">
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 class="text-sm font-bold text-slate-800">Identificação do procedimento</h2><span id="confirmacaoCirurgiaSituacao" class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Registrada</span></div>
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div><span class="block text-[10px] font-bold uppercase text-slate-500">ID Cirurgia</span><strong id="confirmacaoCirurgiaId" class="mt-1 block font-mono text-xl font-extrabold text-emerald-800">000000</strong></div>
-        <div><span class="block text-[10px] font-bold uppercase text-slate-500">BE VITAI</span><strong id="confirmacaoCirurgiaBe" class="mt-1 block font-mono text-sm text-slate-900">-</strong></div>
-        <div><span class="block text-[10px] font-bold uppercase text-slate-500">Prontuário Bloco</span><strong id="confirmacaoCirurgiaCodigo" class="mt-1 block font-mono text-sm text-slate-900">-</strong></div>
-        <div class="sm:col-span-2 lg:col-span-3"><span class="block text-[10px] font-bold uppercase text-slate-500">Paciente</span><strong id="confirmacaoCirurgiaPaciente" class="mt-1 block text-sm font-bold text-slate-900">-</strong></div>
-        <div class="sm:col-span-2"><span class="block text-[10px] font-bold uppercase text-slate-500">Procedimento</span><strong id="confirmacaoCirurgiaProcedimento" class="mt-1 block text-sm text-slate-900">-</strong></div>
-        <div><span class="block text-[10px] font-bold uppercase text-slate-500">Data</span><strong id="confirmacaoCirurgiaData" class="mt-1 block text-sm text-slate-900">-</strong></div>
+      <div class="grid gap-x-5 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="sm:col-span-2 lg:col-span-3 rounded-lg border border-emerald-100 bg-white px-4 py-3">
+          <span class="block text-[10px] font-bold uppercase tracking-wide text-slate-500">Paciente</span>
+          <strong id="confirmacaoCirurgiaPaciente" class="mt-1 block text-lg font-extrabold leading-snug text-slate-900 sm:text-xl">-</strong>
+        </div>
+        <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3">
+          <span class="block text-[10px] font-bold uppercase tracking-wide text-emerald-800">BE VITAI</span>
+          <strong id="confirmacaoCirurgiaBe" class="mt-1 block break-words font-mono text-xl font-extrabold text-emerald-800">-</strong>
+        </div>
+        <div><span class="block text-[10px] font-bold uppercase text-slate-500">ID Cirurgia</span><strong id="confirmacaoCirurgiaId" class="mt-1 block font-mono text-lg font-bold text-emerald-800">000000</strong></div>
+        <div><span class="block text-[10px] font-bold uppercase text-slate-500">Prontuário Bloco</span><strong id="confirmacaoCirurgiaCodigo" class="mt-1 block font-mono text-sm font-semibold text-slate-800">-</strong></div>
+        <div class="sm:col-span-2"><span class="block text-[10px] font-bold uppercase text-slate-500">Procedimento</span><strong id="confirmacaoCirurgiaProcedimento" class="mt-1 block text-sm font-semibold leading-relaxed text-slate-800">-</strong></div>
+        <div><span class="block text-[10px] font-bold uppercase text-slate-500">Data</span><strong id="confirmacaoCirurgiaData" class="mt-1 block text-sm font-semibold text-slate-800">-</strong></div>
       </div>
     </div>
     <div class="mt-7">
