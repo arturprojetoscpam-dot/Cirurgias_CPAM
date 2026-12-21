@@ -6,3 +6,8 @@
 /* APAC responsivo: em celulares, manter a folha legível com rolagem horizontal. */
 #cpamApacFrameHost{width:100%;max-width:100%;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 @media(max-width:640px){.cpam-apac-model-frame{width:790px!important;max-width:none!important}.cpam-apac-intro{padding:11px}.cpam-aih-toolbar{align-items:flex-start}.cpam-aih-footer-actions{display:grid;grid-template-columns:1fr;gap:8px}.cpam-aih-footer-actions button{width:100%}}
+
+/* Ações APAC permanecem acessíveis durante o preenchimento e a rolagem. */
+.cpam-aih-footer-actions{position:sticky;bottom:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:12px;background:rgba(255,255,255,.97);border-top:1px solid #dce8df;box-shadow:0 -8px 18px rgba(15,23,42,.07)}
+.cpam-aih-footer-actions button{min-height:42px}
+@media(max-width:640px){.cpam-aih-footer-actions{display:grid;grid-template-columns:1fr;gap:8px}.cpam-aih-footer-actions button{width:100%}}
