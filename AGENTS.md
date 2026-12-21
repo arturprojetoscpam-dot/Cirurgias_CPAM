@@ -871,3 +871,9 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - No comprovante `orientacoes-biopsia-cedapp.html`, ampliar a marca CEDAPP no cabeçalho e no bloco de protocolo para melhorar sua leitura; preservar proporção com `object-fit:contain` e adaptar o tamanho em telas pequenas.
 - Na seção "Cirurgias registradas diretamente", posicionar o selo "Com biópsia" / "Sem biópsia" imediatamente abaixo do texto do procedimento, tanto nos cards mobile quanto na tabela desktop. Não exibir o selo junto ao nome/prontuário do paciente.
 - Manter os demais campos, ações, consultas e fluxos sem alteração.
+
+
+## Correção da sinalização de biópsia na lista de cirurgias realizadas (21/12/2026)
+- O selo "Com biópsia" / "Sem biópsia" deve ser renderizado exclusivamente na seção "Cirurgias registradas diretamente", abaixo do procedimento, na tabela desktop e nos cards mobile.
+- Não referenciar `c.id` nos mapas de procedimentos eletivos, que usam `r` e não representam a lista de cirurgias realizadas.
+- A consulta em lote de `cpam_biopsias` continua baseada nos IDs de `pacientesHojeCirurgias`; manter o restante do carregamento e das ações inalterados.
