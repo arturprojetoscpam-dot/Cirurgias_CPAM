@@ -915,3 +915,10 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - No painel verde desktop, a foto aparece com baixa opacidade e uma camada verde-clara translúcida para manter contraste e legibilidade.
 - No cabeçalho institucional mobile, a mesma foto aparece atrás de uma camada verde escura translúcida.
 - Escopo limitado a `#authScreen`; autenticação, formulários, sessão, recuperação de senha e demais módulos não foram alterados.
+
+
+## 2026-12-21 — Reforço de contraste da tela de login
+- Ajustado o painel institucional desktop para verde escuro sólido com a foto CPAM em baixa opacidade (marca-d'água), texto branco e elementos de apoio claros.
+- Reforçado o contraste do formulário com fundo branco, textos escuros, campos delimitados e rodapé legível.
+- No mobile, mantido o cabeçalho verde com foto discreta e formulário branco separado.
+- Alterações somente visuais dentro de `#authScreen`; nenhuma regra de autenticação ou outro módulo foi modificada.

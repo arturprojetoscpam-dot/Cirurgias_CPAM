@@ -10508,6 +10508,63 @@ async function cpamRemoverPermissaoSelecionada(key){
   }
 }
 
+
+/* Revisão de contraste do login CPAM — foto como marca-d'água discreta. */
+#authScreen .login-brand{
+  background:#0b5634!important;
+  color:#fff!important;
+}
+#authScreen .login-brand-photo{
+  display:block!important;opacity:.16!important;
+  filter:grayscale(.18) saturate(.55) contrast(1.05)!important;
+  background-position:center 48%!important;
+}
+#authScreen .login-brand:before{
+  background:linear-gradient(145deg,rgba(5,55,32,.93) 0%,rgba(7,78,45,.89) 52%,rgba(5,55,32,.94) 100%)!important;
+}
+#authScreen .login-brand h1,
+#authScreen .login-brand h1 span,
+#authScreen .login-institution,
+#authScreen .login-description,
+#authScreen .login-features li,
+#authScreen .login-brand-footer{
+  color:#fff!important;
+}
+#authScreen .login-institution{color:#d5eadb!important}
+#authScreen .login-description{color:rgba(255,255,255,.91)!important}
+#authScreen .login-features li{color:rgba(255,255,255,.96)!important}
+#authScreen .login-features i{color:#b7df8a!important}
+#authScreen .login-brand-footer{
+  border-top-color:rgba(255,255,255,.30)!important;
+  color:rgba(255,255,255,.78)!important;
+}
+#authScreen .login-panel{background:#fff!important}
+#authScreen .login-form-wrap{background:#fff!important}
+#authScreen .login-title{color:#123b29!important}
+#authScreen .login-subtitle{color:#53665b!important}
+#authScreen .login-field label{color:#263c31!important}
+#authScreen .login-input-wrap{
+  background:#fff!important;border:1px solid #aebfb3!important;
+}
+#authScreen .login-input-wrap input{color:#183c2b!important}
+#authScreen .login-input-wrap input::placeholder{color:#78877d!important;opacity:1!important}
+#authScreen .login-restricted{background:#e4f2e8!important;color:#14543e!important;border-color:#b9d4c1!important}
+#authScreen .login-status{background:#f1f5f2!important;color:#405449!important;border-color:#d6e1d9!important}
+#authScreen .login-panel-footer{background:#fff!important;color:#66766c!important;border-top-color:#dce5df!important}
+@media(max-width:850px){
+ #authScreen .login-mobile-brand-card{
+   background:
+    linear-gradient(145deg,rgba(4,53,31,.94) 0%,rgba(7,76,44,.92) 52%,rgba(4,53,31,.95) 100%),
+    url('/CPAMMENU.webp') center 48%/cover no-repeat!important;
+   border:1px solid rgba(255,255,255,.28)!important;
+   box-shadow:0 14px 30px rgba(8,62,38,.28),inset 0 1px 0 rgba(255,255,255,.18)!important;
+ }
+ #authScreen .login-mobile-brand-card .login-mobile-institution{color:#fff!important}
+ #authScreen .login-mobile-brand-card .login-mobile-institution span{color:rgba(255,255,255,.88)!important}
+ #authScreen .login-panel{background:#f1f5f2!important}
+ #authScreen .login-form-wrap{background:#fff!important;border:1px solid #e0e8e2!important;border-radius:18px!important;box-shadow:0 8px 26px rgba(18,54,34,.08)!important}
+}
+
 </style>
 
 </body>
