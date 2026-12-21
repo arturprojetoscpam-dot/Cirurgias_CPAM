@@ -10565,6 +10565,49 @@ async function cpamRemoverPermissaoSelecionada(key){
  #authScreen .login-form-wrap{background:#fff!important;border:1px solid #e0e8e2!important;border-radius:18px!important;box-shadow:0 8px 26px rgba(18,54,34,.08)!important}
 }
 
+
+/* Recupera a fotografia no painel do login com camada verde translúcida e contraste. */
+/* A foto fica acima do fundo do painel; conteúdo e camada ficam em níveis próprios. */
+#authScreen .login-brand{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:#0b5634!important;color:#fff!important;
+}
+#authScreen .login-brand-photo{
+  display:block!important;position:absolute!important;inset:0!important;z-index:0!important;
+  background-image:url('/CPAMMENU.webp')!important;background-size:cover!important;
+  background-position:center 48%!important;opacity:.58!important;
+  filter:saturate(.78) contrast(1.04)!important;
+}
+#authScreen .login-brand:before{
+  display:block!important;content:""!important;position:absolute!important;inset:0!important;z-index:1!important;
+  background:linear-gradient(145deg,rgba(5,65,39,.64) 0%,rgba(7,91,52,.53) 52%,rgba(4,57,34,.70) 100%)!important;
+  pointer-events:none!important;
+}
+#authScreen .login-brand-content,
+#authScreen .login-brand-footer,
+#authScreen .login-brand>.login-logo,
+#authScreen .login-brand>h1,
+#authScreen .login-brand>p,
+#authScreen .login-brand>ul{
+  position:relative!important;z-index:2!important;
+}
+#authScreen .login-brand h1,
+#authScreen .login-brand h1 span,
+#authScreen .login-institution,
+#authScreen .login-description,
+#authScreen .login-features li,
+#authScreen .login-brand-footer{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.38)!important}
+#authScreen .login-institution{color:#e1f1e5!important}
+#authScreen .login-features i{color:#d0edaa!important}
+#authScreen .login-brand-footer{border-top-color:rgba(255,255,255,.48)!important}
+@media(max-width:850px){
+ #authScreen .login-mobile-brand-card{
+  background:
+   linear-gradient(145deg,rgba(5,65,39,.58) 0%,rgba(7,91,52,.48) 52%,rgba(4,57,34,.66) 100%),
+   url('/CPAMMENU.webp') center 48%/cover no-repeat!important;
+ }
+}
+
 </style>
 
 </body>

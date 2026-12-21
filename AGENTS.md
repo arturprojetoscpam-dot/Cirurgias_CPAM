@@ -922,3 +922,10 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Reforçado o contraste do formulário com fundo branco, textos escuros, campos delimitados e rodapé legível.
 - No mobile, mantido o cabeçalho verde com foto discreta e formulário branco separado.
 - Alterações somente visuais dentro de `#authScreen`; nenhuma regra de autenticação ou outro módulo foi modificada.
+
+
+## 2026-12-21 — Recuperação da foto no login
+- Corrigida a ordem de camadas do painel institucional: fotografia acima do fundo, camada verde translúcida sobre a foto e textos em primeiro plano.
+- A imagem CPAM volta a ficar visível, sem verde sólido; textos permanecem brancos com sombra discreta para leitura.
+- No mobile, a foto também volta a aparecer com filtro verde translúcido.
+- Escopo exclusivamente visual da autenticação.
