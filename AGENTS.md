@@ -865,3 +865,9 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - A presença de biópsia é consultada em lote na tabela `cpam_biopsias` usando `cirurgia_id` das cirurgias exibidas; a consulta ocorre no carregamento da lista e não faz polling.
 - Os menus Opções dessa seção funcionam como acordeão exclusivo: ao abrir um menu, os demais menus da mesma lista são fechados automaticamente.
 - Não aplicar essa interação nem os selos a outras seções ou telas.
+
+
+## Ajustes visuais da lista de cirurgias realizadas e comprovante CEDAPP (21/12/2026)
+- No comprovante `orientacoes-biopsia-cedapp.html`, ampliar a marca CEDAPP no cabeçalho e no bloco de protocolo para melhorar sua leitura; preservar proporção com `object-fit:contain` e adaptar o tamanho em telas pequenas.
+- Na seção "Cirurgias registradas diretamente", posicionar o selo "Com biópsia" / "Sem biópsia" imediatamente abaixo do texto do procedimento, tanto nos cards mobile quanto na tabela desktop. Não exibir o selo junto ao nome/prontuário do paciente.
+- Manter os demais campos, ações, consultas e fluxos sem alteração.
