@@ -850,3 +850,11 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Ao abrir o documento, a central envia somente nome do paciente, data do procedimento e data de nascimento por `postMessage` entre janelas da mesma origem. Os dados não são gravados no banco nem colocados na URL.
 - A impressão é iniciada pelo próprio botão do documento. O conteúdo é preenchido automaticamente ao receber os dados da janela de origem.
 - Os modelos são independentes do Laudo APAC e da ficha de identificação dos potinhos. Não alterar os fluxos desses documentos ao manter as orientações.
+
+
+## Menu Opções na lista de cirurgias realizadas (21/12/2026)
+- Na seção "Cirurgias registradas diretamente" da programação do dia, substituir o botão "Editar" por um menu "Opções" tanto na tabela desktop quanto nos cards mobile.
+- O menu disponibiliza Checklist cirúrgico (rota vinculada à cirurgia), Laudo APAC (rota vinculada à cirurgia), Orientações da biópsia e Editar cirurgia (somente perfis administrador, coordenacao e cadastro).
+- Orientações consultam `cpam_biopsias` sob demanda ao clicar, identificam CEDC/CEDAPP e carregam o HTML correspondente sem persistir o documento. Dados do paciente e datas são transmitidos por postMessage entre janelas da mesma origem.
+- A identificação dos potinhos permanece visível como opção desabilitada/em preparação, em conformidade com a Central de Finalização.
+- Não alterar a listagem de procedimentos eletivos/pendentes nem outras telas. A ação Resposta do Bloco permanece inalterada.
