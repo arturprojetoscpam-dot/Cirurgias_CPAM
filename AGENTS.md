@@ -804,3 +804,12 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Evitar cópias locais ou caches independentes de perfil no módulo APAC, para impedir divergência entre o cabeçalho do sistema e os controles de edição.
 
 - Permissão SQL corrigida na tabela `public.cpam_laudos_apac`: concedido `UPDATE` ao papel `authenticated`, mantendo RLS habilitada e as políticas existentes como controle de quais perfis/linhas podem ser alterados. A rotina de salvar rascunho e a de salvar antes de imprimir devem reutilizar `persistDraft(id)` para não divergirem.
+
+
+## Laudo APAC — integridade dos campos na gravação e impressão (2026-12-21)
+- A captura do formulário preserva todos os campos de texto, áreas de texto e marcações, inclusive os campos gerados dinamicamente para procedimentos secundários e os campos quadriculados.
+- O payload do APAC mantém as chaves legadas `tN`/`cN` e também grava arrays ordenados `_texts`/`_checks` com versão `_version: 2`, para reconstrução consistente dos valores.
+- A abertura de rascunhos restaura os arrays ordenados quando presentes e mantém compatibilidade com registros anteriores.
+- A impressão reconstrói o formulário a partir dos dados confirmados no banco, restaura textos e marcações e atualiza os pentes antes de imprimir. O fluxo não imprime se o salvamento falhar.
+- A barra inferior fica fixa à viewport durante toda a edição, com espaço reservado no conteúdo para não encobrir campos; em celular, os botões ficam em grade compacta.
+- Escopo exclusivo: `laudo-apac.js`, `laudo-apac.css` e esta documentação. Não alterar outros módulos, modelos clínicos ou regras do banco.
