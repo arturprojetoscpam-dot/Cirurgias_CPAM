@@ -840,3 +840,13 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Na seção “Identificação do procedimento” da central de finalização, o nome do paciente aparece primeiro, em destaque tipográfico maior e mais forte.
 - O valor de BE VITAI recebe destaque verde institucional em fundo verde-claro sutil; ID Cirurgia, Prontuário Bloco, Procedimento e Data permanecem legíveis como informações secundárias.
 - Foram preservados os identificadores DOM, os dados exibidos, os comportamentos, os botões e o restante do layout da página. Alteração restrita ao bloco de identificação em `index.html`.
+
+
+## Orientações de entrega de biópsia — modelos CEDC e CEDAPP (21/12/2026)
+- Os modelos `orientacoes-biopsia-cedc.html` e `orientacoes-biopsia-cedapp.html` são documentos HTML estáticos e leves. Não criam registros, rascunhos ou tabelas no banco.
+- Na abertura da Central de Finalização, consultar uma única vez `cpam_biopsias` pelo `cirurgia_id` para identificar o laboratório da solicitação vinculada. Não usar polling nem consultas repetidas.
+- O botão de orientações só é habilitado quando existe registro de biópsia e o laboratório é CEDC ou CEDAPP. Para PARTICULAR, ausência de registro ou laboratório não reconhecido, permanece indisponível com explicação.
+- O modelo CEDC usa a imagem local `cedc.webp`; o modelo CEDAPP usa `CEDAPP.webp` (inclusive no cabeçalho do protocolo, sem título textual substituto).
+- Ao abrir o documento, a central envia somente nome do paciente, data do procedimento e data de nascimento por `postMessage` entre janelas da mesma origem. Os dados não são gravados no banco nem colocados na URL.
+- A impressão é iniciada pelo próprio botão do documento. O conteúdo é preenchido automaticamente ao receber os dados da janela de origem.
+- Os modelos são independentes do Laudo APAC e da ficha de identificação dos potinhos. Não alterar os fluxos desses documentos ao manter as orientações.
