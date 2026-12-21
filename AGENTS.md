@@ -759,10 +759,11 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Alteração aplicada exclusivamente ao bundle ativo `assets/app-main.20261216.v6.js`, referenciado pelo `index.html`. Não alterar estilos globais nem outras telas.
 
 
-## Laudo APAC — rota independente
-- O Laudo APAC possui rota própria `/laudo-apac` e entrada no menu lateral.
-- A tela permite pesquisar pacientes por nome, BE, prontuário, CNS ou CPF e selecionar um paciente sem abrir o prontuário.
-- Após selecionar o paciente, reutiliza o formulário APAC existente, mantendo rascunhos, finalização, histórico, impressão e adendos.
-- O contexto do paciente do Laudo APAC é isolado em `window.cpamApacPacienteAtual`; não depende da navegação ou estado visual do prontuário.
-- O carregamento do módulo clínico é sob demanda, sem inicialização automática nem polling.
-- A alteração não muda o modelo do formulário nem a estrutura das tabelas Supabase.
+
+## Laudo APAC para Biópsia — rota vinculada à cirurgia
+- O Laudo APAC não é um módulo do menu lateral e não possui tela de pesquisa independente.
+- O acesso ocorre exclusivamente pelo botão `Laudo APAC para biópsia` na tela de confirmação/finalização de uma cirurgia salva com `biopsia_encaminhada = true`.
+- O botão abre a rota própria `/cirurgias/:id/laudo-apac`, que carrega a cirurgia e seu paciente pelo ID da cirurgia.
+- A rota abre diretamente o formulário APAC para preenchimento, sem passar pelo prontuário e sem exibir lista/pesquisa de pacientes.
+- A rota mantém um rascunho por cirurgia na sessão do navegador para evitar criar duplicatas ao atualizar a página. O documento continua salvo no módulo APAC e pode ser finalizado e impresso pelos controles do formulário.
+- O acesso antigo ao APAC pelo prontuário permanece preservado.
