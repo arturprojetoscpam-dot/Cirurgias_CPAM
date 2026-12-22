@@ -1092,6 +1092,9 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A abertura do histórico APAC não pode aguardar o carregamento do modelo HTML de impressão. Renderizar imediatamente cabeçalho e ações; consultar a tabela `cpam_laudos_apac` separadamente, com timeout e erro visível/repetição. O modelo `laudo-apac-modelo.html` só é carregado ao criar, abrir ou editar um laudo.
 
 
+
+- Cache bust de 22/12/2026: quando o controlador principal ou o módulo de navegação do prontuário receberem correção, atualizar também seus parâmetros de versão no `index.html` e no carregador de módulos clínicos. Não reutilizar a mesma URL com conteúdo JavaScript diferente; isso pode manter o navegador executando o carregador antigo e deixar o APAC preso na mensagem de preparação.
+
 ## 2026-12-22 — Laudo APAC em rota própria a partir do prontuário cirúrgico
 
 - A seleção de Laudo APAC no prontuário aberto pela Pesquisa de Pacientes deve navegar para /pacientes/id/:pacienteId/laudo-apac, em vez de inicializar o documento dentro de uma aba do conjunto de painéis.
