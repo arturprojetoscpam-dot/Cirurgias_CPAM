@@ -12269,5 +12269,124 @@ async function cpamRemoverPermissaoSelecionada(key){
 </style>
 
 
+
+<style id="cpam-cadastro-scroll-guarantee-final-20261222">
+/* REGRA FINAL: cadastro sempre cresce com o documento; nunca prende o formulário à altura da janela. */
+html:has(#authScreen.is-cadastro-rota),
+body:has(#authScreen.is-cadastro-rota){
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100%!important;
+  max-height:none!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+body:has(#authScreen.is-cadastro-rota){
+  display:block!important;
+  position:relative!important;
+  overscroll-behavior-y:auto!important;
+}
+#authScreen.login-screen.is-cadastro-rota{
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100vh!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:clamp(12px,2.5vw,28px) 14px calc(48px + env(safe-area-inset-bottom,0px))!important;
+  overflow:visible!important;
+  background:linear-gradient(145deg,#e8f3eb 0%,#f5f8f6 48%,#e9f0eb 100%)!important;
+}
+#authScreen.is-cadastro-rota .login-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,.72fr) minmax(0,1fr)!important;
+  flex:0 0 auto!important;
+  box-sizing:border-box!important;
+  width:min(100%,1120px)!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+}
+#authScreen.is-cadastro-rota .login-brand{
+  min-height:100%!important;
+  height:auto!important;
+}
+#authScreen.is-cadastro-rota .login-panel{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#authScreen.is-cadastro-rota .login-form-wrap{
+  box-sizing:border-box!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))!important;
+  overflow:visible!important;
+}
+#authScreen.is-cadastro-rota #authCadastro,
+#authScreen.is-cadastro-rota #formCadastro{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#authScreen.is-cadastro-rota #btnCadastrar{
+  position:static!important;
+  margin-bottom:16px!important;
+}
+@media(max-width:850px){
+  #authScreen.login-screen.is-cadastro-rota{
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    padding:10px 10px calc(48px + env(safe-area-inset-bottom,0px))!important;
+  }
+  #authScreen.is-cadastro-rota .login-card{
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    max-width:600px!important;
+    min-height:0!important;
+    height:auto!important;
+    margin:0 auto!important;
+    overflow:visible!important;
+  }
+  #authScreen.is-cadastro-rota .login-brand{
+    width:100%!important;
+    min-height:160px!important;
+    height:auto!important;
+    flex:0 0 auto!important;
+  }
+  #authScreen.is-cadastro-rota .login-panel{
+    width:100%!important;
+    min-height:0!important;
+    height:auto!important;
+    flex:0 0 auto!important;
+  }
+  #authScreen.is-cadastro-rota .login-form-wrap{
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:23px 18px calc(52px + env(safe-area-inset-bottom,0px))!important;
+  }
+}
+</style>
+
 </body>
 </html>
