@@ -1268,3 +1268,14 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - **Preservar sem alterações:** filtros e origem dos registros, regras de inclusão/exclusão, dados, consultas, visualização semanal/mensal, navegação de mês/semana, ação Hoje, impressão A4 paisagem e natureza somente leitura do módulo. Não criar, editar, excluir ou mover cirurgias.
 - **Arquivos:** assets/app-main.20261216.v6.js (classes de intensidade e portal do painel), index.html (cores, camada, responsividade, impressão e cache 20261222-uti-calendar-ux-4) e este AGENTS.md.
 - **Validação estática:** sintaxe do JavaScript principal compilada; conferir presença dos quatro níveis, portal em document.body, seletores globais do painel, grade mobile sem largura mínima e regra de ocultação do painel na impressão. Teste visual funcional em desktop e celular após publicação ainda é necessário; não declarar validado sem esse teste.
+
+
+## 2026-12-22 — Nomes de pacientes no calendário mensal mobile da Gestão de UTI
+
+- Na visualização **mensal**, em larguras abaixo de 768 px, os chips de pacientes mostram primeiro nome + inicial do primeiro sobrenome no lugar do ícone de pessoa. O nome fica truncado dentro da largura disponível da célula.
+- O desktop permanece com a apresentação anterior (ícone e nome curto); a visualização semanal mobile também mantém o comportamento anterior.
+- O clique continua chamando `utiAbrirPaciente` com o mesmo identificador. `title` e `aria-label` continuam contendo o nome completo do paciente.
+- No overflow mensal mobile, exibir somente `+N`, preservando o texto completo `+N ver todos` no desktop e nas demais visualizações.
+- Escopo limitado ao render dos chips/overflow do calendário mensal, à classe de estado no contêiner do calendário e às regras CSS mobile correspondentes. Não alterar dados, consultas, filtros, navegação, painel, cores, serviços ou outras telas.
+- Arquivos: `assets/app-main.20261216.v6.js`, `index.html` e `AGENTS.md`.
+- Validação estática: confirmar a presença da classe mensal condicional, a apresentação alternativa dos nomes e o breakpoint de 767 px. Teste visual e de clique em navegador mobile/desktop continua necessário após o deploy.
