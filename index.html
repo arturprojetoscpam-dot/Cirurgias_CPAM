@@ -12654,6 +12654,18 @@ body:has(#authScreen.is-cadastro-rota){
   #authScreen:has(#authCadastro:not(.hidden)) .cpam-form-section{padding-bottom:14px!important}
   #authScreen:has(#authCadastro:not(.hidden)) .login-auth-divider{margin:9px 0!important}
 }
+
+/* Cadastro: remove a repetição da identidade no topo do formulário apenas em telas móveis.
+   O cabeçalho institucional verde permanece como único cabeçalho desta rota. */
+@media screen and (max-width:850px){
+  #authScreen:has(#authCadastro:not(.hidden)) .login-mobile-brand-card,
+  #authScreen:has(#authCadastro:not(.hidden)) .login-panel-vertical-cpam{
+    display:none!important;
+  }
+  #authScreen:has(#authCadastro:not(.hidden)) .login-form-wrap{
+    padding-top:24px!important;
+  }
+}
 </style>
 
 </body>
