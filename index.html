@@ -84,6 +84,11 @@
 @media(max-width:639px){#secUTI .uti-calendar-grid{min-width:690px}#secUTI .uti-day-card{min-height:112px;padding:6px}#secUTI .uti-patient-link{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#secUTI .uti-drawer-panel,#secUTI .uti-drawer-backdrop{transition:none}}
 @media print{
+ body:has(#secUTI:not(.hidden)) #secUTI,
+ body:has(#secUTI:not(.hidden)) #secUTI *{visibility:visible!important}
+ body:has(#secUTI:not(.hidden)) #secDetalhesCirurgia{display:none!important;visibility:hidden!important}
+ body:has(#secUTI:not(.hidden)) #appShell>header,
+ body:has(#secUTI:not(.hidden)) #authScreen{display:none!important}
  body:has(#secUTI:not(.hidden)){background:#fff!important}
  body:has(#secUTI:not(.hidden)) #secUTI{display:block!important;width:100%!important;margin:0!important;padding:0!important}
  body:has(#secUTI:not(.hidden)) #secUTI .no-print,
@@ -9052,7 +9057,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
 
     <!-- SCRIPT DE LÓGICA E INTEGRAÇÃO -->
 
-    <script src="/assets/app-main.20261216.v6.js?v=20261222-uti-calendar-ux-2"></script>
+    <script src="/assets/app-main.20261216.v6.js?v=20261222-uti-calendar-ux-3"></script>
 
     <script>
       /* Expande o cabeçalho no topo e o compacta após iniciar a rolagem. */
