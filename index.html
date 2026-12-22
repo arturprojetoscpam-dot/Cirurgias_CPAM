@@ -11474,5 +11474,54 @@ async function cpamRemoverPermissaoSelecionada(key){
 }
 </style>
 </style>
+
+<style id="cpam-login-optical-centering-and-field-size-20261221">
+/* Alinhamento óptico: a marca define a mesma coluna central dos dois textos. */
+@media screen and (min-width:851px){
+  #authScreen .login-brand .login-desktop-identity{
+    width:100%!important;max-width:620px!important;
+    margin-inline:auto!important;align-items:center!important;
+    text-align:center!important;
+  }
+  #authScreen .login-brand .login-desktop-identity .login-logo{
+    box-sizing:border-box!important;
+    width:min(100%,420px)!important;max-width:420px!important;
+    margin:0 auto 20px!important;
+    display:flex!important;justify-content:center!important;
+    align-items:center!important;
+  }
+  #authScreen .login-brand .login-desktop-identity .login-logo img{
+    display:block!important;width:100%!important;max-width:420px!important;
+    height:auto!important;margin:0 auto!important;
+    object-fit:contain!important;object-position:50% 50%!important;
+  }
+  #authScreen .login-brand .login-desktop-identity h1,
+  #authScreen .login-brand .login-desktop-identity .login-institution{
+    width:100%!important;margin-left:auto!important;margin-right:auto!important;
+    text-align:center!important;
+  }
+  #authScreen .login-brand .login-desktop-identity h1{
+    font-weight:900!important;
+  }
+  #authScreen .login-brand .login-desktop-identity .login-institution{
+    font-weight:750!important;
+  }
+}
+/* Campos de usuário e senha mais confortáveis e legíveis em desktop e mobile. */
+#authScreen .login-field label{
+  font-size:16px!important;font-weight:800!important;
+}
+#authScreen .login-input-wrap input{
+  font-size:18px!important;font-weight:550!important;
+}
+#authScreen .login-input-wrap input::placeholder{
+  font-size:15px!important;
+}
+@media(max-width:850px){
+  #authScreen .login-field label{font-size:15px!important}
+  #authScreen .login-input-wrap input{font-size:17px!important}
+}
+</style>
+
 </body>
 </html>
