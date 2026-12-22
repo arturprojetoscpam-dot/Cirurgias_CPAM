@@ -1124,3 +1124,12 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Cache do bundle principal incrementado para `20261222-apac-volta-5`.
 - Escopo restrito à navegação/visibilidade da tela APAC; sem alterações em banco, dados, permissões ou lógica de preenchimento do laudo.
 - Validar no navegador após publicação: abrir APAC pelo prontuário, clicar Voltar ao prontuário e confirmar que a tela APAC desaparece. Não considerar validado sem teste real.
+
+
+## 2026-12-22 — Corrigir o botão Voltar dentro do formulário APAC na rota própria
+
+- Causa confirmada: em `laudo-apac.js`, a barra de ferramentas de um laudo já aberto sempre renderizava `cpamApacVoltar()` (alias de `list()`), exceto no modo cirurgia. Na rota `/pacientes/id/:id/laudo-apac`, isso apenas voltava à lista de laudos e mantinha a URL/rota própria APAC ativa.
+- Corrigido para que, quando `cpamApacModoRotaPaciente` estiver ativo, o botão da barra de ferramentas chame `window.cpamApacVoltarRotaPaciente()` e retorne ao prontuário. Modos cirurgia e lista independente preservam seus retornos existentes.
+- Atualizada a versão do script dinâmico para `laudo-apac.js?v=20261222-rota-paciente-2` para invalidar o módulo antigo.
+- Escopo restrito ao botão de retorno e cache do módulo; sem alterações no formulário, persistência, banco ou permissões.
+- Teste obrigatório após deploy: abrir um laudo existente pela URL própria e clicar no botão **Voltar** da barra do formulário; a URL deve mudar para `/pacientes/id/:id` e exibir o prontuário, não a lista APAC.
