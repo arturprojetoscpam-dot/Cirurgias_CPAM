@@ -7447,22 +7447,14 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 <section id="authScreen" class="login-screen hidden">
   <div class="login-card">
     <aside class="login-brand">
-      <div class="login-brand-photo" aria-hidden="true"></div>
-      <div class="login-brand-content">
-        <div class="login-logo" aria-label="Complexo Pediátrico Arlinda Marques">
+      <div class="login-brand-content login-desktop-identity">
+        <div class="login-card-logo" aria-label="Logo CPAM">
           <img src="/logo-cpam-w.webp" alt="Complexo Pediátrico Arlinda Marques" width="540" height="156" loading="eager" fetchpriority="high" decoding="async">
         </div>
-        <h1>Sistema de Registro de Cirurgia</h1>
-        <p class="login-institution">CPAM Gestão Hospitalar</p>
-        <p class="login-description">Plataforma integrada para organização, controle e regulação das atividades cirúrgicas do Bloco Cirúrgico.</p>
-        <ul class="login-features">
-          <li><i class="fa-solid fa-circle-check"></i><span>Regulação de Cirurgias</span></li>
-          <li><i class="fa-solid fa-circle-check"></i><span>Registro e Controle de Biópsias</span></li>
-          <li><i class="fa-solid fa-circle-check"></i><span>Gestão de Equipes e Pacientes</span></li>
-          <li><i class="fa-solid fa-circle-check"></i><span>Indicadores e Relatórios</span></li>
-        </ul>
+        <div class="login-mobile-institution" aria-label="Identificação do sistema">
+          Sistema de Registro de Cirurgia <span>CPAM Gestão Hospitalar</span>
+        </div>
       </div>
-      <div class="login-brand-footer"><span>CPAM · Sistema de Gestão do Bloco Cirúrgico</span><span>Ambiente interno</span></div>
     </aside>
 
     <main class="login-panel">
@@ -9114,6 +9106,42 @@ function regularImprimirOrientacoesOrtopedia(dados){
 
 
 
+
+
+<style id="cpam-login-desktop-identity-only-20261221">
+@media(min-width:851px){
+  #authScreen .login-brand{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    padding:48px!important;background:#145b3b!important;
+  }
+  #authScreen .login-desktop-identity{
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;width:100%!important;max-width:520px!important;
+    margin:0 auto!important;text-align:center!important;
+  }
+  #authScreen .login-desktop-identity .login-card-logo{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    width:100%!important;margin:0 auto 4.5px!important;
+  }
+  #authScreen .login-desktop-identity .login-card-logo img{
+    display:block!important;width:auto!important;height:auto!important;
+    max-width:min(100%,420px)!important;max-height:190px!important;
+    margin:0 auto!important;object-fit:contain!important;filter:none!important;
+  }
+  #authScreen .login-desktop-identity .login-mobile-institution{
+    display:block!important;margin:0!important;padding-top:9px!important;
+    color:#fff!important;text-align:center!important;font-size:17px!important;
+    font-weight:700!important;line-height:1.45!important;letter-spacing:.1px!important;
+    border-top:1px solid rgba(255,255,255,.55)!important;
+    width:min(100%,420px)!important;
+  }
+  #authScreen .login-desktop-identity .login-mobile-institution span{
+    display:block!important;margin-top:3px!important;color:rgba(255,255,255,.86)!important;
+    font-size:13px!important;font-weight:600!important;letter-spacing:1px!important;
+    text-transform:uppercase!important;
+  }
+}
+</style>
 
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);
