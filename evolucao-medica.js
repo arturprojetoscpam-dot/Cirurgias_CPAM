@@ -520,11 +520,11 @@
                     if(typeof window.cpamLaudoApacAbrir!=='function'){
                         if(!window.__cpamLaudoApacScriptPromise){
                             window.__cpamLaudoApacScriptPromise=new Promise((resolve,reject)=>{
-                                const css='/laudo-apac.css?v=20261222-apac-isolado-7';
+                                const css='/laudo-apac.css?v=20261222-apac-historico-8';
                                 if(!document.querySelector('link[data-cpam-apac-style="1"]')){
                                     const style=document.createElement('link');style.rel='stylesheet';style.href=css;style.dataset.cpamApacStyle='1';document.head.appendChild(style);
                                 }
-                                const src='/laudo-apac.js?v=20261222-apac-isolado-7';
+                                const src='/laudo-apac.js?v=20261222-apac-historico-8';
                                 const anterior=document.querySelector('script[data-cpam-apac-module="1"]');
                                 if(anterior&&typeof window.cpamLaudoApacAbrir==='function'){resolve();return;}
                                 const script=document.createElement('script');
