@@ -1071,3 +1071,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Atualizar essa referência a cada abertura de prontuário evita reaproveitar o paciente anterior ao alternar entre prontuários.
 - Escopo: somente o contexto do paciente no fluxo Pesquisa de Pacientes → Prontuário do paciente. Não alterar a Gastroenterologia, os dados existentes, as tabelas ou as políticas RLS.
 - Validação estática: conferir a atribuição antes da montagem das abas e a versão de cache do bundle. A confirmação final da interface exige abrir um paciente autenticado e acessar Laudo APAC em navegador real; não declarar o teste visual como concluído sem executá-lo.
+
+## 2026-12-22 — Correção do carregamento do módulo APAC no prontuário cirúrgico
+- O painel correto é `#cpamProntuarioPaneApac`, montado no menu do prontuário cirúrgico por `evolucao-medica.js`; não confundir com a aba APAC da Gastroenterologia.
+- O carregamento de módulos clínicos é centralizado em `cpamCarregarModulosClinicos()`. A aba APAC deve reutilizar esse carregador e aguardar a função `window.cpamLaudoApacAbrir`, sem criar um segundo carregamento concorrente do mesmo script.
+- Carregar scripts clínicos sequencialmente, com timeout explícito e verificação de que o módulo APAC registrou sua função pública. Isso evita deixar o usuário indefinidamente em “Preparando o módulo Laudo APAC...”.
+- O loader só considera os módulos prontos quando `cpamLaudoApacAbrir` existe; se o estado de carregamento anterior estiver inconsistente, refaz a carga com nova versão de cache.
+- Escopo restrito ao prontuário cirúrgico. Não alterar Gastro, documentos salvos, banco de dados ou permissões.
