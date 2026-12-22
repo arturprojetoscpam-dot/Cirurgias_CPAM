@@ -33,32 +33,69 @@
       @font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:swap;src:url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2") format("woff2")}
       @font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:swap;src:url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2") format("woff2")}
     
-/* Gestão de UTI: calendário baseado no HTML calendario_escala_v6, integrado ao layout institucional CPAM. */
-#secUTI .uti-calendar-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#b8cfc0 transparent}
+/* Gestão de UTI — calendário institucional, leve e legível. */
+#secUTI .uti-calendar-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
 #secUTI .uti-calendar-grid{min-width:760px}
-#secUTI .uti-calendar-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:8px}
-#secUTI .uti-calendar-head>div{border-radius:10px;background:#245b3b;color:#fff;padding:9px 4px;text-align:center;font-size:10px;font-weight:800;letter-spacing:.08em}
-#secUTI .uti-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
-#secUTI .uti-day-card{display:flex;min-height:132px;min-width:0;flex-direction:column;border:1px solid #d8e3db;border-radius:13px;background:#fff;padding:9px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
-#secUTI .uti-day-card.uti-outside{background:#f8faf9;opacity:.58}
-#secUTI .uti-day-top{display:flex;align-items:center;justify-content:space-between;gap:5px;border-bottom:1px solid #e8eee9;padding-bottom:7px;margin-bottom:7px}
-#secUTI .uti-day-number{font-size:19px;font-weight:900;line-height:1;color:#173d2b}
-#secUTI .uti-day-month{font-size:9px;font-weight:800;letter-spacing:.06em;color:#668071}
-#secUTI .uti-day-count{border-radius:999px;background:#e2f0e5;color:#245b3b;padding:3px 7px;font-size:9px;font-weight:900}
-#secUTI .uti-patient-list{display:flex;flex-direction:column;gap:5px}
-#secUTI .uti-patient-link{display:flex;width:100%;min-width:0;align-items:center;gap:6px;border:1px solid #dce9df;border-radius:8px;background:#f5faf6;padding:6px 7px;text-align:left;color:#173d2b;font-size:10px;font-weight:700;line-height:1.25}
-#secUTI .uti-patient-link:hover{border-color:#6a9a79;background:#eaf4ec}
-#secUTI .uti-patient-link:focus-visible{outline:2px solid #39734d;outline-offset:2px}
-#secUTI .uti-patient-link i{flex:0 0 auto;color:#39734d}
-#secUTI .uti-empty-day{margin:auto 0;text-align:center;color:#a0aca4;font-size:10px}
-#secUTI .uti-weekend-head{background:#315f43!important}
-/* Ajustes de hierarquia visual dos controles do calendário de UTI. */
-#secUTI #utiVisaoSemanal{margin-right:10px}
-#secUTI #utiMesTitulo{font-size:1.4rem;line-height:1.2;font-weight:900;letter-spacing:-.025em}
-@media(max-width:639px){#secUTI #utiMesTitulo{font-size:1.2rem}}
-@media(max-width:639px){#secUTI .uti-calendar-grid{min-width:690px}#secUTI .uti-day-card{min-height:112px;padding:7px}#secUTI .uti-patient-link{font-size:9px;padding:5px}}
-@media print{body:has(#secUTI:not(.hidden)) #secUTI .no-print,body:has(#secUTI:not(.hidden)) #menuLateral{display:none!important}body:has(#secUTI:not(.hidden)) #secUTI .uti-day-card{break-inside:avoid;box-shadow:none}}
-
+#secUTI .uti-calendar-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;margin-bottom:1px;background:#e2e8f0;border:1px solid #e2e8f0;border-radius:12px 12px 0 0;overflow:hidden}
+#secUTI .uti-calendar-head>div{background:#f1f5f9;color:#475569;padding:10px 4px;text-align:center;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+#secUTI .uti-calendar-head>div.uti-weekend-head{color:#0f5132}
+#secUTI .uti-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#e2e8f0;border:1px solid #e2e8f0;border-radius:0 0 12px 12px;overflow:hidden}
+#secUTI .uti-day-card{display:flex;min-height:132px;min-width:0;flex-direction:column;gap:7px;background:#fff;padding:8px;border:0;box-shadow:none}
+#secUTI .uti-day-card.uti-outside{background:rgba(248,250,252,.8)}
+#secUTI .uti-day-card.uti-has-surgery{background:rgba(236,253,245,.34)}
+#secUTI .uti-day-card.uti-today{background:#f0fdf4}
+#secUTI .uti-day-top{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:27px;border-bottom:1px solid #e2e8f0;padding-bottom:6px}
+#secUTI .uti-day-open{display:inline-flex;align-items:center;gap:5px;min-width:0;border:0;background:transparent;padding:0;text-align:left}
+#secUTI .uti-day-open:focus-visible,#secUTI .uti-patient-link:focus-visible,#secUTI .uti-more-link:focus-visible{outline:2px solid #0f766e;outline-offset:2px;border-radius:6px}
+#secUTI .uti-day-number{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:999px;color:#0f5132;font-size:13px;font-weight:800;line-height:1}
+#secUTI .uti-today .uti-day-number{background:#0f5132;color:#fff;box-shadow:0 0 0 1px rgba(5,150,105,.3)}
+#secUTI .uti-outside .uti-day-number{color:#94a3b8}
+#secUTI .uti-day-month{font-size:9px;font-weight:700;letter-spacing:.06em;color:#94a3b8}
+#secUTI .uti-day-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:999px;background:#dcfce7;color:#166534;padding:0 6px;font-size:10px;font-weight:800}
+#secUTI .uti-patient-list{display:flex;flex-direction:column;gap:4px;min-width:0}
+#secUTI .uti-patient-link{display:flex;align-items:center;gap:6px;width:100%;height:28px;min-width:0;border:1px solid rgba(167,243,208,.8);border-radius:6px;background:#ecfdf5;padding:0 7px;text-align:left;color:#064e3b;font-size:10px;font-weight:600;line-height:1}
+#secUTI .uti-patient-link:hover{border-color:#6ee7b7;background:#d1fae5}
+#secUTI .uti-patient-link i{flex:0 0 14px;width:14px;font-size:14px;color:#047857}
+#secUTI .uti-more-link{align-self:flex-start;border:0;background:transparent;padding:2px 3px;color:#047857;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+#secUTI .uti-empty-day{flex:1;min-height:24px;border-radius:6px;transition:background .15s}
+#secUTI .uti-day-card:hover .uti-empty-day{background:rgba(226,232,240,.35)}
+#secUTI .uti-view-button{color:#475569;transition:background .15s,color .15s}
+#secUTI .uti-view-button.is-active{background:#0f5132;color:#fff;box-shadow:none}
+#secUTI .uti-weekend-head{color:#0f5132}
+#secUTI .uti-drawer-backdrop{position:fixed;inset:0;z-index:110;background:rgba(15,23,42,.24);opacity:0;transition:opacity .2s}
+#secUTI #utiModalPaciente.is-open .uti-drawer-backdrop{opacity:1}
+#secUTI .uti-drawer-panel{position:absolute;top:0;right:0;display:flex;flex-direction:column;width:min(440px,100%);height:100%;background:#fff;border-left:1px solid #e2e8f0;box-shadow:-12px 0 30px rgba(15,23,42,.08);transform:translateX(100%);transition:transform .22s ease}
+#secUTI #utiModalPaciente.is-open .uti-drawer-panel{transform:translateX(0)}
+#secUTI .uti-drawer-content{display:grid;gap:10px;overflow-y:auto;padding:18px}
+#secUTI .uti-drawer-detail{border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;padding:13px}
+#secUTI .uti-drawer-detail p{margin:0;color:#64748b;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+#secUTI .uti-drawer-detail p i{margin-right:7px;color:#0f766e}
+#secUTI .uti-drawer-detail strong{display:block;margin-top:6px;color:#0f172a;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+#secUTI .uti-drawer-patient{display:flex;align-items:center;gap:10px;width:100%;border:1px solid #e2e8f0;border-radius:12px;background:#fff;padding:12px;text-align:left}
+#secUTI .uti-drawer-patient:hover{border-color:#a7f3d0;background:#f0fdf4}
+#secUTI .uti-drawer-avatar{display:flex;width:36px;height:36px;flex:0 0 36px;align-items:center;justify-content:center;border-radius:10px;background:#ecfdf5;color:#047857}
+#secUTI .uti-drawer-patient strong,#secUTI .uti-drawer-patient small{display:block}
+#secUTI .uti-drawer-patient strong{color:#0f172a;font-size:12px;line-height:1.35}
+#secUTI .uti-drawer-patient small{margin-top:3px;color:#64748b;font-size:10px;line-height:1.35}
+@media(max-width:639px){#secUTI .uti-calendar-grid{min-width:690px}#secUTI .uti-day-card{min-height:112px;padding:6px}#secUTI .uti-patient-link{font-size:9px}}
+@media(prefers-reduced-motion:reduce){#secUTI .uti-drawer-panel,#secUTI .uti-drawer-backdrop{transition:none}}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+ body:has(#secUTI:not(.hidden)){background:#fff!important}
+ body:has(#secUTI:not(.hidden)) #secUTI{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+ body:has(#secUTI:not(.hidden)) #secUTI .no-print,
+ body:has(#secUTI:not(.hidden)) #menuLateral,
+ body:has(#secUTI:not(.hidden)) #utiSemanaNav,
+ body:has(#secUTI:not(.hidden)) #utiModalPaciente{display:none!important}
+ body:has(#secUTI:not(.hidden)) #secUTI .uti-calendar-scroll{overflow:visible!important}
+ body:has(#secUTI:not(.hidden)) #secUTI .uti-calendar-grid{min-width:0!important;width:100%!important}
+ body:has(#secUTI:not(.hidden)) #secUTI .uti-day-card{min-height:92px;break-inside:avoid;page-break-inside:avoid;box-shadow:none!important}
+ body:has(#secUTI:not(.hidden)) #secUTI .uti-calendar-head>div{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body:has(#secUTI:not(.hidden)) #secUTI .uti-day-card.uti-today,
+ body:has(#secUTI:not(.hidden)) #secUTI .uti-day-card.uti-has-surgery{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body:has(#secUTI:not(.hidden)) #secUTI .uti-patient-link{height:23px;font-size:8px}
+ body:has(#secUTI:not(.hidden)) #secUTI .uti-more-link{font-size:8px}
+}
 </style>
     <!-- Google Fonts Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -8518,27 +8555,32 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
       <div class="flex flex-wrap items-center gap-2">
         <div class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
-          <button id="utiMesAnterior" type="button" aria-label="Mês anterior" class="h-9 w-9 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800"><i class="fa-solid fa-chevron-left"></i></button>
+          <button id="utiMesAnterior" type="button" class="no-print" aria-label="Mês anterior" class="h-9 w-9 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800"><i class="fa-solid fa-chevron-left"></i></button>
           <div class="min-w-[175px] px-2 text-center"><h3 id="utiMesTitulo" class="text-base font-extrabold text-slate-900">—</h3><p id="utiMesResumo" class="text-[10px] text-slate-500">—</p></div>
-          <button id="utiProximoMes" type="button" aria-label="Próximo mês" class="h-9 w-9 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800"><i class="fa-solid fa-chevron-right"></i></button>
+          <button id="utiProximoMes" type="button" class="no-print" aria-label="Próximo mês" class="h-9 w-9 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
-        <button id="utiIrHoje" type="button" class="min-h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-emerald-300 hover:text-emerald-800">Hoje</button>
+        <button id="utiIrHoje" type="button" class="no-print" class="min-h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-emerald-300 hover:text-emerald-800">Hoje</button>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1"><button id="utiVisaoSemanal" type="button" class="rounded-lg bg-emerald-800 px-3 py-2 text-xs font-bold text-white">Semanal</button><button id="utiVisaoMensal" type="button" class="rounded-lg px-3 py-2 text-xs font-bold text-slate-600 hover:bg-white">Mensal</button></div>
-        <button id="utiImprimir" type="button" class="inline-flex min-h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-print"></i>Imprimir</button>
+        <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1"><button id="utiVisaoSemanal" type="button" class="no-print" class="rounded-lg bg-emerald-800 px-3 py-2 text-xs font-bold text-white">Semanal</button><button id="utiVisaoMensal" type="button" class="no-print" class="rounded-lg px-3 py-2 text-xs font-bold text-slate-600 hover:bg-white">Mensal</button></div>
+        <button id="utiImprimir" type="button" class="no-print" class="inline-flex min-h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-print"></i>Imprimir</button>
       </div>
     </div>
-    <div id="utiSemanaNav" class="mt-3 hidden items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"><button id="utiSemanaAnterior" type="button" class="text-xs font-semibold text-slate-600 hover:text-emerald-800">← Semana anterior</button><span id="utiSemanaRotulo" class="text-[10px] font-extrabold uppercase tracking-wide text-slate-700">—</span><button id="utiProximaSemana" type="button" class="text-xs font-semibold text-slate-600 hover:text-emerald-800">Próxima semana →</button></div>
+    <div id="utiSemanaNav" class="mt-3 hidden items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"><button id="utiSemanaAnterior" type="button" class="no-print" class="text-xs font-semibold text-slate-600 hover:text-emerald-800">← Semana anterior</button><span id="utiSemanaRotulo" class="text-[10px] font-extrabold uppercase tracking-wide text-slate-700">—</span><button id="utiProximaSemana" type="button" class="no-print" class="text-xs font-semibold text-slate-600 hover:text-emerald-800">Próxima semana →</button></div>
     <div id="utiCalendario" class="uti-calendar-scroll mt-3" aria-live="polite"><div class="py-12 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando programação de UTI...</div></div>
     <p class="mt-3 text-[10px] text-slate-500"><i class="fa-solid fa-circle-info mr-1 text-emerald-700"></i>Os nomes dos pacientes são clicáveis para consulta dos dados básicos da cirurgia. Este calendário não confirma disponibilidade de leitos.</p>
   </section>
-  <div id="utiModalPaciente" class="hidden fixed inset-0 z-[90] items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true" aria-labelledby="utiModalTitulo">
-    <div class="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-      <div class="flex items-start gap-3 border-b border-emerald-100 bg-[#E2ECE4] p-4 sm:p-5"><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-white text-emerald-800"><i class="fa-solid fa-bed-pulse"></i></span><div class="min-w-0 flex-1"><p class="text-[10px] font-extrabold uppercase tracking-[.15em] text-emerald-800">Consulta · Cirurgia eletiva</p><h3 id="utiModalTitulo" class="mt-1 text-base font-extrabold text-slate-900">Dados da cirurgia</h3></div><button type="button" onclick="utiFecharPaciente()" aria-label="Fechar" class="rounded-lg p-2 text-slate-600 hover:bg-white"><i class="fa-solid fa-xmark"></i></button></div>
-      <div id="utiModalConteudo" class="grid gap-3 p-4 sm:grid-cols-2 sm:p-5"></div>
-      <div class="flex justify-end border-t border-slate-100 p-4"><button type="button" onclick="utiFecharPaciente()" class="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Fechar</button></div>
-    </div>
+  <div id="utiModalPaciente" class="hidden fixed inset-0 z-[110]" role="dialog" aria-modal="true" aria-labelledby="utiModalTitulo">
+    <button type="button" class="uti-drawer-backdrop" data-uti-close aria-label="Fechar painel"></button>
+    <aside class="uti-drawer-panel" aria-label="Consulta da programação de UTI">
+      <header class="flex items-start gap-3 border-b border-slate-200 bg-white p-4">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800"><i class="fa-solid fa-bed-pulse"></i></span>
+        <div class="min-w-0 flex-1"><p class="text-[10px] font-extrabold uppercase tracking-[.15em] text-emerald-800">CPAM · Gestão de UTI</p><h3 id="utiModalTitulo" class="mt-1 text-base font-extrabold text-slate-900">Dados da cirurgia</h3><p id="utiDrawerSubtitulo" class="mt-1 text-xs text-slate-500">Consulta da programação</p></div>
+        <button type="button" onclick="utiFecharPaciente()" aria-label="Fechar painel" class="rounded-lg p-2 text-slate-600 hover:bg-slate-100"><i class="fa-solid fa-xmark"></i></button>
+      </header>
+      <div id="utiModalConteudo" class="uti-drawer-content"></div>
+      <footer class="mt-auto border-t border-slate-200 p-4"><button type="button" onclick="utiFecharPaciente()" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-xs font-bold text-slate-700 hover:bg-slate-50">Fechar</button></footer>
+    </aside>
   </div>
 </section>
 
@@ -9007,7 +9049,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
 
     <!-- SCRIPT DE LÓGICA E INTEGRAÇÃO -->
 
-    <script src="/assets/app-main.20261216.v6.js?v=20261222-apac-browser-back-fix-1"></script>
+    <script src="/assets/app-main.20261216.v6.js?v=20261222-uti-calendar-ux-1"></script>
 
     <script>
       /* Expande o cabeçalho no topo e o compacta após iniciar a rolagem. */
