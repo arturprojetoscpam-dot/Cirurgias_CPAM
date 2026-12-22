@@ -1216,6 +1216,14 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Após o deploy, validar no navegador a inicialização de Regular Cirurgia, seleção do médico, edição manual e botões de deslocamento de data.
 
 
+## 2026-12-22 — Hierarquia de camadas do autocomplete de procedimento
+
+- Na tela `/regular-cirurgia`, o card **Solicitação cirúrgica** e seu autocomplete devem ficar acima do card **Programação cirúrgica** enquanto os resultados estiverem abertos.
+- Considerar a hierarquia já existente: a área `.cpam-regular-agenda` utiliza `z-index:12001`. O card de solicitação deve usar uma camada superior (atualmente 12010), o campo 12011 e a lista 12012.
+- O dropdown deve continuar com fundo branco opaco, rolagem vertical própria e interação por ponteiro/toque.
+- Não alterar a função de consulta, os listeners de seleção, os campos ocultos de código/nome, o carregamento de orientações ou as regras de agendamento. Não introduzir Portal sem evidência de que o empilhamento no DOM atual não resolve.
+- Ao alterar camadas nesta tela, comparar sempre os valores com os de `.cpam-regular-agenda`; um z-index alto no dropdown não supera um contexto de empilhamento pai inferior.
+
 ## 2026-12-22 — Posição inicial da tela Regular Cirurgia
 
 - Ao entrar na tela **Regular Cirurgia** (`/regular-cirurgia`), iniciar sempre no topo da página, inclusive quando o usuário já tiver acessado a tela anteriormente e saído após rolar até o final.
