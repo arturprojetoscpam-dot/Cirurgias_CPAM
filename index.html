@@ -34,6 +34,10 @@
       @font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:swap;src:url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-brands-400.woff2") format("woff2")}
     
 /* Gestão de UTI — calendário institucional, leve e legível. */
+/* Superfícies planas específicas da Gestão de UTI. */
+#secUTI .shadow-sm{box-shadow:none!important}
+#secUTI>section{border-radius:12px}
+
 #secUTI .uti-calendar-scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#cbd5e1 transparent}
 #secUTI .uti-calendar-grid{min-width:760px}
 #secUTI .uti-calendar-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;margin-bottom:1px;background:#e2e8f0;border:1px solid #e2e8f0;border-radius:12px 12px 0 0;overflow:hidden}
@@ -79,7 +83,6 @@
 #secUTI .uti-drawer-patient small{margin-top:3px;color:#64748b;font-size:10px;line-height:1.35}
 @media(max-width:639px){#secUTI .uti-calendar-grid{min-width:690px}#secUTI .uti-day-card{min-height:112px;padding:6px}#secUTI .uti-patient-link{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#secUTI .uti-drawer-panel,#secUTI .uti-drawer-backdrop{transition:none}}
-@page{size:A4 landscape;margin:8mm}
 @media print{
  body:has(#secUTI:not(.hidden)){background:#fff!important}
  body:has(#secUTI:not(.hidden)) #secUTI{display:block!important;width:100%!important;margin:0!important;padding:0!important}
@@ -8491,7 +8494,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     <button type="button" data-biopsia-kpi="entrega" onclick="cpamBiopsiasFiltrarKpi('entrega')" class="cpam-biopsia-kpi cpam-biopsia-kpi-amber" aria-pressed="false"><span class="cpam-biopsia-kpi-copy"><span class="cpam-biopsia-kpi-label">Aguardando entrega</span><strong id="cpamBiopsiasAguardandoEntrega">—</strong></span><span class="cpam-biopsia-kpi-icon"><i class="fa-solid fa-clock"></i></span></button>
     <button type="button" data-biopsia-kpi="documentos" onclick="cpamBiopsiasFiltrarKpi('documentos')" class="cpam-biopsia-kpi cpam-biopsia-kpi-red" aria-pressed="false"><span class="cpam-biopsia-kpi-copy"><span class="cpam-biopsia-kpi-label">Pendências documentais</span><strong id="cpamBiopsiasPendenciasTotal">—</strong></span><span class="cpam-biopsia-kpi-icon"><i class="fa-solid fa-file-circle-exclamation"></i></span></button>
   </div>
-  <section class="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+  <section class="rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
     <div class="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1fr)_260px] md:items-end">
       <label class="block min-w-0"><span class="cpam-biopsia-filter-label">Pesquisar biópsia</span><div class="cpam-biopsia-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="cpamBiopsiasBusca" type="text" oninput="cpamBiopsiasAplicarFiltro()" placeholder="Nome, prontuário ou peça..." autocomplete="off"></div></label>
       <label class="block min-w-0"><span class="cpam-biopsia-filter-label">Situação</span><select id="cpamBiopsiasFiltro" onchange="cpamBiopsiasAplicarFiltro()" class="min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"><option value="todas">Todas as biópsias</option><option value="envio">Aguardando envio</option><option value="entrega">Aguardando entrega</option><option value="concluidas">Concluídas</option><option value="documentos">Pendências de documentos</option></select></label>
@@ -8547,14 +8550,14 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     <button type="button" onclick="utiCarregar()" class="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate"></i>Atualizar</button>
   </header>
   <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-    <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Cirurgias com UTI</p><strong id="utiTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
+    <div class="rounded-xl border border-slate-200 bg-white p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Cirurgias com UTI</p><strong id="utiTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
     <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Neste mês</p><strong id="utiMesTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
     <div class="col-span-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:col-span-1"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Próxima cirurgia</p><strong id="utiProxima" class="mt-1 block truncate text-sm font-extrabold text-emerald-800">—</strong></div>
   </div>
   <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
-    <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
+    <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+        <div class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1">
           <button id="utiMesAnterior" type="button" class="no-print h-9 w-9 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left"></i></button>
           <div class="min-w-[175px] px-2 text-center"><h3 id="utiMesTitulo" class="text-base font-extrabold text-slate-900">—</h3><p id="utiMesResumo" class="text-[10px] text-slate-500">—</p></div>
           <button id="utiProximoMes" type="button" class="no-print h-9 w-9 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800" aria-label="Próximo mês"><i class="fa-solid fa-chevron-right"></i></button>
