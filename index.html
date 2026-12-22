@@ -8601,14 +8601,16 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   <header class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
     <div class="flex min-w-0 items-center gap-3">
       <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-lg text-emerald-800"><i class="fa-solid fa-bed-pulse"></i></span>
-      <div class="min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-emerald-800">CPAM · BLOCO CIRÚRGICO</p><h2 id="utiTitulo" class="mt-0.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Gestão de UTI</h2><p class="mt-1 text-xs text-slate-500">Calendário de cirurgias eletivas com necessidade de vaga em UTI · somente visualização.</p></div>
+      <div class="min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-emerald-800">CPAM · BLOCO CIRÚRGICO</p><h2 id="utiTitulo" class="mt-0.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Gestão de UTI</h2><p class="mt-1 text-xs text-slate-500">Programação de cirurgias com necessidade de UTI e pacientes avulsos já cadastrados no prontuário.</p></div>
     </div>
+    <button id="utiAdicionarPaciente" type="button" class="hidden inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#123C32] px-3 py-2 text-xs font-extrabold text-white hover:bg-emerald-900"><i class="fa-solid fa-user-plus"></i>Adicionar paciente</button>
     <button type="button" onclick="utiCarregar()" class="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate"></i>Atualizar</button>
   </header>
-  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-    <div class="rounded-xl border border-slate-200 bg-white p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Cirurgias com UTI</p><strong id="utiTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
+  <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <div class="rounded-xl border border-slate-200 bg-white p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Pacientes programados</p><strong id="utiTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
     <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Neste mês</p><strong id="utiMesTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
-    <div class="col-span-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:col-span-1"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Próxima cirurgia</p><strong id="utiProxima" class="mt-1 block truncate text-sm font-extrabold text-emerald-800">—</strong></div>
+    <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Pacientes avulsos</p><strong id="utiAvulsosTotal" class="mt-1 block text-2xl font-extrabold text-amber-800">—</strong></div>
+    <div class="col-span-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:col-span-1"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Próximo paciente</p><strong id="utiProxima" class="mt-1 block truncate text-sm font-extrabold text-emerald-800">—</strong></div>
   </div>
   <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -8627,7 +8629,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     </div>
     <div id="utiSemanaNav" class="no-print mt-3 hidden items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"><button id="utiSemanaAnterior" type="button" class="no-print text-xs font-semibold text-slate-600 hover:text-emerald-800">← Semana anterior</button><span id="utiSemanaRotulo" class="text-[10px] font-extrabold uppercase tracking-wide text-slate-700">—</span><button id="utiProximaSemana" type="button" class="no-print text-xs font-semibold text-slate-600 hover:text-emerald-800">Próxima semana →</button></div>
     <div id="utiCalendario" class="uti-calendar-scroll mt-3" aria-live="polite"><div class="py-12 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando programação de UTI...</div></div>
-    <p class="mt-3 text-[10px] text-slate-500"><i class="fa-solid fa-circle-info mr-1 text-emerald-700"></i>Os nomes dos pacientes são clicáveis para consulta dos dados básicos da cirurgia. Este calendário não confirma disponibilidade de leitos.</p>
+    <p class="mt-3 text-[10px] text-slate-500"><i class="fa-solid fa-circle-info mr-1 text-emerald-700"></i>Os nomes dos pacientes são clicáveis. Pacientes avulsos não possuem cirurgia vinculada; o calendário não confirma disponibilidade de leitos.</p>
   </section>
   <div id="utiModalPaciente" class="hidden fixed inset-0 z-[110]" role="dialog" aria-modal="true" aria-labelledby="utiModalTitulo">
     <button type="button" class="uti-drawer-backdrop" data-uti-close aria-label="Fechar painel"></button>
