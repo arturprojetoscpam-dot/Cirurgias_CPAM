@@ -284,7 +284,7 @@ async function cpamCarregarModulosClinicos(){
       '/evolucao-medica.js?v=20261222-apac-pane-2',
       '/checklist-cirurgia-segura.js?v=20261220-04',
       '/laudo-internacao.js?v=20261209-06',
-      '/laudo-apac.js?v=20261222-apac-loader-6',
+      '/laudo-apac.js?v=20261222-apac-historico-8',
       '/receituario-medico.js?v=20261204-03',
       '/controle-biopsias.js?v=20261220-01'
     ];
