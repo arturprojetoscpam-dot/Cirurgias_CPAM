@@ -48,6 +48,24 @@
 #secUTI .uti-day-card.uti-outside{background:rgba(248,250,252,.8)}
 #secUTI .uti-day-card.uti-has-surgery{background:rgba(236,253,245,.34)}
 #secUTI .uti-day-card.uti-today{background:#f0fdf4}
+/* Intensidade visual progressiva conforme o número de cirurgias do dia. */
+#secUTI .uti-day-card.uti-load-1{background:#f0fdf4}
+#secUTI .uti-day-card.uti-load-2{background:#dcfce7}
+#secUTI .uti-day-card.uti-load-3{background:#bbf7d0}
+#secUTI .uti-day-card.uti-load-4{background:#86efac}
+#secUTI .uti-day-count.uti-load-1{background:#dcfce7;color:#166534}
+#secUTI .uti-day-count.uti-load-2{background:#86efac;color:#14532d}
+#secUTI .uti-day-count.uti-load-3{background:#4ade80;color:#14532d}
+#secUTI .uti-day-count.uti-load-4{background:#166534;color:#fff}
+#secUTI .uti-patient-link.uti-load-1{background:#ecfdf5;border-color:#bbf7d0;color:#065f46}
+#secUTI .uti-patient-link.uti-load-2{background:#d1fae5;border-color:#86efac;color:#064e3b}
+#secUTI .uti-patient-link.uti-load-3{background:#86efac;border-color:#4ade80;color:#14532d}
+#secUTI .uti-patient-link.uti-load-4{background:#166534;border-color:#14532d;color:#fff}
+#secUTI .uti-patient-link.uti-load-4 i{color:#fff}
+#secUTI .uti-more-link.uti-load-1{color:#047857}
+#secUTI .uti-more-link.uti-load-2{color:#065f46}
+#secUTI .uti-more-link.uti-load-3{color:#14532d}
+#secUTI .uti-more-link.uti-load-4{color:#064e3b;font-weight:800}
 #secUTI .uti-day-top{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:27px;border-bottom:1px solid #e2e8f0;padding-bottom:6px}
 #secUTI .uti-day-open{display:inline-flex;align-items:center;gap:5px;min-width:0;border:0;background:transparent;padding:0;text-align:left}
 #secUTI .uti-day-open:focus-visible,#secUTI .uti-patient-link:focus-visible,#secUTI .uti-more-link:focus-visible{outline:2px solid #0f766e;outline-offset:2px;border-radius:6px}
@@ -66,11 +84,14 @@
 #secUTI .uti-view-button{color:#475569;transition:background .15s,color .15s}
 #secUTI .uti-view-button.is-active{background:#0f5132;color:#fff;box-shadow:none}
 #secUTI .uti-weekend-head{color:#0f5132}
-#secUTI .uti-drawer-backdrop{position:fixed;inset:0;z-index:110;background:rgba(15,23,42,.24);opacity:0;transition:opacity .2s}
-#secUTI #utiModalPaciente.is-open .uti-drawer-backdrop{opacity:1}
-#secUTI .uti-drawer-panel{position:absolute;top:0;right:0;display:flex;flex-direction:column;width:min(440px,100%);height:100%;background:#fff;border-left:1px solid #e2e8f0;box-shadow:-12px 0 30px rgba(15,23,42,.08);transform:translateX(100%);transition:transform .22s ease}
-#secUTI #utiModalPaciente.is-open .uti-drawer-panel{transform:translateX(0)}
-#secUTI .uti-drawer-content{display:grid;gap:10px;overflow-y:auto;padding:18px}
+/* O painel é movido para o body ao abrir, escapando de contextos de empilhamento da tela. */
+#utiModalPaciente{position:fixed!important;inset:0!important;z-index:10000!important;display:block;width:100%;height:100%;isolation:isolate}
+#utiModalPaciente.hidden{display:none!important}
+#utiModalPaciente .uti-drawer-backdrop{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;border:0;background:rgba(15,23,42,.58);opacity:0;transition:opacity .2s}
+#utiModalPaciente.is-open .uti-drawer-backdrop{opacity:1}
+#utiModalPaciente .uti-drawer-panel{position:absolute;top:0;right:0;z-index:1;display:flex;flex-direction:column;width:min(480px,100%);height:100%;height:100dvh;background:#fff;border-left:1px solid #e2e8f0;box-shadow:-16px 0 42px rgba(15,23,42,.22);transform:translateX(100%);transition:transform .22s ease}
+#utiModalPaciente.is-open .uti-drawer-panel{transform:translateX(0)}
+#utiModalPaciente .uti-drawer-content{display:grid;gap:10px;overflow-y:auto;overscroll-behavior:contain;padding:18px}
 #secUTI .uti-drawer-detail{border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;padding:13px}
 #secUTI .uti-drawer-detail p{margin:0;color:#64748b;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 #secUTI .uti-drawer-detail p i{margin-right:7px;color:#0f766e}
@@ -81,8 +102,28 @@
 #secUTI .uti-drawer-patient strong,#secUTI .uti-drawer-patient small{display:block}
 #secUTI .uti-drawer-patient strong{color:#0f172a;font-size:12px;line-height:1.35}
 #secUTI .uti-drawer-patient small{margin-top:3px;color:#64748b;font-size:10px;line-height:1.35}
-@media(max-width:639px){#secUTI .uti-calendar-grid{min-width:690px}#secUTI .uti-day-card{min-height:112px;padding:6px}#secUTI .uti-patient-link{font-size:9px}}
-@media(prefers-reduced-motion:reduce){#secUTI .uti-drawer-panel,#secUTI .uti-drawer-backdrop{transition:none}}
+@media(max-width:639px){
+ #secUTI .uti-calendar-scroll{overflow-x:hidden}
+ #secUTI .uti-calendar-grid{min-width:0;width:100%}
+ #secUTI .uti-calendar-head>div{padding:8px 1px;font-size:9px;letter-spacing:0}
+ #secUTI .uti-calendar-days{grid-template-columns:repeat(7,minmax(0,1fr))}
+ #secUTI .uti-day-card{min-height:88px;gap:5px;padding:4px 2px}
+ #secUTI .uti-day-top{min-height:23px;gap:1px;padding-bottom:3px}
+ #secUTI .uti-day-open{justify-content:center;width:100%}
+ #secUTI .uti-day-number{min-width:22px;height:22px;font-size:11px}
+ #secUTI .uti-day-month{display:none}
+ #secUTI .uti-day-count{min-width:17px;height:17px;padding:0 3px;font-size:9px}
+ #secUTI .uti-patient-list{align-items:center;gap:3px}
+ #secUTI .uti-patient-link{justify-content:center;width:23px;height:23px;min-height:23px;padding:0;border-radius:7px;font-size:0}
+ #secUTI .uti-patient-link i{flex:0 0 auto;width:auto;font-size:11px}
+ #secUTI .uti-patient-link span{display:none}
+ #secUTI .uti-more-link{max-width:100%;padding:1px 0;font-size:8px;line-height:1.2;white-space:nowrap}
+ #utiModalPaciente .uti-drawer-panel{width:100%;max-width:none;border-left:0;border-radius:0}
+ #utiModalPaciente .uti-drawer-content{padding:14px}
+ #utiModalPaciente>aside>header{padding-top:max(14px,env(safe-area-inset-top));}
+ #utiModalPaciente>aside>footer{padding-bottom:max(14px,env(safe-area-inset-bottom));}
+}
+@media(prefers-reduced-motion:reduce){#utiModalPaciente .uti-drawer-panel,#utiModalPaciente .uti-drawer-backdrop{transition:none}}
 @media print{
  body:has(#secUTI:not(.hidden)) #secUTI,
  body:has(#secUTI:not(.hidden)) #secUTI *{visibility:visible!important}
@@ -9057,7 +9098,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
 
     <!-- SCRIPT DE LÓGICA E INTEGRAÇÃO -->
 
-    <script src="/assets/app-main.20261216.v6.js?v=20261222-uti-calendar-ux-3"></script>
+    <script src="/assets/app-main.20261216.v6.js?v=20261222-uti-calendar-ux-4"></script>
 
     <script>
       /* Expande o cabeçalho no topo e o compacta após iniciar a rolagem. */
