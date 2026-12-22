@@ -1149,3 +1149,12 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - No handler `cpamApacVoltarRotaPaciente`, remover a chave de aba salva do paciente antes de restaurar a rota do prontuário. Sem chave salva, o fluxo padrão abre em `cirurgias`; isso impede a reabertura automática do APAC.
 - Mantida a rota canônica do paciente e o comportamento normal de outras abas quando o usuário as seleciona manualmente. Escopo restrito ao retorno da rota própria APAC.
 - Cache do controlador atualizado para `20261222-apac-volta-7`.
+
+
+## 2026-12-22 — Cancelamento de abertura assíncrona da rota Laudo APAC
+
+- A rota própria do Laudo APAC recebe um identificador de requisição ( __cpamApacRouteRequestId ).
+- Ao sair da rota, o identificador é incrementado para invalidar qualquer carregamento que ainda esteja aguardando CSS, script ou inicialização do módulo.
+- O controlador verifica se a mesma requisição e rota continuam ativas após cada etapa assíncrona e antes de iniciar o módulo.
+- Se a inicialização do módulo terminar depois da navegação de retorno, o controlador oculta a seção APAC e limpa o conteúdo tardio; erros de uma requisição já cancelada não alteram a tela atual.
+- Não altera dados do paciente, documentos APAC, consultas ou regras clínicas.
