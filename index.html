@@ -123,6 +123,15 @@
  #utiModalPaciente>aside>header{padding-top:max(14px,env(safe-area-inset-top));}
  #utiModalPaciente>aside>footer{padding-bottom:max(14px,env(safe-area-inset-bottom));}
 }
+/* No calendário mensal, os nomes substituem os ícones somente em telas abaixo de md. */
+@media(max-width:767px){
+ #secUTI #utiCalendario.uti-month-view .uti-patient-link{justify-content:flex-start;width:100%;min-width:0;padding:0 5px;font-size:9px;gap:0}
+ #secUTI #utiCalendario.uti-month-view .uti-patient-link>i{display:none}
+ #secUTI #utiCalendario.uti-month-view .uti-patient-link .uti-name-desktop{display:none}
+ #secUTI #utiCalendario.uti-month-view .uti-patient-link .uti-name-mobile{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #secUTI #utiCalendario.uti-month-view .uti-more-link{font-size:9px;white-space:nowrap;text-decoration:none}
+ #secUTI #utiCalendario.uti-month-view .uti-more-full{display:none}
+}
 @media(prefers-reduced-motion:reduce){#utiModalPaciente .uti-drawer-panel,#utiModalPaciente .uti-drawer-backdrop{transition:none}}
 @media print{
  body:has(#secUTI:not(.hidden)) #secUTI,
