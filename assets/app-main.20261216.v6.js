@@ -3144,15 +3144,13 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         };
         window.cpamApacVoltarRotaPaciente=()=>{
             const paciente=pacienteHistoricoAtual||window.cpamApacPacienteAtual;
-            if(!paciente?.id){definirRota('/pesquisar-paciente',false);resolverRotaAtual();return;}
+            if(!paciente?.id){window.location.replace('/pesquisar-paciente');return;}
+            // Retorno determinístico: encerra a rota APAC com navegação real.
+            // Isso impede que o roteador atual ou uma tarefa assíncrona antiga reative o laudo.
+            try{sessionStorage.removeItem('cpam_prontuario_aba_'+paciente.id);}catch(_){}
             window.__cpamApacRouteRequestId=(Number(window.__cpamApacRouteRequestId)||0)+1;
             window.cpamApacModoRotaPaciente=false;
-            // Ao voltar da rota própria, não restaurar a aba APAC que ficou salva no prontuário.
-            // O fluxo de retorno deve reabrir o prontuário em Cirurgias, sem reativar o laudo.
-            try{sessionStorage.removeItem('cpam_prontuario_aba_'+paciente.id);}catch(_){}
-            const telaApac=document.getElementById('secLaudoApac');if(telaApac){telaApac.classList.add('hidden');telaApac.style.setProperty('display','none','important');}
-            const conteudoApac=document.getElementById('cpamApacConteudo');if(conteudoApac)conteudoApac.replaceChildren();
-            definirRota('/pacientes/id/'+encodeURIComponent(paciente.id),true);resolverRotaAtual();
+            window.location.replace('/pacientes/id/'+encodeURIComponent(paciente.id));
         };
         function resolverRotaAtual(){
             const caminho=caminhoAtual();
