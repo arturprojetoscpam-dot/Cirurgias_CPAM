@@ -963,3 +963,9 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - O formulário de login e o formulário de cadastro permanecem dentro do mesmo card, abaixo da marca. O layout deve adaptar dimensões e espaçamentos para desktop e celular sem ocultar campos ou ações.
 - Alterações visuais devem ficar restritas a seletores sob `#authScreen`. Preservar IDs, nomes, `onsubmit`, `onclick`, funções JavaScript, provedores de autenticação, recuperação de senha, criação de conta, opção de lembrar acesso e gerenciamento de sessão.
 - Não alterar o `#appShell`, módulos clínicos, navegação, banco de dados, políticas RLS ou integrações. Validar login por e-mail/usuário e senha, mostrar/ocultar senha, recuperação, Google e criação de conta após qualquer mudança visual.
+ 
+## Ajuste responsivo de proporções do login (21/12/2026)
+- No login, manter o card de marca verde do topo, mas controlar sua altura com medidas responsivas para liberar espaço ao formulário.
+- O título “Acesse sua conta” deve permanecer mais discreto que a marca, enquanto os rótulos “Usuário” e “Senha” e o texto digitado nos campos devem ter tamanho legível (rótulos ~13–14px e entrada ~15px).
+- Ajustar espaçamentos e dimensões conforme a altura e largura da tela. Em telas menores, priorizar que todos os campos, opções e ações fiquem visíveis; se a altura disponível não comportar todo o conteúdo, permitir rolagem vertical sem cortar controles.
+- Preservar o escopo exclusivo em `#authScreen` e não alterar IDs, handlers, lógica de autenticação ou outros módulos.
