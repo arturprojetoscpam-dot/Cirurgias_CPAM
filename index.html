@@ -9980,118 +9980,7 @@ body:has(#authScreen:not(.hidden)){
   }
 }
 
-<style id="cpam-cadastro-correcao-integral-mobile-20261222">
-/* Correção consolidada do cadastro: layout responsivo, campos e rodapé. */
-#authScreen.login-screen.is-cadastro-rota{
-  display:block!important;position:relative!important;inset:auto!important;
-  width:100%!important;height:auto!important;min-height:100vh!important;min-height:100dvh!important;
-  max-height:none!important;overflow:visible!important;
-  padding:24px!important;background:linear-gradient(145deg,#e8f3eb 0%,#f5f8f6 48%,#e9f0eb 100%)!important;
-}
-#authScreen.is-cadastro-rota .login-card{
-  display:grid!important;grid-template-columns:minmax(280px,.72fr) minmax(0,1fr)!important;
-  width:min(100%,1120px)!important;max-width:1120px!important;margin:0 auto!important;
-  height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
-}
-#authScreen.is-cadastro-rota .login-form-wrap{min-width:0!important;width:100%!important;overflow:visible!important}
-#authScreen.is-cadastro-rota .cpam-access-request{width:100%!important;max-width:650px!important;margin:0 auto!important}
-#authScreen.is-cadastro-rota .login-subtitle{margin:8px 0 20px!important}
-#authScreen.is-cadastro-rota .cpam-request-form{
-  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
-  row-gap:18px!important;margin:0!important;
-}
-#authScreen.is-cadastro-rota .cpam-form-section{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  column-gap:14px!important;row-gap:12px!important;
-  margin:0!important;padding:0 0 17px!important;border-bottom:1px solid #e2e8f0!important;
-}
-#authScreen.is-cadastro-rota .cpam-form-section h3{
-  grid-column:1/-1!important;margin:0 0 4px!important;padding:0!important;
-  color:#64748b!important;font-size:11px!important;font-weight:800!important;
-  line-height:1.35!important;letter-spacing:1px!important;
-}
-#authScreen.is-cadastro-rota #formCadastro .login-field{
-  display:flex!important;flex-direction:column!important;align-items:stretch!important;
-  gap:4px!important;min-width:0!important;width:100%!important;margin:0!important;
-}
-#authScreen.is-cadastro-rota #formCadastro .login-field>label,
-#authScreen.is-cadastro-rota #formCadastro .cpam-other-role>label{
-  display:block!important;margin:0!important;padding:0!important;
-  color:#334155!important;font-size:13px!important;font-weight:600!important;line-height:1.2!important;
-}
-#authScreen.is-cadastro-rota #formCadastro .login-input-wrap{
-  display:flex!important;box-sizing:border-box!important;width:100%!important;
-  height:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;
-}
-#authScreen.is-cadastro-rota #formCadastro .login-input-wrap input,
-#authScreen.is-cadastro-rota #formCadastro .login-input-wrap select{
-  box-sizing:border-box!important;min-width:0!important;width:100%!important;
-  height:44px!important;min-height:44px!important;margin:0!important;
-  font-size:14px!important;line-height:1.2!important;
-}
-#authScreen.is-cadastro-rota #formCadastro .cpam-field-help,
-#authScreen.is-cadastro-rota #formCadastro .login-field-hint,
-#authScreen.is-cadastro-rota #formCadastro .cpam-password-meter{
-  display:block!important;margin:0!important;padding:0!important;
-  color:#64748b!important;font-size:11px!important;font-weight:400!important;line-height:1.3!important;
-}
-#authScreen.is-cadastro-rota #formCadastro .cpam-password-meter{display:flex!important;align-items:center!important;gap:9px!important}
-#authScreen.is-cadastro-rota #formCadastro .cpam-password-meter>span{font-size:11px!important;font-weight:400!important;color:#64748b!important}
-#authScreen.is-cadastro-rota #formCadastro .cpam-password-track{height:5px!important}
-#authScreen.is-cadastro-rota #formCadastro .cpam-other-role{
-  display:flex!important;flex-direction:column!important;gap:4px!important;margin:4px 0 0!important;
-}
-#authScreen.is-cadastro-rota #formCadastro .cpam-other-role input{
-  box-sizing:border-box!important;width:100%!important;height:44px!important;margin:0!important;
-}
-#authScreen.is-cadastro-rota #btnCadastrar{grid-column:1/-1!important;width:100%!important;margin:0!important}
-#authScreen.is-cadastro-rota .login-auth-divider{margin:12px 0!important}
-#authScreen.is-cadastro-rota .cpam-google-help{
-  margin:0 0 8px!important;text-align:center!important;color:#64748b!important;
-  font-size:11px!important;font-weight:400!important;line-height:1.35!important;
-}
-#authScreen.is-cadastro-rota .login-google-btn{width:100%!important;margin:0!important}
-#authScreen.is-cadastro-rota .login-register-switch{margin:14px 0 0!important;text-align:center!important}
-@media(max-width:1023px){
-  #authScreen.login-screen.is-cadastro-rota{
-    display:block!important;width:100%!important;min-height:100vh!important;min-height:100dvh!important;
-    padding:10px!important;background:#f3f7f4!important;
-  }
-  #authScreen.is-cadastro-rota .login-card{
-    display:flex!important;flex-direction:column!important;align-items:stretch!important;
-    width:100%!important;max-width:680px!important;min-width:0!important;margin:0 auto!important;
-    grid-template-columns:minmax(0,1fr)!important;border-radius:16px!important;
-  }
-  #authScreen.is-cadastro-rota .login-brand{
-    display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
-    width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
-    max-height:none!important;padding:16px 18px!important;overflow:visible!important;
-    border-radius:16px 16px 0 0!important;
-  }
-  #authScreen.is-cadastro-rota .login-brand-content{width:100%!important;max-width:100%!important;margin:0 auto!important}
-  #authScreen.is-cadastro-rota .login-brand .login-logo{max-width:150px!important;margin:0 auto 5px!important}
-  #authScreen.is-cadastro-rota .login-brand .login-logo img{max-width:150px!important;max-height:48px!important}
-  #authScreen.is-cadastro-rota .login-brand h1{font-size:21px!important;line-height:1.15!important}
-  #authScreen.is-cadastro-rota .login-brand .login-institution{margin-top:3px!important;font-size:12px!important}
-  #authScreen.is-cadastro-rota .login-brand-context{margin:4px auto 0!important;font-size:11px!important}
-  #authScreen.is-cadastro-rota .login-brand-meta{display:none!important}
-  #authScreen.is-cadastro-rota .login-panel{display:block!important;width:100%!important;min-width:0!important}
-  #authScreen.is-cadastro-rota .login-form-wrap{width:100%!important;padding:20px 18px 24px!important}
-  #authScreen.is-cadastro-rota .cpam-form-section{grid-template-columns:minmax(0,1fr)!important;row-gap:12px!important;column-gap:0!important}
-  #authScreen.is-cadastro-rota .cpam-form-section h3{margin:0 0 5px!important}
-}
-@media(max-width:560px){
-  #authScreen.login-screen.is-cadastro-rota{padding:8px!important}
-  #authScreen.is-cadastro-rota .login-card{max-width:none!important}
-  #authScreen.is-cadastro-rota .login-brand{padding:14px 16px!important}
-  #authScreen.is-cadastro-rota .login-form-wrap{padding:19px 16px 22px!important}
-  #authScreen.is-cadastro-rota .cpam-request-form{row-gap:16px!important}
-  #authScreen.is-cadastro-rota .cpam-form-section{row-gap:11px!important;padding-bottom:14px!important}
-  #authScreen.is-cadastro-rota .cpam-access-request .login-title{font-size:25px!important}
-  #authScreen.is-cadastro-rota .login-auth-divider{margin:9px 0!important}
-  #authScreen.is-cadastro-rota .cpam-google-help{padding:0 8px!important}
-}
-</style>
+
 </style>
 
 </body></html>';
@@ -12669,6 +12558,101 @@ body:has(#authScreen.is-cadastro-rota){
     margin:0!important;
     padding:23px 18px calc(52px + env(safe-area-inset-bottom,0px))!important;
   }
+}
+</style>
+
+
+<style id="cpam-cadastro-mobile-aplicacao-real-20261222">
+/* Aplica-se pela presença real do formulário visível, sem depender de classes de rota. */
+#authScreen:has(#authCadastro:not(.hidden)){
+  position:relative!important;inset:auto!important;display:block!important;
+  box-sizing:border-box!important;width:100%!important;height:auto!important;
+  min-height:100vh!important;min-height:100dvh!important;max-height:none!important;
+  padding:24px!important;overflow:visible!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) .login-card{
+  display:grid!important;grid-template-columns:minmax(280px,.72fr) minmax(0,1fr)!important;
+  width:min(100%,1120px)!important;max-width:1120px!important;height:auto!important;
+  min-height:0!important;max-height:none!important;margin:0 auto!important;overflow:visible!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) .login-brand,
+#authScreen:has(#authCadastro:not(.hidden)) .login-panel{
+  min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) .login-form-wrap{
+  box-sizing:border-box!important;width:100%!important;max-width:none!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) #formCadastro{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important;margin:0!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) .cpam-form-section{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px 14px!important;margin:0!important;padding:0 0 16px!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) .cpam-form-section h3{
+  grid-column:1/-1!important;margin:0 0 5px!important;padding:0!important;line-height:1.35!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) #formCadastro .login-field{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:4px!important;min-width:0!important;margin:0!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) #formCadastro .login-field>label{
+  display:block!important;margin:0!important;padding:0!important;line-height:1.2!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) #formCadastro .login-input-wrap{
+  display:flex!important;box-sizing:border-box!important;width:100%!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;margin:0!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) #formCadastro .login-input-wrap input,
+#authScreen:has(#authCadastro:not(.hidden)) #formCadastro .login-input-wrap select{
+  box-sizing:border-box!important;width:100%!important;min-width:0!important;
+  height:44px!important;min-height:44px!important;margin:0!important;font-size:14px!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) #formCadastro .cpam-field-help,
+#authScreen:has(#authCadastro:not(.hidden)) #formCadastro .login-field-hint,
+#authScreen:has(#authCadastro:not(.hidden)) #formCadastro .cpam-password-meter,
+#authScreen:has(#authCadastro:not(.hidden)) #formCadastro .cpam-password-meter>span{
+  margin:0!important;padding:0!important;color:#64748b!important;
+  font-size:11px!important;font-weight:400!important;line-height:1.3!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) #formCadastro .cpam-password-meter{display:flex!important;gap:9px!important}
+#authScreen:has(#authCadastro:not(.hidden)) #btnCadastrar{grid-column:1/-1!important;width:100%!important;margin:0!important}
+#authScreen:has(#authCadastro:not(.hidden)) .login-auth-divider{margin:12px 0!important}
+#authScreen:has(#authCadastro:not(.hidden)) .cpam-google-help{
+  margin:0 0 8px!important;text-align:center!important;font-size:11px!important;line-height:1.35!important;
+}
+#authScreen:has(#authCadastro:not(.hidden)) .login-google-btn{width:100%!important;margin:0!important}
+#authScreen:has(#authCadastro:not(.hidden)) .login-register-switch{margin:14px 0 0!important;text-align:center!important}
+@media(max-width:1023px){
+  #authScreen:has(#authCadastro:not(.hidden)){
+    display:block!important;padding:8px!important;background:#f1f5f2!important;
+  }
+  #authScreen:has(#authCadastro:not(.hidden)) .login-card{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    width:100%!important;max-width:680px!important;min-width:0!important;margin:0 auto!important;
+  }
+  #authScreen:has(#authCadastro:not(.hidden)) .login-brand{
+    display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
+    width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
+    padding:14px 16px!important;border-radius:16px 16px 0 0!important;
+  }
+  #authScreen:has(#authCadastro:not(.hidden)) .login-brand-content{width:100%!important;max-width:100%!important;margin:0 auto!important}
+  #authScreen:has(#authCadastro:not(.hidden)) .login-brand .login-logo{max-width:150px!important;margin:0 auto 5px!important}
+  #authScreen:has(#authCadastro:not(.hidden)) .login-brand .login-logo img{max-width:150px!important;max-height:48px!important}
+  #authScreen:has(#authCadastro:not(.hidden)) .login-brand h1{font-size:21px!important;line-height:1.15!important}
+  #authScreen:has(#authCadastro:not(.hidden)) .login-brand .login-institution{margin-top:3px!important;font-size:12px!important}
+  #authScreen:has(#authCadastro:not(.hidden)) .login-brand-context{margin:4px auto 0!important;font-size:11px!important}
+  #authScreen:has(#authCadastro:not(.hidden)) .login-brand-meta{display:none!important}
+  #authScreen:has(#authCadastro:not(.hidden)) .login-panel{display:block!important;width:100%!important;min-width:0!important}
+  #authScreen:has(#authCadastro:not(.hidden)) .login-form-wrap{width:100%!important;padding:20px 18px 24px!important}
+  #authScreen:has(#authCadastro:not(.hidden)) .cpam-form-section{grid-template-columns:minmax(0,1fr)!important;row-gap:11px!important}
+}
+@media(max-width:560px){
+  #authScreen:has(#authCadastro:not(.hidden)){padding:6px!important}
+  #authScreen:has(#authCadastro:not(.hidden)) .login-form-wrap{padding:18px 15px 22px!important}
+  #authScreen:has(#authCadastro:not(.hidden)) .cpam-form-section{padding-bottom:14px!important}
+  #authScreen:has(#authCadastro:not(.hidden)) .login-auth-divider{margin:9px 0!important}
 }
 </style>
 
