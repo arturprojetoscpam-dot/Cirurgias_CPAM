@@ -1095,6 +1095,9 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 
 - Cache bust de 22/12/2026: quando o controlador principal ou o módulo de navegação do prontuário receberem correção, atualizar também seus parâmetros de versão no `index.html` e no carregador de módulos clínicos. Não reutilizar a mesma URL com conteúdo JavaScript diferente; isso pode manter o navegador executando o carregador antigo e deixar o APAC preso na mensagem de preparação.
 
+
+- Retorno da rota `/pacientes/id/:pacienteId/laudo-apac`: ao acionar **Voltar ao prontuário**, substituir a entrada atual do APAC (`replaceState`) pela rota do prontuário, sem criar outra entrada no histórico. Isso evita o ciclo em que o botão Voltar do navegador reabre o APAC.
+
 ## 2026-12-22 — Laudo APAC em rota própria a partir do prontuário cirúrgico
 
 - A seleção de Laudo APAC no prontuário aberto pela Pesquisa de Pacientes deve navegar para /pacientes/id/:pacienteId/laudo-apac, em vez de inicializar o documento dentro de uma aba do conjunto de painéis.
