@@ -248,6 +248,9 @@
         }
         function mostrarLogin(atualizarHistorico=true){
             cpamRemoverLayoutRolagemCadastro();
+            const colunaInstitucional=document.querySelector('#authScreen > .login-card > .login-brand');
+            colunaInstitucional?.style.removeProperty('display');
+            document.querySelector('#authScreen .login-mobile-brand-card')?.style.removeProperty('display');
             document.getElementById('authScreen').classList.remove('is-registering','is-cadastro-rota');
             document.getElementById('authScreen').scrollTop=0;
             if(typeof cpamTelasInicializadas!=='undefined'){cpamTelasInicializadas.clear();cpamScrollTelas.clear();cpamCacheTelasUsuarioId=null;cpamUltimoDestinoVisivel=null;}
@@ -348,6 +351,16 @@ async function cpamCarregarModulosClinicos(){
         function mostrarCadastro(atualizarHistorico=true){
             if(atualizarHistorico)definirRota('/cadastro',false);
             const tela=document.getElementById('authScreen');
+            // Na rota /cadastro mobile, oculta diretamente a coluna lateral duplicada.
+            // O card institucional arredondado do formulário continua sendo o cabeçalho exibido.
+            const colunaInstitucional=tela.querySelector(':scope > .login-card > .login-brand');
+            if(colunaInstitucional && window.matchMedia('(max-width:850px)').matches){
+                colunaInstitucional.style.setProperty('display','none','important');
+            }
+            const cabecalhoMobile=tela.querySelector('.login-mobile-brand-card');
+            if(cabecalhoMobile && window.matchMedia('(max-width:850px)').matches){
+                cabecalhoMobile.style.setProperty('display','flex','important');
+            }
             tela.classList.remove('hidden','is-registering');
             tela.classList.add('is-cadastro-rota');
             tela.scrollTop=0;
