@@ -7499,7 +7499,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
           <div class="login-restricted"><i class="fa-solid fa-user-plus"></i> NOVO CADASTRO</div>
           <h2 class="login-title">Solicitar acesso</h2>
           <p class="login-subtitle">Informe seus dados para análise e liberação no sistema.</p>
-          <form id="formCadastro" onsubmit="cadastrarUsuario(event)" class="login-form cpam-request-form" novalidate>
+          <form id="formCadastro" onsubmit="cadastrarUsuario(event)" class="login-form cpam-request-form">
             <section class="cpam-form-section" aria-labelledby="cpam-identificacao-title">
               <h3 id="cpam-identificacao-title">01 · Identificação</h3>
               <div class="login-field">
@@ -7517,8 +7517,8 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
               <div class="login-field">
                 <label for="cadastroFuncaoSetor">Função / Setor no CPAM</label>
                 <div class="login-input-wrap"><i class="fa-solid fa-briefcase"></i><select id="cadastroFuncaoSetor" required onchange="atualizarFuncaoCadastro()" aria-describedby="cadastroFuncaoOutroWrap"><option value="">Selecione sua função ou setor</option><option>Bloco Cirúrgico</option><option>Regulação</option><option>SAME / Prontuários</option><option>Enfermagem</option><option>Equipe Médica</option><option>Administrativo</option><option value="Outro">Outro</option></select></div>
-                <div id="cadastroFuncaoOutroWrap" class="hidden cpam-other-role"><label for="cadastroFuncaoOutro">Especifique sua função / setor</label><input id="cadastroFuncaoOutro" type="text" maxlength="120" placeholder="Informe sua função ou setor"></div>
-                <input id="cadastroFuncao" type="hidden" required>
+                <div id="cadastroFuncaoOutroWrap" class="hidden cpam-other-role"><label for="cadastroFuncaoOutro">Especifique sua função / setor</label><input id="cadastroFuncaoOutro" type="text" maxlength="120" placeholder="Informe sua função ou setor" oninput="atualizarFuncaoCadastro()"></div>
+                <input id="cadastroFuncao" type="hidden">
               </div>
               <div class="login-field">
                 <label for="cadastroEmail">E-mail</label>
