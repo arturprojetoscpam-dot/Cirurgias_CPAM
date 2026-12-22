@@ -40,7 +40,42 @@ async function user(){const r=await supabaseClient.auth.getUser();if(r.error)thr
 function snap(p){return {id:p.id,nome_paciente:p.nome_paciente||'',codigo_paciente:p.codigo_paciente||'',numero_cadastro_ambulatorio:p.numero_cadastro_ambulatorio||'',data_nascimento:p.data_nascimento||'',cns:p.cns||'',sexo:p.sexo||'',nome_mae:p.nome_mae||'',telefone:p.telefone||'',endereco:p.endereco||'',numero:p.numero||'',bairro:p.bairro||'',municipio:p.municipio||'',cep:p.cep||''}}
 function intro(){const p=patient();return '<div class="cpam-apac-intro"><span>CPAM · BLOCO CIRÚRGICO</span><h3>Laudo APAC — Solicitação / Autorização</h3><p>Paciente: <strong>'+esc(p?.nome_paciente||'Paciente')+'</strong> · Prontuário Bloco '+esc(p?.codigo_paciente||'—')+'</p>'+(window.cpamApacModoCirurgia?'':'<button type="button" class="cpam-aih-secondary" onclick="cpamApacTrocarPaciente()">Trocar paciente</button>')+'</div>'}
 async function get(id){const r=await supabaseClient.from(T).select('*').eq('id',id).eq('paciente_id',patient()?.id).single();if(r.error)throw r.error;return r.data}
-async function list(){let t=$('cpamApacConteudo');const p=patient();if(!t){const pane=$('cpamProntuarioPaneApac');if(pane){t=document.createElement('div');t.id='cpamApacConteudo';pane.replaceChildren(t)}}if(!t){console.error('APAC: contêiner cpamApacConteudo ausente.');return}t.classList.remove('cpam-apac-editing');if(!p?.id){t.innerHTML='<div class="cpam-aih-error"><strong>Não foi possível identificar o paciente.</strong><p>Feche o prontuário, abra novamente o paciente e tente acessar o Laudo APAC.</p></div>';console.error('APAC: paciente atual sem identificador.',p);return}t.innerHTML='<div class="cpam-aih-loading">Carregando laudos APAC...</div>';try{const r=await supabaseClient.from(T).select('id,data_documento,profissional_nome,status,criado_em').eq('paciente_id',p.id).order('criado_em',{ascending:false}).limit(200);if(r.error)throw r.error;const docs=r.data||[];const cards=docs.map(d=>'<article class="cpam-aih-document"><div><strong>'+esc(br(d.data_documento))+'</strong><span class="cpam-aih-status '+(d.status==='finalizado'?'done':'draft')+'">'+(d.status==='finalizado'?'FINALIZADO':'RASCUNHO')+'</span><p>'+esc(d.profissional_nome||'Profissional não identificado')+' · '+esc(new Date(d.criado_em).toLocaleString('pt-BR'))+'</p></div><div class="cpam-aih-actions"><button onclick="cpamApacAbrir(\''+d.id+'\')">Abrir</button>'+(d.status==='rascunho'&&canEdit()?'<button onclick="cpamApacEditar(\''+d.id+'\')">Editar</button><button class="cpam-aih-delete" onclick="cpamApacExcluir(\''+d.id+'\')">Excluir rascunho</button>':'')+'<button onclick="cpamApacImprimir(\''+d.id+'\')">Imprimir</button></div></article>').join('');t.innerHTML='<div class="cpam-aih-toolbar"><div><h4>Laudos APAC registrados</h4><p>'+docs.length+' documento(s) · Formulário original de uma página.</p></div>'+(canEdit()?'<button class="cpam-aih-primary" onclick="cpamApacNovo()">+ Novo laudo</button>':'')+'</div>'+(cards||'<div class="cpam-aih-empty"><strong>Nenhum Laudo APAC registrado</strong><p>Crie um rascunho para preencher o formulário original.</p></div>')}catch(e){console.error('APAC: falha ao consultar laudos:',e);t.innerHTML='<div class="cpam-aih-error"><strong>Não foi possível carregar os laudos APAC.</strong><p>'+esc(e.message||'Verifique a conexão e as permissões de acesso.')+'</p></div>'}}
+async function list(){
+  let t=$('cpamApacConteudo');
+  const p=patient();
+  if(!t){
+    const pane=$('cpamProntuarioPaneApac');
+    if(pane){t=document.createElement('div');t.id='cpamApacConteudo';pane.replaceChildren(t)}
+  }
+  if(!t){throw new Error('O contêiner de conteúdo do Laudo APAC não foi montado.')}
+  t.classList.remove('cpam-apac-editing');
+  if(!p?.id){
+    t.innerHTML='<div class="cpam-aih-error"><strong>Não foi possível identificar o paciente.</strong><p>Feche o prontuário, abra novamente o paciente e tente acessar o Laudo APAC.</p></div>';
+    console.error('APAC: paciente atual sem identificador.',p);
+    return;
+  }
+  const toolbar='<div class="cpam-aih-toolbar"><div><h4>Laudos APAC registrados</h4><p>Documentos vinculados a este paciente.</p></div>'+(canEdit()?'<button class="cpam-aih-primary" onclick="cpamApacNovo()">+ Novo laudo</button>':'')+'</div>';
+  // A aba e sua barra de ações aparecem imediatamente; a consulta ao histórico
+  // atualiza somente a área de resultados, sem bloquear a abertura da tela.
+  t.innerHTML=intro()+toolbar+'<div id="cpamApacListaResultados" class="cpam-aih-loading">Consultando laudos APAC deste paciente...</div>';
+  const resultados=$('cpamApacListaResultados');
+  let timer;
+  try{
+    const consulta=supabaseClient.from(T).select('id,data_documento,profissional_nome,status,criado_em')
+      .eq('paciente_id',p.id).order('criado_em',{ascending:false}).limit(200);
+    const limite=new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('A consulta dos laudos APAC não respondeu em 15 segundos. Verifique a conexão e as permissões da tabela de laudos.')),15000)});
+    const r=await Promise.race([consulta,limite]);
+    clearTimeout(timer);
+    if(r.error)throw r.error;
+    const docs=r.data||[];
+    const cards=docs.map(d=>'<article class="cpam-aih-document"><div><strong>'+esc(br(d.data_documento))+'</strong><span class="cpam-aih-status '+(d.status==='finalizado'?'done':'draft')+'">'+(d.status==='finalizado'?'FINALIZADO':'RASCUNHO')+'</span><p>'+esc(d.profissional_nome||'Profissional não identificado')+' · '+esc(new Date(d.criado_em).toLocaleString('pt-BR'))+'</p></div><div class="cpam-aih-actions"><button onclick="cpamApacAbrir(\''+d.id+'\')">Abrir</button>'+(d.status==='rascunho'&&canEdit()?'<button onclick="cpamApacEditar(\''+d.id+'\')">Editar</button><button class="cpam-aih-delete" onclick="cpamApacExcluir(\''+d.id+'\')">Excluir rascunho</button>':'')+'<button onclick="cpamApacImprimir(\''+d.id+'\')">Imprimir</button></div></article>').join('');
+    if(resultados)resultados.innerHTML=(cards||'<div class="cpam-aih-empty"><strong>Nenhum Laudo APAC registrado</strong><p>Crie um rascunho para preencher o formulário original.</p></div>');
+  }catch(e){
+    clearTimeout(timer);
+    console.error('APAC: falha ao consultar laudos:',e);
+    if(resultados)resultados.innerHTML='<div class="cpam-aih-error"><strong>Não foi possível carregar os laudos APAC.</strong><p>'+esc(e.message||'Verifique a conexão e as permissões de acesso.')+'</p><button class="cpam-aih-secondary" type="button" onclick="cpamLaudoApacAbrir()">Tentar novamente</button></div>';
+  }
+}
 function show(d,locked,isNew=false){current=d;const t=$('cpamApacConteudo'),final=d.status==='finalizado';t.classList.toggle('cpam-apac-editing',!final&&canEdit());t.innerHTML=intro()+'<div class="cpam-aih-toolbar"><div><h4>'+(final?'Laudo APAC finalizado':'Preenchimento do formulário original')+'</h4><p>'+(final?'Documento bloqueado. Correções posteriores devem ser registradas em adendo.':'Preencha diretamente no formulário. Salve como rascunho ou finalize.')+'</p></div><div class="cpam-aih-actions">'+(window.cpamApacModoCirurgia?'<button onclick="cpamApacVoltarCirurgia()">Voltar à cirurgia</button>':'<button onclick="cpamApacVoltar()">Voltar</button>')+'<button class="cpam-aih-primary" onclick="cpamApacImprimir(\''+d.id+'\')">Salvar e imprimir</button></div></div><div class="cpam-aih-form"><div id="cpamApacFrameHost"></div></div>'+(final?'<div id="cpamApacAdendos" class="cpam-aih-adendos"></div>'+(canEdit()?'<div class="cpam-aih-document cpam-aih-adendo-create"><strong>Registrar adendo</strong><label>Motivo do adendo</label><input id="cpamApacMotivo"><label>Texto do adendo</label><textarea id="cpamApacTexto" rows="4"></textarea><button class="cpam-aih-primary" onclick="cpamApacSalvarAdendo(\''+d.id+'\')">Salvar adendo</button></div>':''):(canEdit()?'<div class="cpam-aih-footer-actions"><button class="cpam-aih-secondary" onclick="cpamApacSalvar(false)">Salvar rascunho</button><button class="cpam-aih-primary" onclick="cpamApacImprimir(\''+d.id+'\')">Salvar e imprimir</button><button class="cpam-aih-primary" onclick="cpamApacSalvar(true)">Finalizar laudo</button></div>':'<p class="cpam-aih-muted">Seu perfil tem acesso de consulta. O documento está bloqueado para edição.</p>'));mount(d,locked,isNew);if(final)loadAdendos(d.id)}
 
 window.cpamLaudoApacAbrir=async()=>{
