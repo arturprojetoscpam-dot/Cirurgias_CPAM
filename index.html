@@ -10077,10 +10077,15 @@ function regularNavegarData(dias){
  input.value=alvo;regularAtualizarNavegacaoData();regularAtualizarResumoProcedimento();
 }
 async function regularAoSelecionarMedico(){
- const input=document.getElementById('regularDataPrevista'),medicoId=document.getElementById('regularGastroMedico')?.value;
+ const input=document.getElementById('regularDataPrevista'),seletor=document.getElementById('regularGastroMedico'),medicoId=seletor?.value;
  if(!input||!medicoId){if(input)input.value='';regularAtualizarNavegacaoData();return;}
+ // Liberar a data imediatamente após a escolha do médico. A consulta da escala
+ // é complementar e não pode manter o campo bloqueado enquanto aguarda o banco.
+ const hoje=regularAgendaHojeISO();input.value=hoje;regularAtualizarNavegacaoData();
  try{
-  await regularAgendaCarregarBases();const config=regularAgendaConfigsCache.find(x=>x.profissional_id===medicoId),hoje=regularAgendaHojeISO();let dataInicial=hoje;
+  await regularAgendaCarregarBases();
+  if(seletor?.value!==medicoId||input.value!==hoje)return;
+  const config=regularAgendaConfigsCache.find(x=>x.profissional_id===medicoId);let dataInicial=hoje;
   if(config){
    if(!config.ativo){input.value='';regularAtualizarNavegacaoData();exibirToast('A agenda deste profissional está desativada. Consulte a Coordenação.','erro');return;}
    const diasPermitidos=new Set((config.dias_semana||[]).map(Number));
@@ -10090,8 +10095,9 @@ async function regularAoSelecionarMedico(){
     }
    }
   }
+  if(input.value!==hoje)return;
   input.value=dataInicial;regularAtualizarNavegacaoData();await regularAtualizarResumoProcedimento();
- }catch(error){console.error('Seleção do médico na agenda:',error);exibirToast('Não foi possível carregar a escala deste médico.','erro');}
+ }catch(error){console.error('Seleção do médico na agenda:',error);regularAtualizarNavegacaoData();exibirToast('Não foi possível carregar a escala deste médico. A data permanece liberada para seleção manual.','erro');}
 }
 async function regularBuscarProximaDataDisponivel(proxima=false){
  const medicoId=document.getElementById('regularGastroMedico')?.value,input=document.getElementById('regularDataPrevista');
