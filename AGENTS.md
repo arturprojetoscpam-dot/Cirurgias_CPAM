@@ -1279,3 +1279,8 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Escopo limitado ao render dos chips/overflow do calendário mensal, à classe de estado no contêiner do calendário e às regras CSS mobile correspondentes. Não alterar dados, consultas, filtros, navegação, painel, cores, serviços ou outras telas.
 - Arquivos: `assets/app-main.20261216.v6.js`, `index.html` e `AGENTS.md`.
 - Validação estática: confirmar a presença da classe mensal condicional, a apresentação alternativa dos nomes e o breakpoint de 767 px. Teste visual e de clique em navegador mobile/desktop continua necessário após o deploy.
+
+## Calendário mensal de Gestão de UTI — até cinco pacientes visíveis no mobile (2026-12-22)
+- Na visualização mensal em telas abaixo de 768px, cada dia apresenta diretamente até cinco pacientes, com os nomes abreviados já existentes.
+- O indicador `+N` aparece somente quando houver mais de cinco cirurgias no dia e representa apenas as excedentes; o clique continua abrindo a programação completa do dia.
+- A altura mínima dos cartões diários foi ampliada somente nessa visualização mobile para acomodar os cinco nomes. A visualização semanal e o desktop permanecem inalterados.
