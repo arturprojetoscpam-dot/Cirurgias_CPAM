@@ -4138,7 +4138,7 @@ function dataLocalISOAgenda(data){return data.getFullYear()+'-'+String(data.getM
         function definirDataAgenda(data){const campo=document.getElementById('filtroDataAgendaEletiva');if(campo)campo.value=dataLocalISOAgenda(data);atualizarSemanaAgendaEletiva();}
         
 /* Gestão de UTI — leitura exclusiva da programação eletiva já existente. */
-let utiRegistros=[],utiPacientes={},utiProfissionais={},utiAno=new Date().getFullYear(),utiMes=new Date().getMonth(),utiVisao='semanal',utiSemanaIndice=0,utiRequestToken=0;
+let utiRegistros=[],utiPacientes={},utiProfissionais={},utiAvulsos=[],utiBuscaToken=0,utiPermissoes={pode_incluir_avulso:false,pode_reagendar_cirurgia:false},utiAno=new Date().getFullYear(),utiMes=new Date().getMonth(),utiVisao='semanal',utiSemanaIndice=0,utiRequestToken=0;
 const utiMeses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const utiDias=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];
 function utiDataISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -4147,13 +4147,18 @@ function utiEsc(v){return escaparHtml(v==null?'':String(v));}
 function utiStatusCancelado(v){const s=String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();return s.includes('CANCEL');}
 function utiStatusRealizado(v){const s=String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();return s.includes('REALIZ');}
 function utiNecessitaVaga(r){const d=r?.dados_origem;if(d&&typeof d==='object')return d.necessidade_uti===true||d.payload?.necessidade_uti===true;return false;}
-async function utiCarregar(){
+async async function utiCarregar(){
  const token=++utiRequestToken,cal=document.getElementById('utiCalendario');if(!cal)return;
- cal.innerHTML='<div class="py-12 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando cirurgias eletivas com necessidade de UTI...</div>';
+ cal.innerHTML='<div class="py-12 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando programação de UTI...</div>';
  try{
-  const {data,error}=await supabaseClient.from('agendamentos_eletivos').select('id,paciente_id,profissional_responsavel_id,procedimento_nome,data_prevista,turno_cirurgico,situacao,identificacao_origem,dados_origem,cirurgia_id,respondido_em,respondido_por').eq('identificacao_origem','REGULACAO').order('data_prevista',{ascending:true}).limit(2000);
-  if(error)throw error;if(token!==utiRequestToken)return;
-  const candidatos=(data||[]).filter(utiNecessitaVaga);
+  const [agendaResult,avulsosResult,permissoesResult]=await Promise.all([
+   supabaseClient.from('agendamentos_eletivos').select('id,paciente_id,profissional_responsavel_id,procedimento_nome,data_prevista,turno_cirurgico,situacao,identificacao_origem,dados_origem,cirurgia_id,respondido_em,respondido_por').eq('identificacao_origem','REGULACAO').order('data_prevista',{ascending:true}).limit(2000),
+   supabaseClient.rpc('uti_listar_pacientes_avulsos'),
+   supabaseClient.rpc('uti_permissoes_usuario')
+  ]);
+  if(agendaResult.error)throw agendaResult.error;if(avulsosResult.error)throw avulsosResult.error;if(permissoesResult.error)throw permissoesResult.error;if(token!==utiRequestToken)return;
+  utiPermissoes=permissoesResult.data?.[0]||{pode_incluir_avulso:false,pode_reagendar_cirurgia:false};
+  const candidatos=(agendaResult.data||[]).filter(utiNecessitaVaga);
   const ids=[...new Set(candidatos.map(x=>x.paciente_id).filter(Boolean))],profIds=[...new Set(candidatos.map(x=>x.profissional_responsavel_id).filter(Boolean))];
   const [vinculadas,pacientesResult,profResult]=await Promise.all([
    agendaEletivaCarregarCirurgiasVinculadas(candidatos),
@@ -4163,19 +4168,24 @@ async function utiCarregar(){
   if(pacientesResult.error)throw pacientesResult.error;if(profResult.error)throw profResult.error;if(token!==utiRequestToken)return;
   const pacientes={};for(const p of pacientesResult.data||[])pacientes[p.id]=p;
   const profissionais={};for(const p of profResult.data||[])profissionais[p.id]=p;
-  utiRegistros=candidatos.map(r=>({...r,cirurgia_vinculada:vinculadas[String(r.cirurgia_id)]||vinculadas[String(r.id)]||null}))
+  const cirurgias=candidatos.map(r=>({...r,tipo:'cirurgia',cirurgia_vinculada:vinculadas[String(r.cirurgia_id)]||vinculadas[String(r.id)]||null}))
    .filter(r=>!utiStatusCancelado(r.situacao)&&!utiStatusCancelado(r.cirurgia_vinculada?.Situaçao)&&!utiStatusRealizado(r.situacao)&&!utiStatusRealizado(r.cirurgia_vinculada?.Situaçao))
    .filter(r=>r.data_prevista&&/^\d{4}-\d{2}-\d{2}$/.test(String(r.data_prevista).slice(0,10)));
+  utiAvulsos=(avulsosResult.data||[]).map(r=>({...r,tipo:'avulso',data_prevista:String(r.data_uti).slice(0,10)})).filter(r=>r.data_prevista&&/^\d{4}-\d{2}-\d{2}$/.test(r.data_prevista));
+  utiAvulsos.forEach(r=>{if(!pacientes[r.paciente_id])pacientes[r.paciente_id]={id:r.paciente_id,nome_paciente:r.nome_paciente,telefone:null};});
   utiPacientes=pacientes;utiProfissionais=profissionais;
+  utiRegistros=[...cirurgias,...utiAvulsos].sort((a,b)=>String(a.data_prevista).localeCompare(String(b.data_prevista)));
+  const add=document.getElementById('utiAdicionarPaciente');if(add)add.classList.toggle('hidden',!utiPodeIncluirAvulso());
   utiAtualizarIndicadores();utiRenderizar();
  }catch(e){if(token!==utiRequestToken)return;console.error('Gestão de UTI:',e);cal.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-xs text-rose-800"><strong>Não foi possível consultar a programação.</strong><p class="mt-1">'+utiEsc(e.message||'Tente novamente.')+'</p></div>';}
 }
 function utiAtualizarIndicadores(){
- const total=document.getElementById('utiTotal'),mes=document.getElementById('utiMesTotal'),prox=document.getElementById('utiProxima');
- if(total)total.textContent=String(utiRegistros.length);
+ const total=document.getElementById('utiTotal'),mes=document.getElementById('utiMesTotal'),prox=document.getElementById('utiProxima'),avulsos=document.getElementById('utiAvulsosTotal');
+ const cirurgias=utiRegistros.filter(r=>r.tipo==='cirurgia'),isolados=utiRegistros.filter(r=>r.tipo==='avulso');
+ if(total)total.textContent=String(cirurgias.length+isolados.length);if(avulsos)avulsos.textContent=String(isolados.length);
  if(mes)mes.textContent=String(utiRegistros.filter(r=>String(r.data_prevista).slice(0,7)===utiDataISO(new Date(utiAno,utiMes,1)).slice(0,7)).length);
  const hoje=utiDataISO(new Date()),futuras=utiRegistros.filter(r=>String(r.data_prevista)>=hoje).sort((a,b)=>String(a.data_prevista).localeCompare(String(b.data_prevista)));
- if(prox)prox.textContent=futuras.length?utiFormatarData(futuras[0].data_prevista)+' · '+(utiPacientes[futuras[0].paciente_id]?.nome_paciente||'Paciente'):'Nenhuma programada';
+ if(prox)prox.textContent=futuras.length?utiFormatarData(futuras[0].data_prevista)+' · '+(utiPacientes[futuras[0].paciente_id]?.nome_paciente||futuras[0].nome_paciente||'Paciente'):'Nenhuma programada';
 }
 function utiMontarCelulas(){
  const primeiro=new Date(utiAno,utiMes,1),offset=(primeiro.getDay()+6)%7,diasMes=new Date(utiAno,utiMes+1,0).getDate(),inicio=new Date(utiAno,utiMes,1-offset),total=Math.ceil((offset+diasMes)/7)*7;
@@ -4187,7 +4197,7 @@ function utiRenderizar(){
  const cal=document.getElementById('utiCalendario');if(!cal)return;
  cal.classList.toggle('uti-month-view',utiVisao==='mensal');
  const titulo=document.getElementById('utiMesTitulo'),resumo=document.getElementById('utiMesResumo'),stats=utiRegistros.filter(r=>String(r.data_prevista).slice(0,7)===utiDataISO(new Date(utiAno,utiMes,1)).slice(0,7));
- if(titulo)titulo.textContent=utiMeses[utiMes]+' '+utiAno;if(resumo)resumo.textContent=stats.length+' cirurgia(s) com necessidade de UTI';
+ if(titulo)titulo.textContent=utiMeses[utiMes]+' '+utiAno;if(resumo)resumo.textContent=stats.filter(r=>r.tipo==='cirurgia').length+' cirurgia(s) · '+stats.filter(r=>r.tipo==='avulso').length+' avulso(s)';
  const celulas=utiMontarCelulas(),semanas=[];for(let i=0;i<celulas.length;i+=7)semanas.push(celulas.slice(i,i+7));if(utiSemanaIndice>=semanas.length)utiSemanaIndice=semanas.length-1;
  const nav=document.getElementById('utiSemanaNav');if(nav)nav.classList.toggle('hidden',utiVisao!=='semanal');
  const sem=document.getElementById('utiVisaoSemanal'),men=document.getElementById('utiVisaoMensal');
@@ -4199,7 +4209,7 @@ function utiRenderizar(){
  const head=utiDias.map((d,i)=>'<div class="'+(i>4?'uti-weekend-head':'')+'">'+d+'</div>').join('');
  const body=visiveis.map(c=>{const regs=utiRegistros.filter(r=>String(r.data_prevista).slice(0,10)===c.data),ehHoje=c.data===hoje;
   const nivel=Math.min(regs.length,4),classeCarga=regs.length?'uti-load-'+nivel:'';
-  const chips=regs.slice(0,5).map(r=>{const p=utiPacientes[r.paciente_id]||{},nome=p.nome_paciente||'Paciente não identificado';return '<button type="button" class="uti-patient-link '+classeCarga+'" onclick="utiAbrirPaciente(&#39;'+utiEsc(r.id)+'&#39;)" title="'+utiEsc(nome)+'" aria-label="Abrir dados de '+utiEsc(nome)+'"><i class="fa-solid fa-user" aria-hidden="true"></i><span class="uti-name-desktop min-w-0 truncate">'+utiEsc(utiNomeCurto(nome))+'</span><span class="uti-name-mobile min-w-0 truncate">'+utiEsc(utiNomeMobile(nome))+'</span></button>';}).join('');
+  const chips=regs.slice(0,5).map(r=>{const p=utiPacientes[r.paciente_id]||{},nome=p.nome_paciente||r.nome_paciente||'Paciente não identificado',avulso=r.tipo==='avulso';return '<button type="button" class="uti-patient-link '+classeCarga+'" onclick="utiAbrirPaciente(&#39;'+utiEsc(r.id)+'&#39;)" title="'+utiEsc(nome+(avulso?' · Paciente avulso':' · Com cirurgia'))+'" aria-label="Abrir '+(avulso?'paciente avulso ':'cirurgia de ')+utiEsc(nome)+'"><i class="fa-solid '+(avulso?'fa-user-plus':'fa-user')+'" aria-hidden="true"></i><span class="uti-name-desktop min-w-0 truncate">'+utiEsc(utiNomeCurto(nome))+'</span><span class="uti-name-mobile min-w-0 truncate">'+utiEsc(utiNomeMobile(nome))+'</span></button>';}).join('');
   const mais=regs.length>5?'<button type="button" class="uti-more-link '+classeCarga+'" onclick="utiAbrirDia(&#39;'+c.data+'&#39;)" aria-label="Ver as '+regs.length+' cirurgias deste dia">+'+(regs.length-5)+'<span class="uti-more-full"> ver todos</span></button>':'';
   return '<article class="uti-day-card '+(!c.noMes?'uti-outside ':'')+(regs.length?'uti-has-surgery '+classeCarga+' ':'')+(ehHoje?'uti-today':'')+'"><div class="uti-day-top"><button type="button" class="uti-day-open" onclick="utiAbrirDia(&#39;'+c.data+'&#39;)" aria-label="Ver programação de '+String(c.dia).padStart(2,'0')+'/'+String(c.mes+1).padStart(2,'0')+'"><span class="uti-day-number">'+String(c.dia).padStart(2,'0')+'</span><span class="uti-day-month">'+meses[c.mes]+'</span></button>'+(regs.length?'<span class="uti-day-count '+classeCarga+'" aria-label="'+regs.length+' cirurgias">'+regs.length+'</span>':'')+'</div>'+(regs.length?'<div class="uti-patient-list">'+chips+mais+'</div>':'<div class="uti-empty-day" aria-hidden="true"></div>')+'</article>';
  }).join('');
@@ -4225,8 +4235,8 @@ function utiAbrirPaciente(id){
  const acoes=podeMover?'<section class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-3"><h4 class="text-xs font-extrabold text-slate-800">'+(avulso?'Mover paciente avulso':'Reagendar cirurgia')+'</h4><p class="mt-1 text-[10px] leading-relaxed text-slate-500">'+(avulso?'Somente a data de UTI será alterada.':'A data da cirurgia e a programação de UTI serão atualizadas juntas. O motivo é obrigatório.')+'</p><label class="mt-3 block text-[10px] font-bold text-slate-600">'+labelData+'<input id="utiNovaData" type="date" min="'+utiDataISO(new Date())+'" value="'+utiEsc(r.data_prevista)+'" class="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800"></label><label class="mt-3 block text-[10px] font-bold text-slate-600">Motivo '+(avulso?'(opcional)':'*')+'<textarea id="utiMotivoMovimento" rows="3" maxlength="1000" '+(avulso?'':'required')+' placeholder="'+(avulso?'Observação opcional sobre a mudança':'Informe a justificativa do reagendamento')+'" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs"></textarea></label><button id="utiConfirmarMovimento" type="button" onclick="utiConfirmarMovimento(&#39;'+utiEsc(r.id)+'&#39;,&#39;'+(avulso?'avulso':'cirurgia')+'&#39;)" class="mt-3 min-h-11 w-full rounded-xl bg-[#123C32] px-4 py-2 text-xs font-extrabold text-white hover:bg-emerald-900">Confirmar '+(avulso?'mudança da UTI':'reagendamento')+'</button></section>':'';
  conteudo.className='uti-drawer-content';conteudo.innerHTML='<div class="mb-4"><span class="inline-flex rounded-full px-3 py-1 text-[10px] font-extrabold '+(avulso?'bg-amber-100 text-amber-900':'bg-emerald-100 text-emerald-900')+'">'+(avulso?'PACIENTE AVULSO':'COM CIRURGIA')+'</span></div>'+itens.map(([label,value,icone])=>'<div class="uti-drawer-detail"><p><i class="fa-solid '+icone+'"></i>'+label+'</p><strong>'+utiEsc(value)+'</strong></div>').join('')+acoes;utiAbrirDrawer();
 }
-function utiPodeIncluirAvulso(){return ['administrador','coordenacao','cadastro','regulacao'].includes(perfilAtual?.role);}
-function utiPodeReagendar(){return ['administrador','coordenacao','regulacao'].includes(perfilAtual?.role);}
+function utiPodeIncluirAvulso(){return utiPermissoes.pode_incluir_avulso===true;}
+function utiPodeReagendar(){return utiPermissoes.pode_reagendar_cirurgia===true;}
 function utiAbrirAdicionarPaciente(){
  if(!utiPodeIncluirAvulso()){exibirToast('Seu perfil não tem permissão para incluir pacientes avulsos.','erro');return;}
  const titulo=document.getElementById('utiModalTitulo'),sub=document.getElementById('utiDrawerSubtitulo'),conteudo=document.getElementById('utiModalConteudo');if(!conteudo)return;
