@@ -158,9 +158,15 @@
             if(cpamRecoveryRedirect){
                 if(data.session&&data.session.user){mostrarNovaSenha();}
                 else{cpamRecoveryRedirect=false;mostrarLogin();mostrarMensagemAuth('O link de recuperação é inválido ou expirou. Solicite um novo link.');}
+            }else if(caminhoAtual()==='/cadastro'){
+                // A rota pública de cadastro tem prioridade sobre qualquer sessão restaurada.
+                // Isso impede que uma sessão antiga/inativa redirecione o visitante para /login.
+                mostrarCadastro(false);
+                if(data.session?.user)await supabaseClient.auth.signOut({scope:'local'});
+            }else if(caminhoAtual()==='/cadastro/confirmado'){
+                mostrarCadastroConcluido('', '', false);
+                if(data.session?.user)await supabaseClient.auth.signOut({scope:'local'});
             }else if(data.session&&data.session.user){await ativarSessao(data.session.user);}
-            else if(caminhoAtual()==='/cadastro'){mostrarCadastro(false);}
-            else if(caminhoAtual()==='/cadastro/confirmado'){mostrarCadastroConcluido('', '', false);}
             else mostrarLogin();
         });
 
