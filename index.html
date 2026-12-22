@@ -9000,7 +9000,7 @@ function regularAtualizarNavegacaoData(){
  const avisoMedico=document.getElementById('regularDataErroMedico');if(avisoMedico)avisoMedico.classList.toggle('hidden',!!medicoId);
  const seletorMedico=document.getElementById('regularGastroMedico');if(seletorMedico){seletorMedico.classList.toggle('cpam-doctor-required',!medicoId);seletorMedico.setAttribute('aria-invalid',String(!medicoId));}
  const agenda=document.querySelector('#appShell .cpam-regular-agenda');
- agenda?.querySelectorAll('.cpam-date-arrow,.cpam-date-shortcuts button,.cpam-next-slot').forEach(botao=>{botao.disabled=false;botao.removeAttribute('aria-disabled');});
+ agenda?.querySelectorAll('.cpam-date-arrow,.cpam-date-shortcut-group button,.cpam-next-slot').forEach(botao=>{botao.disabled=false;botao.removeAttribute('aria-disabled');});
  const label=document.getElementById('regularDataSemanaLabel'),status=document.getElementById('regularDataDisponibilidade'),escala=document.getElementById('regularEscalaSemanal'),turnoBadge=document.getElementById('regularTurnoSelecionado');
  if(label)label.textContent=data?regularAgendaDataFormatada(data):'Selecione uma data';
  if(status){status.textContent=!medicoId?'Aguardando médico':data?'Data selecionada':'Aguardando seleção';status.className='rounded-full px-2.5 py-1 text-[10px] font-bold '+(medicoId&&data?'bg-[#14532D] text-white':'bg-slate-100 text-slate-600');}
@@ -12728,6 +12728,12 @@ body:has(#authScreen.is-cadastro-rota){
 #appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-shortcut-group button,
 #appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-next-slot{position:relative!important;z-index:1!important;cursor:pointer!important}
 #appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda #regularDataPrevista{position:relative!important;z-index:2!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;cursor:pointer!important;-webkit-appearance:auto!important;appearance:auto!important}
+/* Navegação da data: os controles laterais e os atalhos precisam permanecer acima do cartão central na grade. */
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-control{position:relative!important;isolation:isolate!important}
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-arrow,
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-shortcut-group,
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-shortcut-group button{position:relative!important;z-index:5!important;pointer-events:auto!important;touch-action:manipulation}
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-selected{position:relative!important;z-index:1!important}
 </style>
 </body>
 </html>
