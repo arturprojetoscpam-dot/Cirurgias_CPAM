@@ -208,7 +208,46 @@
                 botao.disabled=false;botao.textContent='Reenviar e-mail de confirmação';
             }
         }
+        function cpamRemoverLayoutRolagemCadastro(){
+            const tela=document.getElementById('authScreen');
+            const propriedades=['position','inset','top','right','bottom','left','width','height','min-height','max-height','overflow','overflow-x','overflow-y','display','padding','align-items','justify-content'];
+            [document.documentElement,document.body,tela].forEach(el=>{
+                if(!el)return;
+                propriedades.forEach(p=>el.style.removeProperty(p));
+            });
+            const card=tela?.querySelector('.login-card');
+            const painel=tela?.querySelector('.login-panel');
+            const wrap=tela?.querySelector('.login-form-wrap');
+            [card,painel,wrap].forEach(el=>{
+                if(!el)return;
+                ['position','height','min-height','max-height','overflow','overflow-x','overflow-y','flex','margin','padding'].forEach(p=>el.style.removeProperty(p));
+            });
+        }
+        function cpamAplicarLayoutRolagemCadastro(){
+            const html=document.documentElement,body=document.body,tela=document.getElementById('authScreen');
+            if(!html||!body||!tela)return;
+            const set=(el,props)=>Object.entries(props).forEach(([p,v])=>el.style.setProperty(p,v,'important'));
+            set(html,{'height':'auto','min-height':'100%','max-height':'none','overflow-x':'hidden','overflow-y':'auto'});
+            set(body,{'display':'block','position':'relative','width':'100%','height':'auto','min-height':'100vh','max-height':'none','overflow-x':'hidden','overflow-y':'auto','overscroll-behavior-y':'auto'});
+            set(tela,{'position':'relative','inset':'auto','top':'auto','right':'auto','bottom':'auto','left':'auto','display':'block','box-sizing':'border-box','width':'100%','height':'auto','min-height':'100vh','max-height':'none','margin':'0','padding':'12px 12px calc(52px + env(safe-area-inset-bottom, 0px))','overflow':'visible','overflow-x':'visible','overflow-y':'visible'});
+            const card=tela.querySelector('.login-card');
+            const painel=tela.querySelector('.login-panel');
+            const wrap=tela.querySelector('.login-form-wrap');
+            const form=document.getElementById('formCadastro');
+            set(card,{'display':'grid','grid-template-columns':'minmax(0,.72fr) minmax(0,1fr)','position':'relative','width':'min(100%,1120px)','height':'auto','min-height':'0','max-height':'none','margin':'0 auto','overflow':'visible','flex':'0 0 auto'});
+            set(painel,{'display':'flex','flex-direction':'column','justify-content':'flex-start','align-items':'stretch','width':'auto','height':'auto','min-height':'0','max-height':'none','overflow':'visible','flex':'initial'});
+            set(wrap,{'display':'block','width':'100%','height':'auto','min-height':'0','max-height':'none','margin':'0 auto','padding':'24px 20px calc(56px + env(safe-area-inset-bottom, 0px))','overflow':'visible'});
+            set(form,{'display':'grid','height':'auto','min-height':'0','max-height':'none','overflow':'visible','padding-bottom':'16px'});
+            if(window.matchMedia('(max-width: 850px)').matches){
+                set(tela,{'padding':'10px 10px calc(56px + env(safe-area-inset-bottom, 0px))','align-items':'flex-start','justify-content':'flex-start'});
+                set(card,{'display':'flex','flex-direction':'column','width':'100%','max-width':'600px','grid-template-columns':'minmax(0,1fr)'});
+                set(painel,{'width':'100%','min-height':'0'});
+                set(wrap,{'max-width':'none','padding':'22px 18px calc(60px + env(safe-area-inset-bottom, 0px))'});
+            }
+            requestAnimationFrame(()=>window.scrollTo(0,0));
+        }
         function mostrarLogin(atualizarHistorico=true){
+            cpamRemoverLayoutRolagemCadastro();
             document.getElementById('authScreen').classList.remove('is-registering','is-cadastro-rota');
             document.getElementById('authScreen').scrollTop=0;
             if(typeof cpamTelasInicializadas!=='undefined'){cpamTelasInicializadas.clear();cpamScrollTelas.clear();cpamCacheTelasUsuarioId=null;cpamUltimoDestinoVisivel=null;}
@@ -312,6 +351,7 @@ async function cpamCarregarModulosClinicos(){
             tela.classList.remove('hidden','is-registering');
             tela.classList.add('is-cadastro-rota');
             tela.scrollTop=0;
+            cpamAplicarLayoutRolagemCadastro();
             document.getElementById('appShell').classList.add('hidden');
             document.getElementById('authLogin').classList.add('hidden');
             document.getElementById('authNovaSenha').classList.add('hidden');
@@ -327,6 +367,7 @@ async function cpamCarregarModulosClinicos(){
             tela.classList.remove('hidden','is-registering');
             tela.classList.add('is-cadastro-rota');
             tela.scrollTop=0;
+            cpamAplicarLayoutRolagemCadastro();
             document.getElementById('appShell').classList.add('hidden');
             ['authLogin','authCadastro','authNovaSenha','authRecuperarSenha','authGoogleNickname'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
             document.getElementById('authCadastroSucesso').classList.remove('hidden');
