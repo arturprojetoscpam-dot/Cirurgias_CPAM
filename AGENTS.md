@@ -1074,9 +1074,9 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 
 ## 2026-12-22 — Correção do carregamento do módulo APAC no prontuário cirúrgico
 - O painel correto é `#cpamProntuarioPaneApac`, montado no menu do prontuário cirúrgico por `evolucao-medica.js`; não confundir com a aba APAC da Gastroenterologia.
-- O carregamento de módulos clínicos é centralizado em `cpamCarregarModulosClinicos()`. A aba APAC deve reutilizar esse carregador e aguardar a função `window.cpamLaudoApacAbrir`, sem criar um segundo carregamento concorrente do mesmo script.
-- Carregar scripts clínicos sequencialmente, com timeout explícito e verificação de que o módulo APAC registrou sua função pública. Isso evita deixar o usuário indefinidamente em “Preparando o módulo Laudo APAC...”.
-- O loader só considera os módulos prontos quando `cpamLaudoApacAbrir` existe; se o estado de carregamento anterior estiver inconsistente, refaz a carga com nova versão de cache.
+- A aba APAC do prontuário cirúrgico carrega isoladamente `/laudo-apac.js` e seu CSS; não deve aguardar `cpamCarregarModulosClinicos()` nem os demais módulos clínicos.
+- O carregamento isolado possui timeout explícito, verificação da função pública `window.cpamLaudoApacAbrir`, mensagem de erro visível e botão de nova tentativa.
+- O carregador central permanece disponível para os demais módulos clínicos, mas não é dependência para abrir a aba APAC.
 - Escopo restrito ao prontuário cirúrgico. Não alterar Gastro, documentos salvos, banco de dados ou permissões.
 
 ## Correção do carregamento do Laudo APAC no prontuário cirúrgico — 22/12/2026
