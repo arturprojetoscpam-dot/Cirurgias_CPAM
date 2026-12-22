@@ -1064,3 +1064,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A inclusão de uma nova aba (por exemplo, Laudo APAC) não pode depender de o usuário abrir um prontuário recém-montado ou recarregar a aplicação.
 - Antes de chamar o módulo de uma aba, confirmar que o painel de destino existe; falhas de montagem devem produzir diagnóstico visível, nunca uma área silenciosamente vazia.
 - Não substituir conteúdos, formulários, históricos ou dados de outras abas ao garantir os painéis ausentes.
+
+## 2026-12-22 — Contexto do paciente no Laudo APAC do prontuário cirúrgico
+- Ao abrir um paciente pela Pesquisa de Pacientes, publicar o mesmo objeto carregado em `window.cpamApacPacienteAtual`, além de manter `pacienteHistoricoAtual` no controlador principal.
+- O módulo `laudo-apac.js` resolve o paciente por `window.cpamApacPacienteAtual` ou pela variável global compatível. Como o controlador principal mantém o estado em escopo interno, a referência explícita é necessária para o módulo APAC identificar o paciente e listar/criar documentos vinculados ao UUID correto.
+- Atualizar essa referência a cada abertura de prontuário evita reaproveitar o paciente anterior ao alternar entre prontuários.
+- Escopo: somente o contexto do paciente no fluxo Pesquisa de Pacientes → Prontuário do paciente. Não alterar a Gastroenterologia, os dados existentes, as tabelas ou as políticas RLS.
+- Validação estática: conferir a atribuição antes da montagem das abas e a versão de cache do bundle. A confirmação final da interface exige abrir um paciente autenticado e acessar Laudo APAC em navegador real; não declarar o teste visual como concluído sem executá-lo.
