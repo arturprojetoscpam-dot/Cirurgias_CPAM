@@ -4862,6 +4862,8 @@ function renderizarPacientesAgendadosHoje(){
                 if(docs.length){const ar=await supabaseClient.from('gastro_adendos').select('id,documento_id,texto,justificativa,criado_em,criado_por').in('documento_id',docs.map(d=>d.id)).order('criado_em',{ascending:true});if(ar.error)throw ar.error;adendos=ar.data||[];}
                 const p=paciente.data,listaExames=exames.data||[],listaHistorica=historicos.data||[];
                 gastroPacienteProntuarioAtual=p.id;
+                // O prontuário Gastro possui seu próprio objeto de paciente; não depender do modal do prontuário cirúrgico.
+                window.cpamApacPacienteAtual=p;
                 const menu=[['dados','Dados pessoais'],['laudo','Laudo'],['laudo_apac','Laudo APAC'],['evolucao','Evolução'],['atestado','Atestado'],['receituario','Receituário'],['biopsias','Biópsias']];
                 const abas=menu.map(([id,nome])=>'<button type="button" role="tab" aria-selected="'+(id==='dados'?'true':'false')+'" data-gastro-prontuario-tab="'+id+'" onclick="gastroProntuarioAlternarAba(this.dataset.gastroProntuarioTab)" class="shrink-0 rounded-lg border px-3 py-2 text-[11px] font-extrabold transition '+(id==='dados'?'border-[#123C32] bg-[#123C32] text-white':'border-slate-200 bg-white text-slate-600 hover:bg-emerald-50')+'">'+nome+'</button>').join('');
                 const cabecalho='<header class="sticky top-0 z-30 flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 bg-white/95 p-4 shadow-sm backdrop-blur sm:p-5"><div><p class="text-[10px] font-extrabold uppercase tracking-[.16em] text-emerald-800">Prontuário gastroenterológico</p><h3 class="mt-1 text-lg font-extrabold text-slate-900">'+escaparHtml(p.nome_paciente)+'</h3><p class="mt-1 text-xs text-slate-500">Prontuário CPAM #'+escaparHtml(String(p.codigo_paciente||'—'))+' · CPF '+escaparHtml(p.cpf||'—')+'</p></div><div class="flex shrink-0 flex-wrap gap-2"><button id="gastroBtnImprimirProntuario" type="button" onclick="gastroImprimirProntuario()" class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#123C32] px-3 py-2 text-xs font-extrabold text-white"><i class="fa-solid fa-print"></i>Imprimir</button><button type="button" onclick="gastroFecharProntuario()" class="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-600"><i class="fa-solid fa-arrow-left mr-1"></i>Voltar</button></div></header>';
@@ -4890,11 +4892,11 @@ function renderizarPacientesAgendadosHoje(){
             if(cpamApacLoaderDireto)return cpamApacLoaderDireto;
             cpamApacLoaderDireto=(async()=>{
                 const css=document.querySelector('link[data-cpam-apac-direto]');
-                if(!css)await new Promise((resolve,reject)=>{const link=document.createElement('link');link.rel='stylesheet';link.href='/laudo-apac.css?v=20261222-prontuario-3';link.dataset.cpamApacDireto='1';link.onload=resolve;link.onerror=()=>reject(new Error('Falha ao carregar o estilo APAC.'));document.head.appendChild(link);});
+                if(!css)await new Promise((resolve,reject)=>{const link=document.createElement('link');link.rel='stylesheet';link.href='/laudo-apac.css?v=20261222-prontuario-4';link.dataset.cpamApacDireto='1';const timer=setTimeout(()=>reject(new Error('O carregamento do estilo APAC excedeu 10 segundos.')),10000);link.onload=()=>{clearTimeout(timer);resolve()};link.onerror=()=>{clearTimeout(timer);link.remove();reject(new Error('Falha ao carregar o estilo APAC.'))};document.head.appendChild(link);});
                 if(typeof window.cpamLaudoApacAbrir==='function')return;
                 document.querySelectorAll('script[src*="/laudo-apac.js"]').forEach(s=>s.remove());
                 await new Promise((resolve,reject)=>{
-                    const script=document.createElement('script');script.src='/laudo-apac.js?v=20261222-prontuario-3';script.async=true;
+                    const script=document.createElement('script');script.src='/laudo-apac.js?v=20261222-prontuario-4';script.async=true;
                     const timer=setTimeout(()=>{script.remove();reject(new Error('O carregamento do módulo APAC excedeu 12 segundos.'));},12000);
                     script.onload=()=>{clearTimeout(timer);if(typeof window.cpamLaudoApacAbrir==='function')resolve();else reject(new Error('O arquivo APAC carregou, mas a função de abertura não foi registrada.'));};
                     script.onerror=()=>{clearTimeout(timer);reject(new Error('Não foi possível carregar laudo-apac.js.'));};
@@ -4917,12 +4919,13 @@ function renderizarPacientesAgendadosHoje(){
                 const pane=document.getElementById('cpamProntuarioPaneApac'),conteudo=document.getElementById('cpamApacConteudo');
                 if(pane&&conteudo&&pane.dataset.apacInicializado!=='sim'&&pane.dataset.apacInicializado!=='carregando'){
                     pane.dataset.apacInicializado='carregando';
-                    window.cpamApacPacienteAtual=pacienteHistoricoAtual||null;
                     (async()=>{
                         try{
+                            if(!window.cpamApacPacienteAtual?.id)throw new Error('O prontuário não disponibilizou os dados do paciente para o Laudo APAC. Feche e abra o prontuário novamente.');
                             await gastroCarregarModuloApacDireto();
-                            await window.cpamLaudoApacAbrir();
-                            if(conteudo.querySelector('.cpam-aih-loading'))throw new Error('A consulta dos laudos não foi concluída.');
+                            const abertura=window.cpamLaudoApacAbrir();
+                            await Promise.race([abertura,new Promise((_,reject)=>setTimeout(()=>reject(new Error('O Laudo APAC demorou demais para responder. Tente novamente.')),20000))]);
+                            if(conteudo.querySelector('.cpam-aih-loading'))throw new Error('A consulta dos laudos não foi concluída. Tente novamente.');
                             pane.dataset.apacInicializado=conteudo.querySelector('.cpam-aih-error')?'erro':'sim';
                         }catch(error){
                             console.error('Falha ao abrir Laudo APAC no prontuário:',error);pane.dataset.apacInicializado='erro';
