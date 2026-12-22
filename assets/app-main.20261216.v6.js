@@ -197,7 +197,7 @@
             usuarioAtual=null;perfilAtual=null;todosRegistros=[];registrosFiltrados=[];
             if(atualizarHistorico)definirRota('/login',true);
             document.getElementById('appShell').classList.add('hidden');document.getElementById('authScreen').classList.remove('hidden');
-            document.getElementById('authLogin').classList.remove('hidden');document.getElementById('authCadastro').classList.add('hidden');document.getElementById('authGoogleNickname').classList.add('hidden');document.getElementById('authRecuperarSenha').classList.add('hidden');document.getElementById('authNovaSenha').classList.add('hidden');ocultarMensagemAuth();
+            document.getElementById('authLogin').classList.remove('hidden');document.getElementById('authCadastro').classList.add('hidden');document.getElementById('authCadastroSucesso')?.classList.add('hidden');document.getElementById('authGoogleNickname').classList.add('hidden');document.getElementById('authRecuperarSenha').classList.add('hidden');document.getElementById('authNovaSenha').classList.add('hidden');ocultarMensagemAuth();
         }
 /* Carrega os módulos clínicos somente depois da autenticação. */
 let cpamModulosClinicosPromise=null;
