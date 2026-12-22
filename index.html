@@ -9810,6 +9810,34 @@ body:has(#authScreen:not(.hidden)){
 }
 </style>
 
+
+<style id="cpam-cadastro-painel-verde-rolagem-20261222">
+/* No cadastro mobile, o painel verde acompanha seu conteúdo e não recorta a área de toque. */
+@media screen and (max-width:760px){
+  #authScreen.login-screen.is-cadastro-rota .login-brand{
+    box-sizing:border-box!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    flex:0 0 auto!important;
+    overflow:visible!important;
+    touch-action:pan-y!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  #authScreen.login-screen.is-cadastro-rota .login-brand-content{
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+    touch-action:pan-y!important;
+  }
+  #authScreen.login-screen.is-cadastro-rota,
+  #authScreen.login-screen.is-cadastro-rota .login-card,
+  #authScreen.login-screen.is-cadastro-rota .login-panel{
+    touch-action:pan-y!important;
+  }
+}
+</style>
+
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);
 }
