@@ -8940,7 +8940,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
 
     <!-- SCRIPT DE LÓGICA E INTEGRAÇÃO -->
 
-    <script src="/assets/app-main.20261216.v6.js?v=20261222-cadastro-scroll-final"></script>
+    <script src="/assets/app-main.20261216.v6.js?v=20261222-cadastro-route-restore"></script>
 
     <script>
       /* Expande o cabeçalho no topo e o compacta após iniciar a rolagem. */
@@ -9527,6 +9527,153 @@ function regularImprimirOrientacoesOrtopedia(dados){
 }
 </style>
 
+<style id="cpam-cadastro-scroll-fix-20261222">
+/* Cadastro: devolve a rolagem ao documento, sem depender de um painel fixo com altura limitada. */
+html:has(#authScreen.is-cadastro-rota),
+body:has(#authScreen.is-cadastro-rota){
+  height:auto!important;
+  min-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+body:has(#authScreen.is-cadastro-rota){
+  position:relative!important;
+  overscroll-behavior-y:auto!important;
+}
+#authScreen.login-screen.is-cadastro-rota{
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100vh!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  overflow:visible!important;
+  overflow-x:clip!important;
+  overflow-y:visible!important;
+  padding:clamp(12px,3vh,28px) 14px 34px!important;
+  -webkit-overflow-scrolling:auto!important;
+  overscroll-behavior: auto!important;
+}
+#authScreen.is-cadastro-rota .login-card,
+#authScreen.is-cadastro-rota .login-panel,
+#authScreen.is-cadastro-rota .login-form-wrap,
+#authScreen.is-cadastro-rota #authCadastro,
+#authScreen.is-cadastro-rota #formCadastro{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#authScreen.is-cadastro-rota .login-card{flex:0 0 auto!important;margin:0 auto!important}
+</style>
+<style id="cpam-cadastro-window-scroll-clean-20261222">
+/* Cadastro: rolagem natural da página e identidade verde preservada. */
+html:has(#authScreen.is-cadastro-rota){
+  height:auto!important;min-height:100%!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+}
+body:has(#authScreen.is-cadastro-rota){
+  display:block!important;position:relative!important;width:100%!important;
+  height:auto!important;min-height:100vh!important;min-height:100dvh!important;
+  max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;
+}
+#authScreen.login-screen.is-cadastro-rota{
+  display:block!important;position:relative!important;inset:auto!important;
+  box-sizing:border-box!important;width:100%!important;height:auto!important;
+  min-height:100vh!important;min-height:100dvh!important;max-height:none!important;
+  overflow:visible!important;padding:24px!important;
+  background:linear-gradient(145deg,#e8f3eb 0%,#f5f8f6 48%,#e9f0eb 100%)!important;
+}
+#authScreen.is-cadastro-rota .login-card{
+  display:grid!important;grid-template-columns:minmax(280px,.85fr) minmax(0,1fr)!important;
+  position:relative!important;box-sizing:border-box!important;
+  width:min(100%,1080px)!important;height:auto!important;min-height:0!important;
+  max-height:none!important;margin:0 auto!important;overflow:visible!important;
+  border-radius:20px!important;background:#fff!important;
+  box-shadow:0 22px 64px rgba(15,45,39,.14)!important;
+}
+#authScreen.is-cadastro-rota .login-brand{
+  display:flex!important;position:relative!important;flex-direction:column!important;
+  justify-content:center!important;align-items:center!important;
+  box-sizing:border-box!important;min-width:0!important;min-height:100%!important;
+  height:auto!important;padding:42px 30px!important;overflow:hidden!important;
+  border-radius:20px 0 0 20px!important;
+  background:linear-gradient(160deg,#104b32 0%,#17623f 55%,#287b50 100%)!important;
+  color:#fff!important;
+}
+#authScreen.is-cadastro-rota .login-brand-content{
+  display:flex!important;position:relative!important;inset:auto!important;
+  transform:none!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;width:100%!important;max-width:520px!important;
+  margin:auto!important;text-align:center!important;
+}
+#authScreen.is-cadastro-rota .login-brand .login-logo{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;max-width:360px!important;margin:0 auto 22px!important;
+}
+#authScreen.is-cadastro-rota .login-brand .login-logo img{
+  display:block!important;width:100%!important;height:auto!important;
+  max-width:360px!important;max-height:130px!important;object-fit:contain!important;
+}
+#authScreen.is-cadastro-rota .login-brand h1{
+  margin:0!important;color:#fff!important;font-size:clamp(28px,3vw,40px)!important;
+  font-weight:800!important;text-align:center!important;
+}
+#authScreen.is-cadastro-rota .login-brand .login-institution{
+  margin:10px 0 0!important;color:rgba(255,255,255,.92)!important;
+  font-size:18px!important;font-weight:700!important;text-align:center!important;
+}
+#authScreen.is-cadastro-rota .login-brand-context{
+  display:block!important;margin:0 auto 18px!important;color:rgba(255,255,255,.88)!important;
+  text-align:center!important;
+}
+#authScreen.is-cadastro-rota .login-brand-meta{display:block!important;position:absolute!important;left:16px!important;right:16px!important;bottom:18px!important;text-align:center!important}
+#authScreen.is-cadastro-rota .login-panel{
+  display:block!important;box-sizing:border-box!important;min-width:0!important;
+  min-height:0!important;height:auto!important;max-height:none!important;
+  padding:0!important;overflow:visible!important;background:#fff!important;
+}
+#authScreen.is-cadastro-rota .login-form-wrap{
+  display:block!important;box-sizing:border-box!important;width:100%!important;
+  max-width:none!important;height:auto!important;max-height:none!important;
+  margin:0 auto!important;padding:clamp(26px,4vw,48px)!important;overflow:visible!important;
+}
+#authScreen.is-cadastro-rota #authCadastro,
+#authScreen.is-cadastro-rota #formCadastro{
+  display:block!important;height:auto!important;min-height:0!important;
+  max-height:none!important;overflow:visible!important;
+}
+#authScreen.is-cadastro-rota #formCadastro{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  gap:14px!important;margin-top:20px!important;
+}
+#authScreen.is-cadastro-rota #formCadastro .login-field{min-width:0!important;width:100%!important}
+#authScreen.is-cadastro-rota #formCadastro .login-submit{grid-column:1/-1!important;position:static!important;width:100%!important;margin:8px 0 12px!important}
+@media(max-width:760px){
+  #authScreen.login-screen.is-cadastro-rota{padding:10px!important}
+  #authScreen.is-cadastro-rota .login-card{display:flex!important;flex-direction:column!important;width:100%!important;max-width:570px!important}
+  #authScreen.is-cadastro-rota .login-brand{
+    display:flex!important;min-height:180px!important;height:auto!important;
+    padding:24px 20px!important;border-radius:16px 16px 0 0!important;
+  }
+  #authScreen.is-cadastro-rota .login-brand-content{max-width:100%!important}
+  #authScreen.is-cadastro-rota .login-brand .login-logo{max-width:220px!important;margin-bottom:10px!important}
+  #authScreen.is-cadastro-rota .login-brand .login-logo img{max-width:220px!important;max-height:70px!important}
+  #authScreen.is-cadastro-rota .login-brand h1{font-size:25px!important}
+  #authScreen.is-cadastro-rota .login-brand .login-institution{font-size:14px!important;margin-top:4px!important}
+  #authScreen.is-cadastro-rota .login-brand-context{font-size:11px!important;margin-bottom:8px!important}
+  #authScreen.is-cadastro-rota .login-brand-meta{display:none!important}
+  #authScreen.is-cadastro-rota .login-form-wrap{padding:24px 20px 30px!important}
+  #authScreen.is-cadastro-rota #formCadastro{grid-template-columns:minmax(0,1fr)!important}
+  #authScreen.is-cadastro-rota #formCadastro .login-submit{grid-column:1!important}
+}
+</style>
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);
 }
