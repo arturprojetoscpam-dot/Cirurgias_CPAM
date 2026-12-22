@@ -12717,5 +12717,17 @@ body:has(#authScreen.is-cadastro-rota){
 }
 </style>
 
+
+<style id="cpam-regular-agenda-interaction-layer-fix">
+/* Regular Cirurgia: mantém a área de data acima de camadas visuais da própria tela. */
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda{position:relative!important;z-index:12001!important;isolation:isolate!important;pointer-events:auto!important}
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-control,
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-control *,
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda #regularGastroMedico{pointer-events:auto!important}
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-arrow,
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-shortcut-group button,
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-next-slot{position:relative!important;z-index:1!important;cursor:pointer!important}
+#appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda #regularDataPrevista{position:relative!important;z-index:2!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;cursor:pointer!important;-webkit-appearance:auto!important;appearance:auto!important}
+</style>
 </body>
 </html>
