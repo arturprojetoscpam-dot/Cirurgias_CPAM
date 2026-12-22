@@ -3217,7 +3217,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                             link.onload=()=>{clearTimeout(timer);resolve();};link.onerror=()=>{clearTimeout(timer);link.remove();reject(new Error('Não foi possível carregar o estilo do Laudo APAC.'));};document.head.appendChild(link);
                         });
                         if(typeof window.cpamLaudoApacAbrir!=='function')await new Promise((resolve,reject)=>{
-                            const script=document.createElement('script');script.src='/laudo-apac.js?v=20261222-rota-paciente-1';script.async=true;script.dataset.cpamApacRouteModule='1';
+                            const script=document.createElement('script');script.src='/laudo-apac.js?v=20261222-rota-paciente-2';script.async=true;script.dataset.cpamApacRouteModule='1';
                             const timer=setTimeout(()=>{script.remove();reject(new Error('Tempo esgotado ao carregar o módulo Laudo APAC.'));},15000);
                             script.onload=()=>{clearTimeout(timer);if(typeof window.cpamLaudoApacAbrir!=='function'){reject(new Error('O módulo foi baixado, mas não registrou sua função de abertura.'));return;}resolve();};
                             script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('Não foi possível baixar o módulo Laudo APAC.'));};document.body.appendChild(script);
