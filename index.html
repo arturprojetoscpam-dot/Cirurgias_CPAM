@@ -7445,6 +7445,10 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 
 
 <section id="authScreen" class="login-screen hidden">
+  <button id="cpamCadastroVoltarTopo" type="button" aria-label="Voltar ao topo do cadastro"
+    onclick="document.getElementById('authScreen').scrollTo({top:0,behavior:'smooth'})">
+    <i class="fa-solid fa-arrow-up"></i><span>TOPO</span>
+  </button>
   <div class="login-card">
     <aside class="login-brand">
       <div class="login-brand-content login-desktop-identity">
@@ -9377,6 +9381,77 @@ function regularImprimirOrientacoesOrtopedia(dados){
   #authScreen.is-registering .login-panel{padding:0!important}
   #authScreen.is-registering .login-form-wrap{padding:25px 23px 28px!important}
   #authScreen.is-registering .login-brand{min-height:0!important}
+}
+</style>
+
+
+<style id="cpam-registration-scrollbar-top-20261222">
+/* Barra de rolagem explícita para o formulário longo de solicitação de acesso. */
+#authScreen.is-registering{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  max-height:100vh!important;
+  max-height:100dvh!important;
+  overflow-x:hidden!important;
+  overflow-y:scroll!important;
+  overscroll-behavior-y:contain!important;
+  scrollbar-width:auto!important;
+  scrollbar-color:#16834a #e7eee9!important;
+  padding:18px 12px 28px!important;
+}
+#authScreen.is-registering::-webkit-scrollbar{width:13px!important}
+#authScreen.is-registering::-webkit-scrollbar-track{background:#e7eee9!important;border-radius:10px!important}
+#authScreen.is-registering::-webkit-scrollbar-thumb{background:#16834a!important;border:3px solid #e7eee9!important;border-radius:10px!important}
+#authScreen.is-registering::-webkit-scrollbar-thumb:hover{background:#106b3b!important}
+#authScreen.is-registering .login-card{
+  flex:0 0 auto!important;
+  width:min(100%,1200px)!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+}
+#authScreen.is-registering .login-panel,
+#authScreen.is-registering .login-form-wrap,
+#authScreen.is-registering #authCadastro,
+#authScreen.is-registering #formCadastro{
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#cpamCadastroVoltarTopo{
+  display:none;
+  position:fixed;
+  z-index:10020;
+  right:24px;
+  top:14px;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-width:76px;
+  min-height:38px;
+  padding:7px 12px;
+  border:1px solid #b8d9c5;
+  border-radius:999px;
+  background:#fff;
+  color:#126b3b;
+  box-shadow:0 3px 14px rgba(15,60,35,.16);
+  font:700 11px/1 system-ui,sans-serif;
+  cursor:pointer;
+}
+#authScreen.is-registering #cpamCadastroVoltarTopo{display:flex}
+#cpamCadastroVoltarTopo:hover{background:#eaf5ee}
+@media(max-width:850px){
+  #authScreen.is-registering{padding:8px 8px 22px!important}
+  #authScreen.is-registering .login-card{width:100%!important;max-width:560px!important}
+  #cpamCadastroVoltarTopo{right:14px;top:10px}
 }
 </style>
 
