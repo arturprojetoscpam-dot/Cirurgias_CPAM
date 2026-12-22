@@ -9649,6 +9649,52 @@ body.cpam-cadastro-rolagem #cpamCadastroVoltarTopo{
 }
 </style>
 
+
+<style id="cpam-cadastro-scroll-fix-20261222">
+/* Cadastro: devolve a rolagem ao documento, sem depender de um painel fixo com altura limitada. */
+html:has(#authScreen.is-cadastro-rota),
+body:has(#authScreen.is-cadastro-rota){
+  height:auto!important;
+  min-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+body:has(#authScreen.is-cadastro-rota){
+  position:relative!important;
+  overscroll-behavior-y:auto!important;
+}
+#authScreen.login-screen.is-cadastro-rota{
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100vh!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  overflow:visible!important;
+  overflow-x:clip!important;
+  overflow-y:visible!important;
+  padding:clamp(12px,3vh,28px) 14px 34px!important;
+  -webkit-overflow-scrolling:auto!important;
+  overscroll-behavior: auto!important;
+}
+#authScreen.is-cadastro-rota .login-card,
+#authScreen.is-cadastro-rota .login-panel,
+#authScreen.is-cadastro-rota .login-form-wrap,
+#authScreen.is-cadastro-rota #authCadastro,
+#authScreen.is-cadastro-rota #formCadastro{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#authScreen.is-cadastro-rota .login-card{flex:0 0 auto!important;margin:0 auto!important}
+</style>
+
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);
 }
