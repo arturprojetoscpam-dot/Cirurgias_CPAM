@@ -1248,3 +1248,13 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A limpeza ocorre antes de invalidar o carregamento da rota APAC e restaurar a rota do paciente. É restrita ao paciente da rota APAC em andamento.
 - Preservar o fluxo atual do botão de retorno, a inicialização do laudo, os dados do paciente e as demais abas do prontuário.
 - Validar no navegador os dois caminhos: abrir APAC pelo prontuário e voltar pela seta do navegador; repetir usando o botão **Voltar ao prontuário**. Em ambos, o prontuário deve aparecer sem o laudo APAC reabrir.
+
+## 2026-12-22 — Melhorias de UI/UX no Calendário de Gestão de UTI
+
+- O módulo **Gestão de UTI** permanece somente para visualização, alimentado exclusivamente pelos agendamentos eletivos com necessidade de UTI. Não criar ações para cadastrar, editar, excluir ou mover cirurgias.
+- Manter os filtros atuais: origem Regulação, necessidade de UTI, exclusão de cirurgias canceladas/realizadas e vínculo de cirurgia já existente.
+- Calendário com superfícies brancas e cinza muito claro, bordas sutis `#e2e8f0`, cabeçalho dos dias em `#f1f5f9`, texto slate e destaque verde institucional apenas para o dia atual e dias com cirurgias.
+- Dias vazios não exibem traço; dias fora do mês ficam discretos. Mostrar até dois pacientes por dia e um controle **+N ver todos** quando houver mais registros. O chip usa nome curto, preserva nome completo em `title` e abre a consulta.
+- Clique no cabeçalho de qualquer dia abre painel lateral com a programação daquele dia. Clique no paciente abre no mesmo painel os dados da cirurgia: paciente, data, procedimento, médico e telefone. Não substituir por modal central.
+- Impressão do calendário em A4 paisagem; ocultar controles de navegação, Hoje, alternância Semanal/Mensal, navegação semanal e painel lateral. Preservar a grade de sete dias e evitar quebra de cartões entre páginas.
+- Preservar a consulta de dados e o comportamento funcional semanal/mensal. Qualquer ajuste futuro deve ser restrito à apresentação/interação de consulta, sem ampliar permissões operacionais.
