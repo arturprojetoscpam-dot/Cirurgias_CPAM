@@ -7490,7 +7490,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
               <div class="login-input-wrap"><i class="fa-solid fa-key"></i><input id="loginSenha" type="password" required autocomplete="current-password" placeholder="Digite sua senha"><button type="button" onclick="alternarVisibilidadeSenha('loginSenha',this)" class="login-eye" aria-label="Mostrar ou ocultar senha"><i class="fa-solid fa-eye"></i></button></div>
             </div>
             <div class="login-options"><label class="login-remember"><input id="lembrarAcesso" type="checkbox"><span>Lembrar meu acesso</span></label><button type="button" onclick="solicitarRecuperacao()" class="login-forgot">Esqueceu a senha?</button></div>
-            <button id="btnEntrar" type="submit" class="login-submit"><span>ACESSAR SISTEMA</span><i class="fa-solid fa-arrow-right"></i></button>
+            <button id="btnEntrar" type="submit" class="login-submit"><span>Entrar</span><i class="fa-solid fa-arrow-right"></i></button>
           </form>
           <p class="login-privacy"><i class="fa-solid fa-shield-halved"></i> Acesso restrito a usuários autorizados.</p>
           <div class="login-auth-divider"><span>ou</span></div>
@@ -10606,6 +10606,134 @@ async function cpamRemoverPermissaoSelecionada(key){
    linear-gradient(145deg,rgba(5,65,39,.58) 0%,rgba(7,91,52,.48) 52%,rgba(4,57,34,.66) 100%),
    url('/CPAMMENU.webp') center 48%/cover no-repeat!important;
  }
+}
+
+
+
+/* Redesign visual exclusivo da autenticação — preservar IDs, formulários e handlers. */
+#authScreen.login-screen{
+  padding:0!important;
+  background:#f3f7f4!important;
+}
+#authScreen .login-card{
+  width:100%!important;max-width:1440px!important;min-height:100vh!important;
+  min-height:100dvh!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;grid-template-columns:minmax(0,45%) minmax(0,55%)!important;
+}
+#authScreen .login-brand{
+  min-height:100vh!important;min-height:100dvh!important;
+  padding:clamp(30px,4vw,62px)!important;
+}
+#authScreen .login-brand-content{max-width:470px!important;margin:auto 0}
+#authScreen .login-logo{width:min(100%,310px)!important}
+#authScreen .login-logo img{max-height:92px!important}
+#authScreen .login-institution{
+  margin-top:28px!important;font-size:10px!important;letter-spacing:1.7px!important;
+}
+#authScreen .login-brand h1{
+  margin-top:17px!important;font-size:clamp(27px,2.6vw,36px)!important;
+  line-height:1.2!important;font-weight:750!important;letter-spacing:-.8px!important;
+}
+#authScreen .login-description{max-width:390px!important;margin-top:16px!important;font-size:14px!important;line-height:1.7!important}
+#authScreen .login-features{gap:13px!important;margin-top:25px!important}
+#authScreen .login-features li{font-size:12px!important}
+#authScreen .login-brand-footer{margin-top:30px!important;padding-top:14px!important;font-size:10px!important}
+#authScreen .login-brand-footer span:last-child{display:none!important}
+#authScreen .login-panel{
+  min-height:100vh!important;min-height:100dvh!important;
+  justify-content:center!important;background:#f7faf8!important;padding:34px!important;
+}
+#authScreen .login-form-wrap{
+  width:100%!important;max-width:450px!important;margin:auto!important;
+  padding:clamp(28px,4vw,48px)!important;background:#fff!important;
+  border:1px solid #e4ece6!important;border-radius:22px!important;
+  box-shadow:0 18px 55px rgba(22,65,42,.08)!important;
+}
+#authScreen #authLogin>.login-restricted,
+#authScreen #authLogin>.login-status,
+#authScreen #authLogin>.login-privacy{display:none!important}
+#authScreen .login-title{
+  margin-top:0!important;color:#173b2a!important;
+  font-size:clamp(27px,2.5vw,32px)!important;font-weight:750!important;
+  letter-spacing:-.9px!important;
+}
+#authScreen .login-subtitle{margin-top:8px!important;color:#64746a!important;font-size:14px!important}
+#authScreen .login-form{gap:17px!important;margin-top:26px!important}
+#authScreen .login-field label{margin-bottom:7px!important;color:#30483a!important;font-size:13px!important}
+#authScreen .login-input-wrap{
+  height:50px!important;border:1px solid #d8e3db!important;
+  border-radius:10px!important;background:#fff!important;
+}
+#authScreen .login-input-wrap:focus-within{
+  border-color:#28734b!important;box-shadow:0 0 0 3px rgba(40,115,75,.12)!important;
+}
+#authScreen .login-input-wrap>i:first-child{width:42px!important;flex-basis:42px!important;color:#71877a!important}
+#authScreen .login-input-wrap input{font-size:15px!important}
+#authScreen .login-input-wrap input::placeholder{font-size:13px!important}
+#authScreen .login-eye{width:42px!important;flex-basis:42px!important}
+#authScreen .login-remember,#authScreen .login-forgot{font-size:12px!important}
+#authScreen .login-submit{
+  min-height:50px!important;height:50px!important;border-radius:10px!important;
+  background:#176b43!important;font-size:13px!important;letter-spacing:.25px!important;
+  box-shadow:0 6px 15px rgba(23,107,67,.15)!important;
+}
+#authScreen .login-submit:hover{background:#125638!important}
+#authScreen .login-auth-divider{margin:18px 0 12px!important;color:#87958b!important}
+#authScreen .login-google-btn{
+  min-height:44px!important;border:1px solid #dfe7e1!important;
+  border-radius:10px!important;background:#fff!important;color:#405348!important;
+  box-shadow:none!important;font-size:13px!important;
+}
+#authScreen .login-register-switch{margin-top:16px!important;color:#718077!important;font-size:12px!important}
+#authScreen .login-register-switch button{color:#176b43!important;font-weight:750!important}
+#authScreen .login-panel-footer{
+  width:100%!important;max-width:450px!important;margin:20px auto 0!important;
+  padding:0!important;border:0!important;background:transparent!important;
+  color:#839087!important;font-size:10px!important;
+}
+#authScreen .login-panel-footer span{gap:6px!important}
+#authScreen .login-mobile-brand-card{display:none!important}
+@media(max-width:850px){
+  #authScreen.login-screen{align-items:flex-start!important;padding:16px!important;overflow-y:auto!important}
+  #authScreen .login-card{
+    width:100%!important;max-width:560px!important;min-height:0!important;
+    margin:auto!important;grid-template-columns:1fr!important;
+    border-radius:20px!important;overflow:hidden!important;
+    box-shadow:0 16px 48px rgba(15,55,34,.12)!important;
+  }
+  #authScreen .login-brand{
+    min-height:0!important;padding:28px 30px 22px!important;
+  }
+  #authScreen .login-brand-content{max-width:none!important;margin:0!important}
+  #authScreen .login-logo{width:min(100%,270px)!important}
+  #authScreen .login-logo img{max-height:76px!important}
+  #authScreen .login-institution{margin-top:16px!important}
+  #authScreen .login-brand h1{margin-top:10px!important;font-size:24px!important}
+  #authScreen .login-description{margin-top:9px!important;font-size:12px!important}
+  #authScreen .login-features{grid-template-columns:1fr 1fr!important;gap:9px 14px!important;margin-top:15px!important}
+  #authScreen .login-features li{font-size:11px!important}
+  #authScreen .login-brand-footer{margin-top:18px!important;padding-top:10px!important}
+  #authScreen .login-panel{
+    min-height:0!important;padding:20px!important;background:#f7faf8!important;
+  }
+  #authScreen .login-form-wrap{
+    max-width:none!important;padding:27px 24px!important;border-radius:15px!important;
+    box-shadow:none!important;
+  }
+  #authScreen .login-panel-footer{margin-top:14px!important;flex-direction:row!important;justify-content:center!important;flex-wrap:wrap!important}
+}
+@media(max-width:480px){
+  #authScreen.login-screen{padding:8px!important}
+  #authScreen .login-card{border-radius:15px!important}
+  #authScreen .login-brand{padding:22px 20px 17px!important}
+  #authScreen .login-logo{width:min(100%,225px)!important}
+  #authScreen .login-brand h1{font-size:21px!important}
+  #authScreen .login-features{grid-template-columns:1fr!important;gap:8px!important}
+  #authScreen .login-brand-footer{font-size:9px!important}
+  #authScreen .login-panel{padding:12px!important}
+  #authScreen .login-form-wrap{padding:23px 18px!important}
+  #authScreen .login-title{font-size:25px!important}
+  #authScreen .login-panel-footer{flex-direction:column!important;align-items:center!important}
 }
 
 </style>
