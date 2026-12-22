@@ -1087,3 +1087,5 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Preservar o contexto do paciente já aberto em `window.cpamApacPacienteAtual` / `pacienteHistoricoAtual`.
 - Esta regra se aplica exclusivamente ao prontuário cirúrgico (`cpamProntuarioAbrirTela('apac')`). Não alterar o fluxo, as telas ou as funções do prontuário Gastro para corrigir este problema.
 - Não modificar tabelas, registros clínicos, políticas RLS ou dados existentes como parte de uma correção de carregamento.
+
+- A função `cpamLaudoApacAbrir()` deve exibir a lista de documentos sem carregar previamente `laudo-apac-modelo.html`. O modelo original é dependência apenas das ações de criar/abrir/editar um documento. Não bloquear a entrada na aba por falha ou demora do modelo de impressão.
