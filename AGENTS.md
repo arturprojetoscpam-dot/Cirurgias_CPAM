@@ -1292,3 +1292,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Mantidos altura dos chips, espaçamentos, cores por volume, quantidade de pacientes exibidos, truncamento, títulos/aria-labels, eventos de clique, painel lateral e demais comportamentos do calendário.
 - Escopo exclusivo: regras CSS de `.uti-patient-link` dentro de `#secUTI` em `index.html`. Nenhum JavaScript, dado, consulta ou regra operacional foi alterado.
 - Validação estática: confirmadas as duas regras CSS-alvo e suas substituições únicas. A conferência visual final depende de abrir o calendário após a publicação em desktop e mobile.
+
+
+## 2026-12-22 — Refinamento da fonte dos nomes no calendário UTI
+
+- Após retorno visual, fonte dos nomes na regra geral/desktop reduzida de 9 px para 8 px.
+- Mobile mantido exatamente como estava (7,5 px na visualização mensal), conforme solicitado.
+- Nenhuma alteração em dimensões dos chips, cores, dados, JavaScript, navegação ou interações.
