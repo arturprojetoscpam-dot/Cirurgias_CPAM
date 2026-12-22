@@ -1158,3 +1158,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - O controlador verifica se a mesma requisição e rota continuam ativas após cada etapa assíncrona e antes de iniciar o módulo.
 - Se a inicialização do módulo terminar depois da navegação de retorno, o controlador oculta a seção APAC e limpa o conteúdo tardio; erros de uma requisição já cancelada não alteram a tela atual.
 - Não altera dados do paciente, documentos APAC, consultas ou regras clínicas.
+
+
+## 2026-12-22 — Retorno direto da rota própria do Laudo APAC
+- O botão **Voltar ao prontuário** encerra a rota APAC com `window.location.replace('/pacientes/id/<id>')`, em vez de depender da navegação SPA e de `resolverRotaAtual()` no mesmo documento.
+- Antes da navegação, remove `cpam_prontuario_aba_<pacienteId>` do `sessionStorage`, para que a restauração do prontuário utilize a aba inicial **Cirurgias**.
+- A navegação real descarta a instância da tela APAC e qualquer callback assíncrono antigo que pudesse voltar a renderizá-la. Não altera dados nem documentos do paciente.
+- O `index.html` recebe uma nova versão de cache para carregar a correção.
