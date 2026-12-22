@@ -3146,6 +3146,8 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             const paciente=pacienteHistoricoAtual||window.cpamApacPacienteAtual;
             if(!paciente?.id){definirRota('/pesquisar-paciente',false);resolverRotaAtual();return;}
             window.cpamApacModoRotaPaciente=false;
+            document.getElementById('secLaudoApac')?.classList.add('hidden');
+            const conteudoApac=document.getElementById('cpamApacConteudo');if(conteudoApac)conteudoApac.replaceChildren();
             definirRota('/pacientes/id/'+encodeURIComponent(paciente.id),true);resolverRotaAtual();
         };
         function resolverRotaAtual(){
@@ -3238,7 +3240,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 if(rota.legado){void abrirCadastroPaciente(rota.id,true);return;}
                 // A rota do paciente deve ser restaurada isoladamente: nenhuma outra tela,
                 // inclusive o Acesso Rápido, pode permanecer visível após um F5.
-                ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secUTI','secGastro','secControleBiopsias'].forEach(id=>{
+                ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secLaudoApac','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secUTI','secGastro','secControleBiopsias'].forEach(id=>{
                     const tela=document.getElementById(id);if(tela)tela.classList.add('hidden');
                 });
                 const inicio=document.getElementById('secInicio');if(inicio)inicio.style.setProperty('display','none','important');
