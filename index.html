@@ -12666,6 +12666,27 @@ body:has(#authScreen.is-cadastro-rota){
     padding-top:24px!important;
   }
 }
+
+<style id="cpam-cadastro-mobile-single-header-20261222">
+/* Cadastro mobile: remove somente a coluna institucional superior.
+   Preserva o card verde arredondado interno; desktop permanece inalterado. */
+@media screen and (max-width:850px){
+  #authScreen:has(#authCadastro:not(.hidden)) .login-brand{
+    display:none!important;
+  }
+  #authScreen:has(#authCadastro:not(.hidden)) .login-mobile-brand-card{
+    display:flex!important;
+    margin-top:0!important;
+  }
+  #authScreen:has(#authCadastro:not(.hidden)) .login-panel-vertical-cpam{
+    display:none!important;
+  }
+  #authScreen:has(#authCadastro:not(.hidden)) .login-form-wrap{
+    padding-top:0!important;
+  }
+}
+</style>
+
 </style>
 
 </body>
