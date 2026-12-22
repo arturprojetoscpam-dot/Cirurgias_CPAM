@@ -8277,7 +8277,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     <button type="button" onclick="regularNavegarData(-1)" class="cpam-date-arrow cpam-date-back" aria-label="Data anterior"><i class="fa-solid fa-chevron-left"></i><span>Data anterior</span></button>
     <div class="cpam-date-selected">
       <span class="cpam-date-selected-label">DATA SELECIONADA</span>
-      <input id="regularDataPrevista" type="date" class="campo-cirurgia cpam-date-input !h-11 !px-2 !text-base !font-bold !text-center text-slate-900" required disabled onchange="regularDataManualAlterada()" aria-disabled="true">
+      <input id="regularDataPrevista" type="date" class="campo-cirurgia cpam-date-input !h-11 !px-2 !text-base !font-bold !text-center text-slate-900" required autocomplete="off" onchange="regularDataManualAlterada()" aria-disabled="false">
       <button type="button" onclick="regularBuscarProximaDataDisponivel(true)" class="cpam-next-slot"><i class="fa-solid fa-calendar-check mr-1"></i>Encontrar próxima data</button>
     </div>
     <button type="button" onclick="regularNavegarData(1)" class="cpam-date-arrow cpam-date-forward" aria-label="Próxima data"><i class="fa-solid fa-chevron-right"></i><span>Próxima data</span></button>
@@ -8995,7 +8995,8 @@ function regularMostrarAvisoMedicoObrigatorio(){
 function regularAtualizarNavegacaoData(){
  const input=document.getElementById('regularDataPrevista');if(!input)return;input.removeAttribute('min');
  const data=input.value,medicoId=document.getElementById('regularGastroMedico')?.value,config=regularAgendaConfigsCache.find(x=>x.profissional_id===medicoId);
- const habilitar=!!medicoId;input.disabled=!habilitar;input.setAttribute('aria-disabled',String(!habilitar));
+ // O campo de data é sempre editável; a obrigatoriedade do médico é validada no salvamento.
+ input.disabled=false;input.removeAttribute('disabled');input.setAttribute('aria-disabled','false');
  const avisoMedico=document.getElementById('regularDataErroMedico');if(avisoMedico)avisoMedico.classList.toggle('hidden',!!medicoId);
  const seletorMedico=document.getElementById('regularGastroMedico');if(seletorMedico){seletorMedico.classList.toggle('cpam-doctor-required',!medicoId);seletorMedico.setAttribute('aria-invalid',String(!medicoId));}
  const agenda=document.querySelector('#appShell .cpam-regular-agenda');
@@ -10055,7 +10056,7 @@ async function regularImprimirAgendamento(dados){
  const botaoImprimir=w.document.getElementById("printButton");
  if(botaoImprimir)botaoImprimir.addEventListener("click",()=>{w.focus();w.print();});
 }
-        function regularDataManualAlterada(){const input=document.getElementById('regularDataPrevista');if(!document.getElementById('regularGastroMedico')?.value){if(input)input.value='';regularAtualizarNavegacaoData();return;}regularAtualizarNavegacaoData();regularAtualizarResumoProcedimento();}
+        function regularDataManualAlterada(){const input=document.getElementById('regularDataPrevista');if(!input)return;input.disabled=false;input.removeAttribute('disabled');regularAtualizarNavegacaoData();if(document.getElementById('regularGastroMedico')?.value)regularAtualizarResumoProcedimento();}
 function regularNavegarData(dias){
  const input=document.getElementById('regularDataPrevista');if(!input)return;
  if(!document.getElementById('regularGastroMedico')?.value){regularMostrarAvisoMedicoObrigatorio();return;}
