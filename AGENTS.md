@@ -1078,3 +1078,12 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Carregar scripts clínicos sequencialmente, com timeout explícito e verificação de que o módulo APAC registrou sua função pública. Isso evita deixar o usuário indefinidamente em “Preparando o módulo Laudo APAC...”.
 - O loader só considera os módulos prontos quando `cpamLaudoApacAbrir` existe; se o estado de carregamento anterior estiver inconsistente, refaz a carga com nova versão de cache.
 - Escopo restrito ao prontuário cirúrgico. Não alterar Gastro, documentos salvos, banco de dados ou permissões.
+
+## Correção do carregamento do Laudo APAC no prontuário cirúrgico — 22/12/2026
+
+- A aba **Laudo APAC** do prontuário acessado pela Pesquisa de Pacientes deve carregar diretamente apenas `/laudo-apac.js`.
+- Não fazer a abertura dessa aba aguardar o carregamento em cadeia de checklist, evolução, internação, receituário e controle de biópsias. Esses módulos não são dependências do Laudo APAC.
+- O carregamento isolado deve possuir timeout, tratamento de erro visível e possibilidade de nova tentativa na própria aba.
+- Preservar o contexto do paciente já aberto em `window.cpamApacPacienteAtual` / `pacienteHistoricoAtual`.
+- Esta regra se aplica exclusivamente ao prontuário cirúrgico (`cpamProntuarioAbrirTela('apac')`). Não alterar o fluxo, as telas ou as funções do prontuário Gastro para corrigir este problema.
+- Não modificar tabelas, registros clínicos, políticas RLS ou dados existentes como parte de uma correção de carregamento.
