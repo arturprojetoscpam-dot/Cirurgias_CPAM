@@ -9695,6 +9695,51 @@ body:has(#authScreen.is-cadastro-rota){
 #authScreen.is-cadastro-rota .login-card{flex:0 0 auto!important;margin:0 auto!important}
 </style>
 
+
+<style id="cpam-cadastro-scroll-fix-2-20261222">
+/* Solução definitiva: a própria tela de autenticação passa a ser o contêiner rolável. */
+html,body{
+  overscroll-behavior-y:auto!important;
+}
+#authScreen.login-screen.is-cadastro-rota{
+  position:fixed!important;
+  inset:0!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-x:hidden!important;
+  overflow-y:scroll!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:contain!important;
+  touch-action:pan-y!important;
+  padding:16px 14px 40px!important;
+}
+#authScreen.is-cadastro-rota .login-card{
+  display:block!important;
+  position:relative!important;
+  box-sizing:border-box!important;
+  width:min(100%,570px)!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+}
+#authScreen.is-cadastro-rota .login-panel,
+#authScreen.is-cadastro-rota .login-form-wrap,
+#authScreen.is-cadastro-rota #authCadastro,
+#authScreen.is-cadastro-rota #formCadastro{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+</style>
+
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);
 }
