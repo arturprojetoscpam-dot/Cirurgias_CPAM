@@ -510,7 +510,35 @@
         if(valido==='biopsias')cpamProntuarioRenderizarBiopsias();
         if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
         if(valido==='internacao'&&typeof window.cpamLaudoInternacaoAbrir==='function')window.cpamLaudoInternacaoAbrir();
-        if(valido==='apac'&&typeof window.cpamLaudoApacAbrir==='function')window.cpamLaudoApacAbrir();
+        if(valido==='apac'){
+            const alvo=document.getElementById('cpamProntuarioPaneApac');
+            if(alvo)alvo.innerHTML='<div class="cpam-evo-list-loading"><i class="fa-solid fa-spinner fa-spin"></i><span>Preparando o módulo Laudo APAC...</span></div>';
+            void (async()=>{
+                try{
+                    if(typeof window.cpamLaudoApacAbrir!=='function'){
+                        if(!window.__cpamApacModuleLoadPromise){
+                            window.__cpamApacModuleLoadPromise=new Promise((resolve,reject)=>{
+                                const script=document.createElement('script');
+                                script.src='/laudo-apac.js?v=20261222-02';
+                                script.async=true;
+                                script.onload=()=>{
+                                    if(typeof window.cpamLaudoApacAbrir==='function')resolve();
+                                    else reject(new Error('O arquivo APAC foi carregado, mas não registrou a função de abertura.'));
+                                };
+                                script.onerror=()=>reject(new Error('Não foi possível baixar o módulo Laudo APAC.'));
+                                document.body.appendChild(script);
+                            }).catch(error=>{window.__cpamApacModuleLoadPromise=null;throw error;});
+                        }
+                        await window.__cpamApacModuleLoadPromise;
+                    }
+                    if(typeof window.cpamLaudoApacAbrir!=='function')throw new Error('A função de abertura do Laudo APAC não está disponível.');
+                    await window.cpamLaudoApacAbrir();
+                }catch(error){
+                    console.error('CPAM: falha ao abrir a aba Laudo APAC:',error);
+                    if(alvo)alvo.innerHTML='<div class="cpam-evo-list-error"><strong>Não foi possível abrir o Laudo APAC.</strong><p>'+cpamEvoEsc(error.message||'Falha ao inicializar o módulo.')+'</p><p>Atualize o prontuário e tente novamente. Os documentos salvos foram preservados.</p></div>';
+                }
+            })();
+        }
         if(valido==='receituario'){
             const alvo=document.getElementById('cpamProntuarioPaneReceituario');
             if(typeof window.cpamReceituarioAbrir==='function'){
