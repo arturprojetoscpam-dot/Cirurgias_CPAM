@@ -969,3 +969,10 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - O título “Acesse sua conta” deve permanecer mais discreto que a marca, enquanto os rótulos “Usuário” e “Senha” e o texto digitado nos campos devem ter tamanho legível (rótulos ~13–14px e entrada ~15px).
 - Ajustar espaçamentos e dimensões conforme a altura e largura da tela. Em telas menores, priorizar que todos os campos, opções e ações fiquem visíveis; se a altura disponível não comportar todo o conteúdo, permitir rolagem vertical sem cortar controles.
 - Preservar o escopo exclusivo em `#authScreen` e não alterar IDs, handlers, lógica de autenticação ou outros módulos.
+
+## 2026-12-21 — Login em duas metades, inspirado no Facebook
+- O login desktop usa a viewport inteira dividida em duas colunas iguais: metade esquerda verde institucional com a logo CPAM centralizada; metade direita branca com o formulário de acesso centralizado.
+- A tela de entrada apresenta o título “Entrar no Bloco Cirúrgico - CPAM” e campos Usuário/Senha ampliados, com espaçamento generoso e botão Entrar destacado.
+- Abaixo dos campos, manter discretos os recursos existentes de lembrar acesso e recuperar senha; preservar também Google, criação de conta, cadastro, primeiro acesso Google, recuperação e redefinição de senha.
+- Em telas estreitas, empilhar as metades verticalmente, com faixa verde superior e formulário abaixo, mantendo rolagem quando necessário.
+- CSS novo somente sob #authScreen; não alterar handlers, IDs, autenticação, sessão, #appShell, módulos, dados, Supabase ou RLS. Esta regra substitui o requisito visual anterior de card branco único centralizado para o login desktop.
