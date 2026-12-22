@@ -12685,6 +12685,29 @@ body:has(#authScreen.is-cadastro-rota){
     padding-top:0!important;
   }
 }
+
+/* Regra final de segurança: a coluna lateral institucional nunca aparece no mobile.
+   O cabeçalho próprio do mobile é o card arredondado dentro do formulário. */
+@media screen and (max-width:850px){
+  #authScreen .login-card > .login-brand{
+    display:none!important;
+    visibility:hidden!important;
+    width:0!important;
+    height:0!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:0!important;
+    overflow:hidden!important;
+  }
+  #authScreen .login-card > .login-panel{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+  }
+  #authScreen .login-mobile-brand-card{
+    display:flex!important;
+  }
+}
 </style>
 
 </body>
