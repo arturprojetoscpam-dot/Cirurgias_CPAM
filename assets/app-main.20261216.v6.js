@@ -158,7 +158,10 @@
             if(cpamRecoveryRedirect){
                 if(data.session&&data.session.user){mostrarNovaSenha();}
                 else{cpamRecoveryRedirect=false;mostrarLogin();mostrarMensagemAuth('O link de recuperação é inválido ou expirou. Solicite um novo link.');}
-            }else if(data.session&&data.session.user){await ativarSessao(data.session.user);}else mostrarLogin();
+            }else if(data.session&&data.session.user){await ativarSessao(data.session.user);}
+            else if(caminhoAtual()==='/cadastro'){mostrarCadastro(false);}
+            else if(caminhoAtual()==='/cadastro/confirmado'){mostrarCadastroConcluido('', '', false);}
+            else mostrarLogin();
         });
 
         function mostrarMensagemAuth(mensagem,sucesso){
@@ -187,7 +190,7 @@
             }
         }
         function mostrarLogin(atualizarHistorico=true){
-            document.getElementById('authScreen').classList.remove('is-registering');
+            document.getElementById('authScreen').classList.remove('is-registering','is-cadastro-rota');
             document.getElementById('authScreen').scrollTop=0;
             if(typeof cpamTelasInicializadas!=='undefined'){cpamTelasInicializadas.clear();cpamScrollTelas.clear();cpamCacheTelasUsuarioId=null;cpamUltimoDestinoVisivel=null;}
             cpamClearSessionControl();
@@ -284,17 +287,31 @@ async function cpamCarregarModulosClinicos(){
 
         let verificacaoNicknameCadastroEmAndamento=false;
         let usuarioGoogleAguardandoNickname=null;
-        function mostrarCadastro(){
-            document.getElementById('authScreen').classList.add('is-registering');
-            document.getElementById('authScreen').scrollTop=0;
-            ocultarMensagemAuth();
+        function mostrarCadastro(atualizarHistorico=true){
+            if(atualizarHistorico)definirRota('/cadastro',false);
+            const tela=document.getElementById('authScreen');
+            tela.classList.remove('hidden','is-registering');
+            tela.classList.add('is-cadastro-rota');
+            tela.scrollTop=0;
+            document.getElementById('appShell').classList.add('hidden');
             document.getElementById('authLogin').classList.add('hidden');
             document.getElementById('authNovaSenha').classList.add('hidden');
             document.getElementById('authRecuperarSenha').classList.add('hidden');
             document.getElementById('authGoogleNickname').classList.add('hidden');
+            document.getElementById('authCadastroSucesso').classList.add('hidden');
             document.getElementById('authCadastro').classList.remove('hidden');
-            document.getElementById('authScreen').classList.remove('hidden');
+            ocultarMensagemAuth();
+        }
+        function mostrarCadastroConcluido(nome='',email='',atualizarHistorico=true){
+            if(atualizarHistorico)definirRota('/cadastro/confirmado',true);
+            const tela=document.getElementById('authScreen');
+            tela.classList.remove('hidden','is-registering');
+            tela.classList.add('is-cadastro-rota');
+            tela.scrollTop=0;
             document.getElementById('appShell').classList.add('hidden');
+            ['authLogin','authCadastro','authNovaSenha','authRecuperarSenha','authGoogleNickname'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+            document.getElementById('authCadastroSucesso').classList.remove('hidden');
+            ocultarMensagemAuth();
         }
         function mostrarConfiguracaoNicknameGoogle(usuario){
             usuarioGoogleAguardandoNickname=usuario;
@@ -516,8 +533,7 @@ async function cpamCarregarModulosClinicos(){
                 if(!data?.user)throw new Error('O serviço de autenticação não confirmou a criação da conta. Tente novamente.');
                 if(data.session)await supabaseClient.auth.signOut();
                 document.getElementById('formCadastro').reset();
-                mostrarLogin();
-                abrirModalCadastroConcluido(nome,email);
+                mostrarCadastroConcluido(nome,email);
             }catch(error){
                 console.error('Falha ao enviar solicitação de cadastro:',error);
                 mostrarMensagemAuth(mensagemErroCadastro(error));
@@ -2969,6 +2985,16 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         }
         function resolverRotaAtual(){
             const caminho=caminhoAtual();
+            if(caminho==='/cadastro'){
+                if(perfilAtual){definirRota('/inicio',true);navegarSistema('inicio',false);}
+                else mostrarCadastro(false);
+                return;
+            }
+            if(caminho==='/cadastro/confirmado'){
+                if(perfilAtual){definirRota('/inicio',true);navegarSistema('inicio',false);}
+                else mostrarCadastroConcluido('', '', false);
+                return;
+            }
             // Em qualquer rota interna diferente da página inicial, o Acesso Rápido deve ficar oculto.
             if(perfilAtual && caminho!=='/' && caminho!=='/login' && caminho!=='/inicio'){
                 const inicio=document.getElementById('secInicio');
