@@ -1165,3 +1165,9 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Antes da navegação, remove `cpam_prontuario_aba_<pacienteId>` do `sessionStorage`, para que a restauração do prontuário utilize a aba inicial **Cirurgias**.
 - A navegação real descarta a instância da tela APAC e qualquer callback assíncrono antigo que pudesse voltar a renderizá-la. Não altera dados nem documentos do paciente.
 - O `index.html` recebe uma nova versão de cache para carregar a correção.
+
+
+## 2026-12-22 — Destaque do nome do paciente no Laudo APAC
+- O cabeçalho da tela APAC apresenta o nome do paciente em bloco de identificação próprio, com fonte ampliada, peso forte, fundo verde institucional suave e borda lateral verde.
+- O número do prontuário permanece abaixo, em hierarquia visual secundária. O destaque se adapta a nomes longos e telas pequenas.
+- Atualizadas as versões de cache dos arquivos `laudo-apac.js`, `laudo-apac.css` e do controlador principal.
