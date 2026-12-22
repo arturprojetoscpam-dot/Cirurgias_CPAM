@@ -1171,3 +1171,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - O cabeçalho da tela APAC apresenta o nome do paciente em bloco de identificação próprio, com fonte ampliada, peso forte, fundo verde institucional suave e borda lateral verde.
 - O número do prontuário permanece abaixo, em hierarquia visual secundária. O destaque se adapta a nomes longos e telas pequenas.
 - Atualizadas as versões de cache dos arquivos `laudo-apac.js`, `laudo-apac.css` e do controlador principal.
+
+
+## 2026-12-22 — Liberação imediata da data na Regular Cirurgia
+- Ao selecionar o médico responsável, o campo `regularDataPrevista` deve ser habilitado imediatamente; a consulta assíncrona da escala não pode bloquear a edição manual da data.
+- A escala do profissional continua sendo carregada e, quando disponível, pode ajustar a data inicial para o próximo dia configurado. Se a consulta falhar, manter o campo habilitado e permitir a escolha manual; a validação de disponibilidade no salvamento continua ativa.
+- Ignorar o retorno assíncrono se o usuário já tiver trocado de médico ou alterado manualmente a data durante a consulta, evitando sobrescrever a escolha mais recente.
+- Escopo restrito à função `regularAoSelecionarMedico()` em `index.html`; sem alterações em dados, tabelas, permissões, regras de disponibilidade ou outros módulos.
