@@ -187,6 +187,7 @@
             }
         }
         function mostrarLogin(atualizarHistorico=true){
+            document.getElementById('authScreen').classList.remove('is-registering');
             if(typeof cpamTelasInicializadas!=='undefined'){cpamTelasInicializadas.clear();cpamScrollTelas.clear();cpamCacheTelasUsuarioId=null;cpamUltimoDestinoVisivel=null;}
             cpamClearSessionControl();
             usuarioAtual=null;perfilAtual=null;todosRegistros=[];registrosFiltrados=[];
@@ -283,6 +284,7 @@ async function cpamCarregarModulosClinicos(){
         let verificacaoNicknameCadastroEmAndamento=false;
         let usuarioGoogleAguardandoNickname=null;
         function mostrarCadastro(){
+            document.getElementById('authScreen').classList.add('is-registering');
             ocultarMensagemAuth();
             document.getElementById('authLogin').classList.add('hidden');
             document.getElementById('authNovaSenha').classList.add('hidden');
