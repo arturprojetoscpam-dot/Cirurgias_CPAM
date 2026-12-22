@@ -8555,18 +8555,18 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     <div class="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
       <div class="flex flex-wrap items-center gap-2">
         <div class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
-          <button id="utiMesAnterior" type="button" class="no-print" aria-label="Mês anterior" class="h-9 w-9 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800"><i class="fa-solid fa-chevron-left"></i></button>
+          <button id="utiMesAnterior" type="button" class="no-print h-9 w-9 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left"></i></button>
           <div class="min-w-[175px] px-2 text-center"><h3 id="utiMesTitulo" class="text-base font-extrabold text-slate-900">—</h3><p id="utiMesResumo" class="text-[10px] text-slate-500">—</p></div>
-          <button id="utiProximoMes" type="button" class="no-print" aria-label="Próximo mês" class="h-9 w-9 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800"><i class="fa-solid fa-chevron-right"></i></button>
+          <button id="utiProximoMes" type="button" class="no-print h-9 w-9 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800" aria-label="Próximo mês"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
-        <button id="utiIrHoje" type="button" class="no-print" class="min-h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-emerald-300 hover:text-emerald-800">Hoje</button>
+        <button id="utiIrHoje" type="button" class="no-print min-h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-emerald-300 hover:text-emerald-800">Hoje</button>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1"><button id="utiVisaoSemanal" type="button" class="no-print" class="rounded-lg bg-emerald-800 px-3 py-2 text-xs font-bold text-white">Semanal</button><button id="utiVisaoMensal" type="button" class="no-print" class="rounded-lg px-3 py-2 text-xs font-bold text-slate-600 hover:bg-white">Mensal</button></div>
-        <button id="utiImprimir" type="button" class="no-print" class="inline-flex min-h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-print"></i>Imprimir</button>
+        <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1"><button id="utiVisaoSemanal" type="button" class="no-print rounded-lg bg-emerald-800 px-3 py-2 text-xs font-bold text-white">Semanal</button><button id="utiVisaoMensal" type="button" class="no-print rounded-lg px-3 py-2 text-xs font-bold text-slate-600 hover:bg-white">Mensal</button></div>
+        <button id="utiImprimir" type="button" class="no-print inline-flex min-h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-print"></i>Imprimir</button>
       </div>
     </div>
-    <div id="utiSemanaNav" class="mt-3 hidden items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"><button id="utiSemanaAnterior" type="button" class="no-print" class="text-xs font-semibold text-slate-600 hover:text-emerald-800">← Semana anterior</button><span id="utiSemanaRotulo" class="text-[10px] font-extrabold uppercase tracking-wide text-slate-700">—</span><button id="utiProximaSemana" type="button" class="no-print" class="text-xs font-semibold text-slate-600 hover:text-emerald-800">Próxima semana →</button></div>
+    <div id="utiSemanaNav" class="no-print mt-3 hidden items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"><button id="utiSemanaAnterior" type="button" class="no-print text-xs font-semibold text-slate-600 hover:text-emerald-800">← Semana anterior</button><span id="utiSemanaRotulo" class="text-[10px] font-extrabold uppercase tracking-wide text-slate-700">—</span><button id="utiProximaSemana" type="button" class="no-print text-xs font-semibold text-slate-600 hover:text-emerald-800">Próxima semana →</button></div>
     <div id="utiCalendario" class="uti-calendar-scroll mt-3" aria-live="polite"><div class="py-12 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Carregando programação de UTI...</div></div>
     <p class="mt-3 text-[10px] text-slate-500"><i class="fa-solid fa-circle-info mr-1 text-emerald-700"></i>Os nomes dos pacientes são clicáveis para consulta dos dados básicos da cirurgia. Este calendário não confirma disponibilidade de leitos.</p>
   </section>
