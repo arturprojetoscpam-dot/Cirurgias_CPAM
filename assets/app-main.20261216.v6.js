@@ -263,42 +263,53 @@
 /* Carrega os módulos clínicos somente depois da autenticação. */
 let cpamModulosClinicosPromise=null;
 async function cpamCarregarModulosClinicos(){
-  if(window.__cpamModulosClinicosCarregados)return;
+  if(window.__cpamModulosClinicosCarregados&&typeof window.cpamLaudoApacAbrir==='function')return;
+  if(window.__cpamModulosClinicosCarregados&&typeof window.cpamLaudoApacAbrir!=='function'){
+    window.__cpamModulosClinicosCarregados=false;
+    cpamModulosClinicosPromise=null;
+  }
   if(cpamModulosClinicosPromise)return cpamModulosClinicosPromise;
   cpamModulosClinicosPromise=(async()=>{
-    const estilos=['/evolucao-medica.css?v=20261201-4','/laudo-internacao.css?v=20261208-03','/laudo-apac.css?v=20261221-01'];
+    const estilos=['/evolucao-medica.css?v=20261201-4','/laudo-internacao.css?v=20261208-03','/laudo-apac.css?v=20261222-apac-loader-6'];
     await Promise.all(estilos.map(href=>new Promise((resolve,reject)=>{
       if(document.querySelector('link[data-cpam-modulo-style="'+href+'"]'))return resolve();
       const link=document.createElement('link');
       link.rel='stylesheet';link.href=href;link.dataset.cpamModuloStyle=href;
-      link.onload=resolve;link.onerror=()=>{link.remove();reject(new Error('Falha ao carregar estilo clínico: '+href));};
+      let timer=setTimeout(()=>{link.remove();reject(new Error('Tempo esgotado ao carregar estilo clínico: '+href));},12000);
+      link.onload=()=>{clearTimeout(timer);resolve()};
+      link.onerror=()=>{clearTimeout(timer);link.remove();reject(new Error('Falha ao carregar estilo clínico: '+href));};
       document.head.appendChild(link);
     })));
     const scripts=[
       '/evolucao-medica.js?v=20261222-apac-pane-2',
       '/checklist-cirurgia-segura.js?v=20261220-04',
       '/laudo-internacao.js?v=20261209-06',
-      '/laudo-apac.js?v=20261222-01',
+      '/laudo-apac.js?v=20261222-apac-loader-6',
       '/receituario-medico.js?v=20261204-03',
       '/controle-biopsias.js?v=20261220-01'
     ];
-    await Promise.all(scripts.map(src=>{
-      if(window.__cpamScriptsClinicos&&window.__cpamScriptsClinicos[src])return Promise.resolve();
-      return new Promise((resolve,reject)=>{
+    for(const src of scripts){
+      if(window.__cpamScriptsClinicos&&window.__cpamScriptsClinicos[src])continue;
+      await new Promise((resolve,reject)=>{
         const script=document.createElement('script');
         script.src=src;script.async=false;script.dataset.cpamModulo=src;
+        let timer=setTimeout(()=>{script.remove();reject(new Error('Tempo esgotado ao carregar módulo clínico: '+src));},15000);
         script.onload=()=>{
+          clearTimeout(timer);
           window.__cpamScriptsClinicos=window.__cpamScriptsClinicos||{};
-          window.__cpamScriptsClinicos[src]=true;resolve();
+          window.__cpamScriptsClinicos[src]=true;
+          resolve();
         };
-        script.onerror=()=>{script.remove();reject(new Error('Falha ao carregar módulo clínico: '+src));};
+        script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('Falha ao carregar módulo clínico: '+src));};
         document.body.appendChild(script);
       });
-    }));
+    }
+    if(typeof window.cpamLaudoApacAbrir!=='function')throw new Error('O módulo APAC foi baixado, mas não registrou cpamLaudoApacAbrir.');
     window.__cpamModulosClinicosCarregados=true;
-  })().catch(error=>{cpamModulosClinicosPromise=null;throw error;});
+  })().catch(error=>{cpamModulosClinicosPromise=null;window.__cpamModulosClinicosCarregados=false;throw error;});
   return cpamModulosClinicosPromise;
 }
+window.cpamCarregarModulosClinicos=cpamCarregarModulosClinicos;
         async function ativarSessao(usuario){
             if(carregandoPerfil||(usuarioAtual&&usuarioAtual.id===usuario.id&&perfilAtual))return;
             if(!cpamStartSessionControl(usuario.id,false)){
