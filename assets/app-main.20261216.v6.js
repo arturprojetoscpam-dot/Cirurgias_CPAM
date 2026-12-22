@@ -3156,6 +3156,12 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         };
         function resolverRotaAtual(){
             const caminho=caminhoAtual();
+            // Qualquer navegação para fora da rota APAC invalida carregamentos pendentes,
+            // inclusive quando a saída ocorre pelo botão Voltar do navegador.
+            if(!/^\/pacientes\/id\/[^/]+\/laudo-apac$/.test(caminho)){
+                window.__cpamApacRouteRequestId=(Number(window.__cpamApacRouteRequestId)||0)+1;
+                window.cpamApacModoRotaPaciente=false;
+            }
             if(caminho==='/cadastro'){
                 if(perfilAtual){definirRota('/inicio',true);navegarSistema('inicio',false);}
                 else mostrarCadastro(false);
