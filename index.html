@@ -7466,6 +7466,9 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
           Sistema de Registro de Cirurgia <span>CPAM Gestão Hospitalar</span>
         </div>
         </div>
+        <div class="login-panel-vertical-cpam" aria-label="Logo vertical do CPAM">
+          <img src="/logo-vertical-cpam.png" alt="Complexo Pediátrico Arlinda Marques" width="260" height="auto" loading="eager" decoding="async">
+        </div>
         <div id="authLogin">
           <div class="login-restricted"><i class="fa-solid fa-lock"></i> ÁREA RESTRITA</div>
           <h2 class="login-title">Entrar no Cirurgias CPAM</h2>
@@ -11330,6 +11333,37 @@ async function cpamRemoverPermissaoSelecionada(key){
   #authScreen .login-brand{
     background:linear-gradient(180deg,#0b3d2b 0%,#145b3d 48%,#2b9362 100%)!important;
   }
+}
+</style>
+
+<style id="cpam-login-white-panel-vertical-logo-20261221">
+@media screen and (min-width:851px){
+  #authScreen .login-panel .login-form-wrap{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    padding-top:30px!important;
+  }
+  #authScreen .login-panel .login-panel-vertical-cpam{
+    display:flex!important;
+    justify-content:center!important;
+    align-items:center!important;
+    width:100%!important;
+    margin:0 auto 12px!important;
+    line-height:0!important;
+  }
+  #authScreen .login-panel .login-panel-vertical-cpam img{
+    display:block!important;
+    width:auto!important;
+    height:auto!important;
+    max-width:190px!important;
+    max-height:112px!important;
+    object-fit:contain!important;
+    object-position:center!important;
+  }
+}
+@media screen and (max-width:850px){
+  #authScreen .login-panel-vertical-cpam{display:none!important}
 }
 </style>
 </body>
