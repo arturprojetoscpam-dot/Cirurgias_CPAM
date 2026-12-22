@@ -7453,7 +7453,9 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
         </div>
         <h1>Cirurgias CPAM</h1>
         <p class="login-institution">CPAM Gestão Hospitalar</p>
+        <p class="login-brand-context">Gestão de bloco cirúrgico e regulação</p>
       </div>
+      <div class="login-brand-meta">COMPLEXO PEDIÁTRICO ARLINDA MARQUES <span>·</span> SESPB</div>
     </aside>
 
     <main class="login-panel">
@@ -7476,7 +7478,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
           <div class="login-status"><span class="login-status-dot"></span><span>Acesso protegido · Somente usuários autorizados</span></div>
           <form id="formLogin" onsubmit="entrar(event)" class="login-form">
             <div class="login-field">
-              <label for="loginEmail">Usuário</label>
+              <label for="loginEmail">E-mail ou usuário</label>
               <div class="login-input-wrap"><i class="fa-regular fa-user"></i><input id="loginEmail" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Digite seu e-mail ou CPF"></div>
             </div>
             <div class="login-field">
@@ -7489,12 +7491,12 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
           <p class="login-privacy"><i class="fa-solid fa-shield-halved"></i> Acesso restrito a usuários autorizados.</p>
           <div class="login-auth-divider"><span>ou</span></div>
           <button type="button" class="login-google-btn" onclick="entrarComGoogle()"><i class="fa-brands fa-google"></i><span>Continuar com o Google</span></button>
-          <p class="login-register-switch">É novo aqui? <button type="button" onclick="mostrarCadastro()">Criar Nova conta</button></p>
+          <p class="login-register-switch">Precisa de acesso? <button type="button" onclick="mostrarCadastro()">Solicitar acesso</button></p>
         </div>
 
         <div id="authCadastro" class="hidden">
           <div class="login-restricted"><i class="fa-solid fa-user-plus"></i> NOVO CADASTRO</div>
-          <h2 class="login-title">Criar sua conta</h2>
+          <h2 class="login-title">Solicitar acesso</h2>
           <p class="login-subtitle">Informe seus dados para solicitar acesso ao sistema.</p>
           <form id="formCadastro" onsubmit="cadastrarUsuario(event)" class="login-form">
             <div class="login-field"><label for="cadastroNome">Nome completo</label><div class="login-input-wrap"><i class="fa-regular fa-user"></i><input id="cadastroNome" type="text" required maxlength="120" autocomplete="name" placeholder="Digite seu nome completo"></div></div>
@@ -7508,7 +7510,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
             </div>
             <div class="login-field"><label for="cadastroSenha">Senha (mínimo de 8 caracteres)</label><div class="login-input-wrap"><i class="fa-solid fa-key"></i><input id="cadastroSenha" type="password" required minlength="8" autocomplete="new-password" placeholder="Crie uma senha com pelo menos 8 caracteres"><button type="button" onclick="alternarVisibilidadeSenha('cadastroSenha',this)" class="login-eye" aria-label="Mostrar ou ocultar senha"><i class="fa-solid fa-eye"></i></button></div></div>
             <div class="login-field"><label for="cadastroConfirmaSenha">Confirmação de senha</label><div class="login-input-wrap"><i class="fa-solid fa-key"></i><input id="cadastroConfirmaSenha" type="password" required minlength="8" autocomplete="new-password" placeholder="Digite novamente sua senha"><button type="button" onclick="alternarVisibilidadeSenha('cadastroConfirmaSenha',this)" class="login-eye" aria-label="Mostrar ou ocultar senha"><i class="fa-solid fa-eye"></i></button></div></div>
-            <button id="btnCadastrar" type="submit" class="login-submit"><span>CRIAR CONTA</span><i class="fa-solid fa-arrow-right"></i></button>
+            <button id="btnCadastrar" type="submit" class="login-submit"><span>ENVIAR SOLICITAÇÃO</span><i class="fa-solid fa-arrow-right"></i></button>
           </form>
           <div class="login-auth-divider"><span>ou</span></div>
           <button type="button" class="login-google-btn" onclick="entrarComGoogle()"><i class="fa-brands fa-google"></i><span>Continuar com o Google</span></button>
@@ -11613,6 +11615,116 @@ async function cpamRemoverPermissaoSelecionada(key){
   #authScreen .login-brand .login-desktop-identity .login-institution{
     font-weight:750!important;
   }
+}
+</style>
+
+
+<style id="cpam-login-polish-20261222">
+/* Acabamento visual da autenticação CPAM: identidade, proporção e hierarquia. */
+@media screen and (min-width:851px){
+  #authScreen .login-brand{
+    position:relative!important;
+    background:
+      radial-gradient(ellipse at 18% 18%,rgba(74,153,104,.24) 0%,rgba(74,153,104,0) 54%),
+      radial-gradient(ellipse at 88% 82%,rgba(110,181,130,.20) 0%,rgba(110,181,130,0) 58%),
+      linear-gradient(145deg,#104b32 0%,#17623f 52%,#287b50 100%)!important;
+  }
+  #authScreen .login-brand .login-desktop-identity{
+    width:min(100%,520px)!important;
+    max-width:520px!important;
+    margin:auto!important;
+  }
+  #authScreen .login-brand .login-desktop-identity .login-logo{
+    width:min(100%,350px)!important;
+    max-width:350px!important;
+    margin:0 auto 28px!important;
+  }
+  #authScreen .login-brand .login-desktop-identity .login-logo img{
+    width:100%!important;max-width:350px!important;
+    max-height:115px!important;object-fit:contain!important;
+  }
+  #authScreen .login-brand .login-desktop-identity h1{
+    font-size:clamp(32px,3vw,42px)!important;
+    font-weight:800!important;letter-spacing:-.8px!important;
+    white-space:nowrap!important;
+  }
+  #authScreen .login-brand .login-desktop-identity .login-institution{
+    margin-top:13px!important;font-size:clamp(17px,1.5vw,21px)!important;
+    font-weight:700!important;letter-spacing:.2px!important;
+  }
+  #authScreen .login-brand-context{
+    max-width:390px!important;margin:22px auto 0!important;
+    color:rgba(255,255,255,.88)!important;font-size:15px!important;
+    font-weight:500!important;line-height:1.65!important;
+    text-align:center!important;letter-spacing:.1px!important;
+  }
+  #authScreen .login-brand-meta{
+    position:absolute!important;left:24px!important;right:24px!important;bottom:25px!important;
+    color:rgba(255,255,255,.66)!important;font-size:10px!important;
+    font-weight:650!important;letter-spacing:1.15px!important;text-align:center!important;
+  }
+  #authScreen .login-brand-meta span{padding:0 7px;color:rgba(255,255,255,.45)!important}
+  /* Evita a repetição da marca: no desktop a identidade já está no painel verde. */
+  #authScreen .login-panel .login-panel-vertical-cpam{display:none!important}
+  #authScreen .login-panel{
+    justify-content:center!important;align-items:center!important;
+    padding:42px clamp(30px,5vw,72px)!important;
+  }
+  #authScreen .login-panel .login-form-wrap{
+    width:100%!important;max-width:420px!important;
+    margin:auto!important;padding:0!important;
+  }
+  #authScreen #authLogin{width:100%!important}
+  #authScreen #authLogin>.login-title{
+    display:block!important;margin:0 0 10px!important;
+    color:#183b2b!important;font-size:27px!important;
+    font-weight:750!important;letter-spacing:-.55px!important;
+    line-height:1.25!important;
+  }
+  #authScreen #authLogin>.login-subtitle{
+    display:block!important;margin:0 0 21px!important;
+    color:#66786d!important;font-size:14px!important;line-height:1.55!important;
+  }
+  #authScreen #authLogin>.login-restricted{margin-bottom:16px!important}
+  #authScreen #authLogin>.login-status{margin-top:0!important;margin-bottom:20px!important}
+  #authScreen #authLogin .login-form{gap:17px!important;margin-top:0!important}
+  #authScreen .login-field label{
+    color:#294b38!important;font-size:13px!important;
+    font-weight:750!important;letter-spacing:.35px!important;
+    text-transform:none!important;margin-bottom:8px!important;
+  }
+  #authScreen .login-input-wrap{
+    height:48px!important;min-height:48px!important;
+    border-radius:8px!important;border-color:#d8e3dc!important;
+  }
+  #authScreen .login-input-wrap input{font-size:15px!important}
+  #authScreen .login-options{margin-top:0!important}
+  #authScreen .login-forgot,
+  #authScreen .login-register-switch button{
+    color:#17623f!important;font-weight:700!important;
+  }
+  #authScreen .login-forgot:hover,
+  #authScreen .login-register-switch button:hover{text-decoration:underline!important}
+  #authScreen .login-submit{
+    height:49px!important;min-height:49px!important;
+    border-radius:8px!important;font-size:13px!important;
+  }
+  #authScreen .login-auth-divider{margin:15px 0 12px!important}
+  #authScreen .login-google-btn{
+    min-height:46px!important;border-radius:8px!important;
+    border-color:#d8e1db!important;font-size:13px!important;
+  }
+  #authScreen .login-register-switch{margin-top:15px!important;font-size:12px!important}
+  #authScreen .login-panel-footer{display:none!important}
+}
+@media screen and (max-width:850px){
+  #authScreen .login-brand-context,#authScreen .login-brand-meta{display:none!important}
+  #authScreen .login-panel-vertical-cpam{display:none!important}
+  #authScreen .login-field label{font-size:14px!important}
+  #authScreen .login-forgot,#authScreen .login-register-switch button{
+    color:#17623f!important;font-weight:700!important;
+  }
+  #authScreen .login-forgot:hover,#authScreen .login-register-switch button:hover{text-decoration:underline!important}
 }
 </style>
 
