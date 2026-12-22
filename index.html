@@ -9674,6 +9674,53 @@ body:has(#authScreen.is-cadastro-rota){
   #authScreen.is-cadastro-rota #formCadastro .login-submit{grid-column:1!important}
 }
 </style>
+
+<style id="cpam-login-natural-page-scroll-20261222">
+/* Login CPAM: mantém o layout dividido e libera a rolagem natural da página. */
+html:has(#authScreen:not(.hidden)),
+body:has(#authScreen:not(.hidden)){
+  min-height:100%;
+  height:auto!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+#authScreen.login-screen{
+  position:relative!important;
+  inset:auto!important;
+  width:100%;
+  min-height:100vh;
+  min-height:100svh;
+  height:auto!important;
+  box-sizing:border-box;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+  padding:28px!important;
+}
+#authScreen .login-card{
+  min-height:max(700px,calc(100svh - 56px))!important;
+  height:auto!important;
+  overflow:visible!important;
+  margin:auto;
+}
+#authScreen .login-panel,
+#authScreen .login-form-wrap{
+  min-height:0;
+  overflow:visible!important;
+}
+@media screen and (max-width:850px){
+  #authScreen.login-screen{
+    align-items:flex-start!important;
+    justify-content:center!important;
+    padding:10px!important;
+  }
+  #authScreen .login-card{
+    min-height:0!important;
+    height:auto!important;
+    margin:0 auto;
+  }
+}
+</style>
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);
 }
