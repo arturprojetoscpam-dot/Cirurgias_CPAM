@@ -7494,30 +7494,60 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
           <p class="login-register-switch">Precisa de acesso? <button type="button" onclick="mostrarCadastro()">Solicitar acesso</button></p>
         </div>
 
-        <div id="authCadastro" class="hidden">
-          <div class="cpam-cadastro-route-brand">
-            <img src="/logo-cpam-verticalw.webp" alt="Complexo Pediátrico Arlinda Marques" width="110" height="auto">
-            <span>CPAM · GESTÃO HOSPITALAR</span>
-          </div>
-          <button type="button" class="cpam-cadastro-back" onclick="mostrarLogin()"><i class="fa-solid fa-arrow-left"></i> Voltar para o login</button>
+        <div id="authCadastro" class="hidden cpam-access-request">
+          <a href="/login" class="cpam-cadastro-back" onclick="event.preventDefault();mostrarLogin()"><i class="fa-solid fa-arrow-left"></i> Voltar para o login</a>
           <div class="login-restricted"><i class="fa-solid fa-user-plus"></i> NOVO CADASTRO</div>
           <h2 class="login-title">Solicitar acesso</h2>
-          <p class="login-subtitle">Informe seus dados para solicitar acesso ao sistema.</p>
-          <form id="formCadastro" onsubmit="cadastrarUsuario(event)" class="login-form">
-            <div class="login-field"><label for="cadastroNome">Nome completo</label><div class="login-input-wrap"><i class="fa-regular fa-user"></i><input id="cadastroNome" type="text" required maxlength="120" autocomplete="name" placeholder="Digite seu nome completo"></div></div>
-            <div class="login-field"><label for="cadastroCpf">CPF</label><div class="login-input-wrap"><i class="fa-regular fa-id-card"></i><input id="cadastroCpf" type="text" required inputmode="numeric" maxlength="14" autocomplete="off" placeholder="000.000.000-00" oninput="formatarCPFUsuario(this)"></div></div>
-            <div class="login-field"><label for="cadastroFuncao">Função no Arlinda</label><div class="login-input-wrap"><i class="fa-solid fa-briefcase"></i><input id="cadastroFuncao" type="text" required maxlength="120" autocomplete="organization-title" placeholder="Informe sua função na instituição"></div></div>
-            <div class="login-field"><label for="cadastroEmail">E-mail</label><div class="login-input-wrap"><i class="fa-regular fa-envelope"></i><input id="cadastroEmail" type="email" required autocomplete="email" placeholder="seu.email@gmail.com"></div></div>
-            <div class="login-field">
-              <label for="cadastroNickname">Nome de usuário (nickname)</label>
-              <div class="login-input-wrap"><i class="fa-regular fa-user"></i><input id="cadastroNickname" type="text" required maxlength="40" autocomplete="nickname" placeholder="Escolha como deseja ser identificado" onblur="verificarNicknameCadastro()"></div>
-              <p id="cadastroNicknameStatus" class="login-field-hint" aria-live="polite">Esse nome será exclusivo e aparecerá na sua identificação.</p>
-            </div>
-            <div class="login-field"><label for="cadastroSenha">Senha (mínimo de 8 caracteres)</label><div class="login-input-wrap"><i class="fa-solid fa-key"></i><input id="cadastroSenha" type="password" required minlength="8" autocomplete="new-password" placeholder="Crie uma senha com pelo menos 8 caracteres"><button type="button" onclick="alternarVisibilidadeSenha('cadastroSenha',this)" class="login-eye" aria-label="Mostrar ou ocultar senha"><i class="fa-solid fa-eye"></i></button></div></div>
-            <div class="login-field"><label for="cadastroConfirmaSenha">Confirmação de senha</label><div class="login-input-wrap"><i class="fa-solid fa-key"></i><input id="cadastroConfirmaSenha" type="password" required minlength="8" autocomplete="new-password" placeholder="Digite novamente sua senha"><button type="button" onclick="alternarVisibilidadeSenha('cadastroConfirmaSenha',this)" class="login-eye" aria-label="Mostrar ou ocultar senha"><i class="fa-solid fa-eye"></i></button></div></div>
-            <button id="btnCadastrar" type="submit" class="login-submit"><span>ENVIAR SOLICITAÇÃO</span><i class="fa-solid fa-arrow-right"></i></button>
+          <p class="login-subtitle">Informe seus dados para análise e liberação no sistema.</p>
+          <form id="formCadastro" onsubmit="cadastrarUsuario(event)" class="login-form cpam-request-form" novalidate>
+            <section class="cpam-form-section" aria-labelledby="cpam-identificacao-title">
+              <h3 id="cpam-identificacao-title">01 · Identificação</h3>
+              <div class="login-field">
+                <label for="cadastroNome">Nome completo</label>
+                <div class="login-input-wrap"><i class="fa-regular fa-user"></i><input id="cadastroNome" type="text" required maxlength="120" autocomplete="name" placeholder="Digite seu nome e sobrenome"></div>
+              </div>
+              <div class="login-field">
+                <label for="cadastroCpf">CPF</label>
+                <div class="login-input-wrap"><i class="fa-regular fa-id-card"></i><input id="cadastroCpf" type="text" required inputmode="numeric" maxlength="14" autocomplete="off" placeholder="000.000.000-00" oninput="formatarCPFUsuario(this)" onblur="validarCPFVisualCadastro()"></div>
+                <p class="cpam-field-help">Usado apenas para identificação e controle de acesso (LGPD).</p>
+              </div>
+            </section>
+            <section class="cpam-form-section" aria-labelledby="cpam-vinculo-title">
+              <h3 id="cpam-vinculo-title">02 · Vínculo e acesso</h3>
+              <div class="login-field">
+                <label for="cadastroFuncaoSetor">Função / Setor no CPAM</label>
+                <div class="login-input-wrap"><i class="fa-solid fa-briefcase"></i><select id="cadastroFuncaoSetor" required onchange="atualizarFuncaoCadastro()" aria-describedby="cadastroFuncaoOutroWrap"><option value="">Selecione sua função ou setor</option><option>Bloco Cirúrgico</option><option>Regulação</option><option>SAME / Prontuários</option><option>Enfermagem</option><option>Equipe Médica</option><option>Administrativo</option><option value="Outro">Outro</option></select></div>
+                <div id="cadastroFuncaoOutroWrap" class="hidden cpam-other-role"><label for="cadastroFuncaoOutro">Especifique sua função / setor</label><input id="cadastroFuncaoOutro" type="text" maxlength="120" placeholder="Informe sua função ou setor"></div>
+                <input id="cadastroFuncao" type="hidden" required>
+              </div>
+              <div class="login-field">
+                <label for="cadastroEmail">E-mail</label>
+                <div class="login-input-wrap"><i class="fa-regular fa-envelope"></i><input id="cadastroEmail" type="email" required autocomplete="email" placeholder="seu.nome@saude.pb.gov.br ou seu.email@gmail.com"></div>
+              </div>
+              <div class="login-field">
+                <label for="cadastroNickname">Nome de usuário (nickname)</label>
+                <div class="login-input-wrap"><i class="fa-solid fa-at"></i><input id="cadastroNickname" type="text" required maxlength="40" autocomplete="nickname" autocapitalize="none" spellcheck="false" placeholder="Escolha seu nome de usuário" oninput="normalizarNicknameCadastro(this)" onblur="verificarNicknameCadastro()"></div>
+                <p id="cadastroNicknameStatus" class="login-field-hint" aria-live="polite">Identificação única exibida no sistema.</p>
+              </div>
+            </section>
+            <section class="cpam-form-section" aria-labelledby="cpam-credenciais-title">
+              <h3 id="cpam-credenciais-title">03 · Credenciais</h3>
+              <div class="login-field">
+                <label for="cadastroSenha">Senha</label>
+                <div class="login-input-wrap"><i class="fa-solid fa-key"></i><input id="cadastroSenha" type="password" required minlength="8" autocomplete="new-password" placeholder="Crie uma senha com pelo menos 8 caracteres" oninput="atualizarForcaSenhaCadastro()"><button type="button" onclick="alternarVisibilidadeSenha('cadastroSenha',this)" class="login-eye" aria-label="Mostrar ou ocultar senha"><i class="fa-solid fa-eye"></i></button></div>
+                <div class="cpam-password-meter" aria-live="polite"><div class="cpam-password-track"><span id="cadastroSenhaForcaBar"></span></div><span id="cadastroSenhaForcaTexto">Mínimo de 8 caracteres</span></div>
+              </div>
+              <div class="login-field">
+                <label for="cadastroConfirmaSenha">Confirmação de senha</label>
+                <div class="login-input-wrap"><i class="fa-solid fa-shield-halved"></i><input id="cadastroConfirmaSenha" type="password" required minlength="8" autocomplete="new-password" placeholder="Digite novamente sua senha" oninput="validarConfirmacaoSenhaCadastro()"><button type="button" onclick="alternarVisibilidadeSenha('cadastroConfirmaSenha',this)" class="login-eye" aria-label="Mostrar ou ocultar confirmação de senha"><i class="fa-solid fa-eye"></i></button></div>
+                <p id="cadastroConfirmaStatus" class="cpam-field-help" aria-live="polite"></p>
+              </div>
+            </section>
+            <div id="cadastroErroLocal" class="hidden cpam-inline-error" role="alert"></div>
+            <button id="btnCadastrar" type="submit" class="login-submit"><span>Enviar solicitação</span><i class="fa-solid fa-arrow-right"></i></button>
           </form>
           <div class="login-auth-divider"><span>ou</span></div>
+          <p class="cpam-google-help">Ou pré-preencher com conta Google (sujeito à aprovação)</p>
           <button type="button" class="login-google-btn" onclick="entrarComGoogle()"><i class="fa-brands fa-google"></i><span>Continuar com o Google</span></button>
           <p class="login-register-switch">Já possui uma conta? <button type="button" onclick="mostrarLogin()">Entrar</button></p>
         </div>
@@ -9721,6 +9751,65 @@ body:has(#authScreen:not(.hidden)){
   }
 }
 </style>
+
+<style id="cpam-access-request-redesign-20261222">
+#authScreen.is-cadastro-rota .login-card{grid-template-columns:minmax(0,.72fr) minmax(0,1fr)!important;width:min(100%,1120px)!important;border-radius:24px!important;box-shadow:0 24px 70px rgba(15,45,39,.14)!important}
+#authScreen.is-cadastro-rota .login-brand{background:linear-gradient(155deg,#14532d 0%,#166534 58%,#15803d 100%)!important}
+#authScreen.is-cadastro-rota .login-brand:before{background:radial-gradient(ellipse at 15% 10%,rgba(255,255,255,.10),transparent 48%),linear-gradient(155deg,rgba(20,83,45,.96),rgba(22,101,52,.97) 58%,rgba(21,128,61,.96))!important}
+#authScreen.is-cadastro-rota .login-form-wrap{padding:clamp(24px,3.2vw,42px)!important}
+#authScreen.is-cadastro-rota .cpam-access-request{width:100%;max-width:650px;margin:0 auto}
+#authScreen.is-cadastro-rota .cpam-cadastro-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;color:#475569;font-size:13px;font-weight:650;text-decoration:none}
+#authScreen.is-cadastro-rota .cpam-cadastro-back:hover{color:#166534}
+#authScreen.is-cadastro-rota .cpam-access-request .login-restricted{margin-bottom:13px;background:#dcfce7;color:#14532d;letter-spacing:.8px}
+#authScreen.is-cadastro-rota .cpam-access-request .login-title{margin:0;color:#0f172a;font-size:30px;font-weight:800;letter-spacing:-.8px}
+#authScreen.is-cadastro-rota .cpam-access-request .login-subtitle{margin:7px 0 22px;color:#64748b;font-size:14px}
+#authScreen.is-cadastro-rota .cpam-request-form{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:0}
+#authScreen.is-cadastro-rota .cpam-form-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 14px;padding:0 0 17px;border-bottom:1px solid #e2e8f0}
+#authScreen.is-cadastro-rota .cpam-form-section h3{grid-column:1/-1;margin:0 0 1px;color:#64748b;font-size:11px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase}
+#authScreen.is-cadastro-rota .cpam-form-section .login-field{min-width:0;margin:0}
+#authScreen.is-cadastro-rota .cpam-form-section .login-field label{display:block;margin:0 0 7px;color:#334155;font-size:13px;font-weight:700}
+#authScreen.is-cadastro-rota .cpam-form-section .login-input-wrap{height:48px;min-height:48px;border:1px solid #e2e8f0;border-radius:10px;background:#fff}
+#authScreen.is-cadastro-rota .cpam-form-section .login-input-wrap:focus-within{border-color:#15803d;box-shadow:0 0 0 3px rgba(21,128,61,.10)}
+#authScreen.is-cadastro-rota .cpam-form-section .login-input-wrap>i:first-child{width:40px;flex-basis:40px;color:#64748b}
+#authScreen.is-cadastro-rota .cpam-form-section .login-input-wrap input,
+#authScreen.is-cadastro-rota .cpam-form-section .login-input-wrap select{min-width:0;width:100%;height:100%;padding:0 10px 0 0;border:0!important;outline:0!important;background:transparent!important;color:#0f172a!important;font:500 15px Inter,sans-serif!important;box-shadow:none!important}
+#authScreen.is-cadastro-rota .cpam-form-section .login-input-wrap select{cursor:pointer}
+#authScreen.is-cadastro-rota .cpam-field-help{margin:6px 0 0;color:#64748b;font-size:11px;line-height:1.45}
+#authScreen.is-cadastro-rota .cpam-other-role{margin-top:10px}
+#authScreen.is-cadastro-rota .cpam-other-role label{display:block;margin-bottom:6px;color:#334155;font-size:12px;font-weight:700}
+#authScreen.is-cadastro-rota .cpam-other-role input{width:100%;height:44px;padding:0 12px;border:1px solid #e2e8f0;border-radius:9px;background:#fff;color:#0f172a;font-size:15px}
+#authScreen.is-cadastro-rota .cpam-password-meter{display:flex;align-items:center;gap:10px;margin-top:8px;color:#64748b;font-size:10px}
+#authScreen.is-cadastro-rota .cpam-password-track{height:5px;flex:1;overflow:hidden;border-radius:99px;background:#e2e8f0}
+#authScreen.is-cadastro-rota .cpam-password-track span{display:block;width:0;height:100%;border-radius:99px;background:#dc2626;transition:width .2s,background .2s}
+#authScreen.is-cadastro-rota .cpam-inline-error{padding:10px 12px;border:1px solid #fecaca;border-radius:9px;background:#fef2f2;color:#b91c1c;font-size:12px}
+#authScreen.is-cadastro-rota #btnCadastrar{grid-column:1/-1;width:100%;min-height:50px;margin:0;border-radius:10px;background:#14532d;color:#fff;font-size:13px;font-weight:800;letter-spacing:.2px}
+#authScreen.is-cadastro-rota #btnCadastrar:hover{background:#15803d}
+#authScreen.is-cadastro-rota .cpam-google-help{margin:-5px 0 9px;color:#64748b;font-size:11px;text-align:center}
+#authScreen.is-cadastro-rota .login-google-btn{min-height:46px;border-radius:10px;font-size:13px}
+#authScreen.is-cadastro-rota .login-register-switch{margin:18px 0 0;font-size:12px}
+#authScreen.is-cadastro-rota #authMensagem{margin-top:12px}
+@media(max-width:1023px){
+ #authScreen.is-cadastro-rota .login-card{grid-template-columns:minmax(0,1fr)!important;max-width:650px!important}
+ #authScreen.is-cadastro-rota .login-brand{min-height:0!important;padding:23px 20px!important;border-radius:20px 20px 0 0!important}
+ #authScreen.is-cadastro-rota .login-brand .login-logo{max-width:190px!important;margin-bottom:8px!important}
+ #authScreen.is-cadastro-rota .login-brand .login-logo img{max-height:64px!important}
+ #authScreen.is-cadastro-rota .login-brand h1{font-size:25px!important}
+ #authScreen.is-cadastro-rota .login-brand .login-institution{margin-top:4px!important;font-size:14px!important}
+ #authScreen.is-cadastro-rota .login-brand-context{margin:6px auto 0!important;font-size:12px!important}
+ #authScreen.is-cadastro-rota .login-brand-meta{display:none!important}
+ #authScreen.is-cadastro-rota .login-form-wrap{padding:26px 24px 30px!important}
+}
+@media(max-width:560px){
+ #authScreen.login-screen.is-cadastro-rota{padding:10px!important}
+ #authScreen.is-cadastro-rota .login-card{border-radius:16px!important}
+ #authScreen.is-cadastro-rota .login-brand{border-radius:16px 16px 0 0!important}
+ #authScreen.is-cadastro-rota .login-form-wrap{padding:23px 18px 28px!important}
+ #authScreen.is-cadastro-rota .cpam-form-section{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+ #authScreen.is-cadastro-rota .cpam-form-section h3{margin-bottom:2px}
+ #authScreen.is-cadastro-rota .cpam-access-request .login-title{font-size:27px}
+}
+</style>
+
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);
 }
