@@ -306,7 +306,7 @@ async function cpamCarregarModulosClinicos(){
         }
         async function verificarNicknameCadastro(){
             const campo=document.getElementById('cadastroNickname'),status=document.getElementById('cadastroNicknameStatus');
-            const nickname=campo.value.trim().replace(/\\s+/g,' ');
+            const nickname=campo.value.trim().replace(/\s+/g,' ');
             if(!nickname){status.textContent='Esse nome será exclusivo e aparecerá na sua identificação.';status.className='login-field-hint';return false;}
             const {data,error}=await supabaseClient.functions.invoke('account-nickname',{body:{action:'check',nickname:nickname}});
             if(error){status.textContent='Não foi possível verificar agora. Tente novamente.';status.className='login-field-hint unavailable';return false;}
@@ -456,11 +456,11 @@ async function cpamCarregarModulosClinicos(){
         async function cadastrarUsuario(evento){
             evento.preventDefault();
             ocultarMensagemAuth();
-            const nome=document.getElementById('cadastroNome').value.trim().replace(/\\s+/g,' ');
-            const cpf=document.getElementById('cadastroCpf').value.replace(/\\D/g,'');
-            const funcao=document.getElementById('cadastroFuncao').value.trim().replace(/\\s+/g,' ');
+            const nome=document.getElementById('cadastroNome').value.trim().replace(/\s+/g,' ');
+            const cpf=document.getElementById('cadastroCpf').value.replace(/\D/g,'');
+            const funcao=document.getElementById('cadastroFuncao').value.trim().replace(/\s+/g,' ');
             const email=document.getElementById('cadastroEmail').value.trim().toLowerCase();
-            const nickname=document.getElementById('cadastroNickname').value.trim().replace(/\\s+/g,' ');
+            const nickname=document.getElementById('cadastroNickname').value.trim().replace(/\s+/g,' ');
             const senha=document.getElementById('cadastroSenha').value;
             const confirmacao=document.getElementById('cadastroConfirmaSenha').value;
             if(!nome||!cpf||!funcao||!email||!nickname){mostrarMensagemAuth('Preencha todos os campos do cadastro.');return;}
@@ -596,10 +596,10 @@ async function entrar(evento){
         async function salvarNicknameGoogle(evento){
             evento.preventDefault();
             ocultarMensagemAuth();
-            const nome=document.getElementById('googleNome').value.trim().replace(/\\s+/g,' ');
+            const nome=document.getElementById('googleNome').value.trim().replace(/\s+/g,' ');
             const cpf=document.getElementById('googleCpf').value.replace(/\D/g,'');
-            const funcao=document.getElementById('googleFuncao').value.trim().replace(/\\s+/g,' ');
-            const nickname=document.getElementById('googleNickname').value.trim().replace(/\\s+/g,' ');
+            const funcao=document.getElementById('googleFuncao').value.trim().replace(/\s+/g,' ');
+            const nickname=document.getElementById('googleNickname').value.trim().replace(/\s+/g,' ');
             if(!nome||!funcao||!nickname){mostrarMensagemAuth('Preencha todos os campos.');return;}
             if(!validarCPFUsuario(cpf)){mostrarMensagemAuth('Informe um CPF válido.');return;}
             if(nickname.length>40){mostrarMensagemAuth('Informe um nickname com até 40 caracteres.');return;}
@@ -1528,7 +1528,7 @@ async function entrar(evento){
                 const aplicarDadosSISREG=async()=>{
                     limparPacienteRegular(false);let existente=null;
                     const colDocumento=p.cpf?'cpf':(p.cns?'cns':'');
-                    const valorDocumento=colDocumento?String(p[colDocumento]).replace(/\\D/g,''):'';
+                    const valorDocumento=colDocumento?String(p[colDocumento]).replace(/\D/g,''):'';
                     const consultaDocumento=colDocumento
                         ? supabaseClient.from('pacientes').select('id,codigo_paciente,nome_paciente,data_nascimento,cpf,cns,numero_cadastro_ambulatorio,nome_mae,telefone,endereco,numero,bairro,cep,municipio').eq(colDocumento,valorDocumento).limit(1)
                         : Promise.resolve({data:[],error:null});
@@ -2670,7 +2670,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             const dataImpressao=new Date().toLocaleString('pt-BR');
             const nomePaciente=texto('detalhePacienteCabecalho');
             const prontuario=texto('detalheProntuarioCabecalho');
-            const procedimento=(texto('detalheProcedimentoCabecalho').replace(/^Procedimento:\\s*/,'')||texto('detalheProc1'));
+            const procedimento=(texto('detalheProcedimentoCabecalho').replace(/^Procedimento:\s*/,'')||texto('detalheProc1'));
             const campos=[
                 ['Data da cirurgia',texto('detalheDataCirurgia')],['Especialidade',texto('detalheEspecialidadeCard')],
                 ['Caráter',valor(r.Carater_Atendimento)],['Situação',valor(r.Situaçao)],
@@ -5287,7 +5287,7 @@ function renderizarPacientesAgendadosHoje(){
             const role=document.getElementById('role-'+id).value;
             const approval_status=document.getElementById('approval-'+id).value;
             const full_name=document.getElementById('nome-usuario-'+id).value.trim();
-            const cpf=(document.getElementById('cpf-usuario-'+id).value||'').replace(/\\D/g,'');
+            const cpf=(document.getElementById('cpf-usuario-'+id).value||'').replace(/\D/g,'');
             const institutional_function=document.getElementById('funcao-usuario-'+id).value.trim();
             if(botao){botao.disabled=true;botao.textContent='Salvando...';}
             try{
