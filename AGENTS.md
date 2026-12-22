@@ -1001,3 +1001,47 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - QR dinâmico/pareamento permanece ausente e desativado até existir fluxo real no backend com nonce assinado, expiração e uso único. Não criar QR estático ou simulado.
 - Não alterar provedores, handlers, IDs, lógica de autenticação, auditoria, controle de sessão, Supabase, RLS, dados clínicos ou outros módulos nesta alteração visual. Restrições de domínio Google e auditoria IP/terminal dependem de configuração e validação de backend; não presumir que estão implementadas.
 - O bloco CSS definitivo deve permanecer depois dos estilos antigos para evitar que regras globais históricas de card centralizado limitem a largura do split desktop.
+
+## 2026-12-22 — Histórico e estado pendente da rota mobile /cadastro
+
+### Objetivo solicitado
+- Corrigir exclusivamente a versão mobile da rota `/cadastro` (solicitação de acesso).
+- Remover o cabeçalho institucional verde retangular duplicado que aparece acima do formulário — a coluna lateral desktop com logo CPAM, “CPAM Gestão Hospitalar” e “Cirurgias CPAM”.
+- Manter o card institucional verde arredondado que fica dentro do formulário, com a logo e os textos “Sistema de Registro de Cirurgia” e “CPAM GESTÃO HOSPITALAR”.
+- Preservar integralmente o layout desktop e não modificar autenticação, cadastro, handlers, IDs, sessão ou outros módulos.
+- Evitar criar um grande espaço branco no topo depois de ocultar o cabeçalho duplicado.
+
+### Estrutura HTML identificada
+Dentro de `#authScreen`, a estrutura observada em `index.html` é:
+- `#authScreen > .login-card`
+  - `.login-brand`: coluna institucional lateral (versão desktop), contendo `.login-brand-content.login-desktop-identity` e `.login-brand-meta`.
+  - `.login-panel`: painel do formulário.
+    - `.login-form-wrap`
+      - `.login-mobile-brand-card`: card institucional mobile que deve permanecer visível.
+      - `.login-panel-vertical-cpam`: outro bloco institucional encontrado no painel; sua participação no cabeçalho duplicado ainda precisa ser confirmada visualmente.
+      - `#authLogin` e `#authCadastro`: formulários de login e cadastro.
+- O script principal é carregado pelo caminho `/assets/app-main.20261216.v6.js`, com query string de versão no HTML.
+
+### Alterações já realizadas e commits na main
+1. `5239a21e5802f1f776b155b0991d514ff12dab54` — primeira tentativa de ocultar elementos de marca no cadastro mobile; os seletores escolhidos não resolveram o problema.
+2. `aa9857ff3333959cb3465fa9bf7086457d5d1600` — tentativa adicional de ocultar `.login-brand`; não resolveu.
+3. `732ba81450420402f9299ca0d37d4a06802d7def` — correção de CSS malformado: havia uma tag `<style>` aninhada dentro de outra; o bloco interno foi convertido em comentário e a tag de fechamento excedente foi removida. Foi conferida a correspondência entre tags de abertura e fechamento.
+4. `fcb2b631e75aa71ac6a05bfb138a611fd9ea6ef4` — inclusão de regra CSS no final de `index.html` para telas até 850px, ocultando `.login-card > .login-brand`, mantendo `.login-panel` e exibindo `.login-mobile-brand-card`.
+5. `8de34fbbe0fb6298af773d49a4d3fa84ea6709e6` — alteração em `mostrarCadastro()` no JS principal: na viewport até 850px, aplica `display:none!important` diretamente à coluna `.login-brand`, mantém o card `.login-mobile-brand-card` visível e adiciona a classe `.is-cadastro-rota` a `#authScreen`. Em `mostrarLogin()`, remove o estilo inline da coluna e do card mobile para restaurar o estado de login.
+6. `6fb3340a5a1d1dd150b0525e14613c8c97e09fd0` — atualização da query string do script principal no HTML para `?v=20261222-cadastro-mobile-header-fix-1`, a fim de evitar cache do JS anterior.
+
+### Resultado conhecido / problema ainda aberto
+- O solicitante informou que as tentativas anteriores não eliminaram o bloco verde duplicado na tela real.
+- Portanto, **não considerar a correção concluída nem afirmar que está validada em produção**.
+- Ainda não foi possível confirmar qual elemento exato gera o bloco verde superior observado no navegador. A hipótese de que seja apenas `.login-brand` pode estar errada; `.login-panel-vertical-cpam`, estilos responsivos adicionais, regras posteriores ou conteúdo inserido/alterado por JavaScript também precisam ser investigados.
+- A regra CSS adicionada no commit `fcb2b631e75aa71ac6a05bfb138a611fd9ea6ef4` usa `@media (max-width:850px)` sem escopo de rota e pode afetar também a tela mobile de login. Avaliar esse efeito antes de qualquer nova alteração; não ampliar o impacto.
+- O usuário pediu para interromper tentativas às cegas. Não fazer outro patch apenas repetindo seletores ou presumindo a origem visual do bloco.
+
+### Próxima etapa obrigatória antes de editar
+1. Retomar com uma captura de tela atual da rota `/cadastro`, mostrando o bloco superior e o card que deve permanecer, ou obter uma inspeção real do DOM renderizado na mesma rota e viewport.
+2. Identificar o elemento exato que corresponde visualmente ao bloco superior; conferir sua posição no DOM, classes, estilos computados, pseudo-elementos e eventuais alterações feitas por `mostrarCadastro()`.
+3. Conferir também `.login-panel-vertical-cpam`, `.login-mobile-brand-card`, `.login-brand`, `.login-card` e os estilos responsivos aplicáveis, inclusive regras que aparecem depois do CSS já adicionado.
+4. Só então propor uma correção pequena e limitada à rota `/cadastro` em mobile. Não alterar o layout desktop nem a tela de login.
+5. Validar em viewport mobile e desktop: cadastro sem cabeçalho duplicado e sem espaço vazio excessivo; login mobile preservado; layout desktop inalterado; formulário, solicitação de acesso e navegação funcionando.
+6. Até a confirmação visual do solicitante, registrar a tarefa como pendente.
+
