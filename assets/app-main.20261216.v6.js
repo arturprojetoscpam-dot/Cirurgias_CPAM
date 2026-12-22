@@ -4181,43 +4181,47 @@ function utiMontarCelulas(){
  const primeiro=new Date(utiAno,utiMes,1),offset=(primeiro.getDay()+6)%7,diasMes=new Date(utiAno,utiMes+1,0).getDate(),inicio=new Date(utiAno,utiMes,1-offset),total=Math.ceil((offset+diasMes)/7)*7;
  return Array.from({length:total},(_,i)=>{const d=new Date(inicio);d.setDate(inicio.getDate()+i);return {data:utiDataISO(d),dia:d.getDate(),mes:d.getMonth(),noMes:d.getMonth()===utiMes};});
 }
+function utiNomeCurto(nome){const partes=String(nome||'Paciente').trim().split(/\s+/).filter(Boolean);return partes.length<=2?partes.join(' '):partes[0]+' '+partes[partes.length-1];}
 function utiRenderizar(){
  const cal=document.getElementById('utiCalendario');if(!cal)return;
  const titulo=document.getElementById('utiMesTitulo'),resumo=document.getElementById('utiMesResumo'),stats=utiRegistros.filter(r=>String(r.data_prevista).slice(0,7)===utiDataISO(new Date(utiAno,utiMes,1)).slice(0,7));
- if(titulo)titulo.textContent=utiMeses[utiMes]+' '+utiAno;
- if(resumo)resumo.textContent=stats.length+' cirurgia(s) com necessidade de UTI';
- const celulas=utiMontarCelulas(),semanas=[];for(let i=0;i<celulas.length;i+=7)semanas.push(celulas.slice(i,i+7));
- if(utiSemanaIndice>=semanas.length)utiSemanaIndice=semanas.length-1;
+ if(titulo)titulo.textContent=utiMeses[utiMes]+' '+utiAno;if(resumo)resumo.textContent=stats.length+' cirurgia(s) com necessidade de UTI';
+ const celulas=utiMontarCelulas(),semanas=[];for(let i=0;i<celulas.length;i+=7)semanas.push(celulas.slice(i,i+7));if(utiSemanaIndice>=semanas.length)utiSemanaIndice=semanas.length-1;
  const nav=document.getElementById('utiSemanaNav');if(nav)nav.classList.toggle('hidden',utiVisao!=='semanal');
  const sem=document.getElementById('utiVisaoSemanal'),men=document.getElementById('utiVisaoMensal');
- if(sem){sem.className='rounded-lg px-3 py-2 text-xs font-bold '+(utiVisao==='semanal'?'bg-emerald-800 text-white':'text-slate-600 hover:bg-white');}
- if(men){men.className='rounded-lg px-3 py-2 text-xs font-bold '+(utiVisao==='mensal'?'bg-emerald-800 text-white':'text-slate-600 hover:bg-white');}
- let visiveis=utiVisao==='semanal'?semanas[utiSemanaIndice]:celulas;
- if(utiVisao==='semanal'){
-  const rot= document.getElementById('utiSemanaRotulo');if(rot)rot.textContent=visiveis[0].data.split('-').reverse().slice(0,2).join('/')+' a '+visiveis[6].data.split('-').reverse().slice(0,2).join('/');
-  document.getElementById('utiSemanaAnterior').disabled=utiSemanaIndice===0;document.getElementById('utiProximaSemana').disabled=utiSemanaIndice===semanas.length-1;
- }
+ if(sem){sem.className='uti-view-button rounded-lg px-3 py-2 text-xs font-bold '+(utiVisao==='semanal'?'is-active':'');sem.setAttribute('aria-pressed',String(utiVisao==='semanal'));}
+ if(men){men.className='uti-view-button rounded-lg px-3 py-2 text-xs font-bold '+(utiVisao==='mensal'?'is-active':'');men.setAttribute('aria-pressed',String(utiVisao==='mensal'));}
+ const visiveis=utiVisao==='semanal'?semanas[utiSemanaIndice]:celulas;
+ if(utiVisao==='semanal'){const rot=document.getElementById('utiSemanaRotulo');if(rot)rot.textContent=visiveis[0].data.split('-').reverse().slice(0,2).join('/')+' a '+visiveis[6].data.split('-').reverse().slice(0,2).join('/');const anterior=document.getElementById('utiSemanaAnterior'),proxima=document.getElementById('utiProximaSemana');if(anterior)anterior.disabled=utiSemanaIndice===0;if(proxima)proxima.disabled=utiSemanaIndice===semanas.length-1;}
+ const hoje=utiDataISO(new Date()),meses=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
  const head=utiDias.map((d,i)=>'<div class="'+(i>4?'uti-weekend-head':'')+'">'+d+'</div>').join('');
- const body=visiveis.map(c=>{
-  const regs=utiRegistros.filter(r=>String(r.data_prevista).slice(0,10)===c.data);
-  return '<div class="uti-day-card '+(!c.noMes?'uti-outside':'')+'"><div class="uti-day-top"><div><span class="uti-day-number">'+String(c.dia).padStart(2,'0')+'</span><span class="uti-day-month ml-1">'+['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'][c.mes]+'</span></div>'+(regs.length?'<span class="uti-day-count">'+regs.length+'</span>':'')+'</div>'+(regs.length?'<div class="uti-patient-list">'+regs.map(r=>{const p=utiPacientes[r.paciente_id]||{},nome=p.nome_paciente||'Paciente não identificado';return '<button type="button" class="uti-patient-link" onclick="utiAbrirPaciente(\''+utiEsc(r.id)+'\')" title="Consultar dados da cirurgia"><i class="fa-solid fa-user"></i><span class="min-w-0 truncate">'+utiEsc(nome)+'</span></button>';}).join('')+'</div>':'<div class="uti-empty-day">—</div>')+'</div>';
+ const body=visiveis.map(c=>{const regs=utiRegistros.filter(r=>String(r.data_prevista).slice(0,10)===c.data),ehHoje=c.data===hoje;
+  const chips=regs.slice(0,2).map(r=>{const p=utiPacientes[r.paciente_id]||{},nome=p.nome_paciente||'Paciente não identificado';return '<button type="button" class="uti-patient-link" onclick="utiAbrirPaciente(&#39;'+utiEsc(r.id)+'&#39;)" title="'+utiEsc(nome)+'"><i class="fa-solid fa-user" aria-hidden="true"></i><span class="min-w-0 truncate">'+utiEsc(utiNomeCurto(nome))+'</span></button>';}).join('');
+  const mais=regs.length>2?'<button type="button" class="uti-more-link" onclick="utiAbrirDia(&#39;'+c.data+'&#39;)">+'+(regs.length-2)+' ver todos</button>':'';
+  return '<article class="uti-day-card '+(!c.noMes?'uti-outside ':'')+(regs.length?'uti-has-surgery ':'')+(ehHoje?'uti-today':'')+'"><div class="uti-day-top"><button type="button" class="uti-day-open" onclick="utiAbrirDia(&#39;'+c.data+'&#39;)" aria-label="Ver programação de '+String(c.dia).padStart(2,'0')+'/'+String(c.mes+1).padStart(2,'0')+'"><span class="uti-day-number">'+String(c.dia).padStart(2,'0')+'</span><span class="uti-day-month">'+meses[c.mes]+'</span></button>'+(regs.length?'<span class="uti-day-count">'+regs.length+'</span>':'')+'</div>'+(regs.length?'<div class="uti-patient-list">'+chips+mais+'</div>':'<div class="uti-empty-day" aria-hidden="true"></div>')+'</article>';
  }).join('');
- cal.innerHTML='<div class="uti-calendar-grid"><div class="uti-calendar-head">'+head+'</div><div class="uti-calendar-days">'+body+'</div></div>';
- utiAtualizarIndicadores();
+ cal.innerHTML='<div class="uti-calendar-grid"><div class="uti-calendar-head">'+head+'</div><div class="uti-calendar-days">'+body+'</div></div>';utiAtualizarIndicadores();
 }
 function utiMudarMes(delta){const d=new Date(utiAno,utiMes+delta,1);utiAno=d.getFullYear();utiMes=d.getMonth();utiSemanaIndice=0;utiRenderizar();}
 function utiIrHoje(){const d=new Date();utiAno=d.getFullYear();utiMes=d.getMonth();utiSemanaIndice=Math.floor((d.getDate()-1+(new Date(d.getFullYear(),d.getMonth(),1).getDay()+6)%7)/7);utiRenderizar();}
+function utiAbrirDia(data){
+ const regs=utiRegistros.filter(r=>String(r.data_prevista).slice(0,10)===String(data)),partes=String(data).split('-');
+ const titulo=document.getElementById('utiModalTitulo'),sub=document.getElementById('utiDrawerSubtitulo'),conteudo=document.getElementById('utiModalConteudo');if(!conteudo)return;
+ if(titulo)titulo.textContent='Programação do dia '+partes[2]+'/'+partes[1]+'/'+partes[0];if(sub)sub.textContent=regs.length+' cirurgia(s) com necessidade de UTI';
+ conteudo.className='uti-drawer-content';
+ conteudo.innerHTML=regs.length?regs.map(r=>{const p=utiPacientes[r.paciente_id]||{},prof=utiProfissionais[r.profissional_responsavel_id]||{},nome=p.nome_paciente||'Paciente não identificado',medico=prof.nome||prof.nome_abreviado||r.cirurgia_vinculada?.Medico||'Não informado';return '<button type="button" class="uti-drawer-patient" onclick="utiAbrirPaciente(&#39;'+utiEsc(r.id)+'&#39;)"><span class="uti-drawer-avatar"><i class="fa-solid fa-user"></i></span><span class="min-w-0 flex-1 text-left"><strong>'+utiEsc(nome)+'</strong><small>'+utiEsc(r.procedimento_nome||r.cirurgia_vinculada?.Procedimento1||'Procedimento não informado')+'</small><small>'+utiEsc(medico)+'</small></span><i class="fa-solid fa-chevron-right text-slate-400"></i></button>';}).join(''):'<p class="py-10 text-center text-sm text-slate-500">Nenhuma cirurgia programada para este dia.</p>';
+ utiAbrirDrawer();
+}
 function utiAbrirPaciente(id){
  const r=utiRegistros.find(x=>String(x.id)===String(id));if(!r)return;
  const p=utiPacientes[r.paciente_id]||{},prof=utiProfissionais[r.profissional_responsavel_id]||{},cir=r.cirurgia_vinculada||{};
- const nomeMedico=prof.nome||prof.nome_abreviado||cir.Medico||'Não informado';
- const procedimento=cir.Procedimento1||r.procedimento_nome||'Não informado';
- const itens=[['Paciente',p.nome_paciente||'Não informado','fa-user'],['Data do procedimento',utiFormatarData(cir.Data_da_Cirurgia||r.data_prevista),'fa-calendar-day'],['Procedimento',procedimento,'fa-stethoscope'],['Médico responsável',nomeMedico,'fa-user-doctor'],['Telefone',p.telefone||'Não informado','fa-phone']];
- const conteudo=document.getElementById('utiModalConteudo');if(!conteudo)return;
- conteudo.innerHTML=itens.map(([label,value,icone])=>'<div class="rounded-xl border border-slate-200 bg-slate-50 p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500"><i class="fa-solid '+icone+' mr-1 text-emerald-700"></i>'+label+'</p><p class="mt-1 break-words text-sm font-bold text-slate-900">'+utiEsc(value)+'</p></div>').join('');
- const modal=document.getElementById('utiModalPaciente');modal.classList.remove('hidden');modal.classList.add('flex');
+ const itens=[['Paciente',p.nome_paciente||'Não informado','fa-user'],['Data do procedimento',utiFormatarData(cir.Data_da_Cirurgia||r.data_prevista),'fa-calendar-day'],['Procedimento',cir.Procedimento1||r.procedimento_nome||'Não informado','fa-stethoscope'],['Médico responsável',prof.nome||prof.nome_abreviado||cir.Medico||'Não informado','fa-user-doctor'],['Telefone',p.telefone||'Não informado','fa-phone']];
+ const titulo=document.getElementById('utiModalTitulo'),sub=document.getElementById('utiDrawerSubtitulo'),conteudo=document.getElementById('utiModalConteudo');
+ if(titulo)titulo.textContent=p.nome_paciente||'Dados da cirurgia';if(sub)sub.textContent='Consulta · Cirurgia eletiva com necessidade de UTI';if(!conteudo)return;
+ conteudo.className='uti-drawer-content';conteudo.innerHTML=itens.map(([label,value,icone])=>'<div class="uti-drawer-detail"><p><i class="fa-solid '+icone+'"></i>'+label+'</p><strong>'+utiEsc(value)+'</strong></div>').join('');utiAbrirDrawer();
 }
-function utiFecharPaciente(){const m=document.getElementById('utiModalPaciente');if(m){m.classList.add('hidden');m.classList.remove('flex');}}
+function utiAbrirDrawer(){const painel=document.getElementById('utiModalPaciente');if(!painel)return; painel.classList.remove('hidden');painel.classList.add('is-open');document.body.classList.add('uti-drawer-open');}
+function utiFecharPaciente(){const painel=document.getElementById('utiModalPaciente');if(painel){painel.classList.add('hidden');painel.classList.remove('is-open');}document.body.classList.remove('uti-drawer-open');}
 function utiConfigurarEventos(){
  const bind=(id,fn)=>{const el=document.getElementById(id);if(el&&!el.dataset.utiBound){el.addEventListener('click',fn);el.dataset.utiBound='1';}};
  bind('utiMesAnterior',()=>utiMudarMes(-1));bind('utiProximoMes',()=>utiMudarMes(1));bind('utiIrHoje',utiIrHoje);
@@ -4225,7 +4229,7 @@ function utiConfigurarEventos(){
  bind('utiSemanaAnterior',()=>{if(utiSemanaIndice>0){utiSemanaIndice--;utiRenderizar();}});
  bind('utiProximaSemana',()=>{const max=Math.ceil(utiMontarCelulas().length/7)-1;if(utiSemanaIndice<max){utiSemanaIndice++;utiRenderizar();}});
  bind('utiImprimir',()=>window.print());
- const modal=document.getElementById('utiModalPaciente');if(modal&&!modal.dataset.utiBound){modal.addEventListener('click',e=>{if(e.target===modal)utiFecharPaciente();});modal.dataset.utiBound='1';}
+ const modal=document.getElementById('utiModalPaciente');if(modal&&!modal.dataset.utiBound){modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-uti-close]'))utiFecharPaciente();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden'))utiFecharPaciente();});modal.dataset.utiBound='1';}
 }
 utiConfigurarEventos();
 
