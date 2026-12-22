@@ -7467,7 +7467,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
         </div>
         </div>
         <div class="login-panel-vertical-cpam" aria-label="Logo vertical do CPAM">
-          <img src="/logo-vertical-cpam.png" alt="Complexo Pediátrico Arlinda Marques" width="260" height="auto" loading="eager" decoding="async">
+          <img src="/logo-cpam-verticalw.webp" alt="Complexo Pediátrico Arlinda Marques" width="260" height="auto" loading="eager" decoding="async">
         </div>
         <div id="authLogin">
           <div class="login-restricted"><i class="fa-solid fa-lock"></i> ÁREA RESTRITA</div>
@@ -11365,6 +11365,51 @@ async function cpamRemoverPermissaoSelecionada(key){
 @media screen and (max-width:850px){
   #authScreen .login-panel-vertical-cpam{display:none!important}
 }
+
+        /* Refinamento final do login: proporções naturais das duas marcas. */
+        @media(min-width:851px){
+          #authScreen .login-brand{
+            background:linear-gradient(180deg,#14532d 0%,#168044 58%,#79ad83 100%)!important;
+            color:#fff!important;
+          }
+          #authScreen .login-brand:before{display:none!important}
+          #authScreen .login-brand-content{
+            width:100%!important;max-width:100%!important;
+          }
+          #authScreen .login-brand .login-logo{
+            width:min(100%,220px)!important;min-height:0!important;
+            margin:0 0 22px!important;align-items:center!important;
+          }
+          #authScreen .login-brand .login-logo img{
+            display:block!important;width:auto!important;height:auto!important;
+            max-width:220px!important;max-height:118px!important;
+            object-fit:contain!important;object-position:left center!important;
+          }
+          #authScreen .login-brand h1{
+            margin:0!important;color:#fff!important;
+            font-size:clamp(17px,1.65vw,22px)!important;
+            font-weight:400!important;line-height:1.25!important;
+            letter-spacing:-.25px!important;white-space:nowrap!important;
+          }
+          #authScreen .login-institution{
+            margin-top:10px!important;color:rgba(255,255,255,.9)!important;
+          }
+          #authScreen .login-panel-vertical-cpam{
+            display:flex!important;width:100%!important;
+            justify-content:center!important;align-items:center!important;
+            margin:0 auto 10px!important;
+          }
+          #authScreen .login-panel-vertical-cpam img{
+            display:block!important;width:auto!important;height:auto!important;
+            max-width:min(230px,70%)!important;max-height:190px!important;
+            object-fit:contain!important;object-position:center!important;
+            aspect-ratio:auto!important;
+          }
+          #authScreen .login-card-logo{display:none!important}
+        }
+        @media(max-width:850px){
+          #authScreen .login-panel-vertical-cpam{display:none!important}
+        }
 </style>
 </body>
 </html>
