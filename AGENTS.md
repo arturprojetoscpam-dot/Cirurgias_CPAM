@@ -1284,3 +1284,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Na visualização mensal em telas abaixo de 768px, cada dia apresenta diretamente até cinco pacientes, com os nomes abreviados já existentes.
 - O indicador `+N` aparece somente quando houver mais de cinco cirurgias no dia e representa apenas as excedentes; o clique continua abrindo a programação completa do dia.
 - A altura mínima dos cartões diários foi ampliada somente nessa visualização mobile para acomodar os cinco nomes. A visualização semanal e o desktop permanecem inalterados.
+
+
+## 2026-12-22 — Redução discreta da fonte dos nomes no calendário de Gestão de UTI
+
+- Reduzido somente o tamanho tipográfico dos chips de pacientes: de 10 px para 9 px na apresentação geral/desktop e de 8 px para 7,5 px na visualização mensal mobile.
+- Mantidos altura dos chips, espaçamentos, cores por volume, quantidade de pacientes exibidos, truncamento, títulos/aria-labels, eventos de clique, painel lateral e demais comportamentos do calendário.
+- Escopo exclusivo: regras CSS de `.uti-patient-link` dentro de `#secUTI` em `index.html`. Nenhum JavaScript, dado, consulta ou regra operacional foi alterado.
+- Validação estática: confirmadas as duas regras CSS-alvo e suas substituições únicas. A conferência visual final depende de abrir o calendário após a publicação em desktop e mobile.
