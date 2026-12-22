@@ -7410,19 +7410,20 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 /* Regulação: manter a lista de procedimentos acima da programação cirúrgica seguinte. */
 #appShell #secRegularCirurgia .cpam-regular-procedure-section{
   position:relative!important;
-  z-index:70!important;
+  /* A agenda usa z-index:12001; o card de solicitação precisa ficar acima dela. */
+  z-index:12010!important;
   isolation:isolate;
   overflow:visible!important;
 }
 #appShell #secRegularCirurgia .cpam-regular-procedure-field{
   position:relative!important;
-  z-index:80!important;
+  z-index:12011!important;
   min-width:0;
   overflow:visible!important;
 }
 #appShell #secRegularCirurgia #regularResultadosProcedimento{
   position:absolute!important;
-  z-index:90!important;
+  z-index:12012!important;
   top:100%;
   left:0;
   right:0;
@@ -9006,7 +9007,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
 
     <!-- SCRIPT DE LÓGICA E INTEGRAÇÃO -->
 
-    <script src="/assets/app-main.20261216.v6.js?v=20261222-regular-cirurgia-scroll-top-1"></script>
+    <script src="/assets/app-main.20261216.v6.js?v=20261222-regular-procedure-stacking-fix-2"></script>
 
     <script>
       /* Expande o cabeçalho no topo e o compacta após iniciar a rolagem. */
