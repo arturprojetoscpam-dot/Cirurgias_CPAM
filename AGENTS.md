@@ -936,3 +936,10 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Removido o monkey-patch que substituía `window.cpamProntuarioAbrirTela` pelo módulo de receituário. A integração passa a ser explícita e previsível no controlador central das abas.
 - Se o módulo não carregar, a tela informa o erro sem sugerir que os documentos não existem. Nenhum registro foi alterado ou apagado.
 - Atalhos Atestado e Resumo de alta permanecem identificados como áreas ainda não integradas; não devem apresentar texto que sugira gravação já disponível.
+
+
+## 2026-12-21 — Carregamento completo dos módulos ao abrir prontuário pela Pesquisa
+- Causa confirmada: `abrirProntuarioUnico()` carregava somente `evolucao-medica.js`, enquanto os módulos Receituário, Checklist, APAC, Internação e Biópsias eram registrados exclusivamente por `cpamCarregarModulosClinicos()`.
+- A abertura pela Pesquisa de Pacientes não chamava o carregador completo. Por isso `window.cpamReceituarioAbrir` ficava indefinido e a aba mostrava “módulo não carregado”, embora o arquivo existisse.
+- Corrigido o fluxo para aguardar `cpamCarregarModulosClinicos()` antes de montar/ativar as abas. A rotina já evita duplicar scripts carregados e preserva o carregamento sob demanda.
+- Nenhum dado clínico ou registro do banco foi alterado.
