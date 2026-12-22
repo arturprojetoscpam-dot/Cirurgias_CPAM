@@ -7452,8 +7452,8 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
         <div class="login-logo" aria-label="Complexo Pediátrico Arlinda Marques">
           <img src="/logo-cpam-w.webp" alt="Complexo Pediátrico Arlinda Marques" width="540" height="156" loading="eager" fetchpriority="high" decoding="async">
         </div>
-        <p class="login-institution">CPAM - GESTÃO HOSPITALAR</p>
-        <h1>Sistema de Registro de Cirurgias</h1>
+        <h1>Sistema de Registro de Cirurgia</h1>
+        <p class="login-institution">CPAM Gestão Hospitalar</p>
         <p class="login-description">Plataforma integrada para organização, controle e regulação das atividades cirúrgicas do Bloco Cirúrgico.</p>
         <ul class="login-features">
           <li><i class="fa-solid fa-circle-check"></i><span>Regulação de Cirurgias</span></li>
@@ -9043,6 +9043,26 @@ function regularImprimirOrientacoesOrtopedia(dados){
 #authScreen .login-panel-footer{width:100%!important;max-width:560px!important;margin:0 auto!important;padding:14px 20px!important;border:0!important;background:transparent!important;color:#89968d!important;font-size:10px!important}
 @media(max-width:760px){#authScreen.login-screen{height:auto!important;min-height:100vh!important;min-height:100dvh!important;overflow-y:auto!important}#authScreen .login-card{display:flex!important;flex-direction:column!important;width:100%!important;height:auto!important;min-height:100vh!important;min-height:100dvh!important;overflow:visible!important}#authScreen .login-brand{flex:0 0 34vh!important;min-height:220px!important;height:34vh!important;max-height:320px!important;padding:24px!important}#authScreen .login-brand .login-logo{width:min(78%,360px)!important}#authScreen .login-brand .login-logo img{max-height:130px!important}#authScreen .login-panel{flex:1 0 auto!important;min-height:66vh!important;height:auto!important;padding:24px clamp(18px,6vw,44px)!important}#authScreen .login-form-wrap{max-width:560px!important;padding:22px 8px!important}#authScreen .login-title{font-size:clamp(25px,5vw,31px)!important}#authScreen .login-form{gap:19px!important;margin-top:25px!important}#authScreen .login-input-wrap{height:58px!important;min-height:58px!important}#authScreen .login-submit{height:56px!important;min-height:56px!important}#authScreen .login-panel-footer{padding:10px 8px!important}}
 @media(max-width:420px){#authScreen .login-brand{min-height:190px!important;flex-basis:30vh!important;height:30vh!important}#authScreen .login-brand .login-logo{width:min(82%,300px)!important}#authScreen .login-brand .login-logo img{max-height:105px!important}#authScreen .login-panel{min-height:70vh!important;padding:20px 18px!important}#authScreen .login-form-wrap{padding:18px 0!important}#authScreen .login-field label{font-size:15px!important}#authScreen .login-input-wrap{height:54px!important;min-height:54px!important}#authScreen .login-submit{height:53px!important;min-height:53px!important}#authScreen .login-options{align-items:flex-start!important;flex-wrap:wrap!important}}
+</style>
+<style id="cpam-login-desktop-brand-refinement-20261221">
+/* Refinamento apenas desktop: metade institucional completa; mobile permanece no estilo anterior. */
+@media(min-width:761px){
+  #authScreen .login-brand{width:50%!important;min-width:0!important;min-height:100%!important;height:100%!important;padding:clamp(36px,5vw,88px)!important;gap:0!important}
+  #authScreen .login-brand-content{width:100%!important;max-width:620px!important;gap:22px!important}
+  #authScreen .login-brand .login-logo{width:min(100%,540px)!important;max-width:540px!important;margin:0 auto 10px!important}
+  #authScreen .login-brand .login-logo img{width:100%!important;height:auto!important;max-height:clamp(110px,20vh,210px)!important;object-fit:contain!important;filter:brightness(0) invert(1) drop-shadow(0 5px 14px rgba(0,0,0,.16))!important}
+  #authScreen .login-brand h1{display:block!important;margin:8px 0 0!important;color:#fff!important;text-align:center!important;font-size:clamp(25px,2.7vw,38px)!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.5px!important}
+  #authScreen .login-brand .login-institution{display:block!important;margin:0!important;color:rgba(255,255,255,.9)!important;text-align:center!important;font-size:clamp(17px,1.7vw,23px)!important;font-weight:650!important;letter-spacing:.2px!important}
+  #authScreen .login-brand .login-description,#authScreen .login-brand .login-features,#authScreen .login-brand .login-brand-footer{display:none!important}
+  #authScreen .login-panel{width:50%!important;min-width:0!important;min-height:100%!important;height:100%!important;padding:clamp(32px,4.5vw,76px)!important}
+  #authScreen .login-form-wrap{width:100%!important;max-width:590px!important;padding:clamp(18px,2.8vw,42px)!important}
+  #authScreen #authLogin>.login-title{font-size:clamp(29px,2.7vw,38px)!important;margin-bottom:8px!important}
+  #authScreen #authLogin .login-field label{display:block!important;margin-bottom:12px!important;color:#173b2a!important;font-size:20px!important;font-weight:800!important;letter-spacing:.1px!important}
+  #authScreen #authLogin .login-input-wrap{height:68px!important;min-height:68px!important;border-width:2px!important;border-color:#b9cdbf!important}
+  #authScreen #authLogin .login-input-wrap input{font-size:19px!important;font-weight:600!important}
+  #authScreen #authLogin .login-form{gap:27px!important;margin-top:36px!important}
+  #authScreen #authLogin .login-submit{height:62px!important;min-height:62px!important;font-size:18px!important}
+}
 </style>
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);

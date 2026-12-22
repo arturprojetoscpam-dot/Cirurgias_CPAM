@@ -976,3 +976,10 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Abaixo dos campos, manter discretos os recursos existentes de lembrar acesso e recuperar senha; preservar também Google, criação de conta, cadastro, primeiro acesso Google, recuperação e redefinição de senha.
 - Em telas estreitas, empilhar as metades verticalmente, com faixa verde superior e formulário abaixo, mantendo rolagem quando necessário.
 - CSS novo somente sob #authScreen; não alterar handlers, IDs, autenticação, sessão, #appShell, módulos, dados, Supabase ou RLS. Esta regra substitui o requisito visual anterior de card branco único centralizado para o login desktop.
+
+## 2026-12-21 — Refinamento do login desktop conforme referência
+- Somente no desktop, a metade verde ocupa integralmente 50% da tela; a logo CPAM fica centralizada e dimensionada proporcionalmente, sem deformação.
+- Abaixo da logo, exibir exatamente “Sistema de Registro de Cirurgia” e “CPAM Gestão Hospitalar”, centralizados em branco.
+- Na metade branca, destacar os rótulos Usuário e Senha com tipografia maior e forte, além de campos amplos.
+- Não alterar o layout mobile já aprovado nesta etapa: os estilos deste refinamento ficam dentro de `@media (min-width:761px)`.
+- Manter IDs, handlers, fluxos de autenticação e recursos de login existentes; CSS restrito a `#authScreen`.
