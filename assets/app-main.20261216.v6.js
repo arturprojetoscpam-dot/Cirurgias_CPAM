@@ -3146,7 +3146,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             const paciente=pacienteHistoricoAtual||window.cpamApacPacienteAtual;
             if(!paciente?.id){definirRota('/pesquisar-paciente',false);resolverRotaAtual();return;}
             window.cpamApacModoRotaPaciente=false;
-            definirRota('/pacientes/id/'+encodeURIComponent(paciente.id),false);resolverRotaAtual();
+            definirRota('/pacientes/id/'+encodeURIComponent(paciente.id),true);resolverRotaAtual();
         };
         function resolverRotaAtual(){
             const caminho=caminhoAtual();
