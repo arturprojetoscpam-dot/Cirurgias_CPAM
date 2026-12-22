@@ -1299,3 +1299,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Após retorno visual, fonte dos nomes na regra geral/desktop reduzida de 9 px para 8 px.
 - Mobile mantido exatamente como estava (7,5 px na visualização mensal), conforme solicitado.
 - Nenhuma alteração em dimensões dos chips, cores, dados, JavaScript, navegação ou interações.
+
+
+## 2026-12-22 — Destaque da abreviação do mês no calendário UTI
+
+- Aumentada a abreviação do mês exibida ao lado do número do dia, de 9 px para 11 px, com peso 800 e cor slate mais escura (`#475569`).
+- Alteração restrita ao rótulo `.uti-day-month` na apresentação geral/desktop. A regra mobile que oculta esse rótulo permanece inalterada.
+- Não foram alterados tamanho/cor do número do dia, nomes dos pacientes, dimensões dos cartões, dados, consultas, navegação ou interações.
