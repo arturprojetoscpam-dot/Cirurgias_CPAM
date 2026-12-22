@@ -896,12 +896,13 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 ## Módulo Gestão de UTI — rota /uti
 
 - O módulo é uma área independente, acessível pelo menu lateral e pelo Acesso rápido, com a rota `/uti`.
-- É exclusivamente de visualização. Não criar, editar, mover, copiar, reagendar ou excluir cirurgias/pacientes a partir desta tela.
-- Fonte única: registros existentes em `agendamentos_eletivos` com `identificacao_origem = 'REGULACAO'` e `dados_origem.necessidade_uti = true`. Não criar tabelas ou cadastros paralelos.
-- O calendário mensal/semanal adapta a referência `calendario_escala_v6.html`, mas remove dados de demonstração e todas as ações de alteração de escala. Preservar o layout institucional CPAM (verde, branco, cabeçalho e componentes existentes).
-- Ao clicar no paciente, exibir somente nome, data do procedimento, procedimento, médico responsável e telefone, consultados dos registros vinculados existentes.
-- Não interpretar o calendário como confirmação de leito disponível. Cancelamentos e cirurgias já realizadas não entram na programação ativa.
-- Não armazenar dados em localStorage nem alterar a programação de origem.
+- A tela combina dois grupos sem misturar suas fontes: (1) cirurgias da Regulação com `necessidade_uti = true`, mantendo vínculo com `agendamentos_eletivos`/`cirurgias`; (2) pacientes avulsos já existentes em `pacientes`, registrados em `uti_pacientes_avulsos`. Nunca criar cadastro clínico duplicado.
+- Cirurgias canceladas/realizadas e pacientes com cirurgia ativa encaminhada para UTI não podem ser tratados como avulsos. Paciente avulso não altera cadastro clínico nem cria cirurgia.
+- Permissões operacionais: administrador, coordenação, cadastro e regulação podem pesquisar/adicionar/mover avulsos; administrador, coordenação e regulação podem reagendar cirurgia; Bloco, Consulta e SAME somente consultam. A autorização é validada pelas RPCs no banco e respeita `private.has_any_role`/overrides e gatilhos existentes.
+- Reagendamento cirúrgico exige motivo, mantém as validações atuais (incluindo situação aguardando resposta do Bloco, data futura e regra de idade) e atualiza atomicamente `agendamentos_eletivos.data_prevista` e `cirurgias.Data_da_Cirurgia`, registrando histórico. Não alterar nem substituir a RPC de reagendamento já usada por outras telas.
+- Movimentação de paciente avulso altera somente `data_uti`, com histórico próprio em `private.uti_pacientes_avulsos_historico`; motivo é opcional. As tabelas auxiliares não aceitam DML direto do cliente.
+- O calendário mensal/semanal preserva o layout institucional CPAM, impressão A4 paisagem, painel lateral e responsividade. O painel identifica claramente “Paciente avulso” ou “Com cirurgia” e oferece ações somente aos perfis autorizados.
+- Não interpretar o calendário como confirmação de leito disponível. Não armazenar dados em localStorage.
 
 
 ## Ajuste visual do calendário de UTI (21/12/2026)
@@ -1251,13 +1252,13 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 
 ## 2026-12-22 — Melhorias de UI/UX no Calendário de Gestão de UTI
 
-- O módulo **Gestão de UTI** permanece somente para visualização, alimentado exclusivamente pelos agendamentos eletivos com necessidade de UTI. Não criar ações para cadastrar, editar, excluir ou mover cirurgias.
-- Manter os filtros atuais: origem Regulação, necessidade de UTI, exclusão de cirurgias canceladas/realizadas e vínculo de cirurgia já existente.
+- O módulo **Gestão de UTI** exibe cirurgias da Regulação com necessidade de UTI e pacientes avulsos cadastrados a partir de pacientes existentes no prontuário. Não duplicar pacientes nem misturar avulsos com agendamentos cirúrgicos.
+- Manter os filtros das cirurgias: origem Regulação, necessidade de UTI, exclusão de canceladas/realizadas e vínculo de cirurgia já existente. Avulsos são carregados pela RPC própria e identificados visualmente.
 - Calendário com superfícies brancas e cinza muito claro, bordas sutis `#e2e8f0`, cabeçalho dos dias em `#f1f5f9`, texto slate e destaque verde institucional apenas para o dia atual e dias com cirurgias.
 - Dias vazios não exibem traço; dias fora do mês ficam discretos. Mostrar até dois pacientes por dia e um controle **+N ver todos** quando houver mais registros. O chip usa nome curto, preserva nome completo em `title` e abre a consulta.
 - Clique no cabeçalho de qualquer dia abre painel lateral com a programação daquele dia. Clique no paciente abre no mesmo painel os dados da cirurgia: paciente, data, procedimento, médico e telefone. Não substituir por modal central.
 - Impressão do calendário em A4 paisagem; ocultar controles de navegação, Hoje, alternância Semanal/Mensal, navegação semanal e painel lateral. Preservar a grade de sete dias e evitar quebra de cartões entre páginas.
-- Preservar a consulta de dados e o comportamento funcional semanal/mensal. Qualquer ajuste futuro deve ser restrito à apresentação/interação de consulta, sem ampliar permissões operacionais.
+- Preservar o comportamento semanal/mensal. A inclusão/movimentação de avulsos e o reagendamento cirúrgico seguem a matriz de permissões do módulo e são validados no banco; não ampliar permissões de outros módulos.
 
 ## 2026-12-22 — Intensidade por quantidade, painel de programação e calendário mobile da Gestão de UTI
 
