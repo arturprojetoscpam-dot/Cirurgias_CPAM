@@ -4147,7 +4147,7 @@ function utiEsc(v){return escaparHtml(v==null?'':String(v));}
 function utiStatusCancelado(v){const s=String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();return s.includes('CANCEL');}
 function utiStatusRealizado(v){const s=String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();return s.includes('REALIZ');}
 function utiNecessitaVaga(r){const d=r?.dados_origem;if(d&&typeof d==='object')return d.necessidade_uti===true||d.payload?.necessidade_uti===true;return false;}
-async async function utiCarregar(){
+async function utiCarregar(){
  const token=++utiRequestToken,cal=document.getElementById('utiCalendario');if(!cal)return;
  cal.innerHTML='<div class="py-12 text-center text-xs text-slate-500"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Consultando programação de UTI...</div>';
  try{
