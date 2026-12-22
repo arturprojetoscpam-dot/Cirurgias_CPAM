@@ -7499,14 +7499,14 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
           <div class="login-restricted"><i class="fa-solid fa-user-plus"></i> NOVO CADASTRO</div>
           <h2 class="login-title">Solicitar acesso</h2>
           <p class="login-subtitle">Informe seus dados para análise e liberação no sistema.</p>
-          <form id="formCadastro" onsubmit="cadastrarUsuario(event)" class="login-form cpam-request-form">
+          <form id="formCadastro" onsubmit="cadastrarUsuario(event)" class="login-form cpam-request-form space-y-4">
             <section class="cpam-form-section" aria-labelledby="cpam-identificacao-title">
               <h3 id="cpam-identificacao-title">01 · Identificação</h3>
-              <div class="login-field">
+              <div class="login-field flex flex-col gap-1">
                 <label for="cadastroNome">Nome completo</label>
                 <div class="login-input-wrap"><i class="fa-regular fa-user"></i><input id="cadastroNome" type="text" required maxlength="120" autocomplete="name" placeholder="Digite seu nome e sobrenome"></div>
               </div>
-              <div class="login-field">
+              <div class="login-field flex flex-col gap-1">
                 <label for="cadastroCpf">CPF</label>
                 <div class="login-input-wrap"><i class="fa-regular fa-id-card"></i><input id="cadastroCpf" type="text" required inputmode="numeric" maxlength="14" autocomplete="off" placeholder="000.000.000-00" oninput="formatarCPFUsuario(this)" onblur="validarCPFVisualCadastro()"></div>
                 <p class="cpam-field-help">Usado apenas para identificação e controle de acesso (LGPD).</p>
@@ -7514,17 +7514,17 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
             </section>
             <section class="cpam-form-section" aria-labelledby="cpam-vinculo-title">
               <h3 id="cpam-vinculo-title">02 · Vínculo e acesso</h3>
-              <div class="login-field">
+              <div class="login-field flex flex-col gap-1">
                 <label for="cadastroFuncaoSetor">Função / Setor no CPAM</label>
                 <div class="login-input-wrap"><i class="fa-solid fa-briefcase"></i><select id="cadastroFuncaoSetor" required onchange="atualizarFuncaoCadastro()" aria-describedby="cadastroFuncaoOutroWrap"><option value="">Selecione sua função ou setor</option><option>Bloco Cirúrgico</option><option>Regulação</option><option>SAME / Prontuários</option><option>Enfermagem</option><option>Equipe Médica</option><option>Administrativo</option><option value="Outro">Outro</option></select></div>
                 <div id="cadastroFuncaoOutroWrap" class="hidden cpam-other-role"><label for="cadastroFuncaoOutro">Especifique sua função / setor</label><input id="cadastroFuncaoOutro" type="text" maxlength="120" placeholder="Informe sua função ou setor" oninput="atualizarFuncaoCadastro()"></div>
                 <input id="cadastroFuncao" type="hidden">
               </div>
-              <div class="login-field">
+              <div class="login-field flex flex-col gap-1">
                 <label for="cadastroEmail">E-mail</label>
                 <div class="login-input-wrap"><i class="fa-regular fa-envelope"></i><input id="cadastroEmail" type="email" required autocomplete="email" placeholder="seu.nome@saude.pb.gov.br"></div>
               </div>
-              <div class="login-field">
+              <div class="login-field flex flex-col gap-1">
                 <label for="cadastroNickname">Nome de usuário (nickname)</label>
                 <div class="login-input-wrap"><i class="fa-solid fa-at"></i><input id="cadastroNickname" type="text" required maxlength="40" autocomplete="nickname" autocapitalize="none" spellcheck="false" placeholder="Escolha seu nome de usuário" oninput="normalizarNicknameCadastro(this)" onblur="verificarNicknameCadastro()"></div>
                 <p id="cadastroNicknameStatus" class="login-field-hint" aria-live="polite">Identificação única exibida no sistema.</p>
@@ -7532,12 +7532,12 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
             </section>
             <section class="cpam-form-section" aria-labelledby="cpam-credenciais-title">
               <h3 id="cpam-credenciais-title">03 · Credenciais</h3>
-              <div class="login-field">
+              <div class="login-field flex flex-col gap-1">
                 <label for="cadastroSenha">Senha</label>
                 <div class="login-input-wrap"><i class="fa-solid fa-key"></i><input id="cadastroSenha" type="password" required minlength="8" autocomplete="new-password" placeholder="Crie uma senha com pelo menos 8 caracteres" oninput="atualizarForcaSenhaCadastro()"><button type="button" onclick="alternarVisibilidadeSenha('cadastroSenha',this)" class="login-eye" aria-label="Mostrar ou ocultar senha"><i class="fa-solid fa-eye"></i></button></div>
                 <div class="cpam-password-meter" aria-live="polite"><div class="cpam-password-track"><span id="cadastroSenhaForcaBar"></span></div><span id="cadastroSenhaForcaTexto">Mínimo de 8 caracteres</span></div>
               </div>
-              <div class="login-field">
+              <div class="login-field flex flex-col gap-1">
                 <label for="cadastroConfirmaSenha">Confirmação de senha</label>
                 <div class="login-input-wrap"><i class="fa-solid fa-shield-halved"></i><input id="cadastroConfirmaSenha" type="password" required minlength="8" autocomplete="new-password" placeholder="Digite novamente sua senha" oninput="validarConfirmacaoSenhaCadastro()"><button type="button" onclick="alternarVisibilidadeSenha('cadastroConfirmaSenha',this)" class="login-eye" aria-label="Mostrar ou ocultar confirmação de senha"><i class="fa-solid fa-eye"></i></button></div>
                 <p id="cadastroConfirmaStatus" class="cpam-field-help" aria-live="polite"></p>
@@ -9902,6 +9902,82 @@ body:has(#authScreen:not(.hidden)){
     margin-top:24px!important;margin-bottom:0!important;
   }
   #authScreen.is-cadastro-rota .cpam-form-section:first-child h3{margin-top:0!important}
+}
+</style>
+
+
+<style id="cpam-cadastro-label-input-gap-exato-20261222">
+/* Cadastro: cada campo mantém rótulo, controle e ajuda no mesmo agrupamento. */
+#authScreen.is-cadastro-rota #formCadastro.space-y-4{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  row-gap:16px!important;
+}
+#authScreen.is-cadastro-rota #formCadastro .cpam-form-section{
+  row-gap:16px!important;
+}
+#authScreen.is-cadastro-rota #formCadastro .login-field.flex.flex-col{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:4px!important;
+  min-width:0!important;
+  margin:0!important;
+}
+#authScreen.is-cadastro-rota #formCadastro .login-field>label,
+#authScreen.is-cadastro-rota #formCadastro .cpam-other-role>label{
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  color:#334155!important;
+  font-size:14px!important;
+  font-weight:500!important;
+  line-height:1!important;
+}
+#authScreen.is-cadastro-rota #formCadastro .login-input-wrap{
+  box-sizing:border-box!important;
+  height:44px!important;
+  min-height:44px!important;
+  max-height:44px!important;
+  margin:0!important;
+}
+#authScreen.is-cadastro-rota #formCadastro .login-input-wrap input,
+#authScreen.is-cadastro-rota #formCadastro .login-input-wrap select{
+  box-sizing:border-box!important;
+  height:44px!important;
+  min-height:44px!important;
+  margin:0!important;
+  line-height:1.25!important;
+}
+#authScreen.is-cadastro-rota #formCadastro .cpam-field-help,
+#authScreen.is-cadastro-rota #formCadastro .login-field-hint,
+#authScreen.is-cadastro-rota #formCadastro .cpam-password-meter{
+  margin:0!important;
+  padding:0!important;
+  color:#64748b!important;
+  font-size:12px!important;
+  line-height:1.25!important;
+}
+#authScreen.is-cadastro-rota #formCadastro .cpam-other-role{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:4px!important;
+  margin:4px 0 0!important;
+}
+#authScreen.is-cadastro-rota #formCadastro .cpam-other-role input{
+  box-sizing:border-box!important;
+  height:44px!important;
+  min-height:44px!important;
+  margin:0!important;
+}
+#authScreen.is-cadastro-rota #formCadastro .cpam-password-meter{display:flex!important}
+#authScreen.is-cadastro-rota #formCadastro .cpam-password-track{height:5px!important}
+@media(max-width:760px){
+  #authScreen.is-cadastro-rota #formCadastro .cpam-form-section{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:16px!important;
+    column-gap:0!important;
+  }
 }
 </style>
 
