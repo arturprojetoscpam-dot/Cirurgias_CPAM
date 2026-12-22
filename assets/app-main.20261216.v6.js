@@ -5481,7 +5481,9 @@ function renderizarPacientesAgendadosHoje(){
             else if(destino==='vinculosProfissionais'){document.getElementById('secVinculosProfissionais').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarVinculosProfissionais());}
             const btnPacientesReguladosPesquisa=document.getElementById('btnPacientesReguladosPesquisa');if(btnPacientesReguladosPesquisa)btnPacientesReguladosPesquisa.classList.toggle('hidden',!perfilAtual||!['administrador','regulacao','coordenacao'].includes(perfilAtual.role));
             document.querySelectorAll('#menuLateral [data-nav]').forEach(function(btn){const ativo=btn.getAttribute('data-nav')===destino;btn.classList.toggle('nav-ativo',ativo);btn.setAttribute('aria-current',ativo?'page':'false');});
-            fecharMenuLateral();cpamUltimoDestinoVisivel=destino;const cpamScrollSalvo=cpamScrollTelas.get(cpamUsuarioCache+':'+destino);if(typeof cpamScrollSalvo==='number')window.scrollTo({top:cpamScrollSalvo,behavior:'auto'});else window.scrollTo({top:0,behavior:'smooth'});
+            fecharMenuLateral();cpamUltimoDestinoVisivel=destino;const cpamChaveScrollDestino=cpamUsuarioCache+':'+destino;if(destino==='regularCirurgia'){// Ao entrar em um novo agendamento, sempre iniciar no topo; não reaproveitar a rolagem da visita anterior.
+                cpamScrollTelas.delete(cpamChaveScrollDestino);window.scrollTo({top:0,behavior:'auto'});
+            }else{const cpamScrollSalvo=cpamScrollTelas.get(cpamChaveScrollDestino);if(typeof cpamScrollSalvo==='number')window.scrollTo({top:cpamScrollSalvo,behavior:'auto'});else window.scrollTo({top:0,behavior:'smooth'});}
         }
         function alternarPainelUsuarios(){
             if(!perfilAtual||perfilAtual.role!=='administrador')return;
