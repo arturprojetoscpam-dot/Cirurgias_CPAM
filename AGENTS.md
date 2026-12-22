@@ -956,3 +956,10 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Ao corrigir qualquer aba do prontuário, investigar o caminho completo de entrada (Pesquisa, Gastroenterologia e demais atalhos), o registro dos módulos e o controlador central. Não resolver apenas o clique da aba nem introduzir monkey-patches que substituam `window.cpamProntuarioAbrirTela`.
 - **Validação obrigatória antes de publicar:** abrir um paciente pela Pesquisa de Pacientes e conferir, no prontuário, Receituário, Evoluções, Biópsias e Checklist; confirmar que cada aba abre seu módulo correto e consulta os registros existentes do paciente. Repetir a abertura após sair e entrar novamente para detectar dependência de scripts já presentes na memória da página. Verificar também que a entrada pela Gastroenterologia continua funcionando.
 - Alterações nessa integração não podem modificar, migrar, apagar ou recriar registros clínicos. O objetivo é corrigir o carregamento e a navegação, preservando integralmente os dados já salvos.
+ 
+## Tela de login — card centralizado CPAM (21/12/2026)
+- A autenticação usa um único card branco centralizado no desktop e no celular; não voltar ao layout desktop dividido em dois painéis.
+- O cabeçalho verde destacado no topo reutiliza o card de marca já existente no HTML, com logo branca do Complexo Pediátrico Arlinda Marques e círculos decorativos em tons de verde-claro.
+- O formulário de login e o formulário de cadastro permanecem dentro do mesmo card, abaixo da marca. O layout deve adaptar dimensões e espaçamentos para desktop e celular sem ocultar campos ou ações.
+- Alterações visuais devem ficar restritas a seletores sob `#authScreen`. Preservar IDs, nomes, `onsubmit`, `onclick`, funções JavaScript, provedores de autenticação, recuperação de senha, criação de conta, opção de lembrar acesso e gerenciamento de sessão.
+- Não alterar o `#appShell`, módulos clínicos, navegação, banco de dados, políticas RLS ou integrações. Validar login por e-mail/usuário e senha, mostrar/ocultar senha, recuperação, Google e criação de conta após qualquer mudança visual.
