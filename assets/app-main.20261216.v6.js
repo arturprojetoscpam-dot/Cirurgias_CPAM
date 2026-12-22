@@ -3146,6 +3146,9 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             const paciente=pacienteHistoricoAtual||window.cpamApacPacienteAtual;
             if(!paciente?.id){definirRota('/pesquisar-paciente',false);resolverRotaAtual();return;}
             window.cpamApacModoRotaPaciente=false;
+            // Ao voltar da rota própria, não restaurar a aba APAC que ficou salva no prontuário.
+            // O fluxo de retorno deve reabrir o prontuário em Cirurgias, sem reativar o laudo.
+            try{sessionStorage.removeItem('cpam_prontuario_aba_'+paciente.id);}catch(_){}
             const telaApac=document.getElementById('secLaudoApac');if(telaApac){telaApac.classList.add('hidden');telaApac.style.setProperty('display','none','important');}
             const conteudoApac=document.getElementById('cpamApacConteudo');if(conteudoApac)conteudoApac.replaceChildren();
             definirRota('/pacientes/id/'+encodeURIComponent(paciente.id),true);resolverRotaAtual();
