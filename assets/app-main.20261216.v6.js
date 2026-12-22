@@ -374,10 +374,11 @@ async function cpamCarregarModulosClinicos(){
             ocultarMensagemAuth();
         }
         function mostrarCadastroConcluido(nome='',email='',atualizarHistorico=true){
-            // A confirmação também é exibida na tela original, sem alterar o endereço.
+            // Mantém a confirmação na rota de cadastro e preserva a rolagem natural da página.
             const tela=document.getElementById('authScreen');
-            tela.classList.remove('hidden','is-cadastro-rota');
-            tela.classList.add('is-registering');
+            tela.classList.remove('hidden','is-registering');
+            tela.classList.add('is-cadastro-rota');
+            cpamAplicarLayoutRolagemCadastro();
             document.getElementById('appShell').classList.add('hidden');
             ['authLogin','authCadastro','authNovaSenha','authRecuperarSenha','authGoogleNickname'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
             document.getElementById('authCadastroSucesso').classList.remove('hidden');
