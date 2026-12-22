@@ -511,39 +511,11 @@
         if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
         if(valido==='internacao'&&typeof window.cpamLaudoInternacaoAbrir==='function')window.cpamLaudoInternacaoAbrir();
         if(valido==='apac'){
-            const alvo=document.getElementById('cpamProntuarioPaneApac');
-            if(alvo)alvo.innerHTML='<div class="cpam-evo-list-loading"><i class="fa-solid fa-spinner fa-spin"></i><span>Preparando o módulo Laudo APAC...</span></div>';
-            void (async()=>{
-                try{
-                    // O prontuário cirúrgico carrega somente o módulo APAC. Não aguardar
-                    // checklist, evolução, receituário ou outros módulos não relacionados.
-                    if(typeof window.cpamLaudoApacAbrir!=='function'){
-                        if(!window.__cpamLaudoApacScriptPromise){
-                            window.__cpamLaudoApacScriptPromise=new Promise((resolve,reject)=>{
-                                const css='/laudo-apac.css?v=20261222-apac-historico-9';
-                                if(!document.querySelector('link[data-cpam-apac-style="1"]')){
-                                    const style=document.createElement('link');style.rel='stylesheet';style.href=css;style.dataset.cpamApacStyle='1';document.head.appendChild(style);
-                                }
-                                const src='/laudo-apac.js?v=20261222-apac-historico-9';
-                                const anterior=document.querySelector('script[data-cpam-apac-module="1"]');
-                                if(anterior&&typeof window.cpamLaudoApacAbrir==='function'){resolve();return;}
-                                const script=document.createElement('script');
-                                script.src=src;script.async=true;script.dataset.cpamApacModule='1';
-                                const timer=setTimeout(()=>{script.remove();reject(new Error('Tempo esgotado ao carregar o arquivo laudo-apac.js.'));},12000);
-                                script.onload=()=>{clearTimeout(timer);if(typeof window.cpamLaudoApacAbrir!=='function'){reject(new Error('O arquivo APAC foi carregado, mas não registrou a função de abertura.'));return;}resolve();};
-                                script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('Falha ao baixar /laudo-apac.js.'));};
-                                document.body.appendChild(script);
-                            }).catch(error=>{window.__cpamLaudoApacScriptPromise=null;throw error;});
-                        }
-                        await window.__cpamLaudoApacScriptPromise;
-                    }
-                    if(typeof window.cpamLaudoApacAbrir!=='function')throw new Error('O módulo APAC não disponibilizou a função de abertura.');
-                    await window.cpamLaudoApacAbrir();
-                }catch(error){
-                    console.error('CPAM: falha ao abrir a aba Laudo APAC:',error);
-                    if(alvo)alvo.innerHTML='<div class="cpam-evo-list-error"><strong>Não foi possível abrir o Laudo APAC.</strong><p>'+cpamEvoEsc(error.message||'Falha ao inicializar o módulo.')+'</p><p>Os documentos já salvos foram preservados. Você pode tentar novamente nesta mesma aba.</p><button type="button" class="mt-3 rounded-lg border border-rose-300 bg-white px-3 py-2 text-xs font-bold" onclick="window.cpamProntuarioAbrirTela(\'apac\')">Tentar novamente</button></div>';
-                }
-            })();
+            const paciente=cpamEvoPaciente();
+            if(!paciente?.id){cpamEvoAviso('Abra primeiro o prontuário de um paciente.');return;}
+            if(typeof window.cpamAbrirLaudoApacPaciente!=='function'){cpamEvoAviso('A rota própria do Laudo APAC não está disponível. Atualize a página e tente novamente.');return;}
+            window.cpamAbrirLaudoApacPaciente();
+            return;
         }
         if(valido==='receituario'){
             const alvo=document.getElementById('cpamProntuarioPaneReceituario');
