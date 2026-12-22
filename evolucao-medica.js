@@ -511,11 +511,19 @@
         if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
         if(valido==='internacao'&&typeof window.cpamLaudoInternacaoAbrir==='function')window.cpamLaudoInternacaoAbrir();
         if(valido==='apac'&&typeof window.cpamLaudoApacAbrir==='function')window.cpamLaudoApacAbrir();
-        if(['atestado','receituario','resumoAlta'].includes(valido)){
-            const nomes={apac:'Laudo APAC',atestado:'Atestado',receituario:'Receituário',resumoAlta:'Resumo de alta'};
-            const textos={apac:'A área do Laudo APAC está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',atestado:'A área de Atestado está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',receituario:'A área de Receituário está separada do restante do prontuário. O formulário e o modelo institucional serão incorporados nesta tela.',resumoAlta:'Área exclusiva para reunir as informações clínicas essenciais da internação e da alta do paciente.'};
+        if(valido==='receituario'){
+            const alvo=document.getElementById('cpamProntuarioPaneReceituario');
+            if(typeof window.cpamReceituarioAbrir==='function'){
+                void window.cpamReceituarioAbrir();
+            }else if(alvo){
+                alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · DOCUMENTOS CLÍNICOS</span><h3>Receituário Médico</h3></div><div class="cpam-evo-list-error"><strong>O módulo de receituário não foi carregado.</strong><p>Recarregue o prontuário. Os documentos já salvos permanecem preservados.</p></div>';
+            }
+        }
+        if(['atestado','resumoAlta'].includes(valido)){
+            const nomes={atestado:'Atestado',resumoAlta:'Resumo de alta'};
+            const textos={atestado:'Área de atestados médicos.',resumoAlta:'Área para reunir as informações clínicas essenciais da internação e da alta do paciente.'};
             const alvo=document.getElementById('cpamProntuarioPane'+valido.charAt(0).toUpperCase()+valido.slice(1));
-            if(alvo&&!alvo.dataset.ready){alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · DOCUMENTOS CLÍNICOS</span><h3>'+nomes[valido]+'</h3><p>'+textos[valido]+'</p></div><div class="cpam-prontuario-empty"><i class="fa-regular fa-folder-open"></i><strong>Tela específica preparada</strong><p>Esta seção já possui navegação própria. A elaboração e o armazenamento do documento serão adicionados sem misturar com as demais áreas.</p></div>';alvo.dataset.ready='1';}
+            if(alvo&&!alvo.dataset.ready){alvo.innerHTML='<div class="cpam-prontuario-page-intro"><span>PRONTUÁRIO · DOCUMENTOS CLÍNICOS</span><h3>'+nomes[valido]+'</h3><p>'+textos[valido]+'</p></div><div class="cpam-prontuario-empty"><i class="fa-regular fa-folder-open"></i><strong>Área ainda não integrada</strong><p>Esta seção ainda não possui formulário de gravação integrado ao prontuário.</p></div>';alvo.dataset.ready='1';}
         }
     };
     function cpamProntuarioVincularNavegacao(nav){

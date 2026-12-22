@@ -929,3 +929,10 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - A imagem CPAM volta a ficar visível, sem verde sólido; textos permanecem brancos com sombra discreta para leitura.
 - No mobile, a foto também volta a aparecer com filtro verde translúcido.
 - Escopo exclusivamente visual da autenticação.
+
+
+## 2026-12-21 — Integração das abas do prontuário principal
+- Corrigido o encaminhamento da aba Receituário: o menu principal agora chama diretamente o módulo existente `cpamReceituarioAbrir()`, que consulta a tabela `cpam_receituarios` pelo `pacienteHistoricoAtual.id`.
+- Removido o monkey-patch que substituía `window.cpamProntuarioAbrirTela` pelo módulo de receituário. A integração passa a ser explícita e previsível no controlador central das abas.
+- Se o módulo não carregar, a tela informa o erro sem sugerir que os documentos não existem. Nenhum registro foi alterado ou apagado.
+- Atalhos Atestado e Resumo de alta permanecem identificados como áreas ainda não integradas; não devem apresentar texto que sugira gravação já disponível.

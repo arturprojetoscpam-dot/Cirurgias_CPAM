@@ -147,6 +147,4 @@ window.cpamReceituarioSalvar=async finalize=>{console.info('[CPAM receituário] 
 window.cpamReceituarioVer=view;
 window.cpamReceituarioImprimir=printDoc;
 window.cpamReceituarioSalvarEndereco=saveAddress;
-const old=window.cpamProntuarioAbrirTela;
-if(typeof old==='function')window.cpamProntuarioAbrirTela=function(t){old(t);if(t==='receituario')void open();};
 })();
