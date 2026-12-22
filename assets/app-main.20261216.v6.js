@@ -4222,13 +4222,19 @@ function utiAbrirPaciente(id){
 }
 function utiAbrirDrawer(){const painel=document.getElementById('utiModalPaciente');if(!painel)return; painel.classList.remove('hidden');painel.classList.add('is-open');document.body.classList.add('uti-drawer-open');}
 function utiFecharPaciente(){const painel=document.getElementById('utiModalPaciente');if(painel){painel.classList.add('hidden');painel.classList.remove('is-open');}document.body.classList.remove('uti-drawer-open');}
+function utiImprimirCalendario(){
+ const estilo=document.createElement('style');estilo.id='utiPrintPageRule';estilo.textContent='@page{size:A4 landscape;margin:8mm}';document.head.appendChild(estilo);
+ const limpar=()=>{document.getElementById('utiPrintPageRule')?.remove();window.removeEventListener('afterprint',limpar);};
+ window.addEventListener('afterprint',limpar,{once:true});
+ try{window.print();}catch(erro){limpar();throw erro;}
+}
 function utiConfigurarEventos(){
  const bind=(id,fn)=>{const el=document.getElementById(id);if(el&&!el.dataset.utiBound){el.addEventListener('click',fn);el.dataset.utiBound='1';}};
  bind('utiMesAnterior',()=>utiMudarMes(-1));bind('utiProximoMes',()=>utiMudarMes(1));bind('utiIrHoje',utiIrHoje);
  bind('utiVisaoSemanal',()=>{utiVisao='semanal';utiRenderizar();});bind('utiVisaoMensal',()=>{utiVisao='mensal';utiRenderizar();});
  bind('utiSemanaAnterior',()=>{if(utiSemanaIndice>0){utiSemanaIndice--;utiRenderizar();}});
  bind('utiProximaSemana',()=>{const max=Math.ceil(utiMontarCelulas().length/7)-1;if(utiSemanaIndice<max){utiSemanaIndice++;utiRenderizar();}});
- bind('utiImprimir',()=>window.print());
+ bind('utiImprimir',utiImprimirCalendario);
  const modal=document.getElementById('utiModalPaciente');if(modal&&!modal.dataset.utiBound){modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('[data-uti-close]'))utiFecharPaciente();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden'))utiFecharPaciente();});modal.dataset.utiBound='1';}
 }
 utiConfigurarEventos();
