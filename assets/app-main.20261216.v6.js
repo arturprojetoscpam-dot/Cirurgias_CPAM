@@ -454,55 +454,73 @@ async function cpamCarregarModulosClinicos(){
         async function cadastrarUsuario(evento){
             evento.preventDefault();
             ocultarMensagemAuth();
-            const nome=document.getElementById('cadastroNome').value.trim().replace(/\s+/g,' ');
-            const cpf=document.getElementById('cadastroCpf').value.replace(/\D/g,'');
-            const funcao=document.getElementById('cadastroFuncao').value.trim().replace(/\s+/g,' ');
+            const nome=document.getElementById('cadastroNome').value.trim().replace(/\\s+/g,' ');
+            const cpf=document.getElementById('cadastroCpf').value.replace(/\\D/g,'');
+            const funcao=document.getElementById('cadastroFuncao').value.trim().replace(/\\s+/g,' ');
             const email=document.getElementById('cadastroEmail').value.trim().toLowerCase();
-            const nickname=document.getElementById('cadastroNickname').value.trim().replace(/\s+/g,' ');
+            const nickname=document.getElementById('cadastroNickname').value.trim().replace(/\\s+/g,' ');
             const senha=document.getElementById('cadastroSenha').value;
             const confirmacao=document.getElementById('cadastroConfirmaSenha').value;
             if(!nome||!cpf||!funcao||!email||!nickname){mostrarMensagemAuth('Preencha todos os campos do cadastro.');return;}
-            if(!validarCPFUsuario(cpf)){mostrarMensagemAuth('Informe um CPF válido.');return;}
-            if(nickname.length>40){mostrarMensagemAuth('O nickname deve ter no máximo 40 caracteres.');return;}
-            if(senha.length<8){mostrarMensagemAuth('A senha deve ter pelo menos 8 caracteres.');return;}
-            if(senha!==confirmacao){mostrarMensagemAuth('A confirmação precisa ser idêntica à senha.');return;}
-            const botao=document.getElementById('btnCadastrar');botao.disabled=true;
-            botao.innerHTML='<span>VERIFICANDO...</span><i class="fa-solid fa-spinner fa-spin"></i>';
+            if(!validarCPFUsuario(cpf)){mostrarMensagemAuth('Informe um CPF válido.');document.getElementById('cadastroCpf').focus();return;}
+            if(nickname.length>40){mostrarMensagemAuth('O nickname deve ter no máximo 40 caracteres.');document.getElementById('cadastroNickname').focus();return;}
+            if(senha.length<8){mostrarMensagemAuth('A senha deve ter pelo menos 8 caracteres.');document.getElementById('cadastroSenha').focus();return;}
+            if(senha!==confirmacao){mostrarMensagemAuth('A confirmação precisa ser idêntica à senha.');document.getElementById('cadastroConfirmaSenha').focus();return;}
+            const botao=document.getElementById('btnCadastrar');
+            const textoOriginal='<span>ENVIAR SOLICITAÇÃO</span><i class="fa-solid fa-arrow-right"></i>';
+            const executarComPrazo=(promessa,etapa)=>Promise.race([
+                promessa,
+                new Promise((_,rejeitar)=>setTimeout(()=>rejeitar(new Error('A verificação de '+etapa+' demorou mais que o esperado. Verifique sua conexão e tente novamente.')),25000))
+            ]);
+            const mensagemErroCadastro=(erro)=>{
+                const msg=String(erro?.message||erro||'').toLowerCase();
+                if(msg.includes('user_profiles_cpf_digits_uidx')||msg.includes('cpf'))return 'Este CPF já possui cadastro no sistema. Confira os dados ou procure a Administração.';
+                if(msg.includes('already registered')||msg.includes('already been registered')||msg.includes('user already registered'))return 'Este e-mail já possui cadastro. Tente entrar ou recuperar sua senha.';
+                if(msg.includes('signup')&&(msg.includes('disabled')||msg.includes('not allowed')))return 'O cadastro público está desabilitado no serviço de autenticação. A Administração precisa liberar essa configuração.';
+                if(msg.includes('password')&&(msg.includes('short')||msg.includes('least')))return 'A senha precisa ter pelo menos 8 caracteres.';
+                if(msg.includes('rate limit')||msg.includes('too many'))return 'Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.';
+                if(msg.includes('nickname')||msg.includes('duplicate key'))return 'Este nome de usuário já está em uso. Escolha outro.';
+                return erro?.message||'Não foi possível concluir a solicitação. Tente novamente.';
+            };
+            botao.disabled=true;
+            botao.setAttribute('aria-busy','true');
+            botao.innerHTML='<span>ENVIANDO SOLICITAÇÃO...</span><i class="fa-solid fa-spinner fa-spin"></i>';
             try{
-                const {data:resultadoNickname,error:erroNickname}=await supabaseClient.functions.invoke('account-nickname',{body:{action:'check',nickname:nickname}});
+                mostrarMensagemAuth('Validando seus dados. Aguarde a confirmação do envio.',true);
+                const {data:resultadoNickname,error:erroNickname}=await executarComPrazo(
+                    supabaseClient.functions.invoke('account-nickname',{body:{action:'check',nickname:nickname}}),
+                    'disponibilidade do nome de usuário'
+                );
                 if(erroNickname)throw erroNickname;
-                if(resultadoNickname?.available!==true){document.getElementById('cadastroNicknameStatus').textContent='Esse nickname já está em uso. Escolha outro.';document.getElementById('cadastroNicknameStatus').className='login-field-hint unavailable';mostrarMensagemAuth('Este nome de usuário já está em uso. Escolha outro.');return;}
-                const {data,error}=await supabaseClient.auth.signUp({
-                    email:email,
-                    password:senha,
-                    options:{
-                        data:{nickname:nickname,full_name:nome,cpf:cpf,institutional_function:funcao,signup_source:'cpam_public'},
-                        emailRedirectTo:'https://cirurgiascpam.vercel.app/login'
-                    }
-                });
-                if(error){
-                    const msg=String(error.message||'').toLowerCase();
-                    let nicknameJaExiste=error.code==='23505'||msg.includes('duplicate key')||msg.includes('nickname');
-                    if(!nicknameJaExiste){
-                        const {data:checagem}=await supabaseClient.functions.invoke('account-nickname',{body:{action:'check',nickname:nickname}});
-                        nicknameJaExiste=checagem?.available===false;
-                    }
-                    if(msg.includes('user_profiles_cpf_digits_uidx')||msg.includes('cpf'))mostrarMensagemAuth('Este CPF já possui cadastro no sistema. Confira os dados ou procure a Administração.');
-                    else if(nicknameJaExiste)mostrarMensagemAuth('Este nome de usuário já está em uso. Escolha outro.');
-                    else if(msg.includes('already registered')||msg.includes('already been registered'))mostrarMensagemAuth('Este e-mail já possui cadastro. Tente entrar ou recuperar sua senha.');
-                    else mostrarMensagemAuth('Não foi possível concluir o cadastro. Confira os dados e tente novamente.');
-                    return;
+                if(resultadoNickname?.available!==true){
+                    document.getElementById('cadastroNicknameStatus').textContent='Esse nickname já está em uso. Escolha outro.';
+                    document.getElementById('cadastroNicknameStatus').className='login-field-hint unavailable';
+                    throw new Error('Este nome de usuário já está em uso. Escolha outro.');
                 }
+                const {data,error}=await executarComPrazo(
+                    supabaseClient.auth.signUp({
+                        email:email,
+                        password:senha,
+                        options:{
+                            data:{nickname:nickname,full_name:nome,cpf:cpf,institutional_function:funcao,signup_source:'cpam_public'},
+                            emailRedirectTo:'https://cirurgiascpam.vercel.app/login'
+                        }
+                    }),
+                    'criação da conta'
+                );
+                if(error)throw error;
+                if(!data?.user)throw new Error('O serviço de autenticação não confirmou a criação da conta. Tente novamente.');
                 if(data.session)await supabaseClient.auth.signOut();
                 document.getElementById('formCadastro').reset();
                 mostrarLogin();
                 abrirModalCadastroConcluido(nome,email);
             }catch(error){
-                console.error(error);
-                const msg=String(error.message||'').toLowerCase();
-                mostrarMensagemAuth(msg.includes('duplicate')||msg.includes('nickname')?'Este nome de usuário já está em uso. Escolha outro.':'Ocorreu um erro ao criar a conta. Tente novamente.');
+                console.error('Falha ao enviar solicitação de cadastro:',error);
+                mostrarMensagemAuth(mensagemErroCadastro(error));
             }finally{
-                botao.disabled=false;botao.innerHTML='<span>CRIAR CONTA</span><i class="fa-solid fa-arrow-right"></i>';
+                botao.disabled=false;
+                botao.removeAttribute('aria-busy');
+                botao.innerHTML=textoOriginal;
             }
         }
 async function entrar(evento){
