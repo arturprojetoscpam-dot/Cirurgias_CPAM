@@ -9113,14 +9113,7 @@ function regularImprimirOrientacoesOrtopedia(dados){
 
 
 
-<style id="cpam-login-mobile-title-breathing-room-20261221">
-/* Aumenta apenas o espaço entre a logo e o título institucional no mobile. */
-@media(max-width:850px){
-  #authScreen .login-mobile-brand-card .login-mobile-institution{
-    margin-top:22px!important;
-  }
-}
-</style>
+
 
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);
@@ -11066,5 +11059,18 @@ async function cpamRemoverPermissaoSelecionada(key){
 }
 </style>
 
+<style id="cpam-login-mobile-title-breathing-room-20261221">
+/* Respiro visível entre a logo e o título; aplicado no CSS real da página. */
+@media(max-width:850px){
+  #authScreen .login-mobile-brand-card .login-mobile-institution{
+    margin-top:30px!important;
+    position:relative!important;
+    top:0!important;
+  }
+  #authScreen .login-mobile-brand-card .login-card-logo{
+    margin-bottom:12px!important;
+  }
+}
+</style>
 </body>
 </html>
