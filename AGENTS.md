@@ -1141,3 +1141,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Reforçada a visibilidade da seção `secLaudoApac` com estilo inline `display:none!important` tanto no handler de retorno quanto na restauração da rota do prontuário. Ao abrir a rota APAC, remove-se a classe `hidden` e define-se `display:block!important` para reabrir explicitamente a tela.
 - Atualizado o cache do controlador principal para `20261222-apac-volta-6`.
 - Não altera conteúdo, salvamento, permissões, banco ou outros módulos. Validar após deploy: abrir APAC, clicar Voltar e confirmar que somente o prontuário fica visível; reabrir APAC e confirmar que continua abrindo normalmente.
+
+
+## 2026-12-22 — Não reabrir a aba APAC ao retornar da rota própria
+
+- Causa identificada: `abrirProntuarioUnico(id, false)` restaura a última aba do prontuário usando `sessionStorage` (`cpam_prontuario_aba_<pacienteId>`). Se o valor era `apac`, a URL retornava para `/pacientes/id/:id`, mas o prontuário reabria a aba APAC imediatamente, dando a impressão de que a rota APAC voltava.
+- No handler `cpamApacVoltarRotaPaciente`, remover a chave de aba salva do paciente antes de restaurar a rota do prontuário. Sem chave salva, o fluxo padrão abre em `cirurgias`; isso impede a reabertura automática do APAC.
+- Mantida a rota canônica do paciente e o comportamento normal de outras abas quando o usuário as seleciona manualmente. Escopo restrito ao retorno da rota própria APAC.
+- Cache do controlador atualizado para `20261222-apac-volta-7`.
