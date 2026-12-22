@@ -7446,7 +7446,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 
 <section id="authScreen" class="login-screen hidden">
   <button id="cpamCadastroVoltarTopo" type="button" aria-label="Voltar ao topo do cadastro"
-    onclick="document.getElementById('authScreen').scrollTo({top:0,behavior:'smooth'})">
+    onclick="window.scrollTo({top:0,behavior:'smooth'})">
     <i class="fa-solid fa-arrow-up"></i><span>TOPO</span>
   </button>
   <div class="login-card">
@@ -9455,6 +9455,63 @@ function regularImprimirOrientacoesOrtopedia(dados){
 }
 </style>
 
+
+<style id="cpam-registration-window-scroll-final">
+/* Correção definitiva: a página (window), e não um painel fixo, recebe a rolagem. */
+html:has(body.cpam-cadastro-rolagem),
+body.cpam-cadastro-rolagem{
+  height:auto!important;
+  min-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+}
+body.cpam-cadastro-rolagem{position:relative!important}
+body.cpam-cadastro-rolagem #authScreen.is-registering{
+  position:absolute!important;
+  inset:0 0 auto 0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100vh!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:18px 18px 34px!important;
+}
+body.cpam-cadastro-rolagem #authScreen.is-registering .login-card{
+  flex:0 0 auto!important;
+  width:min(100%,1200px)!important;
+  height:auto!important;
+  min-height:0!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+}
+body.cpam-cadastro-rolagem #authScreen.is-registering .login-brand{
+  min-height:0!important;
+}
+body.cpam-cadastro-rolagem #authScreen.is-registering .login-panel,
+body.cpam-cadastro-rolagem #authScreen.is-registering .login-form-wrap,
+body.cpam-cadastro-rolagem #authScreen.is-registering #authCadastro,
+body.cpam-cadastro-rolagem #authScreen.is-registering #formCadastro{
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+body.cpam-cadastro-rolagem #cpamCadastroVoltarTopo{
+  display:flex!important;
+  position:fixed!important;
+  right:18px!important;
+  top:12px!important;
+  z-index:2147483000!important;
+}
+@media(max-width:850px){
+  body.cpam-cadastro-rolagem #authScreen.is-registering{padding:8px 8px 24px!important}
+  body.cpam-cadastro-rolagem #authScreen.is-registering .login-card{width:100%!important}
+}
+</style>
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);
 }
