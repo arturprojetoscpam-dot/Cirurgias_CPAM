@@ -7495,7 +7495,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
           <p class="login-privacy"><i class="fa-solid fa-shield-halved"></i> Acesso restrito a usuários autorizados.</p>
           <div class="login-auth-divider"><span>ou</span></div>
           <button type="button" class="login-google-btn" onclick="entrarComGoogle()"><i class="fa-brands fa-google"></i><span>Continuar com o Google</span></button>
-          <p class="login-register-switch">Precisa de acesso? <button type="button" onclick="mostrarCadastro()">Solicitar acesso ao TI</button></p>
+          <p class="login-register-switch">É novo aqui? <button type="button" onclick="mostrarCadastro()">Criar Nova conta</button></p>
         </div>
 
         <div id="authCadastro" class="hidden">
@@ -11045,10 +11045,10 @@ async function cpamRemoverPermissaoSelecionada(key){
   #authScreen .login-input-wrap input{color:#183c2b!important;font-size:16px!important}
   #authScreen .login-submit{height:54px!important;min-height:54px!important;margin-top:3px!important;border-radius:10px!important;background:#12643d!important;font-size:13px!important}
   #authScreen .login-panel-footer{max-width:470px!important;margin:24px auto 0!important;padding:0!important;border:0!important;background:transparent!important}
-  #authScreen #authLogin .login-register-switch{font-size:0!important;text-align:center!important}
-  #authScreen #authLogin .login-register-switch::before{content:"Sou novo aqui? ";font-size:12px!important;color:#68796e!important}
-  #authScreen #authLogin .login-register-switch button{font-size:0!important}
-  #authScreen #authLogin .login-register-switch button::after{content:"Criar nova conta";font-size:12px!important;font-weight:750!important;color:#12643d!important}
+  #authScreen #authLogin .login-register-switch{font-size:12px!important;text-align:center!important;color:#68796e!important}
+  #authScreen #authLogin .login-register-switch::before{content:none!important}
+  #authScreen #authLogin .login-register-switch button{font-size:12px!important;font-weight:750!important;color:#12643d!important}
+  #authScreen #authLogin .login-register-switch button::after{content:none!important}
 
 }
 </style>
