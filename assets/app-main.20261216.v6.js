@@ -3146,7 +3146,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             const paciente=pacienteHistoricoAtual||window.cpamApacPacienteAtual;
             if(!paciente?.id){definirRota('/pesquisar-paciente',false);resolverRotaAtual();return;}
             window.cpamApacModoRotaPaciente=false;
-            document.getElementById('secLaudoApac')?.classList.add('hidden');
+            const telaApac=document.getElementById('secLaudoApac');if(telaApac){telaApac.classList.add('hidden');telaApac.style.setProperty('display','none','important');}
             const conteudoApac=document.getElementById('cpamApacConteudo');if(conteudoApac)conteudoApac.replaceChildren();
             definirRota('/pacientes/id/'+encodeURIComponent(paciente.id),true);resolverRotaAtual();
         };
@@ -3207,7 +3207,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                         pacienteHistoricoAtual=paciente;window.cpamApacPacienteAtual=paciente;
                         window.cpamApacModoCirurgia=false;window.cpamApacModoRotaPaciente=true;window.cpamApacCirurgiaAtual=null;
                         ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secUTI','secGastro','secControleBiopsias'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
-                        const tela=document.getElementById('secLaudoApac');if(!tela)throw new Error('A tela própria do Laudo APAC não foi encontrada.');tela.classList.remove('hidden');
+                        const tela=document.getElementById('secLaudoApac');if(!tela)throw new Error('A tela própria do Laudo APAC não foi encontrada.');tela.classList.remove('hidden');tela.style.setProperty('display','block','important');
                         const titulo=document.getElementById('secLaudoApacTitulo'),subtitulo=document.getElementById('secLaudoApacSubtitulo');
                         if(titulo)titulo.textContent='Laudo APAC';if(subtitulo)subtitulo.textContent=(paciente.nome_paciente||'Paciente')+' · Prontuário '+String(paciente.codigo_paciente||'—');
                         const alvo=document.getElementById('cpamApacConteudo');if(alvo)alvo.innerHTML='<div class="cpam-aih-loading">Abrindo o módulo Laudo APAC...</div>';
@@ -3241,7 +3241,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 // A rota do paciente deve ser restaurada isoladamente: nenhuma outra tela,
                 // inclusive o Acesso Rápido, pode permanecer visível após um F5.
                 ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secLaudoApac','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secUTI','secGastro','secControleBiopsias'].forEach(id=>{
-                    const tela=document.getElementById(id);if(tela)tela.classList.add('hidden');
+                    const tela=document.getElementById(id);if(tela){tela.classList.add('hidden');if(id==='secLaudoApac')tela.style.setProperty('display','none','important');}
                 });
                 const inicio=document.getElementById('secInicio');if(inicio)inicio.style.setProperty('display','none','important');
                 void (async function(){
