@@ -516,22 +516,10 @@
             void (async()=>{
                 try{
                     if(typeof window.cpamLaudoApacAbrir!=='function'){
-                        if(!window.__cpamApacModuleLoadPromise){
-                            window.__cpamApacModuleLoadPromise=new Promise((resolve,reject)=>{
-                                const script=document.createElement('script');
-                                script.src='/laudo-apac.js?v=20261222-02';
-                                script.async=true;
-                                script.onload=()=>{
-                                    if(typeof window.cpamLaudoApacAbrir==='function')resolve();
-                                    else reject(new Error('O arquivo APAC foi carregado, mas não registrou a função de abertura.'));
-                                };
-                                script.onerror=()=>reject(new Error('Não foi possível baixar o módulo Laudo APAC.'));
-                                document.body.appendChild(script);
-                            }).catch(error=>{window.__cpamApacModuleLoadPromise=null;throw error;});
-                        }
-                        await window.__cpamApacModuleLoadPromise;
+                        if(typeof window.cpamCarregarModulosClinicos!=='function')throw new Error('O carregador central dos módulos clínicos não está disponível.');
+                        await window.cpamCarregarModulosClinicos();
                     }
-                    if(typeof window.cpamLaudoApacAbrir!=='function')throw new Error('A função de abertura do Laudo APAC não está disponível.');
+                    if(typeof window.cpamLaudoApacAbrir!=='function')throw new Error('O módulo APAC não foi inicializado pelo carregador central.');
                     await window.cpamLaudoApacAbrir();
                 }catch(error){
                     console.error('CPAM: falha ao abrir a aba Laudo APAC:',error);
