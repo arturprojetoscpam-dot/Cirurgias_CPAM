@@ -1106,3 +1106,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A ação de retorno da tela dedicada volta ao prontuário do mesmo paciente. A rota pode ser restaurada por atualização do navegador.
 - Não alterar a rota APAC vinculada à finalização de cirurgia, o fluxo da Gastroenterologia, dados existentes, tabelas, permissões ou políticas RLS.
 - Validação estática obrigatória: conferir os caminhos da rota, restauração do UUID, carregamento isolado do módulo, existência do contêiner e ausência do carregador antigo na seleção da aba. A validação final exige teste visual autenticado no navegador.
+
+
+## 2026-12-22 — Revalidação do retorno da rota APAC
+
+- O controlador atual da rota própria do APAC usa `replaceState` ao retornar ao prontuário, substituindo a entrada da rota `/laudo-apac` em vez de empilhar outra navegação.
+- Como o relato indica que o APAC ainda reaparece, foi incrementada a versão do bundle principal no `index.html` para `20261222-apac-volta-4`, forçando o navegador a solicitar o controlador atualizado em vez de reutilizar o mesmo endereço versionado anterior.
+- Escopo limitado à invalidação do cache do controlador; não altera o fluxo de APAC, prontuário, banco, permissões ou módulos clínicos.
+- A confirmação exige testar no navegador: abrir APAC pelo prontuário, usar **Voltar ao prontuário** e depois o botão Voltar do navegador. Não declarar resolvido antes desse teste.
