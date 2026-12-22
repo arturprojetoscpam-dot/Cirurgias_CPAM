@@ -7451,7 +7451,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
         <div class="login-logo" aria-label="Logo CPAM">
           <img src="/logo-cpam-w.webp" alt="Complexo Pediátrico Arlinda Marques" width="540" height="156" loading="eager" fetchpriority="high" decoding="async">
         </div>
-        <h1>Sistema de Registro de Cirurgia</h1>
+        <h1>Sistema de Registro de Cirurgias</h1>
         <p class="login-institution">CPAM Gestão Hospitalar</p>
       </div>
     </aside>
@@ -9178,6 +9178,63 @@ function regularImprimirOrientacoesOrtopedia(dados){
     display:block!important;visibility:visible!important;margin:0!important;
     color:rgba(255,255,255,.88)!important;font-size:16px!important;
     font-weight:600!important;letter-spacing:1px!important;text-transform:uppercase!important;
+  }
+}
+</style>
+
+
+<style id="cpam-login-desktop-identity-order-size-fix-20261221">
+@media screen and (min-width:851px){
+  #authScreen.login-screen .login-brand .login-desktop-identity{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:0!important;
+    width:100%!important;
+    max-width:650px!important;
+    margin:auto!important;
+    text-align:center!important;
+  }
+  #authScreen.login-screen .login-brand .login-desktop-identity .login-logo{
+    order:0!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:min(100%,560px)!important;
+    max-width:560px!important;
+    margin:0 auto 16px!important;
+  }
+  #authScreen.login-screen .login-brand .login-desktop-identity .login-logo img{
+    display:block!important;
+    width:100%!important;
+    max-width:560px!important;
+    height:auto!important;
+    max-height:240px!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    filter:brightness(0) invert(1)!important;
+  }
+  #authScreen.login-screen .login-brand .login-desktop-identity h1{
+    order:1!important;
+    display:block!important;
+    margin:0!important;
+    color:#fff!important;
+    font-size:clamp(28px,2.8vw,38px)!important;
+    font-weight:800!important;
+    line-height:1.2!important;
+    letter-spacing:-.4px!important;
+  }
+  #authScreen.login-screen .login-brand .login-desktop-identity .login-institution{
+    order:2!important;
+    display:block!important;
+    margin:5px 0 0!important;
+    color:rgba(255,255,255,.92)!important;
+    font-size:clamp(17px,1.55vw,21px)!important;
+    font-weight:650!important;
+    line-height:1.3!important;
+    letter-spacing:.2px!important;
+    text-transform:none!important;
   }
 }
 </style>
