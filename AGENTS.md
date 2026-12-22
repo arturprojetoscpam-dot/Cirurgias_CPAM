@@ -1206,3 +1206,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A função de navegação atualiza o valor do campo e a interface antes de solicitar a atualização assíncrona do resumo; falha do resumo não deve impedir a mudança da data.
 - Preservar validação de médico, limites de data, dias permitidos da agenda e edição manual. Não alterar catálogo, banco, permissões ou outras telas.
 - Validação estática concluída; confirmação funcional depende de testar os botões no navegador após o deploy.
+
+
+## 2026-12-22 — Correção de sintaxe que impedia a inicialização da Regular Cirurgia
+- O HTML/CSS do documento de orientações cirúrgicas estava inserido em uma string JavaScript delimitada por aspas simples, mas continha quebras de linha literais. Isso provocava `SyntaxError: Invalid or unexpected token` no script inline da página.
+- Delimitado esse conteúdo multilinha com template literal, preservando integralmente o HTML/CSS e a montagem do documento de impressão.
+- A falha de parsing impedia a declaração das funções posteriores no mesmo script, causando os `ReferenceError` de `regularAoSelecionarMedico`, `regularAtualizarNavegacaoData` e `regularAtualizarResumoProcedimento`.
+- Validação estática executada antes do commit: os 9 blocos `<script>` de `index.html` foram compilados com sucesso por `new Function`, sem erro de sintaxe. Não foram alterados agenda, banco, catálogo ou regras de disponibilidade.
+- Após o deploy, validar no navegador a inicialização de Regular Cirurgia, seleção do médico, edição manual e botões de deslocamento de data.
