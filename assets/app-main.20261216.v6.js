@@ -4884,6 +4884,25 @@ function renderizarPacientesAgendadosHoje(){
             definirRota('/gastroenterologia/pacientes',true);
             navegarSistema('gastroPacientes',false);
         }
+        let cpamApacLoaderDireto=null;
+        async function gastroCarregarModuloApacDireto(){
+            if(typeof window.cpamLaudoApacAbrir==='function')return;
+            if(cpamApacLoaderDireto)return cpamApacLoaderDireto;
+            cpamApacLoaderDireto=(async()=>{
+                const css=document.querySelector('link[data-cpam-apac-direto]');
+                if(!css)await new Promise((resolve,reject)=>{const link=document.createElement('link');link.rel='stylesheet';link.href='/laudo-apac.css?v=20261222-prontuario-3';link.dataset.cpamApacDireto='1';link.onload=resolve;link.onerror=()=>reject(new Error('Falha ao carregar o estilo APAC.'));document.head.appendChild(link);});
+                if(typeof window.cpamLaudoApacAbrir==='function')return;
+                document.querySelectorAll('script[src*="/laudo-apac.js"]').forEach(s=>s.remove());
+                await new Promise((resolve,reject)=>{
+                    const script=document.createElement('script');script.src='/laudo-apac.js?v=20261222-prontuario-3';script.async=true;
+                    const timer=setTimeout(()=>{script.remove();reject(new Error('O carregamento do módulo APAC excedeu 12 segundos.'));},12000);
+                    script.onload=()=>{clearTimeout(timer);if(typeof window.cpamLaudoApacAbrir==='function')resolve();else reject(new Error('O arquivo APAC carregou, mas a função de abertura não foi registrada.'));};
+                    script.onerror=()=>{clearTimeout(timer);reject(new Error('Não foi possível carregar laudo-apac.js.'));};
+                    document.body.appendChild(script);
+                });
+            })().catch(error=>{cpamApacLoaderDireto=null;throw error;});
+            return cpamApacLoaderDireto;
+        }
         function gastroProntuarioAlternarAba(tipo){
             const raiz=document.getElementById('gastroProntuarioPaciente');if(!raiz)return;
             raiz.querySelectorAll('[data-gastro-prontuario-pane]').forEach(p=>p.classList.toggle('hidden',p.getAttribute('data-gastro-prontuario-pane')!==tipo));
@@ -4895,24 +4914,21 @@ function renderizarPacientesAgendadosHoje(){
                 b.setAttribute('aria-selected',ativo?'true':'false');
             });
             if(tipo==='laudo_apac'){
-                const pane=document.getElementById('cpamProntuarioPaneApac');
-                const conteudo=document.getElementById('cpamApacConteudo');
-                if(pane&&conteudo&&!pane.dataset.apacInicializado){
+                const pane=document.getElementById('cpamProntuarioPaneApac'),conteudo=document.getElementById('cpamApacConteudo');
+                if(pane&&conteudo&&pane.dataset.apacInicializado!=='sim'&&pane.dataset.apacInicializado!=='carregando'){
                     pane.dataset.apacInicializado='carregando';
-                    window.cpamApacPacienteAtual=window.pacienteHistoricoAtual||null;
-                    const iniciar=async()=>{
+                    window.cpamApacPacienteAtual=pacienteHistoricoAtual||null;
+                    (async()=>{
                         try{
-                            if(typeof window.cpamLaudoApacAbrir!=='function')await cpamCarregarModulosClinicos();
-                            if(typeof window.cpamLaudoApacAbrir!=='function')throw new Error('O módulo de Laudo APAC não foi carregado.');
+                            await gastroCarregarModuloApacDireto();
                             await window.cpamLaudoApacAbrir();
-                            pane.dataset.apacInicializado='sim';
+                            if(conteudo.querySelector('.cpam-aih-loading'))throw new Error('A consulta dos laudos não foi concluída.');
+                            pane.dataset.apacInicializado=conteudo.querySelector('.cpam-aih-error')?'erro':'sim';
                         }catch(error){
-                            console.error('Falha ao abrir Laudo APAC no prontuário:',error);
-                            pane.dataset.apacInicializado='erro';
+                            console.error('Falha ao abrir Laudo APAC no prontuário:',error);pane.dataset.apacInicializado='erro';
                             conteudo.innerHTML='<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><strong>Não foi possível abrir o Laudo APAC.</strong><p class="mt-1 text-xs">'+escaparHtml(error?.message||'Falha ao inicializar o módulo.')+'</p><button type="button" class="mt-3 rounded-lg border border-rose-300 bg-white px-3 py-2 text-xs font-bold" onclick="this.closest(\'section\').dataset.apacInicializado=\'\';gastroProntuarioAlternarAba(\'laudo_apac\')">Tentar novamente</button></div>';
                         }
-                    };
-                    void iniciar();
+                    })();
                 }
             }
         }
