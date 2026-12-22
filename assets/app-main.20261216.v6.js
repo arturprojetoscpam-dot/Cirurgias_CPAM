@@ -275,7 +275,7 @@ async function cpamCarregarModulosClinicos(){
       document.head.appendChild(link);
     })));
     const scripts=[
-      '/evolucao-medica.js?v=20261222-apac-guard-1',
+      '/evolucao-medica.js?v=20261222-apac-pane-2',
       '/checklist-cirurgia-segura.js?v=20261220-04',
       '/laudo-internacao.js?v=20261209-06',
       '/laudo-apac.js?v=20261222-01',
