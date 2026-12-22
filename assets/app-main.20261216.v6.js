@@ -3157,6 +3157,14 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             // Qualquer navegação para fora da rota APAC invalida carregamentos pendentes,
             // inclusive quando a saída ocorre pelo botão Voltar do navegador.
             if(!/^\/pacientes\/id\/[^/]+\/laudo-apac$/.test(caminho)){
+                // Ao sair do APAC pelo histórico do navegador, aplicar a mesma limpeza
+                // do botão "Voltar ao prontuário" antes de restaurar a aba do paciente.
+                if(window.cpamApacModoRotaPaciente){
+                    const pacienteApacId=window.cpamApacPacienteAtual?.id||pacienteHistoricoAtual?.id;
+                    if(pacienteApacId){
+                        try{sessionStorage.removeItem('cpam_prontuario_aba_'+pacienteApacId);}catch(_){}
+                    }
+                }
                 window.__cpamApacRouteRequestId=(Number(window.__cpamApacRouteRequestId)||0)+1;
                 window.cpamApacModoRotaPaciente=false;
             }
