@@ -7446,7 +7446,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 
 <section id="authScreen" class="login-screen hidden">
   <button id="cpamCadastroVoltarTopo" type="button" aria-label="Voltar ao topo do cadastro"
-    onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    onclick="document.getElementById('authScreen').scrollTo({top:0,behavior:'smooth'})">
     <i class="fa-solid fa-arrow-up"></i><span>TOPO</span>
   </button>
   <div class="login-card">
@@ -8923,7 +8923,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
 
     <!-- SCRIPT DE LÓGICA E INTEGRAÇÃO -->
 
-    <script src="/assets/app-main.20261216.v6.js?v=20261222-2"></script>
+    <script src="/assets/app-main.20261216.v6.js?v=20261222-3"></script>
 
     <script>
       /* Expande o cabeçalho no topo e o compacta após iniciar a rolagem. */
@@ -9512,6 +9512,122 @@ body.cpam-cadastro-rolagem #cpamCadastroVoltarTopo{
   body.cpam-cadastro-rolagem #authScreen.is-registering .login-card{width:100%!important}
 }
 </style>
+
+<style id="cpam-registration-scroll-rebuild-20261222">
+/* Cadastro: um único contêiner de rolagem, independente do scroll da página. */
+#authScreen.login-screen.is-registering{
+  position:fixed!important;
+  inset:0!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  padding:20px 18px 36px!important;
+  align-items:initial!important;
+  justify-content:initial!important;
+}
+#authScreen.login-screen.is-registering .login-card{
+  display:grid!important;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;
+  align-items:stretch!important;
+  width:min(1160px,100%)!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  margin:0 auto!important;
+  overflow:visible!important;
+}
+#authScreen.login-screen.is-registering .login-brand{
+  box-sizing:border-box!important;
+  min-height:100vh!important;
+  height:auto!important;
+  align-self:stretch!important;
+}
+#authScreen.login-screen.is-registering .login-panel{
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  padding:36px clamp(24px,4vw,54px)!important;
+}
+#authScreen.login-screen.is-registering .login-form-wrap{
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:520px!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0 auto!important;
+  padding:0!important;
+  overflow:visible!important;
+}
+#authScreen.login-screen.is-registering #authCadastro,
+#authScreen.login-screen.is-registering #formCadastro{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#authScreen.login-screen.is-registering #formCadastro{
+  display:grid!important;
+  gap:14px!important;
+  margin-top:20px!important;
+}
+#authScreen.login-screen.is-registering #formCadastro .login-field,
+#authScreen.login-screen.is-registering #formCadastro .login-input-wrap{
+  width:100%!important;
+  min-width:0!important;
+}
+#authScreen.login-screen.is-registering #formCadastro .login-submit{
+  position:static!important;
+  width:100%!important;
+  min-height:52px!important;
+  margin:8px 0 18px!important;
+}
+#authScreen.login-screen.is-registering .login-panel-footer{display:none!important}
+#authScreen.login-screen.is-registering #cpamCadastroVoltarTopo{
+  display:flex!important;
+  position:fixed!important;
+  z-index:2147483000!important;
+  top:12px!important;
+  right:18px!important;
+}
+@media(max-width:850px){
+  #authScreen.login-screen.is-registering{padding:8px 8px 24px!important}
+  #authScreen.login-screen.is-registering .login-card{
+    display:flex!important;
+    flex-direction:column!important;
+    width:100%!important;
+    max-width:560px!important;
+  }
+  #authScreen.login-screen.is-registering .login-brand{
+    min-height:0!important;
+    height:auto!important;
+  }
+  #authScreen.login-screen.is-registering .login-panel{
+    padding:24px 22px 30px!important;
+  }
+  #authScreen.login-screen.is-registering .login-form-wrap{
+    max-width:none!important;
+  }
+  #authScreen.login-screen.is-registering #cpamCadastroVoltarTopo{
+    top:10px!important;
+    right:12px!important;
+  }
+}
+</style>
+
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);
 }
