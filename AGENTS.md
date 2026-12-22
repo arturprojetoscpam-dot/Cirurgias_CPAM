@@ -1306,3 +1306,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Aumentada a abreviação do mês exibida ao lado do número do dia, de 9 px para 11 px, com peso 800 e cor slate mais escura (`#475569`).
 - Alteração restrita ao rótulo `.uti-day-month` na apresentação geral/desktop. A regra mobile que oculta esse rótulo permanece inalterada.
 - Não foram alterados tamanho/cor do número do dia, nomes dos pacientes, dimensões dos cartões, dados, consultas, navegação ou interações.
+
+
+## 2026-12-22 — Destaque dos dias da semana no calendário UTI
+
+- Aumentado o tamanho dos rótulos dos dias da semana (`SEG`, `TER`, `QUA` etc.) de 10 px para 12 px na apresentação geral/desktop, com peso 800 e tom de texto mais escuro (`#334155`).
+- No mobile, a fonte passa de 9 px para 10 px, mantendo o espaçamento compacto para caber nas sete colunas.
+- Mantidos o fundo, a estrutura da grade, os meses, números dos dias, chips de pacientes e todas as interações e regras funcionais.
