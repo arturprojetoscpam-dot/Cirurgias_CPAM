@@ -7448,12 +7448,12 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   <div class="login-card">
     <aside class="login-brand">
       <div class="login-brand-content login-desktop-identity">
+        <p class="login-brand-context">Gestão de bloco cirúrgico e regulação</p>
         <div class="login-logo" aria-label="Logo CPAM">
           <img src="/logo-cpam-w.webp" alt="Complexo Pediátrico Arlinda Marques" width="540" height="156" loading="eager" fetchpriority="high" decoding="async">
         </div>
         <h1>Cirurgias CPAM</h1>
         <p class="login-institution">CPAM Gestão Hospitalar</p>
-        <p class="login-brand-context">Gestão de bloco cirúrgico e regulação</p>
       </div>
       <div class="login-brand-meta">COMPLEXO PEDIÁTRICO ARLINDA MARQUES <span>·</span> SESPB</div>
     </aside>
@@ -11725,6 +11725,44 @@ async function cpamRemoverPermissaoSelecionada(key){
     color:#17623f!important;font-weight:700!important;
   }
   #authScreen .login-forgot:hover,#authScreen .login-register-switch button:hover{text-decoration:underline!important}
+}
+</style>
+
+
+<style id="cpam-login-spacing-and-single-heading-20261222">
+@media screen and (min-width:851px){
+  #authScreen .login-brand .login-desktop-identity{
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    gap:9px!important;
+  }
+  #authScreen .login-brand .login-desktop-identity .login-brand-context,
+  #authScreen .login-brand .login-desktop-identity .login-logo,
+  #authScreen .login-brand .login-desktop-identity h1,
+  #authScreen .login-brand .login-desktop-identity .login-institution{
+    margin:0!important;
+  }
+  #authScreen .login-brand .login-desktop-identity .login-brand-context{
+    order:0!important;margin-bottom:0!important;
+  }
+  #authScreen .login-brand .login-desktop-identity .login-logo{order:1!important}
+  #authScreen .login-brand .login-desktop-identity h1{order:2!important}
+  #authScreen .login-brand .login-desktop-identity .login-institution{order:3!important}
+  #authScreen #authLogin>.login-title{
+    display:block!important;margin:0 0 16px!important;
+    font-size:27px!important;line-height:1.25!important;
+    color:#183b2b!important;font-weight:750!important;
+    letter-spacing:-.55px!important;
+  }
+  #authScreen #authLogin>.login-title::before{content:none!important;display:none!important}
+}
+@media screen and (max-width:850px){
+  #authScreen #authLogin>.login-title::before{content:none!important;display:none!important}
+  #authScreen #authLogin>.login-title{
+    font-size:26px!important;line-height:1.25!important;
+    color:#183b2b!important;font-weight:750!important;
+    margin:0 0 16px!important;
+  }
 }
 </style>
 
