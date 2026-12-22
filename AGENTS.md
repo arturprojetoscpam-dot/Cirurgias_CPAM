@@ -1114,3 +1114,13 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Como o relato indica que o APAC ainda reaparece, foi incrementada a versão do bundle principal no `index.html` para `20261222-apac-volta-4`, forçando o navegador a solicitar o controlador atualizado em vez de reutilizar o mesmo endereço versionado anterior.
 - Escopo limitado à invalidação do cache do controlador; não altera o fluxo de APAC, prontuário, banco, permissões ou módulos clínicos.
 - A confirmação exige testar no navegador: abrir APAC pelo prontuário, usar **Voltar ao prontuário** e depois o botão Voltar do navegador. Não declarar resolvido antes desse teste.
+
+
+## 2026-12-22 — APAC permanecia visível ao retornar ao prontuário
+
+- Causa encontrada no `resolverRotaAtual()`: o ramo de restauração da rota `/pacientes/...` ocultava as demais seções, mas omitia `secLaudoApac`. Assim, a tela do prontuário podia ser restaurada sem esconder a seção APAC que permanecia visível.
+- Corrigido incluindo `secLaudoApac` na lista de seções ocultadas ao restaurar o prontuário.
+- O handler `cpamApacVoltarRotaPaciente` agora também oculta a seção APAC e limpa `cpamApacConteudo` antes de resolver a rota do prontuário.
+- Cache do bundle principal incrementado para `20261222-apac-volta-5`.
+- Escopo restrito à navegação/visibilidade da tela APAC; sem alterações em banco, dados, permissões ou lógica de preenchimento do laudo.
+- Validar no navegador após publicação: abrir APAC pelo prontuário, clicar Voltar ao prontuário e confirmar que a tela APAC desaparece. Não considerar validado sem teste real.
