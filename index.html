@@ -7405,6 +7405,42 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 #formModalCirurgia .cpam-cir-team-anesthesia{grid-template-columns:minmax(0,1fr)}
 }
 </style>
+
+<style id="cpam-regular-procedure-dropdown-layer-20261222">
+/* Regulação: manter a lista de procedimentos acima da programação cirúrgica seguinte. */
+#appShell #secRegularCirurgia .cpam-regular-procedure-section{
+  position:relative!important;
+  z-index:70!important;
+  isolation:isolate;
+  overflow:visible!important;
+}
+#appShell #secRegularCirurgia .cpam-regular-procedure-field{
+  position:relative!important;
+  z-index:80!important;
+  min-width:0;
+  overflow:visible!important;
+}
+#appShell #secRegularCirurgia #regularResultadosProcedimento{
+  position:absolute!important;
+  z-index:90!important;
+  top:100%;
+  left:0;
+  right:0;
+  width:100%;
+  max-height:min(16rem,50vh);
+  overflow-y:auto!important;
+  overscroll-behavior:contain;
+  background:#fff!important;
+  opacity:1!important;
+  isolation:isolate;
+  pointer-events:auto!important;
+  box-shadow:0 14px 32px rgba(15,23,42,.18)!important;
+  -webkit-overflow-scrolling:touch;
+}
+#appShell #secRegularCirurgia #regularResultadosProcedimento[hidden],
+#appShell #secRegularCirurgia #regularResultadosProcedimento.hidden{display:none!important}
+</style>
+
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
 
@@ -8259,10 +8295,10 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
                 <p class="mt-3 text-[10px] text-slate-500"><i class="fa-solid fa-circle-info mr-1"></i>O prontuário interno do Bloco é gerado automaticamente no banco, mas não será exibido nesta tela.</p>
               </div>
             </section>
-            <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <section class="cpam-regular-procedure-section rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
               <div><h3 class="text-sm font-extrabold text-slate-800"><i class="fa-solid fa-file-medical mr-2 text-[#123C32]"></i>Solicitação cirúrgica</h3><p class="mt-1 text-xs text-slate-500">Informe o procedimento solicitado e os dados de referência do SISREG.</p></div>
               <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div class="relative"><label for="regularBuscaProcedimento" class="label-cirurgia">Procedimento cirúrgico *</label><input id="regularBuscaProcedimento" class="campo-cirurgia" autocomplete="off" placeholder="Pesquise pelo nome ou código do procedimento" oninput="buscarProcedimentosRegular()"><input type="hidden" id="regularProcedimentoCodigo"><input type="hidden" id="regularProcedimentoNome"><div id="regularResultadosProcedimento" class="absolute z-30 mt-1 hidden max-h-64 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl"></div><p id="regularProcedimentoSelecionado" class="mt-1 hidden text-[10px] font-semibold text-emerald-800"></p></div>
+                <div class="cpam-regular-procedure-field relative"><label for="regularBuscaProcedimento" class="label-cirurgia">Procedimento cirúrgico *</label><input id="regularBuscaProcedimento" class="campo-cirurgia" autocomplete="off" placeholder="Pesquise pelo nome ou código do procedimento" oninput="buscarProcedimentosRegular()"><input type="hidden" id="regularProcedimentoCodigo"><input type="hidden" id="regularProcedimentoNome"><div id="regularResultadosProcedimento" class="cpam-regular-procedure-dropdown absolute z-30 mt-1 hidden max-h-64 w-full overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl" role="listbox" aria-label="Resultados de procedimentos"></div><p id="regularProcedimentoSelecionado" class="mt-1 hidden text-[10px] font-semibold text-emerald-800"></p></div>
                 <div><label for="regularCodigoOrigem" class="label-cirurgia">Código do procedimento</label><input id="regularCodigoOrigem" class="campo-cirurgia" maxlength="60" placeholder="Preenchido automaticamente ao selecionar o procedimento"></div>
                 
               </div>
