@@ -983,3 +983,9 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - Na metade branca, destacar os rótulos Usuário e Senha com tipografia maior e forte, além de campos amplos.
 - Não alterar o layout mobile já aprovado nesta etapa: os estilos deste refinamento ficam dentro de `@media (min-width:761px)`.
 - Manter IDs, handlers, fluxos de autenticação e recursos de login existentes; CSS restrito a `#authScreen`.
+
+
+## 2026-12-21 — Respiro entre logo e identificação no card mobile do login
+- No card verde exibido em telas de até 760px, aumentar o espaço entre a logo e o título “Sistema de Registro de Cirurgia”.
+- Separar também “CPAM Gestão Hospitalar” do título principal, mantendo ambos centralizados e legíveis.
+- Ajuste exclusivamente visual e restrito ao card mobile de login; não alterar o layout desktop, autenticação, IDs, handlers, sessão ou outros módulos.

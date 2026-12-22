@@ -9064,6 +9064,16 @@ function regularImprimirOrientacoesOrtopedia(dados){
   #authScreen #authLogin .login-submit{height:62px!important;min-height:62px!important;font-size:18px!important}
 }
 </style>
+
+<style id="cpam-login-mobile-brand-spacing-20261221">
+/* Respiro adicional entre a logo e a identificação do sistema no card mobile. */
+@media(max-width:760px){
+  #authScreen .login-mobile-brand-card{gap:0!important}
+  #authScreen .login-mobile-brand-card .login-mobile-institution{margin-top:14px!important}
+  #authScreen .login-mobile-brand-card .login-mobile-institution span{margin-top:7px!important}
+}
+</style>
+
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);
 }
