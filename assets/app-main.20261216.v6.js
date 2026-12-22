@@ -3145,6 +3145,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         window.cpamApacVoltarRotaPaciente=()=>{
             const paciente=pacienteHistoricoAtual||window.cpamApacPacienteAtual;
             if(!paciente?.id){definirRota('/pesquisar-paciente',false);resolverRotaAtual();return;}
+            window.__cpamApacRouteRequestId=(Number(window.__cpamApacRouteRequestId)||0)+1;
             window.cpamApacModoRotaPaciente=false;
             // Ao voltar da rota própria, não restaurar a aba APAC que ficou salva no prontuário.
             // O fluxo de retorno deve reabrir o prontuário em Cirurgias, sem reativar o laudo.
@@ -3197,6 +3198,8 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             const rotaLaudoApacPaciente=caminho.match(/^\/pacientes\/id\/([^/]+)\/laudo-apac$/);
             if(rotaLaudoApacPaciente){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
+                const requisicaoApacRota=window.__cpamApacRouteRequestId=(Number(window.__cpamApacRouteRequestId)||0)+1;
+                const apacRotaAindaAtiva=()=>window.__cpamApacRouteRequestId===requisicaoApacRota&&caminhoAtual()===caminho;
                 void (async function(){
                     try{
                         const pacienteId=decodeURIComponent(rotaLaudoApacPaciente[1]);
@@ -3206,7 +3209,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                             if(consulta.error||!consulta.data)throw consulta.error||new Error('Paciente não encontrado.');
                             paciente=consulta.data;
                         }
-                        if(caminhoAtual()!==caminho)return;
+                        if(!apacRotaAindaAtiva())return;
                         pacienteHistoricoAtual=paciente;window.cpamApacPacienteAtual=paciente;
                         window.cpamApacModoCirurgia=false;window.cpamApacModoRotaPaciente=true;window.cpamApacCirurgiaAtual=null;
                         ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secUTI','secGastro','secControleBiopsias'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
@@ -3219,14 +3222,24 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                             const timer=setTimeout(()=>{link.remove();reject(new Error('Tempo esgotado ao carregar o estilo do Laudo APAC.'));},10000);
                             link.onload=()=>{clearTimeout(timer);resolve();};link.onerror=()=>{clearTimeout(timer);link.remove();reject(new Error('Não foi possível carregar o estilo do Laudo APAC.'));};document.head.appendChild(link);
                         });
+                        if(!apacRotaAindaAtiva())return;
                         if(typeof window.cpamLaudoApacAbrir!=='function')await new Promise((resolve,reject)=>{
                             const script=document.createElement('script');script.src='/laudo-apac.js?v=20261222-rota-paciente-2';script.async=true;script.dataset.cpamApacRouteModule='1';
                             const timer=setTimeout(()=>{script.remove();reject(new Error('Tempo esgotado ao carregar o módulo Laudo APAC.'));},15000);
                             script.onload=()=>{clearTimeout(timer);if(typeof window.cpamLaudoApacAbrir!=='function'){reject(new Error('O módulo foi baixado, mas não registrou sua função de abertura.'));return;}resolve();};
                             script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('Não foi possível baixar o módulo Laudo APAC.'));};document.body.appendChild(script);
                         });
+                        if(!apacRotaAindaAtiva())return;
                         await window.cpamLaudoApacAbrir();
+                        // A abertura do módulo também é assíncrona: se o usuário saiu enquanto ela executava,
+                        // neutraliza qualquer renderização tardia do APAC.
+                        if(!apacRotaAindaAtiva()){
+                            window.cpamApacModoRotaPaciente=false;
+                            const telaApac=document.getElementById('secLaudoApac');if(telaApac){telaApac.classList.add('hidden');telaApac.style.setProperty('display','none','important');}
+                            const conteudoApac=document.getElementById('cpamApacConteudo');if(conteudoApac)conteudoApac.replaceChildren();
+                        }
                     }catch(error){
+                        if(!apacRotaAindaAtiva())return;
                         console.error('Falha ao abrir a rota própria do Laudo APAC:',error);
                         const alvo=document.getElementById('cpamApacConteudo');
                         if(alvo)alvo.innerHTML='<div class="cpam-aih-error"><strong>Não foi possível abrir o Laudo APAC.</strong><p>'+escaparHtml(error.message||'Falha ao inicializar o módulo.')+'</p><button type="button" class="cpam-aih-secondary" onclick="resolverRotaAtual()">Tentar novamente</button></div>';
