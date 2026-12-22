@@ -7478,7 +7478,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
         <div id="authLogin">
           <div class="login-restricted"><i class="fa-solid fa-lock"></i> ÁREA RESTRITA</div>
           <h2 class="login-title">Entrar no Bloco Cirúrgico - CPAM</h2>
-          <p class="login-subtitle">Informe suas credenciais para continuar.</p>
+          <p class="login-subtitle">Informe suas credenciais institucionais para continuar.</p>
           <div class="login-status"><span class="login-status-dot"></span><span>Acesso protegido · Somente usuários autorizados</span></div>
           <form id="formLogin" onsubmit="entrar(event)" class="login-form">
             <div class="login-field">
@@ -7489,13 +7489,13 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
               <label for="loginSenha">Senha</label>
               <div class="login-input-wrap"><i class="fa-solid fa-key"></i><input id="loginSenha" type="password" required autocomplete="current-password" placeholder="Digite sua senha"><button type="button" onclick="alternarVisibilidadeSenha('loginSenha',this)" class="login-eye" aria-label="Mostrar ou ocultar senha"><i class="fa-solid fa-eye"></i></button></div>
             </div>
-            <div class="login-options"><label class="login-remember"><input id="lembrarAcesso" type="checkbox"><span>Lembrar meu acesso</span></label><button type="button" onclick="solicitarRecuperacao()" class="login-forgot">Esqueceu a senha?</button></div>
+            <div class="login-options"><label class="login-remember"><input id="lembrarAcesso" type="checkbox"><span>Lembrar usuário</span></label><button type="button" onclick="solicitarRecuperacao()" class="login-forgot">Esqueceu a senha?</button></div>
             <button id="btnEntrar" type="submit" class="login-submit"><span>Entrar</span><i class="fa-solid fa-arrow-right"></i></button>
           </form>
           <p class="login-privacy"><i class="fa-solid fa-shield-halved"></i> Acesso restrito a usuários autorizados.</p>
           <div class="login-auth-divider"><span>ou</span></div>
           <button type="button" class="login-google-btn" onclick="entrarComGoogle()"><i class="fa-brands fa-google"></i><span>Continuar com o Google</span></button>
-          <p class="login-register-switch">Ainda não tem cadastro? <button type="button" onclick="mostrarCadastro()">Criar conta</button></p>
+          <p class="login-register-switch">Precisa de acesso? <button type="button" onclick="mostrarCadastro()">Solicitar acesso ao TI</button></p>
         </div>
 
         <div id="authCadastro" class="hidden">
@@ -7577,7 +7577,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 <p class="mt-3 text-center text-[11px] leading-relaxed text-slate-500">Você só poderá entrar no sistema depois que a Administração autorizar sua conta.</p>
 <button type="button" onclick="fecharModalCadastroConcluido()" class="mt-4 min-h-11 w-full rounded-xl bg-slate-100 px-4 py-3 text-sm font-bold text-slate-700 hover:bg-slate-200">Entendi</button>
 </div></div>      </div>
-      <footer class="login-panel-footer"><span><i class="fa-solid fa-headset"></i> Suporte: Administração do sistema</span><span>CPAM · Tecnologia da Informação</span></footer>
+      <footer class="login-panel-footer"><span>CPAM — Tecnologia da Informação</span></footer>
     </main>
   </div>
 </section>
@@ -9071,6 +9071,41 @@ function regularImprimirOrientacoesOrtopedia(dados){
   #authScreen .login-mobile-brand-card{gap:0!important}
   #authScreen .login-mobile-brand-card .login-mobile-institution{margin-top:14px!important}
   #authScreen .login-mobile-brand-card .login-mobile-institution span{margin-top:7px!important}
+}
+</style>
+
+
+<style id="cpam-login-split-final-20261221">
+/* Layout definitivo do login desktop. Este bloco fica por último para prevalecer sobre estilos antigos conflitantes. */
+@media(min-width:851px){
+  #authScreen.login-screen{box-sizing:border-box!important;display:flex!important;align-items:stretch!important;justify-content:stretch!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:100vh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#fff!important}
+  #authScreen .login-card{box-sizing:border-box!important;display:grid!important;grid-template-columns:minmax(0,47%) minmax(0,53%)!important;flex-direction:initial!important;gap:0!important;width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;min-height:100vh!important;min-height:100dvh!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important}
+  #authScreen .login-brand{box-sizing:border-box!important;display:flex!important;position:relative!important;isolation:isolate!important;width:100%!important;height:100%!important;min-height:100%!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:clamp(36px,5vw,76px)!important;overflow:hidden!important;background:linear-gradient(145deg,#14532d 0%,#166534 58%,#104b2b 100%)!important;color:#fff!important}
+  #authScreen .login-brand-photo{display:block!important;position:absolute!important;inset:0!important;z-index:0!important;opacity:.18!important;filter:grayscale(.2) saturate(.55) contrast(1.08)!important;background-position:center!important;background-size:cover!important}
+  #authScreen .login-brand:before{display:block!important;content:""!important;position:absolute!important;inset:0!important;z-index:1!important;background:linear-gradient(145deg,rgba(20,83,45,.82),rgba(22,101,52,.78) 55%,rgba(13,65,37,.86))!important;pointer-events:none!important}
+  #authScreen .login-brand-content{position:relative!important;z-index:2!important;display:flex!important;flex:0 1 auto!important;width:100%!important;max-width:620px!important;height:auto!important;margin:auto!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:18px!important;text-align:center!important}
+  #authScreen .login-brand .login-logo{display:flex!important;width:min(100%,540px)!important;max-width:540px!important;align-items:center!important;justify-content:center!important;margin:0 auto 8px!important}
+  #authScreen .login-brand .login-logo img{display:block!important;width:100%!important;height:auto!important;max-height:clamp(115px,21vh,210px)!important;object-fit:contain!important;object-position:center!important;filter:brightness(0) invert(1) drop-shadow(0 5px 14px rgba(0,0,0,.18))!important}
+  #authScreen .login-brand h1{display:block!important;margin:8px 0 0!important;color:#fff!important;text-align:center!important;font-size:clamp(27px,2.8vw,40px)!important;font-weight:850!important;line-height:1.18!important;letter-spacing:-.65px!important;text-shadow:0 2px 8px rgba(0,0,0,.18)!important}
+  #authScreen .login-brand .login-institution{display:block!important;margin:0!important;color:rgba(255,255,255,.9)!important;text-align:center!important;font-size:clamp(17px,1.65vw,23px)!important;font-weight:650!important;letter-spacing:.2px!important}
+  #authScreen .login-brand .login-description,#authScreen .login-brand .login-features,#authScreen .login-brand .login-brand-footer{display:none!important}
+  #authScreen .login-mobile-brand-card{display:none!important}
+  #authScreen .login-panel{box-sizing:border-box!important;display:flex!important;flex:1 1 auto!important;position:relative!important;width:100%!important;height:100%!important;min-height:100%!important;min-width:0!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;padding:clamp(34px,5vw,82px)!important;background:#fff!important}
+  #authScreen .login-form-wrap{box-sizing:border-box!important;width:100%!important;max-width:510px!important;margin:auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+  #authScreen #authLogin>.login-restricted,#authScreen #authLogin>.login-status,#authScreen #authLogin>.login-privacy{display:none!important}
+  #authScreen #authLogin>.login-title{margin:0!important;color:#173b2a!important;font-size:clamp(30px,2.5vw,38px)!important;font-weight:800!important;line-height:1.2!important;letter-spacing:-.8px!important}
+  #authScreen #authLogin>.login-subtitle{margin:12px 0 0!important;color:#66766c!important;font-size:16px!important;line-height:1.55!important}
+  #authScreen #authLogin .login-form{display:flex!important;flex-direction:column!important;gap:23px!important;margin-top:34px!important}
+  #authScreen #authLogin .login-field label{display:block!important;margin:0 0 10px!important;color:#243d2e!important;font-size:16px!important;font-weight:750!important}
+  #authScreen #authLogin .login-input-wrap{box-sizing:border-box!important;width:100%!important;height:60px!important;min-height:60px!important;border:1.5px solid #cbd9ce!important;border-radius:12px!important;background:#fff!important}
+  #authScreen #authLogin .login-input-wrap:focus-within{border-color:#28734b!important;box-shadow:0 0 0 3px rgba(40,115,75,.12)!important}
+  #authScreen #authLogin .login-input-wrap input{font-size:17px!important;color:#183c2b!important}
+  #authScreen #authLogin .login-remember,#authScreen #authLogin .login-forgot{font-size:13px!important}
+  #authScreen #authLogin .login-submit{width:100%!important;height:58px!important;min-height:58px!important;border-radius:12px!important;background:#176b43!important;font-size:16px!important;font-weight:750!important;letter-spacing:.15px!important}
+  #authScreen #authLogin .login-auth-divider{margin:22px 0 16px!important}
+  #authScreen #authLogin .login-google-btn{width:100%!important;min-height:52px!important;border:1px solid #d9e3dc!important;border-radius:12px!important;background:#fff!important;color:#334b3c!important;font-size:14px!important}
+  #authScreen #authLogin .login-register-switch{margin:21px 0 0!important;font-size:13px!important}
+  #authScreen .login-panel-footer{box-sizing:border-box!important;display:flex!important;justify-content:center!important;width:100%!important;max-width:510px!important;margin:0 auto!important;padding:18px 0 0!important;border:0!important;border-top:1px solid #edf1ee!important;background:transparent!important;color:#748178!important;font-size:11px!important}
 }
 </style>
 

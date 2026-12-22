@@ -957,7 +957,7 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - **Validação obrigatória antes de publicar:** abrir um paciente pela Pesquisa de Pacientes e conferir, no prontuário, Receituário, Evoluções, Biópsias e Checklist; confirmar que cada aba abre seu módulo correto e consulta os registros existentes do paciente. Repetir a abertura após sair e entrar novamente para detectar dependência de scripts já presentes na memória da página. Verificar também que a entrada pela Gastroenterologia continua funcionando.
 - Alterações nessa integração não podem modificar, migrar, apagar ou recriar registros clínicos. O objetivo é corrigir o carregamento e a navegação, preservando integralmente os dados já salvos.
  
-## Tela de login — card centralizado CPAM (21/12/2026)
+## Histórico — login em card centralizado (substituído em 21/12/2026)
 - A autenticação usa um único card branco centralizado no desktop e no celular; não voltar ao layout desktop dividido em dois painéis.
 - O cabeçalho verde destacado no topo reutiliza o card de marca já existente no HTML, com logo branca do Complexo Pediátrico Arlinda Marques e círculos decorativos em tons de verde-claro.
 - O formulário de login e o formulário de cadastro permanecem dentro do mesmo card, abaixo da marca. O layout deve adaptar dimensões e espaçamentos para desktop e celular sem ocultar campos ou ações.
@@ -989,3 +989,15 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - No card verde exibido em telas de até 760px, aumentar o espaço entre a logo e o título “Sistema de Registro de Cirurgia”.
 - Separar também “CPAM Gestão Hospitalar” do título principal, mantendo ambos centralizados e legíveis.
 - Ajuste exclusivamente visual e restrito ao card mobile de login; não alterar o layout desktop, autenticação, IDs, handlers, sessão ou outros módulos.
+
+
+## 2026-12-21 — Especificação vigente do login CPAM (split desktop)
+- Esta especificação substitui os layouts anteriores de card centralizado no desktop. Em telas acima de 850px, o login ocupa toda a viewport, sem margens externas, dividido em 47% verde institucional à esquerda e 53% branco à direita.
+- Painel esquerdo: tons #14532D/#166534, sobreposição escura sutil, fotografia CPAM apenas como marca-d'água discreta, logo proporcional centralizada e identificação “Sistema de Registro de Cirurgia” / “CPAM Gestão Hospitalar”. Não mostrar lista de recursos ou QR/terminal por padrão.
+- Painel direito: formulário centralizado com título “Entrar no Bloco Cirúrgico - CPAM”, subtítulo “Informe suas credenciais institucionais para continuar.”, campos amplos de Usuário e Senha, toggle de senha, opção “Lembrar usuário”, recuperação, botão Entrar e Google.
+- “Lembrar usuário” pode persistir somente o identificador (cpam_login_email); nunca salvar ou preencher senha. Não adicionar credenciais reais ou dados de demonstração em produção.
+- Solicitação de acesso mantém o fluxo existente de cadastro/solicitação via mostrarCadastro(); o rótulo visível é “Solicitar acesso ao TI”.
+- Em telas de até 850px, manter a versão vertical mobile já existente, incluindo card verde com logo e identificação, e espaço visual entre logo, título e subtítulo.
+- QR dinâmico/pareamento permanece ausente e desativado até existir fluxo real no backend com nonce assinado, expiração e uso único. Não criar QR estático ou simulado.
+- Não alterar provedores, handlers, IDs, lógica de autenticação, auditoria, controle de sessão, Supabase, RLS, dados clínicos ou outros módulos nesta alteração visual. Restrições de domínio Google e auditoria IP/terminal dependem de configuração e validação de backend; não presumir que estão implementadas.
+- O bloco CSS definitivo deve permanecer depois dos estilos antigos para evitar que regras globais históricas de card centralizado limitem a largura do split desktop.
