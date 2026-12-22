@@ -605,7 +605,18 @@
             if(nav.parentElement!==layout)layout.insertBefore(nav,layout.firstChild);
             const paginas=layout.querySelector(':scope > div');
             if(paginas){
-                idsMenu.forEach(id=>{const pane=paginas.querySelector('[data-cpam-prontuario-pane="'+id+'"]');if(pane)paginas.appendChild(pane);});
+                // Garante um painel para CADA aba do menu, inclusive quando o layout
+                // já existia antes da inclusão de uma nova seção (como o Laudo APAC).
+                idsMenu.forEach(id=>{
+                    let pane=paginas.querySelector('[data-cpam-prontuario-pane="'+id+'"]');
+                    if(!pane){
+                        pane=document.createElement('section');
+                        pane.className='hidden cpam-prontuario-pane';
+                        pane.dataset.cpamProntuarioPane=id;
+                        pane.id='cpamProntuarioPane'+id.charAt(0).toUpperCase()+id.slice(1);
+                    }
+                    paginas.appendChild(pane);
+                });
             }
         }
         const paginas=layout.querySelector(':scope > div');
