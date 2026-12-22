@@ -1191,3 +1191,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Aplicado reforço de camada (position, z-index e pointer-events) restrito à agenda dentro de #secRegularCirurgia, para que o seletor de médico, o campo de data e os controles recebam interação.
 - O campo de data permanece nativo/editável; botões mantêm suas funções e validações existentes.
 - Escopo exclusivo de apresentação/interação da agenda em index.html; não alterar catálogo de procedimentos, dados, regras de disponibilidade ou demais módulos.
+
+
+## 2026-12-22 — Correção dos botões de navegação da data na Regular Cirurgia
+- Corrigido o seletor de atualização dos controles: o código procurava `.cpam-date-shortcuts button`, mas o HTML usa `.cpam-date-shortcut-group button`. Agora os seis atalhos recebem a atualização de estado prevista.
+- Reforçada, apenas na agenda de Regular Cirurgia, a ordem de empilhamento e a interação por ponteiro/toque dos botões laterais e dos grupos de atalhos, mantendo o cartão central abaixo deles.
+- Não altera a edição manual da data, o médico selecionado, a consulta da escala, o catálogo de procedimentos, regras de disponibilidade, dados ou permissões.
+- Validação estática: confirmar seletor CSS/JS correspondente ao HTML e presença das regras restritas a `#secRegularCirurgia`. A validação funcional final exige testar os botões no navegador após o deploy; não declarar resolvido antes da confirmação.
