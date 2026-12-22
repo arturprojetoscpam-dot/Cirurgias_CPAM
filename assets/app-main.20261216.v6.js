@@ -353,8 +353,9 @@ async function cpamCarregarModulosClinicos(){
         }
         async function verificarNicknameCadastro(){
             const campo=document.getElementById('cadastroNickname'),status=document.getElementById('cadastroNicknameStatus');
-            const nickname=campo.value.trim().replace(/\s+/g,' ');
-            if(!nickname){status.textContent='Esse nome será exclusivo e aparecerá na sua identificação.';status.className='login-field-hint';return false;}
+            const nickname=campo.value.toLowerCase().replace(/\s+/g,'').trim();
+            campo.value=nickname;
+            if(!nickname){status.textContent='Identificação única exibida no sistema.';status.className='login-field-hint';return false;}
             const {data,error}=await supabaseClient.functions.invoke('account-nickname',{body:{action:'check',nickname:nickname}});
             if(error){status.textContent='Não foi possível verificar agora. Tente novamente.';status.className='login-field-hint unavailable';return false;}
             const disponivel=data?.available===true;
@@ -500,18 +501,73 @@ async function cpamCarregarModulosClinicos(){
             }catch(error){console.error('Erro ao criar usuário pela Administração:',error);exibirToast(error.message||'Não foi possível criar o usuário.','erro');}
             finally{botao.disabled=false;botao.innerHTML='<i class="fa-solid fa-user-plus"></i> Criar usuário';}
         }
+        function atualizarFuncaoCadastro(){
+            const setor=document.getElementById('cadastroFuncaoSetor');
+            const outroWrap=document.getElementById('cadastroFuncaoOutroWrap');
+            const outro=document.getElementById('cadastroFuncaoOutro');
+            const destino=document.getElementById('cadastroFuncao');
+            if(!setor||!destino)return;
+            const ehOutro=setor.value==='Outro';
+            outroWrap?.classList.toggle('hidden',!ehOutro);
+            if(outro)outro.required=ehOutro;
+            destino.value=ehOutro?(outro?.value||'').trim():setor.value;
+        }
+        function normalizarNicknameCadastro(campo){
+            campo.value=campo.value.toLowerCase().replace(/\s+/g,'').replace(/[^a-z0-9._-]/g,'');
+            const status=document.getElementById('cadastroNicknameStatus');
+            if(status){status.textContent='Identificação única exibida no sistema.';status.className='login-field-hint';}
+        }
+        function validarCPFVisualCadastro(){
+            const campo=document.getElementById('cadastroCpf');
+            if(!campo||!campo.value.trim())return true;
+            const valido=validarCPFUsuario(campo.value);
+            campo.setCustomValidity(valido?'':'Informe um CPF válido.');
+            campo.setAttribute('aria-invalid',String(!valido));
+            return valido;
+        }
+        function atualizarForcaSenhaCadastro(){
+            const senha=document.getElementById('cadastroSenha')?.value||'';
+            const barra=document.getElementById('cadastroSenhaForcaBar');
+            const texto=document.getElementById('cadastroSenhaForcaTexto');
+            if(!barra||!texto)return;
+            let pontos=0;
+            if(senha.length>=8)pontos++;
+            if(/[a-z]/.test(senha)&&/[A-Z]/.test(senha))pontos++;
+            if(/\d/.test(senha))pontos++;
+            if(/[^A-Za-z0-9]/.test(senha))pontos++;
+            const nivel=!senha?'':pontos<=1?'Fraca':pontos<=2?'Média':'Forte';
+            barra.style.width=(!senha?0:pontos<=1?30:pontos<=2?65:100)+'%';
+            barra.style.background=!senha?'#e2e8f0':pontos<=1?'#dc2626':pontos<=2?'#d97706':'#16a34a';
+            texto.textContent=nivel||'Mínimo de 8 caracteres';
+            validarConfirmacaoSenhaCadastro();
+        }
+        function validarConfirmacaoSenhaCadastro(){
+            const senha=document.getElementById('cadastroSenha')?.value||'';
+            const confirmacao=document.getElementById('cadastroConfirmaSenha')?.value||'';
+            const status=document.getElementById('cadastroConfirmaStatus');
+            const campo=document.getElementById('cadastroConfirmaSenha');
+            if(!status||!campo)return true;
+            const coincide=!confirmacao||senha===confirmacao;
+            status.textContent=!confirmacao?'':coincide?'As senhas coincidem.':'As senhas não coincidem.';
+            status.style.color=!confirmacao?'#64748b':coincide?'#16a34a':'#dc2626';
+            campo.setCustomValidity(coincide?'':'As senhas não coincidem.');
+            return coincide;
+        }
         async function cadastrarUsuario(evento){
             evento.preventDefault();
             ocultarMensagemAuth();
             const nome=document.getElementById('cadastroNome').value.trim().replace(/\s+/g,' ');
             const cpf=document.getElementById('cadastroCpf').value.replace(/\D/g,'');
+            atualizarFuncaoCadastro();
             const funcao=document.getElementById('cadastroFuncao').value.trim().replace(/\s+/g,' ');
             const email=document.getElementById('cadastroEmail').value.trim().toLowerCase();
-            const nickname=document.getElementById('cadastroNickname').value.trim().replace(/\s+/g,' ');
+            const nickname=document.getElementById('cadastroNickname').value.toLowerCase().replace(/\s+/g,'').trim();
             const senha=document.getElementById('cadastroSenha').value;
             const confirmacao=document.getElementById('cadastroConfirmaSenha').value;
-            if(!nome||!cpf||!funcao||!email||!nickname){mostrarMensagemAuth('Preencha todos os campos do cadastro.');return;}
+            if(!nome||nome.split(' ').filter(Boolean).length<2){mostrarMensagemAuth('Informe seu nome completo, incluindo nome e sobrenome.');document.getElementById('cadastroNome').focus();return;}
+            if(!cpf||!funcao||!email||!nickname){mostrarMensagemAuth('Preencha todos os campos do cadastro.');return;}
             if(!validarCPFUsuario(cpf)){mostrarMensagemAuth('Informe um CPF válido.');document.getElementById('cadastroCpf').focus();return;}
+            if(!validarConfirmacaoSenhaCadastro()){mostrarMensagemAuth('A confirmação precisa ser idêntica à senha.');document.getElementById('cadastroConfirmaSenha').focus();return;}
             if(nickname.length>40){mostrarMensagemAuth('O nickname deve ter no máximo 40 caracteres.');document.getElementById('cadastroNickname').focus();return;}
             if(senha.length<8){mostrarMensagemAuth('A senha deve ter pelo menos 8 caracteres.');document.getElementById('cadastroSenha').focus();return;}
             if(senha!==confirmacao){mostrarMensagemAuth('A confirmação precisa ser idêntica à senha.');document.getElementById('cadastroConfirmaSenha').focus();return;}
