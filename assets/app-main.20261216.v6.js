@@ -152,8 +152,19 @@
             });
             // A restauração inicial da sessão não deve acionar a tela global de carregamento.
             // O Acesso Rápido abre diretamente; o indicador fica reservado às operações dos módulos.
+            // Renderiza as rotas públicas antes de consultar/restaurar a sessão Supabase.
+            // Assim, uma falha de getSession nunca substitui /cadastro por /login.
+            const rotaPublicaCadastro=caminhoAtual()==='/cadastro';
+            const rotaPublicaCadastroConcluido=caminhoAtual()==='/cadastro/confirmado';
+            if(rotaPublicaCadastro)mostrarCadastro(false);
+            else if(rotaPublicaCadastroConcluido)mostrarCadastroConcluido('', '', false);
             const {data,error}=await supabaseClient.auth.getSession();
-            if(error){mostrarLogin();mostrarMensagemAuth(error.message);return;}
+            if(error){
+                if(rotaPublicaCadastro||rotaPublicaCadastroConcluido){
+                    mostrarMensagemAuth('Não foi possível verificar uma sessão anterior. Você pode continuar nesta página ou tentar novamente.',false);
+                }else mostrarLogin();
+                return;
+            }
             if(cpamInitialSetupToken){if(window.history?.replaceState)window.history.replaceState({},document.title,window.location.pathname);mostrarDefinicaoSenhaInicial();return;}
             if(cpamRecoveryRedirect){
                 if(data.session&&data.session.user){mostrarNovaSenha();}
