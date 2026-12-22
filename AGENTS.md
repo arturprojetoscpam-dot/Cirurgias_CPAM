@@ -1198,3 +1198,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Reforçada, apenas na agenda de Regular Cirurgia, a ordem de empilhamento e a interação por ponteiro/toque dos botões laterais e dos grupos de atalhos, mantendo o cartão central abaixo deles.
 - Não altera a edição manual da data, o médico selecionado, a consulta da escala, o catálogo de procedimentos, regras de disponibilidade, dados ou permissões.
 - Validação estática: confirmar seletor CSS/JS correspondente ao HTML e presença das regras restritas a `#secRegularCirurgia`. A validação funcional final exige testar os botões no navegador após o deploy; não declarar resolvido antes da confirmação.
+
+
+## 2026-12-22 — Acionamento explícito dos botões de navegação da data
+- Os botões de deslocamento de data recebem atributos `data-cpam-date-offset` e são tratados por um listener delegado no documento em fase de captura, evitando depender exclusivamente de handlers inline.
+- O listener identifica somente controles dentro de `#secRegularCirurgia`, cancela a ação padrão e chama a navegação com o deslocamento numérico declarado no botão.
+- A função de navegação atualiza o valor do campo e a interface antes de solicitar a atualização assíncrona do resumo; falha do resumo não deve impedir a mudança da data.
+- Preservar validação de médico, limites de data, dias permitidos da agenda e edição manual. Não alterar catálogo, banco, permissões ou outras telas.
+- Validação estática concluída; confirmação funcional depende de testar os botões no navegador após o deploy.
