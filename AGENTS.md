@@ -1216,6 +1216,14 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Após o deploy, validar no navegador a inicialização de Regular Cirurgia, seleção do médico, edição manual e botões de deslocamento de data.
 
 
+## 2026-12-22 — Posição inicial da tela Regular Cirurgia
+
+- Ao entrar na tela **Regular Cirurgia** (`/regular-cirurgia`), iniciar sempre no topo da página, inclusive quando o usuário já tiver acessado a tela anteriormente e saído após rolar até o final.
+- Para essa tela, descartar somente a posição de rolagem anteriormente memorizada; não restaurar a posição antiga ao retornar. Aplicar a rolagem para o topo sem animação, evitando deslocamento visual durante a abertura.
+- **Escopo exclusivo:** não alterar a restauração de rolagem das demais telas, nem a navegação, os formulários, os dados, os eventos ou os fluxos de agendamento.
+- Preservar a rolagem normal enquanto o usuário trabalha dentro da tela; o retorno ao topo ocorre somente em uma nova entrada na tela.
+- Validar entrada pela navegação interna e pela rota direta, e confirmar que as demais telas continuam restaurando sua posição como antes.
+
 ## 2026-12-22 — Camada do autocomplete de procedimento na Regulação
 
 - O dropdown `#regularResultadosProcedimento` pertence ao campo **Procedimento cirúrgico** da seção **Solicitação cirúrgica** em `#secRegularCirurgia`.
