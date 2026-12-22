@@ -1045,3 +1045,13 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 5. Validar em viewport mobile e desktop: cadastro sem cabeçalho duplicado e sem espaço vazio excessivo; login mobile preservado; layout desktop inalterado; formulário, solicitação de acesso e navegação funcionando.
 6. Até a confirmação visual do solicitante, registrar a tarefa como pendente.
 
+
+
+## 2026-12-22 — Recuperação da aba Laudo APAC no prontuário
+
+- A aba APAC não pode depender silenciosamente de `window.cpamLaudoApacAbrir` já existir no instante do clique. A condição antiga simplesmente não fazia nada quando a função não estava registrada, deixando a página em branco.
+- Ao selecionar APAC, mostrar estado de carregamento e verificar a função pública do módulo. Se estiver ausente, tentar carregar diretamente `/laudo-apac.js` com versão de cache atualizada; aguardar o evento de carregamento e confirmar que a função foi registrada antes de chamá-la.
+- Se o carregamento ou a inicialização falhar, apresentar mensagem visível dentro da aba e registrar o erro no console. Nunca deixar a aba vazia nem interpretar falha de carregamento como ausência de laudos.
+- Preservar o carregador compartilhado dos módulos clínicos, a rota APAC vinculada à cirurgia, permissões, documentos, tabelas e dados existentes. Não criar consultas automáticas ou polling.
+- Alteração aplicada ao controlador `evolucao-medica.js`, com atualização da versão desse módulo no carregador e invalidação do cache do bundle principal em `index.html`.
+- Validação estática: conferir a sintaxe JavaScript do módulo APAC e a presença dos novos caminhos de carregamento/erro. A validação final de interface ainda exige abrir um paciente autenticado e selecionar APAC em navegador real; não declarar a correção confirmada em produção antes desse teste.
