@@ -7522,7 +7522,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
               </div>
               <div class="login-field">
                 <label for="cadastroEmail">E-mail</label>
-                <div class="login-input-wrap"><i class="fa-regular fa-envelope"></i><input id="cadastroEmail" type="email" required autocomplete="email" placeholder="seu.nome@saude.pb.gov.br ou seu.email@gmail.com"></div>
+                <div class="login-input-wrap"><i class="fa-regular fa-envelope"></i><input id="cadastroEmail" type="email" required autocomplete="email" placeholder="seu.nome@saude.pb.gov.br"></div>
               </div>
               <div class="login-field">
                 <label for="cadastroNickname">Nome de usuário (nickname)</label>
@@ -9835,6 +9835,73 @@ body:has(#authScreen:not(.hidden)){
   #authScreen.login-screen.is-cadastro-rota .login-panel{
     touch-action:pan-y!important;
   }
+}
+</style>
+
+
+<style id="cpam-cadastro-ritmo-tipografico-20261222">
+/* Ritmo tipográfico uniforme do formulário de solicitação de acesso. */
+#authScreen.is-cadastro-rota .cpam-request-form{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  row-gap:24px!important;margin:0!important;
+}
+#authScreen.is-cadastro-rota .cpam-form-section{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  column-gap:14px!important;row-gap:20px!important;
+  margin:0!important;padding:0 0 18px!important;
+}
+#authScreen.is-cadastro-rota .cpam-form-section h3{
+  grid-column:1/-1!important;display:block!important;
+  margin:28px 0 0!important;padding:0 0 9px!important;
+  line-height:1.35!important;
+}
+#authScreen.is-cadastro-rota .cpam-form-section:first-child h3{margin-top:0!important}
+#authScreen.is-cadastro-rota .cpam-form-section .login-field{
+  display:flex!important;flex-direction:column!important;
+  align-items:stretch!important;gap:0!important;min-width:0!important;
+  margin:0!important;
+}
+#authScreen.is-cadastro-rota .cpam-form-section .login-field>label,
+#authScreen.is-cadastro-rota .cpam-other-role>label{
+  display:block!important;flex:0 0 auto!important;
+  margin:0 0 6px!important;padding:0!important;
+  color:#334155!important;font-size:14px!important;font-weight:500!important;
+  line-height:1.35!important;
+}
+#authScreen.is-cadastro-rota .cpam-form-section .login-input-wrap{
+  box-sizing:border-box!important;height:44px!important;min-height:44px!important;
+  max-height:44px!important;margin:0!important;
+}
+#authScreen.is-cadastro-rota .cpam-form-section .login-input-wrap input,
+#authScreen.is-cadastro-rota .cpam-form-section .login-input-wrap select{
+  box-sizing:border-box!important;height:44px!important;min-height:44px!important;
+  line-height:1.25!important;
+}
+#authScreen.is-cadastro-rota .cpam-form-section .cpam-field-help,
+#authScreen.is-cadastro-rota .cpam-form-section .login-field-hint,
+#authScreen.is-cadastro-rota .cpam-form-section .cpam-password-meter{
+  margin:6px 0 0!important;padding:0!important;
+  color:#64748b!important;font-size:12px!important;line-height:1.4!important;
+}
+#authScreen.is-cadastro-rota .cpam-other-role{
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  margin:10px 0 0!important;
+}
+#authScreen.is-cadastro-rota .cpam-other-role input{
+  box-sizing:border-box!important;height:44px!important;min-height:44px!important;
+  margin:0!important;
+}
+#authScreen.is-cadastro-rota .cpam-password-meter{display:flex!important}
+#authScreen.is-cadastro-rota .cpam-password-track{height:5px!important}
+@media(max-width:760px){
+  #authScreen.is-cadastro-rota .cpam-form-section{
+    grid-template-columns:minmax(0,1fr)!important;
+    row-gap:16px!important;column-gap:0!important;
+  }
+  #authScreen.is-cadastro-rota .cpam-form-section h3{
+    margin-top:24px!important;margin-bottom:0!important;
+  }
+  #authScreen.is-cadastro-rota .cpam-form-section:first-child h3{margin-top:0!important}
 }
 </style>
 
