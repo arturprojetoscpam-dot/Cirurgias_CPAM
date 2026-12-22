@@ -943,3 +943,16 @@ Se qualquer verificação crítica falhar, não publicar. Corrigir a causa ou re
 - A abertura pela Pesquisa de Pacientes não chamava o carregador completo. Por isso `window.cpamReceituarioAbrir` ficava indefinido e a aba mostrava “módulo não carregado”, embora o arquivo existisse.
 - Corrigido o fluxo para aguardar `cpamCarregarModulosClinicos()` antes de montar/ativar as abas. A rotina já evita duplicar scripts carregados e preserva o carregamento sob demanda.
 - Nenhum dado clínico ou registro do banco foi alterado.
+
+
+## Regra obrigatória — abertura do prontuário pela Pesquisa de Pacientes (21/12/2026)
+
+- O prontuário aberto a partir de **Pesquisa de Pacientes** deve usar o mesmo conjunto de módulos clínicos e o mesmo controlador de abas do prontuário principal. Não criar um caminho alternativo ou uma inicialização parcial para essa origem de navegação.
+- Antes de montar, exibir ou habilitar as abas do prontuário, a rotina `abrirProntuarioUnico()` deve aguardar a execução de `cpamCarregarModulosClinicos()`. Esse carregador é responsável por registrar/carregar os módulos clínicos compartilhados, incluindo Receituário, Checklist, APAC, Internação e Biópsias.
+- **É proibido substituir esse carregamento completo pela inclusão isolada de `evolucao-medica.js`**. O arquivo de evolução não registra, por si só, os demais módulos; carregar apenas esse script deixa funções globais como `window.cpamReceituarioAbrir` indisponíveis e provoca telas de “módulo não carregado” ou abas que não reconhecem corretamente os registros existentes.
+- A chamada ao carregador deve ser aguardada (`await`) e a inicialização só pode prosseguir depois que os módulos estiverem disponíveis. Não presumir que iniciar a inserção de tags `script` significa que os módulos já terminaram de carregar.
+- Antes de liberar uma aba, validar a existência da função pública esperada pelo módulo. Se o carregamento falhar, apresentar erro explícito e preservar o contexto do paciente; nunca interpretar falha de carregamento como ausência de documentos, receita ou procedimento concluído.
+- Manter o carregamento idempotente: reutilizar scripts já carregados e evitar inserir/baixar o mesmo módulo repetidamente. Não adicionar polling ou consultas automáticas ao banco para contornar falhas de inicialização.
+- Ao corrigir qualquer aba do prontuário, investigar o caminho completo de entrada (Pesquisa, Gastroenterologia e demais atalhos), o registro dos módulos e o controlador central. Não resolver apenas o clique da aba nem introduzir monkey-patches que substituam `window.cpamProntuarioAbrirTela`.
+- **Validação obrigatória antes de publicar:** abrir um paciente pela Pesquisa de Pacientes e conferir, no prontuário, Receituário, Evoluções, Biópsias e Checklist; confirmar que cada aba abre seu módulo correto e consulta os registros existentes do paciente. Repetir a abertura após sair e entrar novamente para detectar dependência de scripts já presentes na memória da página. Verificar também que a entrada pela Gastroenterologia continua funcionando.
+- Alterações nessa integração não podem modificar, migrar, apagar ou recriar registros clínicos. O objetivo é corrigir o carregamento e a navegação, preservando integralmente os dados já salvos.
