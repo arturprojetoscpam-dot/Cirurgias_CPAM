@@ -3176,6 +3176,46 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 void pacientesHojeAbrirCadastroUrgenciaPelaRota();
                 return;
             }
+            const rotaLaudoApacPaciente=caminho.match(/^\/pacientes\/id\/([^/]+)\/laudo-apac$/);
+            if(rotaLaudoApacPaciente){
+                if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
+                void (async function(){
+                    try{
+                        const pacienteId=decodeURIComponent(rotaLaudoApacPaciente[1]);
+                        let paciente=pacienteHistoricoAtual;
+                        if(!paciente||String(paciente.id)!==String(pacienteId)){
+                            const consulta=await supabaseClient.from('pacientes').select(CAMPOS_PACIENTE_MODAL).eq('id',pacienteId).single();
+                            if(consulta.error||!consulta.data)throw consulta.error||new Error('Paciente não encontrado.');
+                            paciente=consulta.data;
+                        }
+                        if(caminhoAtual()!==caminho)return;
+                        pacienteHistoricoAtual=paciente;window.cpamApacPacienteAtual=paciente;
+                        window.cpamApacModoCirurgia=false;window.cpamApacModoRotaPaciente=true;window.cpamApacCirurgiaAtual=null;
+                        ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secUTI','secGastro','secControleBiopsias'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+                        const tela=document.getElementById('secLaudoApac');if(!tela)throw new Error('A tela própria do Laudo APAC não foi encontrada.');tela.classList.remove('hidden');
+                        const titulo=document.getElementById('secLaudoApacTitulo'),subtitulo=document.getElementById('secLaudoApacSubtitulo');
+                        if(titulo)titulo.textContent='Laudo APAC';if(subtitulo)subtitulo.textContent=(paciente.nome_paciente||'Paciente')+' · Prontuário '+String(paciente.codigo_paciente||'—');
+                        const alvo=document.getElementById('cpamApacConteudo');if(alvo)alvo.innerHTML='<div class="cpam-aih-loading">Abrindo o módulo Laudo APAC...</div>';
+                        if(!document.querySelector('link[data-cpam-apac-route-style="1"]'))await new Promise((resolve,reject)=>{
+                            const link=document.createElement('link');link.rel='stylesheet';link.href='/laudo-apac.css?v=20261222-rota-paciente-1';link.dataset.cpamApacRouteStyle='1';
+                            const timer=setTimeout(()=>{link.remove();reject(new Error('Tempo esgotado ao carregar o estilo do Laudo APAC.'));},10000);
+                            link.onload=()=>{clearTimeout(timer);resolve();};link.onerror=()=>{clearTimeout(timer);link.remove();reject(new Error('Não foi possível carregar o estilo do Laudo APAC.'));};document.head.appendChild(link);
+                        });
+                        if(typeof window.cpamLaudoApacAbrir!=='function')await new Promise((resolve,reject)=>{
+                            const script=document.createElement('script');script.src='/laudo-apac.js?v=20261222-rota-paciente-1';script.async=true;script.dataset.cpamApacRouteModule='1';
+                            const timer=setTimeout(()=>{script.remove();reject(new Error('Tempo esgotado ao carregar o módulo Laudo APAC.'));},15000);
+                            script.onload=()=>{clearTimeout(timer);if(typeof window.cpamLaudoApacAbrir!=='function'){reject(new Error('O módulo foi baixado, mas não registrou sua função de abertura.'));return;}resolve();};
+                            script.onerror=()=>{clearTimeout(timer);script.remove();reject(new Error('Não foi possível baixar o módulo Laudo APAC.'));};document.body.appendChild(script);
+                        });
+                        await window.cpamLaudoApacAbrir();
+                    }catch(error){
+                        console.error('Falha ao abrir a rota própria do Laudo APAC:',error);
+                        const alvo=document.getElementById('cpamApacConteudo');
+                        if(alvo)alvo.innerHTML='<div class="cpam-aih-error"><strong>Não foi possível abrir o Laudo APAC.</strong><p>'+escaparHtml(error.message||'Falha ao inicializar o módulo.')+'</p><button type="button" class="cpam-aih-secondary" onclick="resolverRotaAtual()">Tentar novamente</button></div>';
+                        else exibirToast(mensagemErroAmigavel(error,'Não foi possível abrir o Laudo APAC.'),'erro');
+                    }
+                })();return;
+            }
             if(caminho==='/pacientes'||caminho.startsWith('/pacientes/')||caminho.startsWith('/prontuariopacientes/')){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
                 if(!cpamTemModulo('pesquisa')){definirRota('/inicio',true);navegarSistema('inicio',false);return;}
@@ -3324,6 +3364,19 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 })();
                 return;
             }
+            window.cpamAbrirLaudoApacPaciente=()=>{
+                const paciente=pacienteHistoricoAtual||window.cpamApacPacienteAtual;
+                if(!paciente?.id){exibirToast('Abra primeiro o prontuário de um paciente.','aviso');return;}
+                window.cpamApacPacienteAtual=paciente;
+                const destino='/pacientes/id/'+encodeURIComponent(paciente.id)+'/laudo-apac';
+                definirRota(destino,false);resolverRotaAtual();
+            };
+            window.cpamApacVoltarRotaPaciente=()=>{
+                const paciente=pacienteHistoricoAtual||window.cpamApacPacienteAtual;
+                if(!paciente?.id){definirRota('/pesquisar-paciente',false);resolverRotaAtual();return;}
+                window.cpamApacModoRotaPaciente=false;
+                definirRota('/pacientes/id/'+encodeURIComponent(paciente.id),false);resolverRotaAtual();
+            };
                         window.cpamApacVoltarCirurgia=()=>{const id=window.cpamApacCirurgiaAtual?.id;if(!id)return;window.cpamApacModoCirurgia=false;window.cpamApacPacienteAtual=null;window.cpamApacCirurgiaAtual=null;const pane=document.getElementById('cpamApacConteudo');if(pane)pane.innerHTML='';definirRota('/cirurgias/'+encodeURIComponent(id)+'/finalizacao',false);resolverRotaAtual();};
             const rotaLaudoApacCirurgia=caminho.match(/^\/cirurgias\/([^/]+)\/laudo-apac$/);
             if(rotaLaudoApacCirurgia){
