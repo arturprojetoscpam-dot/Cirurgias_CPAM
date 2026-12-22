@@ -1133,3 +1133,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Atualizada a versão do script dinâmico para `laudo-apac.js?v=20261222-rota-paciente-2` para invalidar o módulo antigo.
 - Escopo restrito ao botão de retorno e cache do módulo; sem alterações no formulário, persistência, banco ou permissões.
 - Teste obrigatório após deploy: abrir um laudo existente pela URL própria e clicar no botão **Voltar** da barra do formulário; a URL deve mudar para `/pacientes/id/:id` e exibir o prontuário, não a lista APAC.
+
+
+## 2026-12-22 — Fechamento visual definitivo da rota própria APAC
+
+- O retorno de rota já trocava o endereço e aplicava a classe `hidden`, mas isso não garantia ocultação se alguma regra de estilo/layout prevalecesse sobre a classe. Isso explica o prontuário voltar por baixo enquanto o APAC permanecia visível.
+- Reforçada a visibilidade da seção `secLaudoApac` com estilo inline `display:none!important` tanto no handler de retorno quanto na restauração da rota do prontuário. Ao abrir a rota APAC, remove-se a classe `hidden` e define-se `display:block!important` para reabrir explicitamente a tela.
+- Atualizado o cache do controlador principal para `20261222-apac-volta-6`.
+- Não altera conteúdo, salvamento, permissões, banco ou outros módulos. Validar após deploy: abrir APAC, clicar Voltar e confirmar que somente o prontuário fica visível; reabrir APAC e confirmar que continua abrindo normalmente.
