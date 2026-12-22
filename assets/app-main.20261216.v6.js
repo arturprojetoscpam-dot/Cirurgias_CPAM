@@ -183,6 +183,8 @@
 
         function mostrarMensagemAuth(mensagem,sucesso){
             const el=document.getElementById('authMensagem');el.textContent=mensagem;
+            el.setAttribute('role',!sucesso&&document.getElementById('authScreen')?.classList.contains('is-cadastro-rota')?'alert':'status');
+            el.setAttribute('aria-live',sucesso?'polite':'assertive');
             el.className='mt-4 rounded-xl p-3 text-xs '+(sucesso?'bg-emerald-50 text-emerald-700':'bg-rose-50 text-rose-700');el.classList.remove('hidden');
         }
         function ocultarMensagemAuth(){
@@ -572,7 +574,7 @@ async function cpamCarregarModulosClinicos(){
             if(senha.length<8){mostrarMensagemAuth('A senha deve ter pelo menos 8 caracteres.');document.getElementById('cadastroSenha').focus();return;}
             if(senha!==confirmacao){mostrarMensagemAuth('A confirmação precisa ser idêntica à senha.');document.getElementById('cadastroConfirmaSenha').focus();return;}
             const botao=document.getElementById('btnCadastrar');
-            const textoOriginal='<span>ENVIAR SOLICITAÇÃO</span><i class="fa-solid fa-arrow-right"></i>';
+            const textoOriginal='<span>Enviar solicitação</span><i class="fa-solid fa-arrow-right"></i>';
             const executarComPrazo=(promessa,etapa)=>Promise.race([
                 promessa,
                 new Promise((_,rejeitar)=>setTimeout(()=>rejeitar(new Error('A verificação de '+etapa+' demorou mais que o esperado. Verifique sua conexão e tente novamente.')),25000))
