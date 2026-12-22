@@ -9308,6 +9308,78 @@ function regularImprimirOrientacoesOrtopedia(dados){
   }
 }
 </style>
+
+<style id="cpam-login-registration-scroll-and-feedback-20261222">
+/* Cadastro: permitir rolagem integral do formulário sem cortar o topo ou o botão. */
+#authScreen.is-registering{
+  align-items:flex-start!important;
+  justify-content:center!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  padding-top:20px!important;
+  padding-bottom:28px!important;
+}
+#authScreen.is-registering .login-card{
+  height:auto!important;
+  min-height:0!important;
+  overflow:visible!important;
+  align-items:stretch!important;
+}
+#authScreen.is-registering .login-panel{
+  min-height:0!important;
+  height:auto!important;
+  justify-content:flex-start!important;
+  align-items:stretch!important;
+  overflow:visible!important;
+}
+#authScreen.is-registering .login-form-wrap{
+  width:100%!important;
+  max-width:500px!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:0 auto!important;
+  padding:30px 34px 28px!important;
+  overflow:visible!important;
+}
+#authScreen.is-registering #authCadastro{
+  display:block!important;
+  width:100%!important;
+  min-height:0!important;
+  overflow:visible!important;
+}
+#authScreen.is-registering #formCadastro{
+  display:grid!important;
+  width:100%!important;
+  gap:13px!important;
+  margin-top:18px!important;
+  overflow:visible!important;
+}
+#authScreen.is-registering #formCadastro .login-field,
+#authScreen.is-registering #formCadastro .login-input-wrap{
+  min-width:0!important;
+  width:100%!important;
+}
+#authScreen.is-registering #formCadastro .login-submit{
+  position:static!important;
+  width:100%!important;
+  min-height:50px!important;
+  margin-top:5px!important;
+}
+#authScreen.is-registering #authMensagem:not(.hidden){
+  display:block!important;
+  margin:16px 0 0!important;
+}
+#authScreen.is-registering .login-panel-footer{display:none!important}
+#authScreen.is-registering .login-brand{min-height:100%!important}
+@media(max-width:850px){
+  #authScreen.is-registering{padding:10px!important}
+  #authScreen.is-registering .login-card{max-width:560px!important}
+  #authScreen.is-registering .login-panel{padding:0!important}
+  #authScreen.is-registering .login-form-wrap{padding:25px 23px 28px!important}
+  #authScreen.is-registering .login-brand{min-height:0!important}
+}
+</style>
+
 </body></html>';
  w.document.open();w.document.write(html);w.document.close();w.focus();window.setTimeout(()=>w.print(),500);
 }
