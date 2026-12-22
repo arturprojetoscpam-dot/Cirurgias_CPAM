@@ -1089,3 +1089,4 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Não modificar tabelas, registros clínicos, políticas RLS ou dados existentes como parte de uma correção de carregamento.
 
 - A função `cpamLaudoApacAbrir()` deve exibir a lista de documentos sem carregar previamente `laudo-apac-modelo.html`. O modelo original é dependência apenas das ações de criar/abrir/editar um documento. Não bloquear a entrada na aba por falha ou demora do modelo de impressão.
+- A abertura do histórico APAC não pode aguardar o carregamento do modelo HTML de impressão. Renderizar imediatamente cabeçalho e ações; consultar a tabela `cpam_laudos_apac` separadamente, com timeout e erro visível/repetição. O modelo `laudo-apac-modelo.html` só é carregado ao criar, abrir ou editar um laudo.
