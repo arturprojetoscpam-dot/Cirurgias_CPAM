@@ -305,11 +305,10 @@ async function cpamCarregarModulosClinicos(){
         let verificacaoNicknameCadastroEmAndamento=false;
         let usuarioGoogleAguardandoNickname=null;
         function mostrarCadastro(atualizarHistorico=true){
-            if(atualizarHistorico)definirRota('/cadastro',false);
+            // O cadastro permanece na própria tela de autenticação; não abre rota separada.
             const tela=document.getElementById('authScreen');
-            tela.classList.remove('hidden','is-registering');
-            tela.classList.add('is-cadastro-rota');
-            tela.scrollTop=0;
+            tela.classList.remove('hidden','is-cadastro-rota');
+            tela.classList.add('is-registering');
             document.getElementById('appShell').classList.add('hidden');
             document.getElementById('authLogin').classList.add('hidden');
             document.getElementById('authNovaSenha').classList.add('hidden');
@@ -317,17 +316,18 @@ async function cpamCarregarModulosClinicos(){
             document.getElementById('authGoogleNickname').classList.add('hidden');
             document.getElementById('authCadastroSucesso').classList.add('hidden');
             document.getElementById('authCadastro').classList.remove('hidden');
+            tela.scrollTop=0;
             ocultarMensagemAuth();
         }
         function mostrarCadastroConcluido(nome='',email='',atualizarHistorico=true){
-            if(atualizarHistorico)definirRota('/cadastro/confirmado',true);
+            // A confirmação também é exibida na tela original, sem alterar o endereço.
             const tela=document.getElementById('authScreen');
-            tela.classList.remove('hidden','is-registering');
-            tela.classList.add('is-cadastro-rota');
-            tela.scrollTop=0;
+            tela.classList.remove('hidden','is-cadastro-rota');
+            tela.classList.add('is-registering');
             document.getElementById('appShell').classList.add('hidden');
             ['authLogin','authCadastro','authNovaSenha','authRecuperarSenha','authGoogleNickname'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
             document.getElementById('authCadastroSucesso').classList.remove('hidden');
+            tela.scrollTop=0;
             ocultarMensagemAuth();
         }
         function mostrarConfiguracaoNicknameGoogle(usuario){
@@ -3004,12 +3004,12 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             const caminho=caminhoAtual();
             if(caminho==='/cadastro'){
                 if(perfilAtual){definirRota('/inicio',true);navegarSistema('inicio',false);}
-                else mostrarCadastro(false);
+                else {definirRota('/login',true);mostrarCadastro(false);}
                 return;
             }
             if(caminho==='/cadastro/confirmado'){
                 if(perfilAtual){definirRota('/inicio',true);navegarSistema('inicio',false);}
-                else mostrarCadastroConcluido('', '', false);
+                else {definirRota('/login',true);mostrarCadastroConcluido('', '', false);}
                 return;
             }
             // Em qualquer rota interna diferente da página inicial, o Acesso Rápido deve ficar oculto.
