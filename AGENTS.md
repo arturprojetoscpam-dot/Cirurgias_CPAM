@@ -1240,3 +1240,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A correção deve ser restrita ao autocomplete da Regular Cirurgia. Preservar a função de busca, a seleção de opções, os campos ocultos de código/nome, a carga de orientações e todas as regras de agendamento.
 - Não introduzir Portal/teleporte para `document.body` sem necessidade: primeiro resolver o empilhamento no DOM atual, evitando reescrever eventos ou posicionamento do componente.
 - Validação estática: conferir as classes dedicadas no HTML e as regras CSS de z-index, fundo opaco, rolagem e pointer-events. Validação funcional final: digitar um termo como `COLEC`, rolar a lista e selecionar uma opção; confirmar que nenhum campo inferior atravessa a lista e que a opção selecionada continua preenchendo procedimento/código normalmente. Não declarar o teste de navegador concluído sem executá-lo.
+
+## 2026-12-22 — Retorno pelo histórico do navegador na rota Laudo APAC
+
+- Ao sair da rota `/pacientes/id/:id/laudo-apac`, o retorno pela seta do navegador deve restaurar o prontuário sem reabrir a aba APAC.
+- O botão **Voltar ao prontuário** já remove `cpam_prontuario_aba_<pacienteId>` do `sessionStorage`; a saída pelo evento `popstate` deve executar a mesma limpeza quando `window.cpamApacModoRotaPaciente` indicar que a rota APAC estava ativa.
+- A limpeza ocorre antes de invalidar o carregamento da rota APAC e restaurar a rota do paciente. É restrita ao paciente da rota APAC em andamento.
+- Preservar o fluxo atual do botão de retorno, a inicialização do laudo, os dados do paciente e as demais abas do prontuário.
+- Validar no navegador os dois caminhos: abrir APAC pelo prontuário e voltar pela seta do navegador; repetir usando o botão **Voltar ao prontuário**. Em ambos, o prontuário deve aparecer sem o laudo APAC reabrir.
