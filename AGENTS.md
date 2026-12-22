@@ -1185,3 +1185,9 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Remover `disabled` do HTML e garantir em `regularAtualizarNavegacaoData()` que o campo permaneça habilitado (`disabled=false` e `aria-disabled=false`).
 - `regularDataManualAlterada()` não deve apagar a data digitada/selecionada quando o médico ainda não estiver selecionado; a validação de médico e data obrigatórios permanece no salvamento (`salvarAgendamentoRegular`).
 - Escopo: somente campo de data da tela Regular Cirurgia; não alterar catálogo de procedimentos, busca de códigos, agenda ou demais módulos.
+
+## 2026-12-22 — Correção de camada de interação da agenda Regular Cirurgia
+- Sintoma relatado: campo de data e botões de navegação não recebem clique, como se toda a área estivesse bloqueada.
+- Aplicado reforço de camada (position, z-index e pointer-events) restrito à agenda dentro de #secRegularCirurgia, para que o seletor de médico, o campo de data e os controles recebam interação.
+- O campo de data permanece nativo/editável; botões mantêm suas funções e validações existentes.
+- Escopo exclusivo de apresentação/interação da agenda em index.html; não alterar catálogo de procedimentos, dados, regras de disponibilidade ou demais módulos.
