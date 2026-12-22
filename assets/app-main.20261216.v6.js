@@ -2285,7 +2285,7 @@ async function entrar(evento){
                 if(!document.getElementById('cpamUrgenciaFillStyle')){
                     const estilo=document.createElement('style');estilo.id='cpamUrgenciaFillStyle';
                     estilo.textContent='@keyframes cpamUrgenciaPreencher{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}@keyframes cpamUrgenciaTexto{0%{background-position:100% 0}100%{background-position:0 0}}.cpam-urgencia-fill{position:relative!important;isolation:isolate;overflow:hidden!important;background:#166534!important;border-color:#14532d!important;color:#fff!important;box-shadow:0 0 0 3px #bbf7d0!important}.cpam-urgencia-fill:before{content:"";position:absolute;z-index:0;inset:0;background:#D8F3DC;transform:scaleX(0);transform-origin:left center;animation:cpamUrgenciaPreencher 2.4s ease-in-out infinite alternate}.cpam-urgencia-fill>i,.cpam-urgencia-fill>span{position:relative;z-index:1}.cpam-urgencia-fill>span{background:linear-gradient(90deg,#14532D 0%,#14532D 50%,#fff 50%,#fff 100%);background-size:200% 100%;background-position:100% 0;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:cpamUrgenciaTexto 2.4s ease-in-out infinite alternate}@media(prefers-reduced-motion:reduce){.cpam-urgencia-fill:before{animation:none;transform:scaleX(1)}.cpam-urgencia-fill>span{animation:none;background-position:0 0}}';
-                    document.head.appendChild(estilo);
+                    document.body.appendChild(estilo);
                 }
                 botao.innerHTML='<i class="fa-solid fa-arrow-right mr-1"></i><span>Registrar Nova Cirurgia</span>';
                 botao.setAttribute('aria-label','Registrar nova cirurgia de urgência para este paciente');
