@@ -58,3 +58,12 @@
  #cpamApacConteudo .cpam-aih-footer-actions button{width:100%!important;min-width:0!important;min-height:43px!important;padding:8px 7px!important;font-size:11px!important}
  #cpamApacConteudo .cpam-aih-footer-actions button:last-child{grid-column:1/-1}
 }
+
+
+/* Identificação do paciente em destaque no cabeçalho do Laudo APAC. */
+.cpam-apac-patient-highlight{display:flex;flex-direction:column;gap:3px;margin:12px 0 5px;padding:12px 15px;border:1px solid #cfe1d3;border-left:5px solid #28734b;border-radius:11px;background:linear-gradient(100deg,#f0f7f1 0%,#fbfdfb 100%)}
+.cpam-apac-patient-highlight>span{color:#52735d;font-size:10px;font-weight:850;letter-spacing:.12em}
+.cpam-apac-patient-highlight>strong{color:#173b2b;font-size:clamp(19px,2.4vw,25px);font-weight:900;line-height:1.2;letter-spacing:.01em;overflow-wrap:anywhere}
+.cpam-apac-intro .cpam-apac-patient-record{font-size:12px;color:#64756a;margin:4px 0 10px}
+.cpam-apac-intro .cpam-apac-patient-record strong{color:#334b3a;font-weight:800}
+@media(max-width:640px){.cpam-apac-patient-highlight{padding:11px 12px;margin:10px 0 5px}.cpam-apac-patient-highlight>strong{font-size:20px;line-height:1.25}}
