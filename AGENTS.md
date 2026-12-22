@@ -1214,3 +1214,13 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A falha de parsing impedia a declaração das funções posteriores no mesmo script, causando os `ReferenceError` de `regularAoSelecionarMedico`, `regularAtualizarNavegacaoData` e `regularAtualizarResumoProcedimento`.
 - Validação estática executada antes do commit: os 9 blocos `<script>` de `index.html` foram compilados com sucesso por `new Function`, sem erro de sintaxe. Não foram alterados agenda, banco, catálogo ou regras de disponibilidade.
 - Após o deploy, validar no navegador a inicialização de Regular Cirurgia, seleção do médico, edição manual e botões de deslocamento de data.
+
+
+## 2026-12-22 — Camada do autocomplete de procedimento na Regulação
+
+- O dropdown `#regularResultadosProcedimento` pertence ao campo **Procedimento cirúrgico** da seção **Solicitação cirúrgica** em `#secRegularCirurgia`.
+- A seção da solicitação deve formar uma camada acima da seção seguinte de programação cirúrgica; o wrapper do campo deve ter contexto de empilhamento próprio e o dropdown deve permanecer acima dos campos Médico responsável, Data prevista e status da agenda.
+- O dropdown deve manter fundo branco opaco, interação por ponteiro/toque, rolagem vertical própria e limite de altura responsivo. Não aplicar `overflow:hidden` ao campo ou à seção que corte a lista.
+- A correção deve ser restrita ao autocomplete da Regular Cirurgia. Preservar a função de busca, a seleção de opções, os campos ocultos de código/nome, a carga de orientações e todas as regras de agendamento.
+- Não introduzir Portal/teleporte para `document.body` sem necessidade: primeiro resolver o empilhamento no DOM atual, evitando reescrever eventos ou posicionamento do componente.
+- Validação estática: conferir as classes dedicadas no HTML e as regras CSS de z-index, fundo opaco, rolagem e pointer-events. Validação funcional final: digitar um termo como `COLEC`, rolar a lista e selecionar uma opção; confirmar que nenhum campo inferior atravessa a lista e que a opção selecionada continua preenchendo procedimento/código normalmente. Não declarar o teste de navegador concluído sem executá-lo.
