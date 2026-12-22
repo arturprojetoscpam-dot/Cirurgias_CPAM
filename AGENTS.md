@@ -1090,3 +1090,13 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 
 - A função `cpamLaudoApacAbrir()` deve exibir a lista de documentos sem carregar previamente `laudo-apac-modelo.html`. O modelo original é dependência apenas das ações de criar/abrir/editar um documento. Não bloquear a entrada na aba por falha ou demora do modelo de impressão.
 - A abertura do histórico APAC não pode aguardar o carregamento do modelo HTML de impressão. Renderizar imediatamente cabeçalho e ações; consultar a tabela `cpam_laudos_apac` separadamente, com timeout e erro visível/repetição. O modelo `laudo-apac-modelo.html` só é carregado ao criar, abrir ou editar um laudo.
+
+
+## 2026-12-22 — Laudo APAC em rota própria a partir do prontuário cirúrgico
+
+- A seleção de Laudo APAC no prontuário aberto pela Pesquisa de Pacientes deve navegar para /pacientes/id/:pacienteId/laudo-apac, em vez de inicializar o documento dentro de uma aba do conjunto de painéis.
+- A rota própria restaura o paciente pelo UUID, apresenta a seção independente #secLaudoApac e carrega diretamente laudo-apac.css e laudo-apac.js, sem aguardar a cadeia de módulos clínicos.
+- A função pública cpamLaudoApacAbrir() funciona tanto no painel legado quanto na seção dedicada #secLaudoApac; o histórico e os documentos continuam vinculados ao mesmo paciente e à tabela já utilizada.
+- A ação de retorno da tela dedicada volta ao prontuário do mesmo paciente. A rota pode ser restaurada por atualização do navegador.
+- Não alterar a rota APAC vinculada à finalização de cirurgia, o fluxo da Gastroenterologia, dados existentes, tabelas, permissões ou políticas RLS.
+- Validação estática obrigatória: conferir os caminhos da rota, restauração do UUID, carregamento isolado do módulo, existência do contêiner e ausência do carregador antigo na seleção da aba. A validação final exige teste visual autenticado no navegador.
