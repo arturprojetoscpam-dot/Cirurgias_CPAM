@@ -4182,8 +4182,10 @@ function utiMontarCelulas(){
  return Array.from({length:total},(_,i)=>{const d=new Date(inicio);d.setDate(inicio.getDate()+i);return {data:utiDataISO(d),dia:d.getDate(),mes:d.getMonth(),noMes:d.getMonth()===utiMes};});
 }
 function utiNomeCurto(nome){const partes=String(nome||'Paciente').trim().split(/\s+/).filter(Boolean);return partes.length<=2?partes.join(' '):partes[0]+' '+partes[partes.length-1];}
+function utiNomeMobile(nome){const partes=String(nome||'Paciente').trim().split(/\s+/).filter(Boolean);return partes.length>1?partes[0]+' '+partes[1].charAt(0).toLocaleUpperCase('pt-BR')+'.':(partes[0]||'Paciente');}
 function utiRenderizar(){
  const cal=document.getElementById('utiCalendario');if(!cal)return;
+ cal.classList.toggle('uti-month-view',utiVisao==='mensal');
  const titulo=document.getElementById('utiMesTitulo'),resumo=document.getElementById('utiMesResumo'),stats=utiRegistros.filter(r=>String(r.data_prevista).slice(0,7)===utiDataISO(new Date(utiAno,utiMes,1)).slice(0,7));
  if(titulo)titulo.textContent=utiMeses[utiMes]+' '+utiAno;if(resumo)resumo.textContent=stats.length+' cirurgia(s) com necessidade de UTI';
  const celulas=utiMontarCelulas(),semanas=[];for(let i=0;i<celulas.length;i+=7)semanas.push(celulas.slice(i,i+7));if(utiSemanaIndice>=semanas.length)utiSemanaIndice=semanas.length-1;
@@ -4197,8 +4199,8 @@ function utiRenderizar(){
  const head=utiDias.map((d,i)=>'<div class="'+(i>4?'uti-weekend-head':'')+'">'+d+'</div>').join('');
  const body=visiveis.map(c=>{const regs=utiRegistros.filter(r=>String(r.data_prevista).slice(0,10)===c.data),ehHoje=c.data===hoje;
   const nivel=Math.min(regs.length,4),classeCarga=regs.length?'uti-load-'+nivel:'';
-  const chips=regs.slice(0,2).map(r=>{const p=utiPacientes[r.paciente_id]||{},nome=p.nome_paciente||'Paciente não identificado';return '<button type="button" class="uti-patient-link '+classeCarga+'" onclick="utiAbrirPaciente(&#39;'+utiEsc(r.id)+'&#39;)" title="'+utiEsc(nome)+'" aria-label="Abrir dados de '+utiEsc(nome)+'"><i class="fa-solid fa-user" aria-hidden="true"></i><span class="min-w-0 truncate">'+utiEsc(utiNomeCurto(nome))+'</span></button>';}).join('');
-  const mais=regs.length>2?'<button type="button" class="uti-more-link '+classeCarga+'" onclick="utiAbrirDia(&#39;'+c.data+'&#39;)" aria-label="Ver as '+regs.length+' cirurgias deste dia">+'+(regs.length-2)+' ver todos</button>':'';
+  const chips=regs.slice(0,2).map(r=>{const p=utiPacientes[r.paciente_id]||{},nome=p.nome_paciente||'Paciente não identificado';return '<button type="button" class="uti-patient-link '+classeCarga+'" onclick="utiAbrirPaciente(&#39;'+utiEsc(r.id)+'&#39;)" title="'+utiEsc(nome)+'" aria-label="Abrir dados de '+utiEsc(nome)+'"><i class="fa-solid fa-user" aria-hidden="true"></i><span class="uti-name-desktop min-w-0 truncate">'+utiEsc(utiNomeCurto(nome))+'</span><span class="uti-name-mobile min-w-0 truncate">'+utiEsc(utiNomeMobile(nome))+'</span></button>';}).join('');
+  const mais=regs.length>2?'<button type="button" class="uti-more-link '+classeCarga+'" onclick="utiAbrirDia(&#39;'+c.data+'&#39;)" aria-label="Ver as '+regs.length+' cirurgias deste dia">+'+(regs.length-2)+'<span class="uti-more-full"> ver todos</span></button>':'';
   return '<article class="uti-day-card '+(!c.noMes?'uti-outside ':'')+(regs.length?'uti-has-surgery '+classeCarga+' ':'')+(ehHoje?'uti-today':'')+'"><div class="uti-day-top"><button type="button" class="uti-day-open" onclick="utiAbrirDia(&#39;'+c.data+'&#39;)" aria-label="Ver programação de '+String(c.dia).padStart(2,'0')+'/'+String(c.mes+1).padStart(2,'0')+'"><span class="uti-day-number">'+String(c.dia).padStart(2,'0')+'</span><span class="uti-day-month">'+meses[c.mes]+'</span></button>'+(regs.length?'<span class="uti-day-count '+classeCarga+'" aria-label="'+regs.length+' cirurgias">'+regs.length+'</span>':'')+'</div>'+(regs.length?'<div class="uti-patient-list">'+chips+mais+'</div>':'<div class="uti-empty-day" aria-hidden="true"></div>')+'</article>';
  }).join('');
  cal.innerHTML='<div class="uti-calendar-grid"><div class="uti-calendar-head">'+head+'</div><div class="uti-calendar-days">'+body+'</div></div>';utiAtualizarIndicadores();
