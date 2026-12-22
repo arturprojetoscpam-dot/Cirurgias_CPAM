@@ -1055,3 +1055,12 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Preservar o carregador compartilhado dos módulos clínicos, a rota APAC vinculada à cirurgia, permissões, documentos, tabelas e dados existentes. Não criar consultas automáticas ou polling.
 - Alteração aplicada ao controlador `evolucao-medica.js`, com atualização da versão desse módulo no carregador e invalidação do cache do bundle principal em `index.html`.
 - Validação estática: conferir a sintaxe JavaScript do módulo APAC e a presença dos novos caminhos de carregamento/erro. A validação final de interface ainda exige abrir um paciente autenticado e selecionar APAC em navegador real; não declarar a correção confirmada em produção antes desse teste.
+
+
+## 12. Integridade das abas do prontuário
+
+- A navegação do prontuário deve manter exatamente um painel (data-cpam-prontuario-pane) para cada item de cpamProntuarioMenu.
+- Ao reutilizar um layout já montado, verificar e criar os painéis ausentes sem reconstruir nem apagar os painéis existentes.
+- A inclusão de uma nova aba (por exemplo, Laudo APAC) não pode depender de o usuário abrir um prontuário recém-montado ou recarregar a aplicação.
+- Antes de chamar o módulo de uma aba, confirmar que o painel de destino existe; falhas de montagem devem produzir diagnóstico visível, nunca uma área silenciosamente vazia.
+- Não substituir conteúdos, formulários, históricos ou dados de outras abas ao garantir os painéis ausentes.
