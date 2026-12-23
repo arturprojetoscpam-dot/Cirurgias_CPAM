@@ -13110,6 +13110,40 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
   #appShell #secUTI .uti-day-add span{display:none!important}
 }
 
+
+
+/* Correção final mobile semanal UTI: botão Adicionar textual no rodapé e contador sempre visível. */
+@media(max-width:767px){
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-card{
+    display:flex!important;flex-direction:column!important;min-height:178px!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-patient-list,
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-empty-day{
+    flex:1 1 auto!important;min-height:0!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-add{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    align-self:stretch!important;width:100%!important;min-width:0!important;
+    height:25px!important;min-height:25px!important;margin: auto 0 0!important;
+    padding:2px 1px!important;gap:3px!important;border:1px solid #123c32!important;
+    border-radius:7px!important;background:#123c32!important;color:#fff!important;
+    font-size:7px!important;font-weight:800!important;line-height:1!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-add i{
+    display:inline-block!important;color:#fff!important;font-size:9px!important;line-height:1!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-add span{
+    display:inline!important;color:#fff!important;font-size:7px!important;line-height:1!important;
+    white-space:nowrap!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-count{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    width:20px!important;height:20px!important;min-width:20px!important;padding:0!important;
+    border:0!important;border-radius:50%!important;background:#14532d!important;color:#fff!important;
+    font-size:10px!important;font-weight:800!important;line-height:1!important;
+  }
+}
+
 </style>
 </body>
 </html>
