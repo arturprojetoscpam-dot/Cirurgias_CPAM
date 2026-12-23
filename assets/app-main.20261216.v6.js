@@ -3161,6 +3161,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         };
         function resolverRotaAtual(){
             const caminho=caminhoAtual();
+            if(!/^\\/pacientes\\/id\\/[^/]+\\/odontologia(?:\\/imprimir\\/[^/]+)?$/.test(caminho))document.getElementById('secOdontologia')?.classList.add('hidden');
             // Qualquer navegação para fora da rota APAC invalida carregamentos pendentes,
             // inclusive quando a saída ocorre pelo botão Voltar do navegador.
             if(!/^\/pacientes\/id\/[^/]+\/laudo-apac$/.test(caminho)){
@@ -3214,7 +3215,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 void pacientesHojeAbrirCadastroUrgenciaPelaRota();
                 return;
             }
-            const rotaOdontologiaPaciente=caminho.match(/^\\/pacientes\\/id\\/([^/]+)\\/odontologia(?:\\/imprimir\\/([^/]+))?$/);
+            const rotaOdontologiaPaciente=caminho.match(/^\/pacientes\/id\/([^/]+)\/odontologia(?:\/imprimir\/([^/]+))?$/);
             if(rotaOdontologiaPaciente){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
                 const requisicaoOdonto=window.__cpamOdontoRouteRequestId=(Number(window.__cpamOdontoRouteRequestId)||0)+1;
