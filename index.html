@@ -13004,6 +13004,25 @@ body #appShell #secUTI #utiImprimir:hover{
   body #appShell #secUTI .uti-view-switch .uti-view-button{padding:0 11px!important}
 }
 
+
+/* Hierarquia do título e resumo mensal: título em destaque, contagem simples e sem negrito. */
+body #appShell #secUTI #utiMesTitulo{
+  font-size:19px!important;font-weight:800!important;line-height:1.25!important;
+  letter-spacing:-.02em!important;color:#172b24!important;
+}
+body #appShell #secUTI .uti-month-summary{
+  display:block!important;width:max-content;max-width:100%;
+  margin:5px auto 0!important;padding:0!important;border:0!important;
+  border-radius:0!important;background:transparent!important;
+  color:#475569!important;font-size:11px!important;font-weight:400!important;
+  line-height:1.35!important;box-shadow:none!important;
+}
+body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
+@media(max-width:640px){
+ body #appShell #secUTI #utiMesTitulo{font-size:17px!important}
+ body #appShell #secUTI .uti-month-summary{font-size:10px!important}
+}
+
 </style>
 </body>
 </html>
