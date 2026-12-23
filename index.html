@@ -66,12 +66,23 @@
 #secUTI .uti-more-link.uti-load-2{color:#065f46}
 #secUTI .uti-more-link.uti-load-3{color:#14532d}
 #secUTI .uti-more-link.uti-load-4{color:#064e3b;font-weight:800}
-/* Indicadores com filete lateral: categorias sem badges internos. */
-#secUTI .uti-kpi{border:1px solid #e5e7eb;border-left-width:4px;box-shadow:none!important}
-#secUTI .uti-kpi-programados{border-left-color:#0f5132}
-#secUTI .uti-kpi-mes{border-left-color:#198754}
-#secUTI .uti-kpi-avulsos{border-left-color:#d97706}
-#secUTI .uti-kpi-proximo{border-left-color:#0f766e}
+/* Indicadores UTI — regras explícitas para prevalecer sobre utilitários Tailwind. */
+#secUTI .uti-kpi{
+  box-sizing:border-box!important;
+  border-top:1px solid #e5e7eb!important;
+  border-right:1px solid #e5e7eb!important;
+  border-bottom:1px solid #e5e7eb!important;
+  border-left:4px solid #0f5132!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+}
+#secUTI .uti-kpi-programados{border-left-color:#0f5132!important}
+#secUTI .uti-kpi-mes{border-left-color:#198754!important}
+#secUTI .uti-kpi-avulsos{border-left-color:#d97706!important}
+#secUTI .uti-kpi-proximo{border-left-color:#0f766e!important}
+#secUTI .uti-kpi>p{margin:0;color:#64748b;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+#secUTI .uti-kpi>strong{display:block;margin-top:6px}
 #secUTI .uti-month-summary{display:inline-flex;align-items:center;margin-top:3px;padding:3px 8px;border:1px solid #d1fae5;border-radius:999px;background:#f0fdf4;color:#14532d;font-size:10px;font-weight:700;line-height:1.25}
 #secUTI .uti-next-patient{display:flex;min-width:0;flex-direction:column;gap:2px;line-height:1.25}
 #secUTI .uti-next-date{color:#0f766e;font-size:11px;font-weight:800}
@@ -169,7 +180,7 @@
  body:has(#secUTI:not(.hidden)) #secUTI .uti-calendar-head>div{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  body:has(#secUTI:not(.hidden)) #secUTI .uti-day-card.uti-today,
  body:has(#secUTI:not(.hidden)) #secUTI .uti-day-card.uti-has-surgery{print-color-adjust:exact;-webkit-print-color-adjust:exact}
- body:has(#secUTI:not(.hidden)) #secUTI .uti-kpi{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body:has(#secUTI:not(.hidden)) #secUTI .uti-kpi{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important;border-left-width:4px!important}
  body:has(#secUTI:not(.hidden)) #secUTI .uti-patient-link{height:23px;font-size:8px}
  body:has(#secUTI:not(.hidden)) #secUTI .uti-more-link{font-size:8px}
 }
