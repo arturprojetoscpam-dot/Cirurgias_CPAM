@@ -4201,7 +4201,7 @@ function utiRenderizar(){
  const totalCirurgias=stats.filter(r=>r.tipo==='cirurgia').length,totalAvulsos=stats.filter(r=>r.tipo==='avulso').length;
  if(utiVisao==='semanal'){
   const semanaAtual=semanas[utiSemanaIndice]||semanas[0],inicio=semanaAtual[0].data.split('-'),fim=semanaAtual[6].data.split('-');
-  if(titulo)titulo.textContent=inicio[2]+'/'+inicio[1]+' a '+fim[2]+'/'+fim[1];
+  if(titulo)titulo.textContent=inicio[2]+'/'+inicio[1]+'/'+inicio[0]+' a '+fim[2]+'/'+fim[1]+'/'+fim[0];
   if(resumo){resumo.textContent='';resumo.classList.add('hidden');}
  }else{
   if(titulo)titulo.textContent=utiMeses[utiMes]+' '+utiAno;
