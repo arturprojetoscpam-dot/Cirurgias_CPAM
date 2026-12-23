@@ -4197,15 +4197,29 @@ function utiRenderizar(){
  const cal=document.getElementById('utiCalendario');if(!cal)return;
  cal.classList.toggle('uti-month-view',utiVisao==='mensal');
  const titulo=document.getElementById('utiMesTitulo'),resumo=document.getElementById('utiMesResumo'),stats=utiRegistros.filter(r=>String(r.data_prevista).slice(0,7)===utiDataISO(new Date(utiAno,utiMes,1)).slice(0,7));
- if(titulo)titulo.textContent=utiMeses[utiMes]+' '+utiAno;if(resumo)resumo.textContent=stats.filter(r=>r.tipo==='cirurgia').length+' cirurgia(s) · '+stats.filter(r=>r.tipo==='avulso').length+' avulso(s)';
- const hojeMes=new Date(),botaoHoje=document.getElementById('utiIrHoje');if(botaoHoje)botaoHoje.classList.toggle('is-away-from-current',utiAno!==hojeMes.getFullYear()||utiMes!==hojeMes.getMonth());
+ const totalCirurgias=stats.filter(r=>r.tipo==='cirurgia').length,totalAvulsos=stats.filter(r=>r.tipo==='avulso').length;
+ if(utiVisao==='semanal'){
+  const semanaAtual=semanas[utiSemanaIndice]||semanas[0],inicio=semanaAtual[0].data.split('-'),fim=semanaAtual[6].data.split('-');
+  if(titulo)titulo.textContent=inicio[2]+'/'+inicio[1]+' a '+fim[2]+'/'+fim[1];
+  if(resumo){resumo.textContent='';resumo.classList.add('hidden');}
+ }else{
+  if(titulo)titulo.textContent=utiMeses[utiMes]+' '+utiAno;
+  if(resumo){resumo.textContent=totalCirurgias+' cirurgia(s) · '+totalAvulsos+' avulso(s)';resumo.classList.remove('hidden');}
+ }
+ const hojeMes=new Date(),botaoHoje=document.getElementById('utiIrHoje');
+ if(botaoHoje){
+  let foraDoAtual=utiAno!==hojeMes.getFullYear()||utiMes!==hojeMes.getMonth();
+  if(utiVisao==='semanal'){
+   const semanaAtual=semanas[utiSemanaIndice]||semanas[0],hojeISO=utiDataISO(hojeMes);
+   foraDoAtual=!(semanaAtual&&hojeISO>=semanaAtual[0].data&&hojeISO<=semanaAtual[6].data);
+  }
+  botaoHoje.classList.toggle('is-away-from-current',foraDoAtual);
+ }
  const celulas=utiMontarCelulas(),semanas=[];for(let i=0;i<celulas.length;i+=7)semanas.push(celulas.slice(i,i+7));if(utiSemanaIndice>=semanas.length)utiSemanaIndice=semanas.length-1;
- const nav=document.getElementById('utiSemanaNav');if(nav)nav.classList.toggle('hidden',utiVisao!=='semanal');
  const sem=document.getElementById('utiVisaoSemanal'),men=document.getElementById('utiVisaoMensal');
  if(sem){sem.className='uti-view-button rounded-lg px-3 py-2 text-xs font-bold '+(utiVisao==='semanal'?'is-active':'');sem.setAttribute('aria-pressed',String(utiVisao==='semanal'));}
  if(men){men.className='uti-view-button rounded-lg px-3 py-2 text-xs font-bold '+(utiVisao==='mensal'?'is-active':'');men.setAttribute('aria-pressed',String(utiVisao==='mensal'));}
  const visiveis=utiVisao==='semanal'?semanas[utiSemanaIndice]:celulas;
- if(utiVisao==='semanal'){const rot=document.getElementById('utiSemanaRotulo');if(rot)rot.textContent=visiveis[0].data.split('-').reverse().slice(0,2).join('/')+' a '+visiveis[6].data.split('-').reverse().slice(0,2).join('/');const anterior=document.getElementById('utiSemanaAnterior'),proxima=document.getElementById('utiProximaSemana');if(anterior)anterior.disabled=utiSemanaIndice===0;if(proxima)proxima.disabled=utiSemanaIndice===semanas.length-1;}
  const hoje=utiDataISO(new Date()),meses=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
  const head=utiDias.map((d,i)=>'<div class="'+(i>4?'uti-weekend-head':'')+'">'+d+'</div>').join('');
  const body=visiveis.map(c=>{const regs=utiRegistros.filter(r=>String(r.data_prevista).slice(0,10)===c.data),ehHoje=c.data===hoje;
@@ -4217,6 +4231,15 @@ function utiRenderizar(){
  cal.innerHTML='<div class="uti-calendar-grid"><div class="uti-calendar-head">'+head+'</div><div class="uti-calendar-days">'+body+'</div></div>';utiAtualizarIndicadores();
 }
 function utiMudarMes(delta){const d=new Date(utiAno,utiMes+delta,1);utiAno=d.getFullYear();utiMes=d.getMonth();utiSemanaIndice=0;utiRenderizar();}
+function utiMudarSemana(delta){
+ const celulas=utiMontarCelulas(),indice=Math.max(0,Math.min(utiSemanaIndice,Math.ceil(celulas.length/7)-1));
+ const inicio=celulas[indice*7]?.data;if(!inicio)return;
+ const partes=inicio.split('-'),data=new Date(Number(partes[0]),Number(partes[1])-1,Number(partes[2])+delta*7);
+ utiAno=data.getFullYear();utiMes=data.getMonth();
+ const alvo=utiDataISO(data),novas=utiMontarCelulas();
+ utiSemanaIndice=Math.max(0,novas.findIndex(c=>c.data===alvo)/7);
+ utiRenderizar();
+}
 function utiIrHoje(){const d=new Date();utiAno=d.getFullYear();utiMes=d.getMonth();utiSemanaIndice=Math.floor((d.getDate()-1+(new Date(d.getFullYear(),d.getMonth(),1).getDay()+6)%7)/7);utiRenderizar();}
 function utiAbrirDia(data){
  const regs=utiRegistros.filter(r=>String(r.data_prevista).slice(0,10)===String(data)),partes=String(data).split('-');
@@ -4329,10 +4352,8 @@ function utiImprimirCalendario(){
 }
 function utiConfigurarEventos(){
  const bind=(id,fn)=>{const el=document.getElementById(id);if(el&&!el.dataset.utiBound){el.addEventListener('click',fn);el.dataset.utiBound='1';}};
- bind('utiMesAnterior',()=>utiMudarMes(-1));bind('utiProximoMes',()=>utiMudarMes(1));bind('utiIrHoje',utiIrHoje);
+ bind('utiMesAnterior',()=>utiVisao==='semanal'?utiMudarSemana(-1):utiMudarMes(-1));bind('utiProximoMes',()=>utiVisao==='semanal'?utiMudarSemana(1):utiMudarMes(1));bind('utiIrHoje',utiIrHoje);
  bind('utiVisaoSemanal',()=>{utiVisao='semanal';utiIrHoje();});bind('utiVisaoMensal',()=>{utiVisao='mensal';utiIrHoje();});
- bind('utiSemanaAnterior',()=>{if(utiSemanaIndice>0){utiSemanaIndice--;utiRenderizar();}});
- bind('utiProximaSemana',()=>{const max=Math.ceil(utiMontarCelulas().length/7)-1;if(utiSemanaIndice<max){utiSemanaIndice++;utiRenderizar();}});
  bind('utiImprimir',utiImprimirCalendario);const add=document.getElementById('utiAdicionarPaciente');if(add){add.classList.toggle('hidden',!utiPodeIncluirAvulso());if(!add.dataset.utiBound){add.addEventListener('click',utiAbrirAdicionarPaciente);add.dataset.utiBound='1';}}
  const cal=document.getElementById('utiCalendario');
  if(cal&&!cal.dataset.utiDragBound){
