@@ -1491,3 +1491,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A lista de pacientes/área vazia usa espaço flexível para manter a ação no final do cartão.
 - A contagem semanal passa a exibir também `0` nos dias sem registros; os dias com registros continuam usando a contagem real.
 - Correção limitada ao renderizador do contador e aos estilos de `#secUTI #utiCalendario.uti-week-view` em telas de até 767 px. Fluxo de inclusão, permissões, datas, dados, visualização mensal e demais telas permanecem inalterados.
+
+
+## 2026-12-23 — Altura dinâmica dos cartões semanais da UTI no mobile
+- Na visualização semanal mobile, os cartões deixam de ter altura mínima fixa de 178 px.
+- A lista de pacientes passa a ocupar somente a altura necessária conforme a quantidade de registros. A altura da linha do calendário acompanha o conteúdo, como no desktop.
+- O botão `+ Adicionar` permanece no rodapé do cartão, após a lista, sem forçar espaço vazio nos dias com pacientes. Dias sem pacientes podem usar o espaço livre da linha para manter o botão alinhado ao final.
+- Escopo exclusivo: CSS de `#secUTI #utiCalendario.uti-week-view` até 767 px; sem alteração do renderizador, permissões, inclusão, calendário mensal ou demais módulos.
