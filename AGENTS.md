@@ -1514,3 +1514,12 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - O dia atual recebe contorno verde-escuro #14532d, mantendo o fundo correspondente à quantidade de pacientes.
 - A alteração é restrita aos estilos dos cartões diários em index.html; nomes, chips, contagens, navegação, permissões, dados e demais módulos permanecem inalterados.
 - Revisão do reagendamento de cirurgias vinculadas: a interface chama uti_reagendar_cirurgia com o identificador do agendamento, mas a função SQL atual só permite reagendar registros ainda em aguardando_bloco e sem resposta registrada. Não foi alterada essa trava de negócio sem confirmação, pois liberar cirurgias já respondidas pelo Bloco pode causar divergência operacional.
+
+
+## 2026-12-23 — Reagendamento de reserva UTI ainda sem cirurgia formalizada
+- A Regulação pode reagendar uma reserva de UTI somente enquanto ela estiver em `aguardando_bloco`, sem `respondido_em` e sem `respondido_por`, desde que a data original e a nova data sejam futuras (amanhã em diante).
+- Se ainda não existir registro de cirurgia inequivocamente vinculado, a RPC atualiza somente `agendamentos_eletivos.data_prevista` e grava o histórico; não cria cirurgia nem associa registros por nome/paciente.
+- Se existir exatamente uma cirurgia vinculada e válida, a RPC atualiza a data da cirurgia e da reserva na mesma transação.
+- Se houver mais de um vínculo, divergência de paciente ou cirurgia realizada/cancelada, a operação é bloqueada sem alterar datas.
+- Depois que o Bloco responder, o registro não pode mais ser reagendado; a Regulação deve criar um novo registro.
+- Escopo exclusivo da RPC `uti_reagendar_cirurgia` e sua migração SQL. Nenhuma interface, permissão ou dado existente é alterado por esta regra.
