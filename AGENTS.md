@@ -1424,3 +1424,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Destaque do botão Hoje considera o mês atual no modo mensal e a semana atual no modo semanal.
 - Preservados controles existentes, seletor de modo, botão Hoje, impressão, dados, permissões e grade.
 - Arquivos: `index.html`, `assets/app-main.20261216.v6.js` e este registro.
+
+
+## 2026-12-23 — Correção do modo semanal e hierarquia do título UTI
+- Corrigida a ordem de inicialização em `utiRenderizar`: a lista de semanas agora é criada antes de ser consultada para montar o intervalo semanal e o estado do botão Hoje. Isso corrige erro de referência temporal que impedia a troca para Semanal.
+- Título mensal (mês/ano) ampliado e destacado; contagem mantida fora de badge/quadro, em cinza mais escuro e peso regular, sem negrito.
+- Mantidas navegação unificada, grade, impressão, dados e permissões.
+- Arquivos: `index.html`, `assets/app-main.20261216.v6.js` e este registro.
