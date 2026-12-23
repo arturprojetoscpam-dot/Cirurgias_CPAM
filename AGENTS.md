@@ -1447,3 +1447,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Três ou mais pacientes atingem a intensidade máxima; removido o nível adicional visual que antes existia para quatro pacientes.
 - Alteração limitada ao fundo dos cartões dos dias e ao limite de classe calculado no renderizador. Contadores, chips, dados, ações, navegação, impressão e demais telas preservados.
 - Arquivos: `index.html`, `assets/app-main.20261216.v6.js` e este registro.
+
+
+## 2026-12-23 — Botão de inclusão no rodapé de cada dia da Gestão de UTI
+- O botão de inclusão deixou de ficar junto ao número/contador no cabeçalho do dia.
+- Nos dias atuais e futuros, quando o perfil tem permissão para incluir pacientes avulsos, é exibida uma ação de largura total no rodapé do cartão: fundo verde institucional escuro, ícone “+” e texto “Adicionar” em branco.
+- A ação permanece vinculada ao mesmo fluxo existente `utiAbrirAdicionarPaciente(data)`, preservando a data selecionada, a pesquisa de paciente já cadastrado, as permissões e as validações.
+- Aplicado tamanho compacto no mobile para não competir com os nomes dos pacientes. Nenhuma consulta, RPC, regra de negócio, dado, navegação ou funcionalidade de movimentação foi alterada.
+- Arquivos: `assets/app-main.20261216.v6.js`, `index.html` e este registro.
