@@ -1414,3 +1414,13 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Estado ativo do seletor semanal/mensal continua dirigido pela lógica existente, sem alteração de eventos ou fluxos.
 - Ajustes responsivos limitados à barra; grade, dados, permissões, navegação, impressão e demais telas preservados.
 - Arquivos: `index.html`, `assets/app-main.20261216.v6.js` e este registro.
+
+
+## 2026-12-23 — Navegação unificada do calendário UTI
+- Removida completamente a barra cinza secundária de navegação semanal.
+- Setas do topo passam a navegar por mês no modo mensal e por semana no modo semanal, inclusive atravessando limites entre meses/anos.
+- Centro da barra exibe mês/ano no modo mensal e intervalo da semana (dd/mm a dd/mm) no semanal.
+- Contagem mensal fica em texto discreto abaixo do mês, fora de badge; no semanal é ocultada.
+- Destaque do botão Hoje considera o mês atual no modo mensal e a semana atual no modo semanal.
+- Preservados controles existentes, seletor de modo, botão Hoje, impressão, dados, permissões e grade.
+- Arquivos: `index.html`, `assets/app-main.20261216.v6.js` e este registro.
