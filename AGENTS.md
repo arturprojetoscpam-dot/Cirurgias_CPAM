@@ -1532,3 +1532,14 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Incluído respeito a `prefers-reduced-motion`, desativando o movimento quando o dispositivo/usuário solicita redução de animações.
 - Sem alteração de dados, consultas, regras de negócio, cálculos, permissões, drag-and-drop, inclusão ou reagendamento.
 - Arquivos: `assets/app-main.20261216.v6.js`, `index.html` e este registro.
+
+## Gestão de UTI — pesquisa VITAI pela BE no painel de inclusão
+
+- A pesquisa VITAI pela BE na tela “Adicionar paciente à UTI” deve ocorrer somente após ação explícita do usuário; nunca iniciar consultas automáticas, polling ou verificações em segundo plano.
+- Reutilizar exclusivamente a integração segura já existente em `chamarRelayVITAI('search','POST',{be})`, com sessão CPAM e Edge Function `vitai-direct`. Não acessar VITAI diretamente do navegador nem expor credenciais/cookies.
+- Após retorno do VITAI, localizar o cadastro local pela correspondência exata de `pacientes.numero_be_vitai`. Não associar por nome isoladamente.
+- Se houver exatamente um cadastro local, reutilizar seu `id` e os dados desse paciente no fluxo normal de inclusão na UTI; não inserir novo paciente.
+- Se houver mais de um cadastro local com a mesma BE, interromper a seleção automática e solicitar conferência.
+- Se o paciente já estiver na Gestão de UTI, informar e não criar outra inclusão.
+- Se a BE existir no VITAI, mas não houver cadastro local correspondente, mostrar os dados identificadores retornados e orientar o cadastro pelo fluxo habitual de pacientes. Não criar paciente automaticamente a partir da busca VITAI nesta tela.
+- Preservar a pesquisa local existente por nome/código/prontuário e todas as permissões, validações e etapas de inclusão da UTI.
