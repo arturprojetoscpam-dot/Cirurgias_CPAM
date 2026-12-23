@@ -41,7 +41,7 @@ function alvoHandler(){
  if(mensagemHandler)window.removeEventListener('message',mensagemHandler);
  mensagemHandler=async e=>{
   if(e.origin!==location.origin||e.source!==frame?.contentWindow||!e.data)return;
-  if(e.data.type==='cpam-odontologia-ready'){enviarContexto(registroAtual?.dados?.state||registroAtual?.dados||dadosIniciais(pacienteAtual),registroAtual?.dados?.otherState||{},false);}
+  if(e.data.type==='cpam-odontologia-ready'){enviarContexto(registroAtual?.dados?.state||registroAtual?.dados||dadosIniciais(pacienteAtual),registroAtual?.dados?.otherState||{},modoImpressao);}
   if(e.data.type==='cpam-odontologia-state'&&aguardandoEstado){const a=aguardandoEstado;aguardandoEstado=null;clearTimeout(a.timer);a.resolve(e.data.payload||{});}
   if(e.data.type==='cpam-odontologia-print-request')imprimirAtual();
  };
