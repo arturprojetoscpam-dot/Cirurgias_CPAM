@@ -72,9 +72,10 @@ begin
     end if;
 
     update public.pacientes
-       set numero_be_vitai = coalesce(nullif(numero_be_vitai,''), v_be),
+       set numero_be_vitai = v_be,
            updated_at = now()
-     where id = v_paciente_id;
+     where id = v_paciente_id
+       and nullif(numero_be_vitai,'') is null;
   else
     insert into public.pacientes (
       nome_paciente, numero_cadastro_ambulatorio, numero_be_vitai,
