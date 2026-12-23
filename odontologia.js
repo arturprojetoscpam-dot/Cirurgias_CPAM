@@ -66,11 +66,13 @@ async function salvarAtual(){
  finally{if(b)b.disabled=false;}
 }
 async function imprimirAtual(){
+ const popup=window.open('about:blank','_blank');
+ if(!popup){aviso('Permita a abertura de janelas para imprimir a avaliação.','error');return;}
  try{
-  if(!registroAtual){await salvarAtual();if(!registroAtual)return;}
+  if(!registroAtual){await salvarAtual();if(!registroAtual){popup.close();return;}}
   const url='/pacientes/id/'+encodeURIComponent(pacienteAtual.id)+'/odontologia/imprimir/'+encodeURIComponent(registroAtual.id);
-  window.open(url,'_blank','noopener');
- }catch(e){aviso('Não foi possível preparar a impressão: '+(e.message||''),'error');}
+  popup.opener=null;popup.location.href=url;
+ }catch(e){try{popup.close();}catch(_){}aviso('Não foi possível preparar a impressão: '+(e.message||''),'error');}
 }
 async function abrirImpressao(paciente,recordId){
  pacienteAtual=paciente;modoImpressao=true;registroAtual=null;
