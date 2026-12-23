@@ -1348,3 +1348,9 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Mantida a versão desktop com ícone e nome curto; no mensal mobile, permanecem os dois primeiros nomes e o layout compacto em até duas linhas. A visualização semanal mobile continua sem mudança.
 - Escopo exclusivo: visibilidade CSS do span mobile em `index.html`; não altera tamanho de fonte, altura dos chips, dados, filtros, navegação, cliques ou arrastar/soltar.
 - Validação estática: conferida a regra padrão `display:none` e a sobrescrita do calendário mensal mobile. Confirmar visualmente após o deploy.
+
+
+## 2026-12-23 — Correção do rodapé do modal de movimentação e redução da fonte dos pacientes
+- Modal de confirmação de arrastar/soltar: cartão passa a usar coluna flexível com altura máxima vinculada à viewport; cabeçalho e rodapé não encolhem, enquanto somente o conteúdo central rola internamente. Overlay também permite rolagem vertical em telas baixas, mantendo os botões Cancelar e Confirmar visíveis.
+- Calendário de Gestão de UTI: fonte dos nomes dos pacientes reduzida de 8 px para 7 px tanto na apresentação geral/desktop quanto no calendário mensal mobile. Mantidos nomes, truncamento, ícones, cores, dimensões dos chips, quantidade de pacientes e interações.
+- Escopo: somente o modal de movimentação em `assets/app-main.20261216.v6.js` e CSS específico dos chips em `index.html`; nenhuma RPC, regra de negócio, dado, permissão ou outro módulo alterado.
