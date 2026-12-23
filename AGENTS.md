@@ -1367,3 +1367,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Para resolver a percepção de fonte ainda grande no computador, aplicada regra explícita de 6 px diretamente ao span `.uti-name-desktop`, com prioridade sobre estilos herdados/concorrentes. A versão mobile também recebe tamanho explícito de 6 px no span exibido.
 - Mantidos os tamanhos dos cartões/chips, truncamento, nomes, ícones, cores, contagem, drag-and-drop, modal e demais funcionalidades.
 - Escopo exclusivo: CSS dos nomes dos pacientes em `index.html` e este registro.
+
+
+## 2026-12-23 — Fonte 7 px e inclusão de paciente diretamente no dia do calendário UTI
+- Fonte dos nomes dos pacientes restaurada para 7 px. Regras explícitas aplicadas aos spans desktop e mobile para evitar aumento por estilos herdados.
+- Adicionado botão compacto “+” no cabeçalho de cada dia atual/futuro do calendário mensal, somente para perfis com permissão `pode_incluir_avulso`. Dias passados não exibem ação de inclusão, respeitando a data mínima já exigida pelo fluxo.
+- Ao acionar “+”, abre-se o fluxo existente de pesquisa de paciente do prontuário; a data do dia escolhido é pré-preenchida no campo de programação da UTI e preservada ao voltar à pesquisa. Não cria paciente clínico novo nem altera RPC/regras de inclusão.
+- Mantidos o botão global existente, drag-and-drop, modal de reagendamento, dimensões dos cartões, contagem e demais funcionalidades.
