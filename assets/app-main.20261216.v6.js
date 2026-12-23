@@ -4321,6 +4321,7 @@ async function utiConsultarVITAIporBE(){
    bairro:endereco.bairro||'',
    municipio:endereco.municipio||''
   };
+  const hojeUTI=utiDataISO(new Date()),dataInicialUTI=document.getElementById('utiModalConteudo')?.dataset?.utiDataInicial||'',dataPadraoUTI=dataInicialUTI>=hojeUTI?dataInicialUTI:hojeUTI;
   const campo=(id,label,valor,type='text')=>'<label class="block text-[11px] font-semibold text-slate-700">'+label+'<input id="utiVITAI'+id+'" type="'+type+'" value="'+utiEsc(valor)+'" '+(type==='date'?'':'autocomplete="off"')+' class="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs font-normal text-slate-800"></label>';
   alvo.innerHTML='<div class="rounded-xl border border-amber-200 bg-amber-50 p-3"><p class="text-xs font-bold text-amber-900">Paciente localizado no VITAI, mas ainda sem cadastro correspondente no CPAM.</p><p class="mt-1 text-[10px] text-amber-900">Confira os dados abaixo. Eles serão usados para criar o cadastro geral do paciente e incluí-lo na Gestão de UTI ao salvar.</p></div><div class="mt-3 rounded-xl border border-slate-200 bg-white p-3"><div class="mb-3 flex items-center justify-between gap-2"><p class="text-xs font-extrabold text-slate-800">Dados básicos do paciente</p><span class="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-bold text-emerald-800">Origem: VITAI</span></div><div class="grid grid-cols-1 gap-2 sm:grid-cols-2">'+
    campo('Nome','Nome completo',dados.nome)+
@@ -4336,7 +4337,7 @@ async function utiConsultarVITAIporBE(){
    campo('Numero','Número',dados.numero)+
    campo('Bairro','Bairro',dados.bairro)+
    campo('Municipio','Município',dados.municipio)+
-   '</div><p class="mt-2 text-[10px] text-slate-500">BE VITAI: <strong>'+utiEsc(be)+'</strong> · Os campos podem ser corrigidos antes de salvar.</p></div><button id="utiSalvarInclusaoVITAI" type="button" onclick="utiSalvarPacienteAvulsoVITAI()" class="mt-3 min-h-11 w-full rounded-xl bg-[#123C32] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#0d3028]">Salvar cadastro e adicionar à UTI</button>';
+   '</div><p class="mt-2 text-[10px] text-slate-500">BE VITAI: <strong>'+utiEsc(be)+'</strong> · Os campos podem ser corrigidos antes de salvar.</p><label class="mt-3 block text-[11px] font-semibold text-slate-700">Data programada para UTI<input id="utiDataInclusao" type="date" min="'+hojeUTI+'" value="'+dataPadraoUTI+'" class="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs font-normal text-slate-800"></label></div><button id="utiSalvarInclusaoVITAI" type="button" onclick="utiSalvarPacienteAvulsoVITAI()" class="mt-3 min-h-11 w-full rounded-xl bg-[#123C32] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#0d3028]">Salvar cadastro e adicionar à UTI</button>';
   atualizarBadgeVITAI('conectado');
  }catch(e){
   alvo.innerHTML='<p class="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">'+utiEsc(e.message||'Não foi possível consultar o VITAI.')+'</p>';
@@ -4353,14 +4354,14 @@ async function utiSalvarPacienteAvulsoVITAI(){
  if(!data){exibirToast('Informe a data programada para UTI.','aviso');return;}
  if(!valor('Nome')){exibirToast('Informe o nome completo do paciente.','aviso');document.getElementById('utiVITAINome')?.focus();return;}
  if(!be){exibirToast('A BE consultada é obrigatória para vincular a origem VITAI.','erro');return;}
- const cpf=valor('CPF').replace(/\\D/g,'');
+ const cpf=valor('CPF').replace(/\D/g,'');
  if(cpf&&cpf.length!==11){exibirToast('O CPF deve conter 11 números.','erro');document.getElementById('utiVITAICPF')?.focus();return;}
  const payload={
   nome_paciente:valor('Nome'),
   numero_cadastro_ambulatorio:valor('Prontuario')||null,
   numero_be_vitai:be,
   cpf:cpf||null,
-  cns:valor('CNS').replace(/\\D/g,'')||null,
+  cns:valor('CNS').replace(/\D/g,'')||null,
   data_nascimento:valor('Nascimento')||null,
   nome_mae:valor('Mae')||null,
   sexo:valor('Sexo')||null,
