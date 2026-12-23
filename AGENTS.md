@@ -1470,3 +1470,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - O texto visual “Adicionar” fica oculto apenas no mobile para evitar quebra, corte ou aperto nas sete colunas do calendário. O botão mantém `aria-label` e `title` descritivos, além do mesmo evento `utiAbrirAdicionarPaciente(data)`.
 - Desktop permanece com o botão textual existente. Permissões, datas, fluxo de pesquisa, programação e demais funcionalidades não foram alterados.
 - Escopo exclusivo: CSS responsivo do botão em `index.html` e este registro.
+
+
+## 2026-12-23 — Padronização da visualização semanal mobile da Gestão de UTI
+- A visualização semanal recebe uma classe de estado própria (uti-week-view) durante a renderização; a classe mensal (uti-month-view) permanece independente.
+- Em telas de até 767 px, o semanal passa a usar o mesmo padrão de leitura aprovado no mensal: nomes dos pacientes em vez de ícones, dois primeiros nomes em até duas linhas, chips de 26 px e cartões diários com altura mínima de 178 px.
+- O indicador “+N” mantém o padrão compacto do mensal. O botão de inclusão, os limites de pacientes visíveis, cores por quantidade, cliques, painel lateral, arrastar/soltar e regras de permissão/datas permanecem inalterados.
+- Escopo: classe de estado em assets/app-main.20261216.v6.js, CSS estritamente limitado a #secUTI #utiCalendario.uti-week-view em index.html e este registro. Desktop, visualização mensal, dados, consultas, RPCs e demais telas não são alterados.
