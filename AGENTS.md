@@ -1543,3 +1543,13 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Se o paciente já estiver na Gestão de UTI, informar e não criar outra inclusão.
 - Se a BE existir no VITAI, mas não houver cadastro local correspondente, mostrar os dados identificadores retornados e orientar o cadastro pelo fluxo habitual de pacientes. Não criar paciente automaticamente a partir da busca VITAI nesta tela.
 - Preservar a pesquisa local existente por nome/código/prontuário e todas as permissões, validações e etapas de inclusão da UTI.
+
+## 2026-12-23 — Cadastro de paciente VITAI integrado à inclusão na Gestão de UTI
+
+- Quando a BE consultada existir no VITAI, mas não houver cadastro CPAM correspondente, a tela apresenta os dados básicos retornados para conferência e edição antes de salvar.
+- Campos apresentados: nome, prontuário ambulatorial VITAI, CPF, CNS, nascimento, nome da mãe, sexo, telefone e endereço (CEP, logradouro, número, bairro e município), além da BE.
+- Ao salvar, a RPC `uti_adicionar_paciente_vitai` cria o paciente em `public.pacientes` e chama a RPC já existente `uti_adicionar_paciente_avulso` dentro da mesma transação. Se a inclusão na UTI falhar, o cadastro novo também sofre rollback.
+- A RPC reutiliza um único cadastro localizado por BE, CPF ou CNS; se os identificadores apontarem para mais de um paciente, ou CPF/CNS indicar paciente com outra BE, bloqueia a operação para conferência. Não associa por nome isoladamente.
+- A função usa locks transacionais por identificador, valida os mesmos papéis permitidos na inclusão de pacientes avulsos e não altera os dados demográficos de um paciente já existente (apenas preenche BE quando estiver vazia).
+- A pesquisa VITAI continua manual, acionada pelo usuário; não há polling nem consultas em segundo plano. O fluxo local de seleção de paciente existente permanece inalterado.
+- Arquivos: `assets/app-main.20261216.v6.js`, migração SQL `supabase/migrations/20261223210000_uti_adicionar_paciente_vitai.sql` e este registro.
