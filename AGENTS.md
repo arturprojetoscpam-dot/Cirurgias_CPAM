@@ -1360,3 +1360,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Reduzido o tamanho da fonte dos nomes nos chips de pacientes de 7 px para 5 px, tanto na regra geral/desktop quanto na regra do calendário mensal mobile.
 - Alteração visual experimental solicitada para avaliação; preservados altura e largura dos chips, truncamento, nomes, ícones, cores, quantidade exibida, modal, movimentações e demais funcionalidades.
 - Escopo exclusivo: duas declarações `font-size` em `index.html` e este registro no `AGENTS.md`.
+
+
+## 2026-12-23 — Ajuste da fonte 6 px com regra explícita para desktop
+- Fonte dos nomes dos pacientes ajustada de 5 px para 6 px no calendário geral e mensal mobile.
+- Para resolver a percepção de fonte ainda grande no computador, aplicada regra explícita de 6 px diretamente ao span `.uti-name-desktop`, com prioridade sobre estilos herdados/concorrentes. A versão mobile também recebe tamanho explícito de 6 px no span exibido.
+- Mantidos os tamanhos dos cartões/chips, truncamento, nomes, ícones, cores, contagem, drag-and-drop, modal e demais funcionalidades.
+- Escopo exclusivo: CSS dos nomes dos pacientes em `index.html` e este registro.
