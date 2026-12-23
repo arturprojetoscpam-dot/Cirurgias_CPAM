@@ -12917,6 +12917,25 @@ body:has(#authScreen.is-cadastro-rota){
 #appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-shortcut-group,
 #appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-shortcut-group button{position:relative!important;z-index:5!important;pointer-events:auto!important;touch-action:manipulation}
 #appShell #secRegularCirurgia:not(.hidden) .cpam-regular-agenda .cpam-date-selected{position:relative!important;z-index:1!important}
+
+/* Correção final dos quatro KPIs UTI: remove o relevo escuro e aplica filete lateral visível.
+   Mantida isolada na tela de UTI e posicionada após as demais regras para vencer estilos anteriores. */
+body #appShell #secUTI .uti-kpi{
+  box-sizing:border-box!important;
+  border-top:1px solid #e5e7eb!important;
+  border-right:1px solid #e5e7eb!important;
+  border-bottom:1px solid #e5e7eb!important;
+  border-left:4px solid #0f5132!important;
+  border-radius:12px!important;
+  background:#fff!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+body #appShell #secUTI .uti-kpi.uti-kpi-programados{border-left-color:#0f5132!important}
+body #appShell #secUTI .uti-kpi.uti-kpi-mes{border-left-color:#198754!important}
+body #appShell #secUTI .uti-kpi.uti-kpi-avulsos{border-left-color:#d97706!important}
+body #appShell #secUTI .uti-kpi.uti-kpi-proximo{border-left-color:#0f766e!important}
+
 </style>
 </body>
 </html>
