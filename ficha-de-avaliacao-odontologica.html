@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Ficha de Avaliação Odontológica</title>
+<style>
+:root{
+  /* Paleta institucional CPAM (AGENTS.md, secao 4.5) */
+  --green-dark:#176B43; --green-soft:#EAF2E3; --white:#FFFFFF;
+  --line:#E5E7EB; --red:#B83D42; --red-soft:#FCEEEE;
+  --bg:#F2F5EF; --card:#FFFFFF; --ink:#17211B; --muted:#3F4F45;
+  --border-strong:#C4D2C0; --field:#FFFFFF;
+  --shadow:0 2px 10px rgba(23,33,27,.07);
+  --amber:#7A4D00; --amber-bg:#FFF3D6; --orange:#8A4200; --orange-bg:#FDEBD7;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green-dark);outline-offset:2px;border-radius:8px}
+svg.ic{width:17px;height:17px;flex:none}
+
+/* ---------- Cabecalho de secao (padrao 3.1) ---------- */
+header.top{position:sticky;top:0;z-index:60;padding:12px 18px 4px}
+.top-card{max-width:1020px;margin:0 auto;background:var(--white);
+  border:1px solid #D9E4D2;border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px 18px 14px}
+.top-inner{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.top-icon{width:52px;height:52px;flex:none;border-radius:14px;background:var(--green-soft);
+  border:1px solid #CFE0C4;display:grid;place-items:center;color:var(--green-dark)}
+.top-icon svg{width:28px;height:28px}
+.top-titles{flex:1 1 260px;min-width:0}
+.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--green-dark);margin:0 0 3px}
+.top h1{font-size:1.3rem;margin:0;line-height:1.2;color:var(--ink);font-weight:800}
+.top .subtitle{margin:4px 0 0;font-size:.88rem;color:var(--muted);line-height:1.4}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.btn{border-radius:10px;padding:11px 16px;min-height:44px;font-weight:700;font-size:.92rem;
+  display:inline-flex;align-items:center;gap:7px;border:1.5px solid transparent;background:none}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}
+.btn-primary:hover{background:#125737}
+.btn-secondary{background:var(--white);color:var(--green-dark);border-color:var(--border-strong)}
+.btn-secondary:hover{background:var(--green-soft)}
+.btn-danger-outline{background:var(--white);color:var(--red);border-color:#E3B7B9}
+.btn-danger-outline:hover{background:var(--red-soft)}
+.progress-wrap{display:flex;align-items:center;gap:12px;font-size:.84rem;font-weight:600;
+  color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.progress-track{flex:1;height:8px;background:#DCE8D4;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--green-dark);border-radius:99px;transition:width .35s}
+#progressPct{color:var(--green-dark);font-weight:800}
+
+/* ---------- Nav ---------- */
+nav.chips{max-width:1020px;margin:14px auto 0;padding:0 18px;display:flex;flex-wrap:wrap;gap:7px}
+nav.chips a{text-decoration:none;color:var(--ink);background:var(--white);border:1px solid var(--border-strong);
+  border-radius:999px;padding:9px 13px;font-size:.85rem;font-weight:600;min-height:38px;display:inline-flex;align-items:center;gap:6px}
+nav.chips a:hover{background:var(--green-soft)}
+nav.chips a .n{background:var(--green-soft);color:var(--green-dark);border-radius:99px;padding:1px 7px;font-size:.78rem;font-weight:800}
+nav.chips a.done{border-color:var(--green-dark)}
+nav.chips a.done .n{background:var(--green-dark);color:#fff}
+
+/* ---------- Sections / cards ---------- */
+main{max-width:1020px;margin:0 auto;padding:16px 18px 90px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);margin:0 0 16px;overflow:hidden;scroll-margin-top:170px}
+.sec-head{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;text-align:left;
+  padding:16px 18px;min-height:56px}
+.sec-head:hover{background:#F7FAF3}
+.sec-num{background:var(--green-soft);border:1px solid #CFE0C4;color:var(--green-dark);font-weight:800;
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;font-size:.95rem}
+.sec-head h2{font-size:1.05rem;margin:0;flex:1;color:var(--green-dark);font-weight:800}
+.sec-state{font-size:.82rem;color:var(--muted);font-weight:700;white-space:nowrap}
+.sec-state.done{color:var(--green-dark)}
+.chev{flex:none;color:var(--muted);transition:transform .25s;font-size:1rem}
+section.card.closed .chev{transform:rotate(-90deg)}
+.sec-body{padding:2px 18px 18px;border-top:1px solid var(--line)}
+section.card.closed .sec-body{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding-top:14px}
+.field.wide{grid-column:1/-1}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.field{grid-column:1/-1}
+  header.top{position:static;padding:12px 12px 4px}
+  .top-inner{align-items:flex-start}.top-icon{margin-top:2px}
+  .top h1{font-size:1.15rem}.btn{padding:10px 13px;font-size:.88rem}
+  .actions{margin-left:0}section.card{scroll-margin-top:16px}
+  main,nav.chips{padding-left:12px;padding-right:12px}}
+label.flabel,.flabel{display:block;font-weight:700;font-size:.92rem;margin:0 0 7px;color:var(--ink)}
+.hint{font-weight:500;color:var(--muted);font-size:.8rem}
+input[type=text],input[type=date],input[type=time],input[type=number],textarea{
+  width:100%;background:var(--field);border:1.5px solid var(--border-strong);border-radius:10px;
+  padding:12px 13px;min-height:48px;font-size:1rem;color:var(--ink)}
+textarea{min-height:76px;resize:vertical;line-height:1.45}
+input:focus,textarea:focus{border-color:var(--green-dark);outline:none;box-shadow:0 0 0 3px var(--green-soft)}
+input::placeholder,textarea::placeholder{color:#54655A;opacity:1}
+
+/* ---------- Dropdown boxes ---------- */
+.pick-btn{width:100%;min-height:52px;background:var(--field);border:1.5px solid var(--border-strong);border-radius:10px;
+  padding:9px 12px;display:flex;align-items:center;gap:8px;text-align:left;color:var(--ink)}
+.pick-btn:hover{border-color:var(--green-dark)}
+.pick-btn[aria-expanded=true]{border-color:var(--green-dark);box-shadow:0 0 0 3px var(--green-soft)}
+.pick-val{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.98rem}
+.pick-val .ph{color:var(--muted)}
+.tag{background:var(--green-soft);color:#145C39;border:1px solid #9DBE97;
+  border-radius:999px;padding:4px 10px;font-size:.86rem;font-weight:700;line-height:1.25}
+.pick-chev{flex:none;color:var(--muted);transition:transform .2s}
+.pick-btn[aria-expanded=true] .pick-chev{transform:rotate(180deg)}
+.pick-panel{display:none;margin-top:8px;border:1.5px solid var(--border-strong);border-radius:12px;
+  padding:8px;background:var(--white)}
+.pick-panel.open{display:block}
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:none;border:0;
+  border-radius:10px;padding:11px 10px;min-height:46px;font-size:.97rem;line-height:1.35;color:var(--ink)}
+.opt:hover{background:var(--green-soft)}
+.opt .box{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid #6B7D70;
+  display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:800;background:#fff}
+.opt.multi .box{border-radius:7px}
+.opt.single .box{border-radius:50%}
+.opt[aria-checked=true]{background:var(--green-soft);font-weight:700}
+.opt[aria-checked=true] .box{background:var(--green-dark);border-color:var(--green-dark)}
+.opt .desc{display:block;font-weight:400;color:var(--muted);font-size:.86rem;margin-top:2px}
+.other-box{display:none;margin-top:10px}
+.other-box.show{display:block}
+.panel-foot{display:flex;justify-content:flex-end;padding:6px 2px 2px}
+.panel-foot button{background:var(--green-dark);color:#fff;border:0;border-radius:10px;
+  padding:9px 18px;min-height:42px;font-weight:700}
+.panel-foot button:hover{background:#125737}
+
+/* ---------- Scale ---------- */
+.scale-box{border:1.5px solid #B9D2AE;border-radius:14px;padding:16px;margin:2px 0 4px;background:#FBFDF9}
+.scale-box h3{margin:0 0 4px;font-size:1rem;color:var(--green-dark)}
+.note{font-size:.84rem;color:var(--muted);margin:4px 0 4px;line-height:1.5}
+.score-row{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:16px}
+.score-total{flex:1 1 200px;border-radius:12px;padding:14px 16px;background:var(--white);border:1.5px solid var(--line)}
+.score-total .big{font-size:1.9rem;font-weight:800;line-height:1;color:var(--ink)}
+.score-total .sub{font-size:.86rem;color:var(--muted);margin-top:5px;line-height:1.45}
+.classif{flex:1 1 220px;border-radius:12px;padding:14px 16px;border:1.5px solid var(--line);background:var(--white)}
+.classif .lbl{font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.classif .val{font-size:1.12rem;font-weight:800;margin-top:4px;color:var(--ink)}
+.classif.c-green{background:var(--green-soft);border-color:#9DBE97} .classif.c-green .val{color:#145C39}
+.classif.c-yellow{background:var(--amber-bg);border-color:#D9B45C} .classif.c-yellow .val{color:var(--amber)}
+.classif.c-orange{background:var(--orange-bg);border-color:#E0A35C} .classif.c-orange .val{color:var(--orange)}
+.classif.c-red{background:var(--red-soft);border-color:#E3B7B9} .classif.c-red .val{color:var(--red)}
+.evol{font-weight:800}
+.evol.up{color:#145C39} .evol.down{color:var(--red)} .evol.same{color:var(--muted)}
+#intubadoBody{display:none;margin-top:2px}
+#intubadoBody.show{display:block}
+.na-msg{color:var(--muted);font-size:.92rem;margin:14px 2px 2px;line-height:1.5}
+
+/* ---------- Modal (checklist 3.2) / toast ---------- */
+.overlay{position:fixed;inset:0;background:rgba(18,32,23,.55);z-index:200;display:none;
+  align-items:flex-end;justify-content:center;padding:0}
+.overlay.show{display:flex}
+.sheet{background:var(--white);color:var(--ink);width:100%;max-width:760px;max-height:92dvh;overflow-y:auto;
+  border-radius:18px 18px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:700px){.overlay{align-items:center;padding:24px}.sheet{border-radius:18px}}
+.sheet h2{margin:0 0 8px;font-size:1.15rem;color:var(--green-dark)}
+.sheet p{color:var(--muted);line-height:1.55}
+.sheet .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
+.btn-danger{background:var(--red);color:#fff;border-color:var(--red)}
+.btn-danger:hover{background:#9E3136}
+.btn-plain{background:var(--white);color:var(--ink);border-color:var(--border-strong)}
+.btn-plain:hover{background:var(--green-soft)}
+#toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--green-dark);color:#fff;padding:13px 20px;border-radius:12px;font-weight:700;font-size:.93rem;
+  opacity:0;pointer-events:none;transition:.3s;z-index:300;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(18,32,23,.3)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+footer.foot{max-width:1020px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:.86rem;line-height:1.6}
+
+/* ---------- Documento impresso (padrao secao 4) ---------- */
+#printArea{display:none}
+.sheet-doc{color:#000;font-size:13px;line-height:1.5;font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif}
+.print-institution-card{display:flex;align-items:center;gap:16px;background:#fff;
+  border:1px solid var(--line);border-top:3px solid var(--green-dark);
+  border-radius:12px;padding:14px 18px}
+.logo-slot{width:118px;height:58px;flex:none;display:flex;align-items:center}
+.logo-slot.right{margin-left:auto;justify-content:flex-end}
+.print-logo{max-width:100%;max-height:100%;object-fit:contain}
+.print-institution-name{text-align:left}
+.inst-name{font-size:16px;font-weight:800;color:#000;line-height:1.3}
+.inst-sector{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--green-dark);margin-top:3px}
+.print-document-heading{margin:18px 0 4px;text-align:left}
+.print-document-heading h1{font-size:19px;font-weight:800;color:#000;margin:0;line-height:1.25}
+.print-document-heading p{font-size:12.5px;color:#000;margin:4px 0 0}
+.print-card{background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:12px 16px 8px;margin-top:12px}
+.sheet-doc h2{font-size:14px;font-weight:800;color:var(--green-dark);margin:0 0 6px;
+  padding-bottom:5px;border-bottom:1px solid var(--line)}
+.sheet-doc table{width:100%;border-collapse:collapse}
+.sheet-doc td{padding:4px 6px;vertical-align:top;border-bottom:1px solid var(--line);color:#000}
+.sheet-doc tr:last-child td{border-bottom:0}
+.sheet-doc td.k{width:36%;font-weight:700;color:#000}
+.sheet-doc .empty{color:#000;margin-top:14px}
+.sign{margin-top:26px;display:flex;gap:40px}
+.sign-block{flex:1}
+.sign-line{border-top:1px solid #000}
+.sign-space{height:2cm}
+.sign-caption{font-size:12px;color:#000;line-height:1.5}
+.sign-caption strong{display:block}
+@media(max-width:640px){
+  .logo-slot{width:50px;height:42px}
+  .print-institution-card{gap:10px;padding:12px}
+  .inst-name{font-size:13px}
+  .sign{flex-direction:column;gap:22px}
+}
+@media print{
+  body{background:#fff;padding:0}
+  header.top,nav.chips,main,footer.foot,#toast,.overlay{display:none!important}
+  #printArea{display:block}
+  .print-card{break-inside:avoid}
+  .sheet-doc h2{break-after:avoid}
+  .sheet-doc tr{break-inside:avoid}
+  .sign{break-inside:avoid}
+  @page{size:A4;margin:14mm 12mm 16mm;
+    @bottom-center{content:"Página " counter(page) " de " counter(pages);
+      font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#000}
+    @bottom-right{content:"Ficha de Avaliação Odontológica";
+      font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#000}}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-card">
+    <div class="top-inner">
+      <div class="top-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M9 11h6M9 15h4"/></svg>
+      </div>
+      <div class="top-titles">
+        <p class="eyebrow">CPAM · BLOCO CIRÚRGICO</p>
+        <h1>Ficha de Avaliação Odontológica</h1>
+        <p class="subtitle">Paciente pediátrico · toque em cada caixa para abrir as opções</p>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btnPrint" type="button">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+          Folha para impressão</button>
+        <button class="btn btn-secondary" id="btnCopy" type="button">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          Copiar resumo</button>
+        <button class="btn btn-danger-outline" id="btnClear" type="button">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+          Limpar</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <span id="progressTxt">0 de 0 campos</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressPct">0%</span>
+    </div>
+  </div>
+</header>
+
+<nav class="chips" id="chips" aria-label="Ir para a seção"></nav>
+<main id="formMain"></main>
+
+<footer class="foot">
+  Notas de revisão: as descrições da <strong>avaliação gengival</strong> (item B da escala) e as
+  <strong>faixas de classificação recalculadas para o total /15</strong> são sugestões para validação da equipe.
+  As opções de produto/material são genéricas — ajustar aos itens do POP. Nada do que é digitado aqui fica salvo:
+  ao fechar a página, a ficha é descartada.
+</footer>
+
+<div class="overlay" id="clearOverlay" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+  <div class="sheet">
+    <h2 id="clearTitle">Limpar a ficha?</h2>
+    <p>Todos os campos preenchidos serão apagados. Essa ação não pode ser desfeita.</p>
+    <div class="row">
+      <button class="btn btn-plain" id="clearCancel" type="button">Cancelar</button>
+      <button class="btn btn-danger" id="clearConfirm" type="button">Sim, limpar tudo</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="printOverlay" role="dialog" aria-modal="true" aria-labelledby="printTitle">
+  <div class="sheet">
+    <h2 id="printTitle">Pré-visualização para impressão</h2>
+    <p>Só aparecem os campos preenchidos. Baixe a folha e abra no navegador do computador
+       para imprimir ou salvar como PDF — ou use o comando de impressão do navegador
+       (Ctrl+P / Cmd+P) com esta página aberta: sai só a folha, sem botões nem menus.</p>
+    <div id="printPreview" style="border:1px solid var(--line);border-radius:14px;padding:18px;background:#fff"></div>
+    <div class="row">
+      <button class="btn btn-plain" id="printClose" type="button">Voltar</button>
+      <button class="btn btn-primary" id="printGo" type="button">Baixar folha (HTML)</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printArea"></div>
+
+<script>
+"use strict";
+/* ================= Dados da ficha (fiel ao documento) ================= */
+var EXCLUSIVE = ["Sem alterações","Sem alterações relevantes","Sem alterações significativas",
+  "Sem suporte adicional","Sem intercorrências","Não"];
+function isOther(o){ return /^outr/i.test(o); }
+
+var SCALE = [
+ {id:"escA", letter:"A", label:"Biofilme dentário", options:[
+   ["0 — Ausente","dentes sem biofilme clinicamente visível"],
+   ["1 — Leve","pequena quantidade de biofilme, localizado"],
+   ["2 — Moderado","biofilme visível em várias superfícies dentárias"],
+   ["3 — Intenso","grande quantidade de biofilme, espesso/generalizado"]]},
+ {id:"escB", letter:"B", label:"Avaliação gengival", suggested:true, options:[
+   ["0 — Ausente","gengiva íntegra, sem eritema, edema ou sangramento"],
+   ["1 — Leve","discreto eritema ou edema, sem sangramento"],
+   ["2 — Moderado","eritema/edema evidente ou sangramento à manipulação"],
+   ["3 — Intenso","edema/eritema acentuado, sangramento espontâneo ou comprometimento importante da gengiva"]]},
+ {id:"escC", letter:"C", label:"Secreções / resíduos orais", options:[
+   ["0 — Ausente","cavidade oral limpa, sem acúmulo significativo"],
+   ["1 — Leve","pequena quantidade de secreção/resíduo"],
+   ["2 — Moderado","acúmulo evidente em múltiplas regiões"],
+   ["3 — Intenso","grande quantidade de secreções espessas/resíduos, dificultando a higiene"]]},
+ {id:"escD", letter:"D", label:"Mucosa oral e lábios", options:[
+   ["0 — Normal","mucosa íntegra e hidratada; lábios íntegros"],
+   ["1 — Leve","discreto ressecamento/alteração"],
+   ["2 — Moderado","ressecamento importante, hiperemia ou pequenas lesões"],
+   ["3 — Intenso","lesões extensas, sangramento, fissuras importantes ou comprometimento significativo da mucosa"]]},
+ {id:"escE", letter:"E", label:"Língua", options:[
+   ["0 — Normal","língua limpa, úmida, sem acúmulo significativo"],
+   ["1 — Leve","discreta saburra ou ressecamento"],
+   ["2 — Moderado","saburra/acúmulo de secreção evidente"],
+   ["3 — Intenso","grande acúmulo de saburra/secreção, ressecamento importante ou alteração significativa"]]}
+];
+
+var SECTIONS = [
+ {id:"s1", num:1, title:"Identificação", fields:[
+   {id:"paciente", label:"Paciente", type:"text", placeholder:"Nome completo", wide:true},
+   {id:"prontuario", label:"Prontuário", type:"text", placeholder:"Nº do prontuário"},
+   {id:"idade", label:"Idade", type:"text", placeholder:"Ex.: 8 anos"},
+   {id:"setor", label:"Setor / Leito", type:"text", placeholder:"Ex.: UTI Pediátrica — leito 4"},
+   {id:"data", label:"Data", type:"date"},
+   {id:"hora", label:"Hora", type:"time"},
+   {id:"profissional", label:"Profissional responsável", type:"text", placeholder:"Nome do(a) cirurgião(ã)-dentista", wide:true},
+   {id:"responsavel", label:"Responsável presente", type:"single",
+    options:["Mãe","Pai","Responsável legal","Outro"]}
+ ]},
+ {id:"s2", num:2, title:"Motivo da avaliação / acompanhamento", fields:[
+   {id:"motivo", label:"Motivo", type:"multi", wide:true, options:[
+     "Avaliação odontológica inicial","Evolução odontológica de rotina","Higiene oral",
+     "Prevenção de infecção/complicações bucais","Dor odontogênica","Trauma","Sangramento",
+     "Alteração de mucosa","Alteração dentária","Avaliação pré-procedimento",
+     "Pós-procedimento odontológico","Solicitação da equipe médica/enfermagem","Outro"]}
+ ]},
+ {id:"s3", num:3, title:"Condição clínica atual", fields:[
+   {id:"consciencia", label:"Nível de consciência", type:"single",
+    options:["Alerta","Sonolento","Sedado","Rebaixamento do nível de consciência","Não responsivo"]},
+   {id:"cooperacao", label:"Cooperação durante o atendimento", type:"single",
+    options:["Cooperativo","Parcialmente cooperativo","Não cooperativo","Impossibilitado de colaborar"]},
+   {id:"viaAerea", label:"Via aérea / suporte ventilatório", type:"multi",
+    options:["Respiração espontânea","Oxigenoterapia","Cateter nasal","Máscara","VNI",
+             "Traqueostomia","Intubação orotraqueal","Outro"]},
+   {id:"suporte", label:"Suporte clínico", type:"multi",
+    options:["Sem suporte adicional","Monitorização contínua","Acesso venoso",
+             "Sonda nasoenteral/nasogástrica","Gastrostomia","Outro"]},
+   {id:"hemodinamico", label:"Estado hemodinâmico", type:"single",
+    options:["Estável","Instável","Em acompanhamento/monitorização"]},
+   {id:"obsClinicas", label:"Observações clínicas relevantes", type:"textarea", wide:true,
+    hint:"(opcional)", placeholder:"Escreva aqui, se houver…"}
+ ]},
+ {id:"s4", num:4, title:"Avaliação odontológica", fields:[
+   {id:"higiene", label:"Higiene oral", type:"single",
+    options:["Adequada","Regular","Insatisfatória","Impossível avaliar"]},
+   {id:"biofilme", label:"Biofilme", type:"single",
+    options:["Ausente","Leve","Moderado","Intenso"]},
+   {id:"carie", label:"Cárie", type:"single", options:["Ausente","Presente"]},
+   {id:"calculo", label:"Cálculo", type:"single",
+    options:["Ausente","Presente — leve","Presente — moderado","Presente — intenso"]},
+   {id:"lingua", label:"Língua", type:"single",
+    options:["Normal","Saburrosa","Ressecada","Com fissuras","Com lesões","Outra alteração"]},
+   {id:"saliva", label:"Saliva", type:"single",
+    options:["Normal","Reduzida","Ausente","Espessa/viscosa","Sialorreia","Outra alteração"]},
+   {id:"mucosa", label:"Mucosa oral", type:"multi", options:[
+     "Sem alterações","Ressecada","Eritematosa","Edema","Ulcerada","Com sangramento",
+     "Com lesões traumáticas","Com lesões sugestivas de infecção","Outra alteração"]},
+   {id:"gengiva", label:"Gengiva", type:"multi", options:[
+     "Sem alterações","Eritema","Edema","Sangramento espontâneo","Sangramento à manipulação",
+     "Placa/biofilme associado","Outra alteração"]},
+   {id:"dentes", label:"Dentes", type:"multi", wide:true, options:[
+     "Sem alterações relevantes","Cárie dentária","Restaurações","Fratura","Mobilidade",
+     "Alteração de erupção","Trauma dentário","Alteração de coloração",
+     "Dente decíduo com alteração","Dente permanente com alteração","Outro"]}
+ ]},
+ {id:"s5", num:5, title:"Paciente intubado / crítico", intubado:true, fields:[
+   {id:"aplica", label:"Avaliação específica do paciente intubado/crítico", type:"single", wide:true,
+    options:["Não se aplica","Se aplica"]},
+   {id:"cavidade", label:"Cavidade oral", type:"multi", inner:true, options:[
+     "Sem alterações significativas","Acúmulo de secreção","Ressecamento","Biofilme aumentado",
+     "Sangramento","Lesão de mucosa","Lesão por dispositivo","Outra alteração"]},
+   {id:"dispositivo", label:"Dispositivo de via aérea", type:"multi", inner:true, options:[
+     "Sem alteração aparente","Fixação adequada","Necessita atenção da equipe",
+     "Lesão/trauma associado ao dispositivo"]},
+   {id:"localAlt", label:"Local da alteração", type:"multi", inner:true, options:[
+     "Lábio","Língua","Mucosa jugal","Palato","Gengiva","Outro"]},
+   {type:"scale", inner:true},
+   {id:"condutaEscala", label:"Conduta sugerida (escala)", type:"multi", inner:true, wide:true, options:[
+     "Manter protocolo de higiene oral","Intensificar frequência da higiene oral","Laserterapia",
+     "Realizar higiene oral odontológica","Orientar equipe de enfermagem",
+     "Avaliar necessidade de hidratação de mucosa/lábios","Reavaliar em 24 horas",
+     "Reavaliar antes de 24 horas","Necessita avaliação odontológica específica","Outra conduta"]},
+   {id:"obsEscala", label:"Observações (escala)", type:"textarea", inner:true, wide:true,
+    placeholder:"Observações sobre a escala de higiene oral…"},
+   {id:"pontAnterior", label:"Pontuação anterior (0 a 15)", type:"number", inner:true,
+    placeholder:"Ex.: 9", min:0, max:15}
+ ]},
+ {id:"s6", num:6, title:"Procedimentos realizados", fields:[
+   {id:"higieneProc", label:"Higiene oral", type:"single", wide:true, options:[
+     "Não realizada","Realizada pela odontologia","Orientada à equipe de enfermagem",
+     "Realizada em conjunto com a equipe"]},
+   {id:"procedimentos", label:"Procedimentos", type:"multi", wide:true, options:[
+     "Higiene de dentes","Higiene de língua","Higiene de mucosas","Remoção de biofilme",
+     "Remoção de resíduos/secreções","Hidratação de mucosa/lábios",
+     "Aplicação de laser (laserterapia)","Aplicação de produto preventivo",
+     "Aplicação de medicamento tópico","Controle de sangramento","Curativo odontológico",
+     "Procedimento restaurador","Exodontia","Outro"]},
+   {id:"produto", label:"Produto / material utilizado", type:"multi",
+    hint:"(ajustar aos itens do POP)", options:[
+     "Escova dental","Gaze","Swab/esponja oral","Fio dental","Dentifrício",
+     "Solução antisséptica bucal","Hidratante de mucosa/lábios","Outro"]},
+   {id:"regiao", label:"Região / dentes envolvidos", type:"multi",
+    options:["Anterior","Posterior","Superior","Inferior"]},
+   {id:"dentesEspec", label:"Dentes específicos", type:"text", wide:true,
+    hint:"(opcional)", placeholder:"Ex.: 51, 61, molares inferiores…"}
+ ]},
+ {id:"s7", num:7, title:"Tolerância ao procedimento", fields:[
+   {id:"tolerancia", label:"Tolerância", type:"single", wide:true,
+    options:["Bem tolerado","Parcialmente tolerado","Não tolerado"]},
+   {id:"intercorrencias", label:"Durante o atendimento ocorreu", type:"multi", wide:true, options:[
+     "Sem intercorrências","Choro/agitação","Náusea","Vômito","Sangramento","Dessaturação",
+     "Alteração hemodinâmica","Necessidade de interrupção do atendimento","Outra intercorrência"]},
+   {id:"condutaInterc", label:"Conduta diante da intercorrência", type:"textarea", wide:true,
+    hint:"(opcional)", placeholder:"O que foi feito diante da intercorrência…"}
+ ]},
+ {id:"s8", num:8, title:"Orientações realizadas", fields:[
+   {id:"orientacoes", label:"Orientações", type:"multi", wide:true, options:[
+     "Higiene oral","Técnica de higiene","Cuidados com mucosa","Cuidados com lábios",
+     "Controle de biofilme","Prevenção de cárie","Dieta/alimentação e saúde bucal",
+     "Cuidados após procedimento","Orientações à família/responsável",
+     "Orientações à equipe de enfermagem","Orientações à equipe médica","Outras"]}
+ ]},
+ {id:"s9", num:9, title:"Conduta / plano terapêutico", fields:[
+   {id:"plano", label:"Conduta / plano", type:"multi", wide:true, options:[
+     "Manter acompanhamento odontológico","Reavaliar em 24 horas","Reavaliar em 48 horas",
+     "Reavaliar em 72 horas","Acompanhamento conforme necessidade",
+     "Realizar procedimento odontológico posteriormente",
+     "Encaminhar para atendimento odontológico especializado",
+     "Solicitar avaliação de outra especialidade","Orientar equipe assistencial",
+     "Orientar responsável","Sem necessidade de intervenção odontológica no momento"]},
+   {id:"condutaTexto", label:"Conduta / planejamento", type:"textarea", wide:true,
+    placeholder:"Detalhe o planejamento…"}
+ ]},
+ {id:"s10", num:10, title:"Interconsulta / comunicação à equipe", fields:[
+   {id:"interconsulta", label:"Necessidade de interconsulta/comunicação", type:"multi", wide:true, options:[
+     "Não","Sim — equipe médica","Sim — enfermagem","Sim — fonoaudiologia","Sim — nutrição",
+     "Sim — fisioterapia","Sim — outra especialidade"]},
+   {id:"motivoInterc", label:"Motivo", type:"textarea", wide:true,
+    placeholder:"Motivo da interconsulta/comunicação…"}
+ ]}
+];
+
+/* ================= Estado ================= */
+var state = {};        // id -> string | array
+var otherState = {};   // id -> texto do "Outro"
+var fieldById = {};
+SECTIONS.forEach(function(s){ s.fields.forEach(function(f){ if(f.id) fieldById[f.id]=f; }); });
+SCALE.forEach(function(it){
+  fieldById[it.id] = {id:it.id, type:"single", inner:true, scale:true,
+    label: it.letter + ". " + it.label,
+    options: it.options.map(function(o){ return o[0]; })};
+});
+
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function $(id){ return document.getElementById(id); }
+
+/* ================= Construção da interface ================= */
+function buildField(f){
+  var wrap = document.createElement("div");
+  wrap.className = "field" + (f.wide ? " wide" : "");
+  wrap.id = "wrap-" + f.id;
+  var hint = f.hint ? ' <span class="hint">' + esc(f.hint) + "</span>" : "";
+  if (f.type === "text" || f.type === "date" || f.type === "time" || f.type === "number"){
+    wrap.innerHTML = '<label class="flabel" for="in-' + f.id + '">' + esc(f.label) + hint + "</label>" +
+      '<input id="in-' + f.id + '" type="' + f.type + '"' +
+      (f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : "") +
+      (f.type === "number" ? ' min="0" max="15" inputmode="numeric"' : "") + ">";
+    wrap.querySelector("input").addEventListener("input", function(e){
+      state[f.id] = e.target.value.trim(); refresh();
+    });
+    return wrap;
+  }
+  if (f.type === "textarea"){
+    wrap.innerHTML = '<label class="flabel" for="in-' + f.id + '">' + esc(f.label) + hint + "</label>" +
+      '<textarea id="in-' + f.id + '"' +
+      (f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : "") + "></textarea>";
+    wrap.querySelector("textarea").addEventListener("input", function(e){
+      state[f.id] = e.target.value.trim(); refresh();
+    });
+    return wrap;
+  }
+  /* single / multi: caixa que abre as opções */
+  var multi = f.type === "multi";
+  var ph = multi ? "Toque para selecionar (pode marcar vários)" : "Toque para selecionar";
+  var optsHtml = f.options.map(function(o, i){
+    var desc = "";
+    if (f.scale){
+      var item = SCALE.filter(function(x){ return x.id === f.id; })[0];
+      desc = '<span class="desc">' + esc(item.options[i][1]) + "</span>";
+    }
+    return '<button type="button" class="opt ' + (multi ? "multi" : "single") +
+      '" role="' + (multi ? "checkbox" : "radio") + '" aria-checked="false" data-val="' + esc(o) + '">' +
+      '<span class="box" aria-hidden="true"></span><span>' + esc(o) + desc + "</span></button>";
+  }).join("");
+  wrap.innerHTML =
+    '<span class="flabel" id="lbl-' + f.id + '">' + esc(f.label) + hint + "</span>" +
+    '<button type="button" class="pick-btn" id="btn-' + f.id + '" aria-expanded="false" ' +
+      'aria-haspopup="true" aria-labelledby="lbl-' + f.id + '">' +
+      '<span class="pick-val"><span class="ph">' + ph + "</span></span>" +
+      '<span class="pick-chev" aria-hidden="true">▾</span></button>' +
+    '<div class="pick-panel" id="panel-' + f.id + '" role="' + (multi ? "group" : "radiogroup") +
+      '" aria-labelledby="lbl-' + f.id + '">' + optsHtml +
+      (multi ? '<div class="panel-foot"><button type="button" data-close="1">Concluir</button></div>' : "") +
+    "</div>" +
+    '<div class="other-box" id="other-' + f.id + '">' +
+      '<label class="flabel" for="other-in-' + f.id + '">Especifique</label>' +
+      '<input type="text" id="other-in-' + f.id + '" placeholder="Descreva aqui…"></div>';
+
+  var btn = wrap.querySelector(".pick-btn"), panel = wrap.querySelector(".pick-panel");
+  btn.addEventListener("click", function(){
+    var open = panel.classList.contains("open");
+    closeAllPanels(f.id);
+    panel.classList.toggle("open", !open);
+    btn.setAttribute("aria-expanded", String(!open));
+  });
+  panel.querySelectorAll(".opt").forEach(function(optBtn){
+    optBtn.addEventListener("click", function(){ choose(f, optBtn.dataset.val); });
+  });
+  var closeBtn = panel.querySelector("[data-close]");
+  if (closeBtn) closeBtn.addEventListener("click", function(){
+    panel.classList.remove("open"); btn.setAttribute("aria-expanded","false"); btn.focus();
+  });
+  wrap.querySelector("#other-in-" + f.id).addEventListener("input", function(e){
+    otherState[f.id] = e.target.value.trim(); refresh();
+  });
+  return wrap;
+}
+
+function buildScale(){
+  var box = document.createElement("div");
+  box.className = "scale-box wide";
+  box.innerHTML = "<h3>Escala de Higiene Oral — Paciente Pediátrico Intubado</h3>" +
+    '<p class="note">Pontue cada item de 0 a 3. O total (/15) e a classificação são calculados ' +
+    "automaticamente. As descrições do item B (avaliação gengival) e as faixas de classificação " +
+    "recalculadas para /15 são texto sugerido, para revisão da equipe.</p>";
+  var grid = document.createElement("div"); grid.className = "grid";
+  SCALE.forEach(function(it){
+    var f = fieldById[it.id];
+    var el = buildField({id:it.id, type:"single", scale:true,
+      label: it.letter + ". " + it.label + (it.suggested ? " (sugerido)" : ""),
+      options: f.options});
+    grid.appendChild(el);
+  });
+  box.appendChild(grid);
+  var score = document.createElement("div");
+  score.className = "score-row";
+  score.innerHTML =
+    '<div class="score-total"><div class="big" id="scoreBig">— / 15</div>' +
+    '<div class="sub" id="scoreSub">Pontue os 5 itens para fechar o total.</div></div>' +
+    '<div class="classif" id="classifBox"><div class="lbl">Classificação</div>' +
+    '<div class="val" id="classifVal">Aguardando pontuação</div>' +
+    '<div class="sub" id="evolVal" style="font-size:.88rem;margin-top:6px"></div></div>';
+  box.appendChild(score);
+  return box;
+}
+
+function build(){
+  var main = $("formMain"), chips = $("chips");
+  SECTIONS.forEach(function(sec){
+    var a = document.createElement("a");
+    a.href = "#" + sec.id; a.id = "chip-" + sec.id;
+    a.innerHTML = '<span class="n">' + sec.num + "</span>" + esc(sec.title);
+    chips.appendChild(a);
+
+    var card = document.createElement("section");
+    card.className = "card"; card.id = sec.id;
+    card.innerHTML =
+      '<button type="button" class="sec-head" aria-expanded="true">' +
+      '<span class="sec-num">' + sec.num + "</span><h2>" + esc(sec.title) + "</h2>" +
+      '<span class="sec-state" id="state-' + sec.id + '"></span>' +
+      '<span class="chev" aria-hidden="true">▾</span></button>' +
+      '<div class="sec-body"></div>';
+    var head = card.querySelector(".sec-head");
+    head.addEventListener("click", function(){
+      var closed = card.classList.toggle("closed");
+      head.setAttribute("aria-expanded", String(!closed));
+    });
+    var body = card.querySelector(".sec-body");
+    var grid = document.createElement("div"); grid.className = "grid";
+    body.appendChild(grid);
+
+    var innerGrid = null;
+    sec.fields.forEach(function(f){
+      if (sec.intubado && f.inner && !innerGrid){
+        var holder = document.createElement("div");
+        holder.id = "intubadoBody";
+        body.appendChild(holder);
+        innerGrid = document.createElement("div"); innerGrid.className = "grid";
+        holder.appendChild(innerGrid);
+        var na = document.createElement("p");
+        na.className = "na-msg"; na.id = "naMsg";
+        na.textContent = "Selecione “Se aplica” para abrir a avaliação do paciente intubado/crítico e a escala de higiene oral.";
+        body.appendChild(na);
+      }
+      var target = (sec.intubado && f.inner) ? innerGrid : grid;
+      if (f.type === "scale"){ target.appendChild(buildScale()); return; }
+      target.appendChild(buildField(f));
+    });
+    main.appendChild(card);
+  });
+  /* data e hora de agora como ponto de partida */
+  var now = new Date(), pad = function(n){ return String(n).padStart(2,"0"); };
+  var d = now.getFullYear() + "-" + pad(now.getMonth()+1) + "-" + pad(now.getDate());
+  var t = pad(now.getHours()) + ":" + pad(now.getMinutes());
+  $("in-data").value = d; state.data = d;
+  $("in-hora").value = t; state.hora = t;
+}
+
+function closeAllPanels(exceptId){
+  document.querySelectorAll(".pick-panel.open").forEach(function(p){
+    if (p.id === "panel-" + exceptId) return;
+    p.classList.remove("open");
+    var b = $("btn-" + p.id.replace("panel-",""));
+    if (b) b.setAttribute("aria-expanded","false");
+  });
+}
+document.addEventListener("click", function(e){
+  if (!e.target.closest(".field")) closeAllPanels(null);
+});
+
+/* ================= Seleção ================= */
+function choose(f, val){
+  if (f.type === "single"){
+    state[f.id] = (state[f.id] === val) ? "" : val;
+    if (state[f.id]){
+      var panel = $("panel-" + f.id);
+      panel.classList.remove("open");
+      $("btn-" + f.id).setAttribute("aria-expanded","false");
+    }
+  } else {
+    var arr = Array.isArray(state[f.id]) ? state[f.id].slice() : [];
+    var i = arr.indexOf(val);
+    if (i >= 0) arr.splice(i,1);
+    else {
+      if (EXCLUSIVE.indexOf(val) >= 0) arr = [val];
+      else {
+        arr = arr.filter(function(v){ return EXCLUSIVE.indexOf(v) < 0; });
+        arr.push(val);
+      }
+    }
+    /* mantém a ordem das opções do documento */
+    arr.sort(function(a,b){ return f.options.indexOf(a) - f.options.indexOf(b); });
+    state[f.id] = arr;
+  }
+  refresh();
+}
+
+function selectedList(f){
+  if (f.type === "multi") return Array.isArray(state[f.id]) ? state[f.id] : [];
+  return state[f.id] ? [state[f.id]] : [];
+}
+function displayValue(f){
+  var list = selectedList(f).map(function(v){
+    return isOther(v) && otherState[f.id] ? v + ": " + otherState[f.id] : v;
+  });
+  return list.join("; ");
+}
+function isFilled(f){
+  if (f.type === "multi") return selectedList(f).length > 0;
+  return !!(state[f.id] && String(state[f.id]).trim());
+}
+
+/* ================= Escala ================= */
+function scaleResult(){
+  var total = 0, done = 0;
+  SCALE.forEach(function(it){
+    var v = state[it.id];
+    if (v){ total += parseInt(v,10); done++; }
+  });
+  var cls = null;
+  if (done === 5){
+    if (total <= 3) cls = {txt:"0–3 · Condição oral adequada", c:"c-green"};
+    else if (total <= 7) cls = {txt:"4–7 · Alteração leve", c:"c-yellow"};
+    else if (total <= 11) cls = {txt:"8–11 · Alteração moderada", c:"c-orange"};
+    else cls = {txt:"12–15 · Alteração grave", c:"c-red"};
+  }
+  return {total:total, done:done, cls:cls};
+}
+
+/* ================= Atualização da tela ================= */
+function refresh(){
+  Object.keys(fieldById).forEach(function(id){
+    var f = fieldById[id], btn = $("btn-" + id);
+    if (!btn) return;
+    var list = selectedList(f);
+    var valEl = btn.querySelector(".pick-val");
+    if (!list.length){
+      valEl.innerHTML = '<span class="ph">' +
+        (f.type === "multi" ? "Toque para selecionar (pode marcar vários)" : "Toque para selecionar") + "</span>";
+    } else if (f.type === "multi"){
+      valEl.innerHTML = list.map(function(v){
+        var t = isOther(v) && otherState[id] ? v + ": " + otherState[id] : v;
+        return '<span class="tag">' + esc(t) + "</span>";
+      }).join("");
+    } else {
+      var t = isOther(list[0]) && otherState[id] ? list[0] + ": " + otherState[id] : list[0];
+      valEl.innerHTML = "<span>" + esc(t) + "</span>";
+    }
+    var panel = $("panel-" + id);
+    if (panel) panel.querySelectorAll(".opt").forEach(function(o){
+      var on = list.indexOf(o.dataset.val) >= 0;
+      o.setAttribute("aria-checked", String(on));
+      o.querySelector(".box").textContent = on ? "✓" : "";
+    });
+    var other = $("other-" + id);
+    if (other) other.classList.toggle("show", list.some(isOther));
+  });
+
+  /* seção do intubado abre/fecha */
+  var aplica = state.aplica === "Se aplica";
+  var ib = $("intubadoBody"), na = $("naMsg");
+  if (ib) ib.classList.toggle("show", aplica);
+  if (na) na.style.display = aplica ? "none" : (state.aplica === "Não se aplica" ? "none" : "block");
+
+  /* escala */
+  var r = scaleResult();
+  var big = $("scoreBig"), sub = $("scoreSub"), cBox = $("classifBox"),
+      cVal = $("classifVal"), evol = $("evolVal");
+  if (big){
+    if (r.done === 5){
+      big.textContent = r.total + " / 15";
+      sub.textContent = "Pontuação total da escala de higiene oral.";
+      cBox.className = "classif " + r.cls.c;
+      cVal.textContent = r.cls.txt;
+    } else if (r.done > 0){
+      big.textContent = r.total + " / 15 (parcial)";
+      sub.textContent = "Faltam " + (5 - r.done) + (5 - r.done === 1 ? " item" : " itens") +
+        " para fechar o total e a classificação.";
+      cBox.className = "classif"; cVal.textContent = "Aguardando os 5 itens";
+    } else {
+      big.textContent = "— / 15";
+      sub.textContent = "Pontue os 5 itens para fechar o total.";
+      cBox.className = "classif"; cVal.textContent = "Aguardando pontuação";
+    }
+    var ant = state.pontAnterior === "" || state.pontAnterior == null
+      ? null : parseInt(state.pontAnterior,10);
+    if (r.done === 5 && ant !== null && !isNaN(ant)){
+      var diff = r.total - ant;
+      if (diff < 0) evol.innerHTML = "Anterior: " + ant + "/15 · Atual: " + r.total +
+        '/15 · <span class="evol up">Melhorou ▼</span>';
+      else if (diff > 0) evol.innerHTML = "Anterior: " + ant + "/15 · Atual: " + r.total +
+        '/15 · <span class="evol down">Piorou ▲</span>';
+      else evol.innerHTML = "Anterior: " + ant + "/15 · Atual: " + r.total +
+        '/15 · <span class="evol same">Manteve</span>';
+    } else if (ant !== null && !isNaN(ant)){
+      evol.textContent = "Pontuação anterior: " + ant + "/15 (complete a escala para comparar).";
+    } else evol.textContent = "";
+  }
+
+  /* progresso + estado das seções */
+  var totalF = 0, doneF = 0;
+  SECTIONS.forEach(function(sec){
+    var sTotal = 0, sDone = 0;
+    sec.fields.forEach(function(f){
+      if (f.type === "scale"){
+        if (aplica){ sTotal += 5; sDone += r.done; }
+        return;
+      }
+      if (f.inner && !aplica) return;
+      sTotal++; if (isFilled(f)) sDone++;
+    });
+    totalF += sTotal; doneF += sDone;
+    var st = $("state-" + sec.id), chip = $("chip-" + sec.id);
+    if (st){
+      st.textContent = sDone + "/" + sTotal;
+      st.classList.toggle("done", sTotal > 0 && sDone === sTotal);
+    }
+    if (chip) chip.classList.toggle("done", sTotal > 0 && sDone === sTotal);
+  });
+  var pct = totalF ? Math.round(doneF / totalF * 100) : 0;
+  $("progressTxt").textContent = doneF + " de " + totalF + " campos";
+  $("progressPct").textContent = pct + "%";
+  $("progressFill").style.width = pct + "%";
+}
+
+/* ================= Resumo / impressão ================= */
+function fmtDate(v){
+  if (!v) return "";
+  var p = v.split("-");
+  return p.length === 3 ? p[2] + "/" + p[1] + "/" + p[0] : v;
+}
+function summaryData(){
+  var aplica = state.aplica === "Se aplica";
+  var r = scaleResult();
+  var out = [];
+  SECTIONS.forEach(function(sec){
+    var rows = [];
+    sec.fields.forEach(function(f){
+      if (f.type === "scale"){
+        if (!aplica) return;
+        SCALE.forEach(function(it){
+          if (state[it.id]) rows.push([it.letter + ". " + it.label, state[it.id] + "  (" +
+            parseInt(state[it.id],10) + "/3)"]);
+        });
+        if (r.done === 5){
+          rows.push(["Pontuação total", r.total + " / 15"]);
+          rows.push(["Classificação", r.cls.txt]);
+          var ant = parseInt(state.pontAnterior,10);
+          if (!isNaN(ant)){
+            var ev = r.total < ant ? "Melhorou" : (r.total > ant ? "Piorou" : "Manteve");
+            rows.push(["Evolução", "Anterior " + ant + "/15 → Atual " + r.total + "/15 · " + ev]);
+          }
+        } else if (r.done > 0){
+          rows.push(["Pontuação parcial", r.total + " / 15 (" + r.done + " de 5 itens pontuados)"]);
+        }
+        return;
+      }
+      if (f.inner && !aplica) return;
+      if (!isFilled(f)) return;
+      var v = (f.type === "single" || f.type === "multi")
+        ? displayValue(f)
+        : (f.id === "data" ? fmtDate(state[f.id]) : state[f.id]);
+      if (f.id === "pontAnterior") v = v + " / 15";
+      rows.push([f.label, v]);
+    });
+    if (rows.length) out.push({title: sec.num + ". " + sec.title, rows: rows});
+  });
+  return out;
+}
+function summaryText(){
+  var data = summaryData();
+  if (!data.length) return "";
+  var lines = ["FICHA DE AVALIAÇÃO ODONTOLÓGICA", ""];
+  data.forEach(function(sec){
+    lines.push(sec.title.toUpperCase());
+    sec.rows.forEach(function(r){ lines.push("- " + r[0] + ": " + r[1]); });
+    lines.push("");
+  });
+  return lines.join("\n").trim();
+}
+function sheetHtml(){
+  var data = summaryData();
+  var head = '<div class="sheet-doc">' +
+    '<header class="print-institution-card">' +
+      '<div class="logo-slot"><img src="logo-cpam.png" alt="Logo CPAM" class="print-logo" onerror="this.style.display=\'none\'"></div>' +
+      '<div class="print-institution-name">' +
+        '<div class="inst-name">COMPLEXO PEDIÁTRICO ARLINDA MARQUES</div>' +
+        '<div class="inst-sector">CPAM · BLOCO CIRÚRGICO</div>' +
+      '</div>' +
+      '<div class="logo-slot right"><img src="SESPB.png" alt="Logo Secretaria de Estado da Saúde da Paraíba" class="print-logo" onerror="this.style.display=\'none\'"></div>' +
+    '</header>' +
+    '<section class="print-document-heading">' +
+      '<h1>FICHA DE AVALIAÇÃO ODONTOLÓGICA</h1>' +
+      '<p>Paciente pediátrico' +
+      (state.data ? " · " + esc(fmtDate(state.data)) : "") +
+      (state.hora ? " às " + esc(state.hora) : "") + '</p>' +
+    '</section>';
+  if (!data.length)
+    return head + '<p class="empty">Nenhum campo preenchido ainda. Preencha a ficha e tente novamente.</p></div>';
+  var body = data.map(function(sec){
+    return '<section class="print-card"><h2>' + esc(sec.title) + "</h2><table>" + sec.rows.map(function(r){
+      return '<tr><td class="k">' + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>";
+    }).join("") + "</table></section>";
+  }).join("");
+  var sign = '<div class="sign">' +
+    '<div class="sign-block"><div class="sign-line"></div><div class="sign-space"></div>' +
+      '<div class="sign-caption"><strong>Profissional responsável' +
+      (state.profissional ? ": " + esc(state.profissional) : "") + '</strong>' +
+      'Cirurgião(ã)-dentista · registro profissional' +
+      (state.data ? '<br>Data: ' + esc(fmtDate(state.data)) : '') + '</div></div>' +
+    '<div class="sign-block"><div class="sign-line"></div><div class="sign-space"></div>' +
+      '<div class="sign-caption"><strong>Assinatura / carimbo</strong></div></div>' +
+    '</div>';
+  return head + body + sign + "</div>";
+}
+
+/* Modais: overlay acima de tudo, foco inicial, Esc fecha, foco retorna (3.2) */
+var lastFocused = null;
+function openOverlay(id){
+  lastFocused = document.activeElement;
+  var ov = $(id);
+  ov.classList.add("show");
+  var sheet = ov.querySelector(".sheet");
+  if (sheet) sheet.scrollTop = 0;
+  var target = ov.querySelector(".sheet .btn, .sheet button");
+  if (target) target.focus({preventScroll:true});
+}
+function closeOverlay(ov){
+  ov.classList.remove("show");
+  if (lastFocused && lastFocused.focus) lastFocused.focus();
+}
+document.addEventListener("keydown", function(e){
+  var ov = document.querySelector(".overlay.show");
+  if (!ov) return;
+  if (e.key === "Escape"){ closeOverlay(ov); return; }
+  if (e.key !== "Tab") return;
+  var focusables = ov.querySelectorAll("button, [href], input, textarea, select, [tabindex]:not([tabindex='-1'])");
+  if (!focusables.length) return;
+  var first = focusables[0], last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+});
+
+/* ================= Ações ================= */
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
+}
+$("btnCopy").addEventListener("click", function(){
+  var txt = summaryText();
+  if (!txt){ toast("Preencha ao menos um campo para copiar o resumo."); return; }
+  function done(){ toast("Resumo copiado — é só colar no prontuário."); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ toast("Não consegui copiar automaticamente neste aparelho."); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(txt).then(done, fallback);
+  else fallback();
+});
+$("btnPrint").addEventListener("click", function(){
+  $("printPreview").innerHTML = sheetHtml();
+  $("printArea").innerHTML = sheetHtml();
+  openOverlay("printOverlay");
+});
+$("printClose").addEventListener("click", function(){
+  closeOverlay($("printOverlay"));
+});
+$("printGo").addEventListener("click", function(){
+  var doc = "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\">" +
+    "<title>Ficha de Avaliação Odontológica</title><style>" +
+    "body{font-family:Inter,'Segoe UI',Arial,Helvetica,sans-serif;margin:0;color:#000}" +
+    ".sheet-doc{font-size:13px;line-height:1.5;color:#000}" +
+    ".print-institution-card{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #E5E7EB;border-top:3px solid #176B43;border-radius:12px;padding:14px 18px}" +
+    ".logo-slot{width:118px;height:58px;flex:none;display:flex;align-items:center}" +
+    ".logo-slot.right{margin-left:auto;justify-content:flex-end}" +
+    ".print-logo{max-width:100%;max-height:100%;object-fit:contain}" +
+    ".inst-name{font-size:16px;font-weight:800;color:#000;line-height:1.3}" +
+    ".inst-sector{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#176B43;margin-top:3px}" +
+    ".print-document-heading{margin:18px 0 4px;text-align:left}" +
+    ".print-document-heading h1{font-size:19px;font-weight:800;color:#000;margin:0;line-height:1.25}" +
+    ".print-document-heading p{font-size:12.5px;color:#000;margin:4px 0 0}" +
+    ".print-card{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px 16px 8px;margin-top:12px;break-inside:avoid}" +
+    ".sheet-doc h2{font-size:14px;font-weight:800;color:#176B43;margin:0 0 6px;padding-bottom:5px;border-bottom:1px solid #E5E7EB;break-after:avoid}" +
+    ".sheet-doc table{width:100%;border-collapse:collapse}" +
+    ".sheet-doc td{padding:4px 6px;vertical-align:top;border-bottom:1px solid #E5E7EB;color:#000}" +
+    ".sheet-doc tr{break-inside:avoid}.sheet-doc tr:last-child td{border-bottom:0}" +
+    ".sheet-doc td.k{width:36%;font-weight:700;color:#000}" +
+    ".sign{margin-top:26px;display:flex;gap:40px;break-inside:avoid}.sign-block{flex:1}" +
+    ".sign-line{border-top:1px solid #000}.sign-space{height:2cm}" +
+    ".sign-caption{font-size:12px;color:#000;line-height:1.5}.sign-caption strong{display:block}" +
+    "@page{size:A4;margin:14mm 12mm 16mm;" +
+    "@bottom-center{content:'Página ' counter(page) ' de ' counter(pages);font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#000}" +
+    "@bottom-right{content:'Ficha de Avaliação Odontológica';font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#000}}" +
+    "</style></head><body>" + sheetHtml() + "</body></html>";
+  var blob = new Blob([doc], {type:"text/html;charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ficha-avaliacao-odontologica.html";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  toast("Folha baixada — abra no navegador para imprimir ou salvar em PDF.");
+});
+$("btnClear").addEventListener("click", function(){
+  openOverlay("clearOverlay");
+});
+$("clearCancel").addEventListener("click", function(){
+  closeOverlay($("clearOverlay"));
+});
+$("clearConfirm").addEventListener("click", function(){
+  state = {}; otherState = {};
+  document.querySelectorAll("input, textarea").forEach(function(el){ el.value = ""; });
+  closeAllPanels(null);
+  var now = new Date(), pad = function(n){ return String(n).padStart(2,"0"); };
+  var d = now.getFullYear() + "-" + pad(now.getMonth()+1) + "-" + pad(now.getDate());
+  var t = pad(now.getHours()) + ":" + pad(now.getMinutes());
+  $("in-data").value = d; state.data = d;
+  $("in-hora").value = t; state.hora = t;
+  closeOverlay($("clearOverlay"));
+  refresh();
+  toast("Ficha limpa. Pronta para um novo paciente.");
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+document.querySelectorAll(".overlay").forEach(function(ov){
+  ov.addEventListener("click", function(e){ if (e.target === ov) closeOverlay(ov); });
+});
+window.addEventListener("beforeprint", function(){
+  $("printArea").innerHTML = sheetHtml();
+});
+
+build();
+refresh();
+</script>
+</body>
+</html>
