@@ -1507,3 +1507,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Mantidos o limite de pacientes visíveis, nomes, cores de ocupação dos dias, acessibilidade por `aria-label`/ `title`, eventos, permissões, datas, fluxo de inclusão, arrastar/soltar e apresentação desktop.
 - Escopo restrito ao CSS mobile e à condição de exibição do contador no renderizador da Gestão de UTI. Nenhuma consulta, RPC, dado ou regra de negócio foi alterada.
 - Arquivos: `index.html`, `assets/app-main.20261216.v6.js` e este registro.
+
+
+## 2026-12-23 — Escala de verdes e contorno do dia atual na Gestão de UTI
+- A escala dos fundos dos cartões diários foi alinhada ao verde institucional escuro usado no marcador mobile: 1 paciente #e8f1eb, 2 pacientes #d4e5d9 e 3 ou mais #bfd8c7.
+- O dia atual recebe contorno verde-escuro #14532d, mantendo o fundo correspondente à quantidade de pacientes.
+- A alteração é restrita aos estilos dos cartões diários em index.html; nomes, chips, contagens, navegação, permissões, dados e demais módulos permanecem inalterados.
+- Revisão do reagendamento de cirurgias vinculadas: a interface chama uti_reagendar_cirurgia com o identificador do agendamento, mas a função SQL atual só permite reagendar registros ainda em aguardando_bloco e sem resposta registrada. Não foi alterada essa trava de negócio sem confirmação, pois liberar cirurgias já respondidas pelo Bloco pode causar divergência operacional.
