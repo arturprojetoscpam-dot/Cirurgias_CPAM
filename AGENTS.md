@@ -1431,3 +1431,12 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Título mensal (mês/ano) ampliado e destacado; contagem mantida fora de badge/quadro, em cinza mais escuro e peso regular, sem negrito.
 - Mantidas navegação unificada, grade, impressão, dados e permissões.
 - Arquivos: `index.html`, `assets/app-main.20261216.v6.js` e este registro.
+
+
+## 2026-12-23 — Ano no intervalo semanal e resumo fora do seletor mensal
+- No modo semanal, o intervalo agora inclui o ano nas duas extremidades (dd/mm/aaaa a dd/mm/aaaa), evitando ambiguidade na virada de ano.
+- No modo mensal, o seletor arredondado contém apenas as setas e o título mês/ano, centralizado horizontal e verticalmente.
+- A contagem mensal foi movida para fora do contêiner arredondado, logo abaixo, em texto simples sem borda.
+- Botão Hoje permanece alinhado verticalmente ao seletor.
+- Mantidos estilos dos KPIs, badges permitidos, navegação, grade, impressão e demais funcionalidades.
+- Arquivos: `index.html`, `assets/app-main.20261216.v6.js` e este registro.
