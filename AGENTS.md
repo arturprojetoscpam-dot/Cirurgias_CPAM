@@ -1335,3 +1335,9 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Reduzida discretamente a hierarquia tipográfica do modal de confirmação do arrastar e soltar: título de 18 px para 16 px; nome do paciente de 16 px para 14 px; datas de 14 px para 13 px; dados complementares de 12 px para 11 px; campos de entrada de 14 px para 13 px.
 - Mantidos os rótulos pequenos, contraste, pesos tipográficos, espaçamentos, dimensões dos controles, organização dos cartões, cores, validações e ações. O ajuste é restrito ao HTML do modal `utiAbrirModalMovimento` em `assets/app-main.20261216.v6.js`.
 - Nenhuma regra de calendário, painel lateral, banco de dados, RPC, permissão ou outro módulo foi alterada. JavaScript validado sintaticamente após a edição.
+
+## 2026-12-23 — Nomes dos pacientes legíveis no calendário mensal mobile
+- Corrigido o alvo do ajuste: esta alteração é nos nomes exibidos dentro de cada dia do calendário, não no modal de movimentação.
+- No calendário mensal mobile, cada paciente passa a exibir os dois primeiros nomes por extenso, em vez do primeiro nome seguido da inicial do segundo.
+- A fonte passa de 7,5 px para 8 px; o chip passa a comportar até duas linhas, com altura de 26 px e truncamento seguro quando necessário. A altura mínima do cartão diário passa de 166 px para 178 px para acomodar os cinco pacientes visíveis sem sobreposição.
+- Mantidos os limites de cinco pacientes visíveis, o indicador de excedentes, os cliques, arrastar/soltar, cores, calendário semanal e layout desktop. Escopo restrito à função de abreviação mobile no JS e às regras CSS específicas do calendário mensal mobile.
