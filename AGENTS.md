@@ -1383,3 +1383,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - O resumo de contagem do mês permanece como o único contador/badge do cabeçalho do calendário. O indicador “Próximo paciente” separa data e nome em duas linhas, com truncamento apenas no final do nome.
 - CSS de impressão preserva a cor dos filetes laterais (`print-color-adjust: exact`). Nenhuma consulta, RPC, regra de permissão, dado, fluxo de movimentação ou outra tela foi alterada.
 - Arquivos alterados: `index.html`, `assets/app-main.20261216.v6.js` e `AGENTS.md`.
+
+
+## 2026-12-23 — Correção de aplicação dos filetes dos indicadores UTI
+- Revisão após relato de que os quatro cards KPI não refletiram a mudança visual na publicação.
+- Reforçadas as regras CSS com bordas superior/direita/inferior cinza explícitas e borda esquerda de 4 px com cor individual por categoria, todas com prioridade `!important` para prevalecer sobre utilitários Tailwind e regras globais.
+- Fundo branco, raio de 12 px e ausência de sombra definidos explicitamente. Tipografia dos títulos dos KPIs também normalizada.
+- Preservada a impressão com `print-color-adjust: exact` e filete esquerdo de 4 px.
+- Escopo restrito aos quatro cards de indicadores da Gestão de UTI; sem alteração de dados, lógica, permissões ou demais módulos.
