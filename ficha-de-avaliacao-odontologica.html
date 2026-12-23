@@ -1021,6 +1021,7 @@ refresh();
   var embedded = new URLSearchParams(location.search).get("embedded") === "1";
   if (!embedded) return;
   var printButton = $("btnPrint"); if (printButton) printButton.style.display = "none";
+  var clearButton = $("btnClear"); if (clearButton) clearButton.style.display = "none";
   var foot = document.querySelector("footer.foot");
   if (foot) foot.textContent = "Esta avaliação é vinculada ao prontuário do paciente e deve ser salva pelo botão do módulo Odontologia.";
   function aplicarContexto(msg){
@@ -1037,8 +1038,8 @@ refresh();
       if (!state.prontuario) state.prontuario = msg.patient.numero_cadastro_ambulatorio || String(msg.patient.codigo_paciente || "");
       var nome = document.querySelector(".subtitle");
       if (nome) nome.textContent = (msg.patient.nome_paciente || "Paciente") + " · Ficha vinculada ao prontuário";
-      var pacienteCampo = $("in-paciente"); if (pacienteCampo) pacienteCampo.value = state.paciente;
-      var prontuarioCampo = $("in-prontuario"); if (prontuarioCampo) prontuarioCampo.value = state.prontuario;
+      var pacienteCampo = $("in-paciente"); if (pacienteCampo) { pacienteCampo.value = state.paciente; pacienteCampo.readOnly = true; }
+      var prontuarioCampo = $("in-prontuario"); if (prontuarioCampo) { prontuarioCampo.value = state.prontuario; prontuarioCampo.readOnly = true; }
     }
     refresh();
     if (msg.print) {
