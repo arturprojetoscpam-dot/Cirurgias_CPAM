@@ -1314,3 +1314,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Aumentado o tamanho dos rótulos dos dias da semana (`SEG`, `TER`, `QUA` etc.) de 10 px para 12 px na apresentação geral/desktop, com peso 800 e tom de texto mais escuro (`#334155`).
 - No mobile, a fonte passa de 9 px para 10 px, mantendo o espaçamento compacto para caber nas sete colunas.
 - Mantidos o fundo, a estrutura da grade, os meses, números dos dias, chips de pacientes e todas as interações e regras funcionais.
+
+
+## 2026-12-23 — Arrastar pacientes e período padrão da Gestão de UTI
+- Ao entrar na Gestão de UTI, iniciar sempre na visualização mensal do mês atual. Alternar para Semanal deve posicionar o calendário na semana que contém a data atual; alternar para Mensal retorna ao mês atual.
+- Os cartões de pacientes são arrastáveis entre dias nas visualizações mensal e semanal. Soltar em outra data abre o painel já preenchido com a nova data; nenhuma alteração é gravada até a confirmação explícita.
+- O motivo passou a ser obrigatório tanto para reagendamento de cirurgia quanto para movimentação de paciente avulso. As RPCs existentes continuam responsáveis por validar permissões, datas, vínculos e gravar o histórico; não alterar filtros nem critérios de inclusão na Gestão de UTI.
+- Em dispositivos móveis, manter o fluxo pelo painel do paciente: abrir o paciente, alterar a data e confirmar com motivo obrigatório. Não depender do arrastar nativo, que não é consistente em telas touch.
+- Escopo: somente assets/app-main.20261216.v6.js e esta documentação. Preservar o calendário, cores por quantidade, lista de pacientes, modal/drawer, histórico e regras de permissão.
