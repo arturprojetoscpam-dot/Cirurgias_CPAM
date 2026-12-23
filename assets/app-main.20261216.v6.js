@@ -4303,13 +4303,85 @@ async function utiConsultarVITAIporBE(){
    await utiSelecionarPacienteAvulso(existente.id,existente);
    return;
   }
-  const nome=utiEsc(paciente.nome),prontuario=utiEsc(paciente.prontuarioTimed||paciente.prontuario||'Não informado');
-  alvo.innerHTML='<div class="rounded-lg border border-amber-200 bg-amber-50 p-3"><p class="text-xs font-bold text-amber-900">Paciente localizado no VITAI, mas sem cadastro correspondente no CPAM.</p><p class="mt-1 text-xs text-slate-800">'+nome+'</p><p class="mt-1 text-[10px] text-slate-600">Prontuário VITAI: '+prontuario+' · BE: '+utiEsc(be)+'</p><p class="mt-2 text-xs text-amber-900">Para evitar duplicidade, nenhum paciente foi criado automaticamente. Faça primeiro o cadastro pelo fluxo habitual de pacientes e depois retorne à Gestão de UTI para selecioná-lo.</p></div>';
+  const endereco=paciente.endereco||{};
+  const telefone=(paciente.telefones||[]).map(t=>(t.ddd?'('+t.ddd+') ':'')+(t.numero||'')).filter(Boolean).join(' / ')||paciente.telefone||'';
+  const enderecoCompleto=[endereco.tipoLogradouro,endereco.logradouro].filter(Boolean).join(' ').trim();
+  const dados={
+   nome:paciente.nome||'',
+   prontuario:paciente.prontuarioTimed||paciente.prontuario||'',
+   cpf:paciente.cpf||'',
+   cns:paciente.cns||'',
+   nascimento:normalizarDataParaInput(paciente.nascimento)||'',
+   mae:paciente.mae||'',
+   sexo:paciente.sexo||'',
+   telefone,
+   cep:endereco.cep||'',
+   endereco:enderecoCompleto,
+   numero:endereco.numero||'',
+   bairro:endereco.bairro||'',
+   municipio:endereco.municipio||''
+  };
+  const campo=(id,label,valor,type='text')=>'<label class="block text-[11px] font-semibold text-slate-700">'+label+'<input id="utiVITAI'+id+'" type="'+type+'" value="'+utiEsc(valor)+'" '+(type==='date'?'':'autocomplete="off"')+' class="mt-1 min-h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-xs font-normal text-slate-800"></label>';
+  alvo.innerHTML='<div class="rounded-xl border border-amber-200 bg-amber-50 p-3"><p class="text-xs font-bold text-amber-900">Paciente localizado no VITAI, mas ainda sem cadastro correspondente no CPAM.</p><p class="mt-1 text-[10px] text-amber-900">Confira os dados abaixo. Eles serão usados para criar o cadastro geral do paciente e incluí-lo na Gestão de UTI ao salvar.</p></div><div class="mt-3 rounded-xl border border-slate-200 bg-white p-3"><div class="mb-3 flex items-center justify-between gap-2"><p class="text-xs font-extrabold text-slate-800">Dados básicos do paciente</p><span class="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-bold text-emerald-800">Origem: VITAI</span></div><div class="grid grid-cols-1 gap-2 sm:grid-cols-2">'+
+   campo('Nome','Nome completo',dados.nome)+
+   campo('Prontuario','Prontuário ambulatorial',dados.prontuario)+
+   campo('CPF','CPF',dados.cpf)+
+   campo('CNS','CNS',dados.cns)+
+   campo('Nascimento','Data de nascimento',dados.nascimento,'date')+
+   campo('Mae','Nome da mãe',dados.mae)+
+   campo('Sexo','Sexo',dados.sexo)+
+   campo('Telefone','Telefone',dados.telefone)+
+   campo('CEP','CEP',dados.cep)+
+   campo('Endereco','Endereço',dados.endereco)+
+   campo('Numero','Número',dados.numero)+
+   campo('Bairro','Bairro',dados.bairro)+
+   campo('Municipio','Município',dados.municipio)+
+   '</div><p class="mt-2 text-[10px] text-slate-500">BE VITAI: <strong>'+utiEsc(be)+'</strong> · Os campos podem ser corrigidos antes de salvar.</p></div><button id="utiSalvarInclusaoVITAI" type="button" onclick="utiSalvarPacienteAvulsoVITAI()" class="mt-3 min-h-11 w-full rounded-xl bg-[#123C32] px-4 py-2 text-xs font-extrabold text-white hover:bg-[#0d3028]">Salvar cadastro e adicionar à UTI</button>';
   atualizarBadgeVITAI('conectado');
  }catch(e){
   alvo.innerHTML='<p class="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">'+utiEsc(e.message||'Não foi possível consultar o VITAI.')+'</p>';
  }finally{
   if(document.getElementById('utiBtnBuscaVITAI')){botao.disabled=false;botao.textContent='Pesquisar';}
+ }
+}
+async function utiSalvarPacienteAvulsoVITAI(){
+ if(!utiPodeIncluirAvulso())return;
+ const valor=id=>document.getElementById('utiVITAI'+id)?.value?.trim()||'';
+ const data=document.getElementById('utiDataInclusao')?.value;
+ const be=document.getElementById('utiBuscaVITAIBe')?.value?.trim()||'';
+ const botao=document.getElementById('utiSalvarInclusaoVITAI');
+ if(!data){exibirToast('Informe a data programada para UTI.','aviso');return;}
+ if(!valor('Nome')){exibirToast('Informe o nome completo do paciente.','aviso');document.getElementById('utiVITAINome')?.focus();return;}
+ if(!be){exibirToast('A BE consultada é obrigatória para vincular a origem VITAI.','erro');return;}
+ const cpf=valor('CPF').replace(/\\D/g,'');
+ if(cpf&&cpf.length!==11){exibirToast('O CPF deve conter 11 números.','erro');document.getElementById('utiVITAICPF')?.focus();return;}
+ const payload={
+  nome_paciente:valor('Nome'),
+  numero_cadastro_ambulatorio:valor('Prontuario')||null,
+  numero_be_vitai:be,
+  cpf:cpf||null,
+  cns:valor('CNS').replace(/\\D/g,'')||null,
+  data_nascimento:valor('Nascimento')||null,
+  nome_mae:valor('Mae')||null,
+  sexo:valor('Sexo')||null,
+  telefone:valor('Telefone')||null,
+  cep:valor('CEP')||null,
+  endereco:valor('Endereco')||null,
+  numero:valor('Numero')||null,
+  bairro:valor('Bairro')||null,
+  municipio:valor('Municipio')||null
+ };
+ if(botao){botao.disabled=true;botao.textContent='Salvando cadastro e inclusão...';}
+ try{
+  const {data:resultado,error}=await supabaseClient.rpc('uti_adicionar_paciente_vitai',{p_dados_paciente:payload,p_data_uti:data});
+  if(error)throw error;
+  const criado=resultado?.paciente_criado===true;
+  exibirToast(criado?'Cadastro do paciente salvo e incluído na Gestão de UTI.':'Cadastro existente reutilizado e paciente incluído na Gestão de UTI.','sucesso');
+  utiFecharPaciente();
+  await utiCarregar();
+ }catch(e){
+  exibirToast(e.message||'Não foi possível salvar o paciente e incluí-lo na UTI.','erro');
+  if(botao){botao.disabled=false;botao.textContent='Salvar cadastro e adicionar à UTI';}
  }
 }
 async function utiPesquisarPacientes(){
