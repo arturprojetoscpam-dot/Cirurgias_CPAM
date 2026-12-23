@@ -13068,7 +13068,32 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
 @media(max-width:700px){
   #appShell #secUTI .uti-kpi-grid{grid-template-columns:minmax(0,1fr)!important}
   #appShell #secUTI .uti-kpi-grid .uti-kpi-proximo{grid-column:auto!important}
-  #appShell #secUTI .uti-day-add{min-height:30px!important;padding:5px 10px!important;font-size:10px!important}
+  /* Em celular, o calendário tem sete colunas estreitas: manter a ação como alvo compacto de toque, apenas com o +. */
+  #appShell #secUTI .uti-day-add{
+    display:inline-flex!important;
+    align-self:center!important;
+    justify-content:center!important;
+    width:28px!important;
+    min-width:28px!important;
+    height:28px!important;
+    min-height:28px!important;
+    margin:3px 0 0!important;
+    padding:0!important;
+    gap:0!important;
+    border:1px solid #123c32!important;
+    border-radius:8px!important;
+    background:#123c32!important;
+    color:#fff!important;
+    font-size:0!important;
+    line-height:1!important;
+  }
+  #appShell #secUTI .uti-day-add i{
+    display:block!important;
+    color:#fff!important;
+    font-size:12px!important;
+    line-height:1!important;
+  }
+  #appShell #secUTI .uti-day-add span{display:none!important}
 }
 
 </style>
