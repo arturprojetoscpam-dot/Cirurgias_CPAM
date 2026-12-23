@@ -88,5 +88,5 @@ function abrir(paciente,recordId,printMode){
 }
 window.cpamOdontologiaAbrir=abrir;
 window.cpamOdontologiaDefinirRegistro=abrirRegistro;
-window.cpamOdontologiaVoltar=function(){if(mensagemHandler)window.removeEventListener('message',mensagemHandler);const id=pacienteAtual?.id;if(id){try{sessionStorage.setItem('cpam_prontuario_aba_'+id,'odontologia');}catch(_){}window.location.href='/pacientes/id/'+encodeURIComponent(id);}else window.location.href='/pesquisar-paciente';};
+window.cpamOdontologiaVoltar=function(){if(mensagemHandler)window.removeEventListener('message',mensagemHandler);const id=pacienteAtual?.id;if(id){try{sessionStorage.setItem('cpam_prontuario_aba_'+id,'dados');}catch(_){}window.location.href='/pacientes/id/'+encodeURIComponent(id);}else window.location.href='/pesquisar-paciente';};
 })();
