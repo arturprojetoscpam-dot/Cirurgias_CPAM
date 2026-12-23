@@ -1374,3 +1374,12 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Adicionado botão compacto “+” no cabeçalho de cada dia atual/futuro do calendário mensal, somente para perfis com permissão `pode_incluir_avulso`. Dias passados não exibem ação de inclusão, respeitando a data mínima já exigida pelo fluxo.
 - Ao acionar “+”, abre-se o fluxo existente de pesquisa de paciente do prontuário; a data do dia escolhido é pré-preenchida no campo de programação da UTI e preservada ao voltar à pesquisa. Não cria paciente clínico novo nem altera RPC/regras de inclusão.
 - Mantidos o botão global existente, drag-and-drop, modal de reagendamento, dimensões dos cartões, contagem e demais funcionalidades.
+
+
+## 2026-12-23 — Refinamento visual da Gestão de UTI
+- Nomes dos pacientes no calendário: fonte aumentada de 7 px para 9 px na apresentação geral/desktop e 8 px no calendário mensal mobile; mantidos truncamento, chips, limite de cinco itens, nomes acessíveis, cores por volume e interações.
+- Ações no cabeçalho de cada dia: contador numérico passa a aparecer antes do botão de adicionar, no formato visual “3  +”. O contador deixa de usar pílula colorida e fica como número em texto; botão “+” recebe fundo verde institucional, contraste branco, dimensão ligeiramente maior, sombra discreta e estado hover/foco mais evidente. Permissões, restrição de datas e fluxo de inclusão permanecem iguais.
+- Indicadores superiores: cada KPI usa somente filete lateral de 4 px (verde escuro, verde médio, âmbar e azul-petróleo), fundo branco e contorno cinza suave, sem badges internos.
+- O resumo de contagem do mês permanece como o único contador/badge do cabeçalho do calendário. O indicador “Próximo paciente” separa data e nome em duas linhas, com truncamento apenas no final do nome.
+- CSS de impressão preserva a cor dos filetes laterais (`print-color-adjust: exact`). Nenhuma consulta, RPC, regra de permissão, dado, fluxo de movimentação ou outra tela foi alterada.
+- Arquivos alterados: `index.html`, `assets/app-main.20261216.v6.js` e `AGENTS.md`.
