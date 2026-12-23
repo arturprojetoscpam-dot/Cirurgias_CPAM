@@ -1405,3 +1405,12 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Regra corretiva colocada ao final da folha de estilos, com seletor restrito a `#appShell #secUTI .uti-kpi`, para prevalecer sobre estilos anteriores.
 - Os quatro cards ficam com fundo branco, contorno cinza suave, sem sombra e filete esquerdo de 4 px nas cores individuais já definidas.
 - Nenhum conteúdo, cálculo, dado, permissão, evento ou comportamento foi alterado; nenhuma outra tela foi afetada.
+
+
+## 2026-12-23 — Refinamento da barra do calendário da Gestão de UTI
+- Barra de navegação do mês, botão Hoje, seletor Semanal/Mensal e botão Imprimir receberam estilos mais leves, com bordas finas, sem sombras pesadas e alinhamento consistente.
+- Resumo de cirurgias/avulsos mantido como badge discreto de fundo suave.
+- Botão Hoje recebe destaque suave somente quando o mês exibido difere do mês atual; estado atualizado durante a renderização do calendário.
+- Estado ativo do seletor semanal/mensal continua dirigido pela lógica existente, sem alteração de eventos ou fluxos.
+- Ajustes responsivos limitados à barra; grade, dados, permissões, navegação, impressão e demais telas preservados.
+- Arquivos: `index.html`, `assets/app-main.20261216.v6.js` e este registro.
