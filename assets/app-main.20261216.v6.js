@@ -3161,7 +3161,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
         };
         function resolverRotaAtual(){
             const caminho=caminhoAtual();
-            if(!/^\\/pacientes\\/id\\/[^/]+\\/odontologia(?:\\/imprimir\\/[^/]+)?$/.test(caminho))document.getElementById('secOdontologia')?.classList.add('hidden');
+            if(!/^\/pacientes\/id\/[^/]+\/odontologia(?:\/imprimir\/[^/]+)?$/.test(caminho))document.getElementById('secOdontologia')?.classList.add('hidden');
             // Qualquer navegação para fora da rota APAC invalida carregamentos pendentes,
             // inclusive quando a saída ocorre pelo botão Voltar do navegador.
             if(!/^\/pacientes\/id\/[^/]+\/laudo-apac$/.test(caminho)){
