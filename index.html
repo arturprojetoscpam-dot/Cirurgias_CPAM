@@ -186,6 +186,16 @@
  body:has(#secUTI:not(.hidden)) #secUTI .uti-patient-link{height:23px;font-size:8px}
  body:has(#secUTI:not(.hidden)) #secUTI .uti-more-link{font-size:8px}
 }
+/* Calendário UTI semanal mobile: mesma leitura por nomes e cartões do mensal. */
+@media(max-width:767px){
+ #secUTI #utiCalendario.uti-week-view .uti-patient-link{justify-content:flex-start;width:100%;height:26px;min-height:26px;min-width:0;padding:0 4px;font-size:8px;line-height:1.1;gap:0}
+ #secUTI #utiCalendario.uti-week-view .uti-day-card{min-height:178px}
+ #secUTI #utiCalendario.uti-week-view .uti-patient-link>i{display:none}
+ #secUTI #utiCalendario.uti-week-view .uti-patient-link .uti-name-desktop{display:none}
+ #secUTI #utiCalendario.uti-week-view .uti-patient-link .uti-name-mobile{font-size:8px!important;display:-webkit-box;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:normal;line-height:1.1;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ #secUTI #utiCalendario.uti-week-view .uti-more-link{font-size:9px;white-space:nowrap;text-decoration:none}
+ #secUTI #utiCalendario.uti-week-view .uti-more-full{display:none}
+}
 </style>
     <!-- Google Fonts Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
