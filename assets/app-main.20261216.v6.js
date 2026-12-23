@@ -4271,8 +4271,46 @@ function utiPodeReagendar(){return utiPermissoes.pode_reagendar_cirurgia===true;
 function utiAbrirAdicionarPaciente(dataInicial){
  if(!utiPodeIncluirAvulso()){exibirToast('Seu perfil não tem permissão para incluir pacientes avulsos.','erro');return;}
  const titulo=document.getElementById('utiModalTitulo'),sub=document.getElementById('utiDrawerSubtitulo'),conteudo=document.getElementById('utiModalConteudo');if(!conteudo)return;
- if(titulo)titulo.textContent='Adicionar paciente à UTI';if(sub)sub.textContent='Selecione um paciente já cadastrado no prontuário';conteudo.dataset.utiDataInicial=/^\d{4}-\d{2}-\d{2}$/.test(String(dataInicial||''))?String(dataInicial):'';conteudo.className='uti-drawer-content';
- conteudo.innerHTML='<div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900"><strong>Cadastro existente</strong><p class="mt-1">A pesquisa localiza pacientes do prontuário. Nenhum novo cadastro clínico será criado.</p></div><label class="mt-4 block text-xs font-bold text-slate-700">Pesquisar paciente<input id="utiBuscaPaciente" type="search" autocomplete="off" placeholder="Nome, código ou prontuário" oninput="utiPesquisarPacientes()" class="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal"></label><div id="utiBuscaResultados" class="mt-3 space-y-2"><p class="py-5 text-center text-xs text-slate-500">Digite pelo menos duas letras ou números.</p></div>';utiAbrirDrawer();setTimeout(()=>document.getElementById('utiBuscaPaciente')?.focus(),80);
+ if(titulo)titulo.textContent='Adicionar paciente à UTI';if(sub)sub.textContent='Pesquise no VITAI pela BE ou localize um cadastro existente';conteudo.dataset.utiDataInicial=/^\\d{4}-\\d{2}-\\d{2}$/.test(String(dataInicial||''))?String(dataInicial):'';conteudo.className='uti-drawer-content';
+ conteudo.innerHTML='<div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs text-emerald-900"><strong>Cadastro existente</strong><p class="mt-1">A consulta VITAI pela BE procura o prontuário correspondente no CPAM. Quando já existir, o sistema reutiliza o ID do paciente e não cria outro cadastro.</p></div><div class="mt-3 rounded-xl border border-slate-200 bg-white p-3"><label for="utiBuscaVITAIBe" class="block text-xs font-bold text-slate-700">Pesquisar no VITAI pela BE</label><div class="mt-1 flex gap-2"><input id="utiBuscaVITAIBe" type="text" inputmode="numeric" autocomplete="off" placeholder="Número da BE VITAI" class="min-h-11 min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal"><button id="utiBtnBuscaVITAI" type="button" onclick="utiConsultarVITAIporBE()" class="shrink-0 rounded-xl bg-[#123C32] px-3 py-2 text-xs font-bold text-white hover:bg-[#0d3028]">Pesquisar</button></div><div id="utiResultadoVITAI" class="mt-2" aria-live="polite"></div></div><div class="mt-2 border-t border-slate-200 pt-3"><label class="block text-xs font-bold text-slate-700">Pesquisar cadastro existente no CPAM<input id="utiBuscaPaciente" type="search" autocomplete="off" placeholder="Nome, código ou prontuário" oninput="utiPesquisarPacientes()" class="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-normal"></label><div id="utiBuscaResultados" class="mt-3 space-y-2"><p class="py-5 text-center text-xs text-slate-500">Digite pelo menos duas letras ou números.</p></div></div>';utiAbrirDrawer();setTimeout(()=>document.getElementById('utiBuscaVITAIBe')?.focus(),80);
+}
+async function utiConsultarVITAIporBE(){
+ const campo=document.getElementById('utiBuscaVITAIBe'),alvo=document.getElementById('utiResultadoVITAI'),botao=document.getElementById('utiBtnBuscaVITAI');
+ if(!campo||!alvo||!botao)return;
+ const be=String(campo.value||'').trim();
+ if(!be){alvo.innerHTML='<p class="text-xs font-semibold text-amber-800">Informe o número da BE para pesquisar.</p>';campo.focus();return;}
+ if(!vitaiConfigurado){
+  if(vitaiVerificacaoEmAndamento){alvo.innerHTML='<p class="text-xs text-slate-600">Aguarde a verificação da conexão VITAI.</p>';return;}
+  try{await verificarStatusVITAI(true);}catch(e){alvo.innerHTML='<p class="text-xs text-rose-700">'+utiEsc(e.message||'Não foi possível verificar o acesso VITAI.')+'</p>';return;}
+  if(!vitaiConfigurado){alvo.innerHTML='<p class="text-xs text-amber-800">Configure o acesso VITAI para realizar a consulta.</p>';abrirModalVITAI();return;}
+ }
+ botao.disabled=true;botao.textContent='Consultando...';
+ alvo.innerHTML='<p class="text-xs text-slate-600"><i class="fa-solid fa-spinner fa-spin mr-1"></i>Consultando VITAI e verificando o cadastro no CPAM...</p>';
+ try{
+  const retorno=await chamarRelayVITAI('search','POST',{be});
+  const paciente=retorno.paciente||retorno.data?.paciente||retorno.result?.paciente||retorno.result?.data?.paciente||retorno.data||retorno.result||retorno;
+  if(!paciente||typeof paciente!=='object'||Array.isArray(paciente)||!paciente.nome)throw new Error('O VITAI não retornou os dados esperados para esta BE.');
+  const {data:localizados,error}=await supabaseClient.from('pacientes').select(CAMPOS_PACIENTE_MODAL).eq('numero_be_vitai',be).limit(2);
+  if(error)throw error;
+  if(localizados&&localizados.length>1)throw new Error('Há mais de um cadastro no CPAM com esta BE. Não é seguro selecionar automaticamente; confira os registros.');
+  if(localizados&&localizados.length===1){
+   const existente=localizados[0];
+   if(utiRegistros.some(r=>String(r.paciente_id)===String(existente.id))){
+    alvo.innerHTML='<p class="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-900">O paciente '+utiEsc(existente.nome_paciente)+' já está incluído na Gestão de UTI. Nenhum novo registro foi criado.</p>';
+    return;
+   }
+   alvo.innerHTML='<p class="mb-2 text-xs font-semibold text-emerald-800"><i class="fa-solid fa-circle-check mr-1"></i>BE localizada e vinculada a um cadastro existente no CPAM.</p>';
+   await utiSelecionarPacienteAvulso(existente.id,existente);
+   return;
+  }
+  const nome=utiEsc(paciente.nome),prontuario=utiEsc(paciente.prontuarioTimed||paciente.prontuario||'Não informado');
+  alvo.innerHTML='<div class="rounded-lg border border-amber-200 bg-amber-50 p-3"><p class="text-xs font-bold text-amber-900">Paciente localizado no VITAI, mas sem cadastro correspondente no CPAM.</p><p class="mt-1 text-xs text-slate-800">'+nome+'</p><p class="mt-1 text-[10px] text-slate-600">Prontuário VITAI: '+prontuario+' · BE: '+utiEsc(be)+'</p><p class="mt-2 text-xs text-amber-900">Para evitar duplicidade, nenhum paciente foi criado automaticamente. Faça primeiro o cadastro pelo fluxo habitual de pacientes e depois retorne à Gestão de UTI para selecioná-lo.</p></div>';
+  atualizarBadgeVITAI('conectado');
+ }catch(e){
+  alvo.innerHTML='<p class="rounded-lg border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">'+utiEsc(e.message||'Não foi possível consultar o VITAI.')+'</p>';
+ }finally{
+  if(document.getElementById('utiBtnBuscaVITAI')){botao.disabled=false;botao.textContent='Pesquisar';}
+ }
 }
 async function utiPesquisarPacientes(){
  const campo=document.getElementById('utiBuscaPaciente'),alvo=document.getElementById('utiBuscaResultados');if(!campo||!alvo)return;const termo=campo.value.trim(),token=++utiBuscaToken;
@@ -4283,9 +4321,9 @@ async function utiPesquisarPacientes(){
  alvo.innerHTML=encontrados.length?encontrados.map(p=>'<button type="button" onclick="utiSelecionarPacienteAvulso(&#39;'+utiEsc(p.id)+'&#39;)" class="w-full rounded-xl border border-slate-200 bg-white p-3 text-left hover:border-emerald-400 hover:bg-emerald-50"><strong class="block text-xs text-slate-900">'+utiEsc(p.nome_paciente)+'</strong><span class="mt-1 block text-[10px] text-slate-500">'+(p.codigo_paciente?'Código '+utiEsc(p.codigo_paciente):'')+(p.numero_cadastro_ambulatorio?' · Prontuário '+utiEsc(p.numero_cadastro_ambulatorio):'')+(p.numero_be_vitai?' · BE '+utiEsc(p.numero_be_vitai):'')+'</span><span class="mt-2 inline-flex text-[10px] font-bold text-emerald-800">Selecionar paciente <i class="fa-solid fa-arrow-right ml-1"></i></span></button>').join(''):'<p class="rounded-xl border border-dashed border-slate-300 px-3 py-6 text-center text-xs text-slate-500">Nenhum paciente disponível encontrado. Pacientes já incluídos na Gestão de UTI não aparecem nesta lista.</p>';
  }catch(e){if(token!==utiBuscaToken)return;alvo.innerHTML='<p class="rounded-xl bg-rose-50 p-3 text-xs text-rose-800">'+utiEsc(e.message||'Não foi possível pesquisar pacientes.')+'</p>';}
 }
-async function utiSelecionarPacienteAvulso(id){
- const campo=document.getElementById('utiBuscaPaciente'),termo=campo?.value?.trim()||'',dataInicial=document.getElementById('utiModalConteudo')?.dataset?.utiDataInicial||'';let paciente=null;
- try{const {data,error}=await supabaseClient.rpc('uti_pesquisar_pacientes',{p_termo:termo});if(error)throw error;paciente=(data||[]).find(p=>String(p.id)===String(id));}catch(e){exibirToast(e.message||'Não foi possível carregar o paciente.','erro');return;}
+async function utiSelecionarPacienteAvulso(id,pacientePrecarregado=null){
+ const campo=document.getElementById('utiBuscaPaciente'),termo=campo?.value?.trim()||'',dataInicial=document.getElementById('utiModalConteudo')?.dataset?.utiDataInicial||'';let paciente=pacientePrecarregado;
+ if(!paciente){try{const {data,error}=await supabaseClient.rpc('uti_pesquisar_pacientes',{p_termo:termo});if(error)throw error;paciente=(data||[]).find(p=>String(p.id)===String(id));}catch(e){exibirToast(e.message||'Não foi possível carregar o paciente.','erro');return;}}
  if(!paciente){exibirToast('Paciente não encontrado. Pesquise novamente.','aviso');return;}
  const conteudo=document.getElementById('utiModalConteudo');if(!conteudo)return;const hoje=utiDataISO(new Date()),dataProgramada=dataInicial>=hoje?dataInicial:hoje;
  conteudo.innerHTML='<div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3"><p class="text-[10px] font-bold uppercase text-emerald-800">Paciente selecionado</p><strong class="mt-1 block text-sm text-slate-900">'+utiEsc(paciente.nome_paciente)+'</strong><p class="mt-1 text-[10px] text-slate-600">'+(paciente.numero_cadastro_ambulatorio?'Prontuário '+utiEsc(paciente.numero_cadastro_ambulatorio):'')+'</p></div><label class="mt-4 block text-xs font-bold text-slate-700">Data programada para UTI<input id="utiDataInclusao" type="date" min="'+hoje+'" value="'+dataProgramada+'" class="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm"></label><button id="utiSalvarInclusao" type="button" onclick="utiSalvarPacienteAvulso(&#39;'+utiEsc(paciente.id)+'&#39;)" class="mt-4 min-h-11 w-full rounded-xl bg-[#123C32] px-4 py-2 text-xs font-extrabold text-white">Adicionar à Gestão de UTI</button><button type="button" onclick="utiAbrirAdicionarPaciente(&#39;'+utiEsc(dataInicial)+'&#39;)" class="mt-2 min-h-10 w-full rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-700">Voltar à pesquisa</button>';
