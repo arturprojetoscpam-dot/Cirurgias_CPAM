@@ -4196,6 +4196,7 @@ function utiNomeMobile(nome){const partes=String(nome||'Paciente').trim().split(
 function utiRenderizar(){
  const cal=document.getElementById('utiCalendario');if(!cal)return;
  cal.classList.toggle('uti-month-view',utiVisao==='mensal');
+ const celulas=utiMontarCelulas(),semanas=[];for(let i=0;i<celulas.length;i+=7)semanas.push(celulas.slice(i,i+7));if(utiSemanaIndice>=semanas.length)utiSemanaIndice=semanas.length-1;
  const titulo=document.getElementById('utiMesTitulo'),resumo=document.getElementById('utiMesResumo'),stats=utiRegistros.filter(r=>String(r.data_prevista).slice(0,7)===utiDataISO(new Date(utiAno,utiMes,1)).slice(0,7));
  const totalCirurgias=stats.filter(r=>r.tipo==='cirurgia').length,totalAvulsos=stats.filter(r=>r.tipo==='avulso').length;
  if(utiVisao==='semanal'){
@@ -4215,7 +4216,6 @@ function utiRenderizar(){
   }
   botaoHoje.classList.toggle('is-away-from-current',foraDoAtual);
  }
- const celulas=utiMontarCelulas(),semanas=[];for(let i=0;i<celulas.length;i+=7)semanas.push(celulas.slice(i,i+7));if(utiSemanaIndice>=semanas.length)utiSemanaIndice=semanas.length-1;
  const sem=document.getElementById('utiVisaoSemanal'),men=document.getElementById('utiVisaoMensal');
  if(sem){sem.className='uti-view-button rounded-lg px-3 py-2 text-xs font-bold '+(utiVisao==='semanal'?'is-active':'');sem.setAttribute('aria-pressed',String(utiVisao==='semanal'));}
  if(men){men.className='uti-view-button rounded-lg px-3 py-2 text-xs font-bold '+(utiVisao==='mensal'?'is-active':'');men.setAttribute('aria-pressed',String(utiVisao==='mensal'));}
