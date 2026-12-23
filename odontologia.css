@@ -1,4 +1,4 @@
-.cpam-odonto-page{display:block!important;padding:18px;min-width:0;background:#f6f8f6;min-height:calc(100vh - 70px)}
+.cpam-odonto-page{padding:18px;min-width:0;background:#f6f8f6;min-height:calc(100vh - 70px)}
 .cpam-odonto-shell{max-width:1600px;margin:0 auto}
 .cpam-odonto-header{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border:1px solid #dfe8e1;border-radius:16px;padding:16px 18px;box-shadow:0 2px 8px rgba(20,50,32,.05)}
 .cpam-odonto-brand{display:flex;align-items:center;gap:14px;min-width:0}
