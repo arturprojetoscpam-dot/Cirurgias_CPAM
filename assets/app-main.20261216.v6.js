@@ -4231,7 +4231,13 @@ function utiRenderizar(){
  }).join('');
  cal.innerHTML='<div class="uti-calendar-grid"><div class="uti-calendar-head">'+head+'</div><div class="uti-calendar-days">'+body+'</div></div>';utiAtualizarIndicadores();
 }
-function utiMudarMes(delta){const d=new Date(utiAno,utiMes+delta,1);utiAno=d.getFullYear();utiMes=d.getMonth();utiSemanaIndice=0;utiRenderizar();}
+function utiPrepararAnimacaoNavegacao(delta){
+ const cal=document.getElementById('utiCalendario');if(!cal)return;
+ cal.classList.remove('uti-slide-next','uti-slide-prev');
+ void cal.offsetWidth;
+ cal.classList.add(delta>0?'uti-slide-next':'uti-slide-prev');
+}
+function utiMudarMes(delta){const d=new Date(utiAno,utiMes+delta,1);utiAno=d.getFullYear();utiMes=d.getMonth();utiSemanaIndice=0;utiPrepararAnimacaoNavegacao(delta);utiRenderizar();}
 function utiMudarSemana(delta){
  const celulas=utiMontarCelulas(),indice=Math.max(0,Math.min(utiSemanaIndice,Math.ceil(celulas.length/7)-1));
  const inicio=celulas[indice*7]?.data;if(!inicio)return;
@@ -4239,7 +4245,7 @@ function utiMudarSemana(delta){
  utiAno=data.getFullYear();utiMes=data.getMonth();
  const alvo=utiDataISO(data),novas=utiMontarCelulas();
  utiSemanaIndice=Math.max(0,novas.findIndex(c=>c.data===alvo)/7);
- utiRenderizar();
+ utiPrepararAnimacaoNavegacao(delta);utiRenderizar();
 }
 function utiIrHoje(){const d=new Date();utiAno=d.getFullYear();utiMes=d.getMonth();utiSemanaIndice=Math.floor((d.getDate()-1+(new Date(d.getFullYear(),d.getMonth(),1).getDay()+6)%7)/7);utiRenderizar();}
 function utiAbrirDia(data){
