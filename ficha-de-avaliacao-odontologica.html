@@ -939,6 +939,10 @@ $("btnCopy").addEventListener("click", function(){
   else fallback();
 });
 $("btnPrint").addEventListener("click", function(){
+  if (new URLSearchParams(location.search).get("embedded") === "1"){
+    window.parent.postMessage({type:"cpam-odontologia-print-request"}, location.origin);
+    return;
+  }
   $("printPreview").innerHTML = sheetHtml();
   $("printArea").innerHTML = sheetHtml();
   openOverlay("printOverlay");
@@ -1010,6 +1014,46 @@ window.addEventListener("beforeprint", function(){
 
 build();
 refresh();
+
+/* Integração segura com a rota do prontuário. O formulário permanece reutilizável
+   como página independente, mas pode receber e devolver os dados ao módulo CPAM. */
+(function(){
+  var embedded = new URLSearchParams(location.search).get("embedded") === "1";
+  if (!embedded) return;
+  var foot = document.querySelector("footer.foot");
+  if (foot) foot.textContent = "Esta avaliação é vinculada ao prontuário do paciente e deve ser salva pelo botão do módulo Odontologia.";
+  function aplicarContexto(msg){
+    state = Object.assign({}, msg.state || {});
+    otherState = Object.assign({}, msg.otherState || {});
+    Object.keys(fieldById).forEach(function(id){
+      var el = $("in-" + id);
+      if (el) el.value = state[id] == null ? "" : state[id];
+      var outro = $("other-in-" + id);
+      if (outro) outro.value = otherState[id] || "";
+    });
+    if (msg.patient) {
+      if (!state.paciente) state.paciente = msg.patient.nome_paciente || "";
+      if (!state.prontuario) state.prontuario = msg.patient.numero_cadastro_ambulatorio || String(msg.patient.codigo_paciente || "");
+      var nome = document.querySelector(".subtitle");
+      if (nome) nome.textContent = (msg.patient.nome_paciente || "Paciente") + " · Ficha vinculada ao prontuário";
+      var pacienteCampo = $("in-paciente"); if (pacienteCampo) pacienteCampo.value = state.paciente;
+      var prontuarioCampo = $("in-prontuario"); if (prontuarioCampo) prontuarioCampo.value = state.prontuario;
+    }
+    refresh();
+    if (msg.print) {
+      $("printArea").innerHTML = sheetHtml();
+      setTimeout(function(){ window.focus(); window.print(); }, 700);
+    }
+  }
+  window.addEventListener("message", function(event){
+    if (event.origin !== location.origin || event.source !== window.parent || !event.data) return;
+    if (event.data.type === "cpam-odontologia-context") aplicarContexto(event.data);
+    if (event.data.type === "cpam-odontologia-get-state") {
+      window.parent.postMessage({type:"cpam-odontologia-state",payload:{state:state,otherState:otherState}}, location.origin);
+    }
+  });
+  window.parent.postMessage({type:"cpam-odontologia-ready"}, location.origin);
+})(); 
 </script>
 </body>
 </html>
