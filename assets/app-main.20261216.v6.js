@@ -287,7 +287,7 @@ async function cpamCarregarModulosClinicos(){
       '/laudo-apac.js?v=20261222-nome-paciente-1',
       '/receituario-medico.js?v=20261204-03',
       '/controle-biopsias.js?v=20261220-01',
-      '/odontologia.js?v=20261223-3'
+      '/odontologia.js?v=20261223-4'
     ];
     for(const src of scripts){
       if(window.__cpamScriptsClinicos&&window.__cpamScriptsClinicos[src])continue;
