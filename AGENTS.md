@@ -1523,3 +1523,12 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Se houver mais de um vínculo, divergência de paciente ou cirurgia realizada/cancelada, a operação é bloqueada sem alterar datas.
 - Depois que o Bloco responder, o registro não pode mais ser reagendado; a Regulação deve criar um novo registro.
 - Escopo exclusivo da RPC `uti_reagendar_cirurgia` e sua migração SQL. Nenhuma interface, permissão ou dado existente é alterado por esta regra.
+
+
+## 2026-12-23 — Animação lateral na navegação semanal e mensal da Gestão de UTI
+- Ao avançar mês/semana, o calendário entra suavemente pela direita; ao voltar, entra pela esquerda.
+- Transição curta aplicada somente ao contêiner do calendário UTI, sem animar a barra de navegação ou outros módulos.
+- A animação é acionada pelos controles de anterior/próximo nos dois modos. Ações Hoje e troca de visualização permanecem sem transição.
+- Incluído respeito a `prefers-reduced-motion`, desativando o movimento quando o dispositivo/usuário solicita redução de animações.
+- Sem alteração de dados, consultas, regras de negócio, cálculos, permissões, drag-and-drop, inclusão ou reagendamento.
+- Arquivos: `assets/app-main.20261216.v6.js`, `index.html` e este registro.
