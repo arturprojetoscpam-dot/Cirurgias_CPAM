@@ -13152,6 +13152,27 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
     box-shadow:none!important;
   }
 }
+
+/* Gestão de UTI — transição lateral ao navegar entre semanas e meses. */
+@keyframes utiCalendarSlideFromRight{
+  from{opacity:.55;transform:translateX(26px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes utiCalendarSlideFromLeft{
+  from{opacity:.55;transform:translateX(-26px)}
+  to{opacity:1;transform:translateX(0)}
+}
+#appShell #secUTI #utiCalendario.uti-slide-next{
+  animation:utiCalendarSlideFromRight .28s cubic-bezier(.22,.7,.25,1) both;
+}
+#appShell #secUTI #utiCalendario.uti-slide-prev{
+  animation:utiCalendarSlideFromLeft .28s cubic-bezier(.22,.7,.25,1) both;
+}
+@media(prefers-reduced-motion:reduce){
+  #appShell #secUTI #utiCalendario.uti-slide-next,
+  #appShell #secUTI #utiCalendario.uti-slide-prev{animation:none!important}
+}
+
 </style>
 </body>
 </html>
