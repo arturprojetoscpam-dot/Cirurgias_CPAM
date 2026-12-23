@@ -1398,3 +1398,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - O contorno externo permanece cinza, o fundo permanece branco e as cores dos filetes seguem a especificação: verde escuro (programados), verde (neste mês), âmbar (avulsos) e azul-petróleo (próximo paciente).
 - A técnica de filete interno evita conflito com o shorthand `border` dos utilitários de borda aplicados nos elementos. Nenhum conteúdo, cálculo, dado, permissão ou comportamento foi alterado.
 - Escopo exclusivo: CSS dos quatro cards KPI da Gestão de UTI em `index.html` e este registro.
+
+
+## 2026-12-23 — Ajuste final do relevo dos KPIs da Gestão de UTI
+- A captura de produção confirmou que os indicadores ainda exibiam uma sombra inferior escura e não mostravam os filetes laterais.
+- Regra corretiva colocada ao final da folha de estilos, com seletor restrito a `#appShell #secUTI .uti-kpi`, para prevalecer sobre estilos anteriores.
+- Os quatro cards ficam com fundo branco, contorno cinza suave, sem sombra e filete esquerdo de 4 px nas cores individuais já definidas.
+- Nenhum conteúdo, cálculo, dado, permissão, evento ou comportamento foi alterado; nenhuma outra tela foi afetada.
