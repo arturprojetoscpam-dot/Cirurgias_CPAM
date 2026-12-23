@@ -1391,3 +1391,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Fundo branco, raio de 12 px e ausência de sombra definidos explicitamente. Tipografia dos títulos dos KPIs também normalizada.
 - Preservada a impressão com `print-color-adjust: exact` e filete esquerdo de 4 px.
 - Escopo restrito aos quatro cards de indicadores da Gestão de UTI; sem alteração de dados, lógica, permissões ou demais módulos.
+
+
+## 2026-12-23 — Filetes internos dos indicadores KPI da Gestão de UTI
+- Após confirmação de que a versão anterior foi publicada sem refletir a alteração visual esperada, substituída a dependência de `border-left` por filetes internos com `box-shadow: inset 4px 0 0`, definidos individualmente nos quatro cards KPI.
+- O contorno externo permanece cinza, o fundo permanece branco e as cores dos filetes seguem a especificação: verde escuro (programados), verde (neste mês), âmbar (avulsos) e azul-petróleo (próximo paciente).
+- A técnica de filete interno evita conflito com o shorthand `border` dos utilitários de borda aplicados nos elementos. Nenhum conteúdo, cálculo, dado, permissão ou comportamento foi alterado.
+- Escopo exclusivo: CSS dos quatro cards KPI da Gestão de UTI em `index.html` e este registro.
