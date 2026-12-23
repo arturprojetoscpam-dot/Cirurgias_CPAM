@@ -1341,3 +1341,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - No calendário mensal mobile, cada paciente passa a exibir os dois primeiros nomes por extenso, em vez do primeiro nome seguido da inicial do segundo.
 - A fonte passa de 7,5 px para 8 px; o chip passa a comportar até duas linhas, com altura de 26 px e truncamento seguro quando necessário. A altura mínima do cartão diário passa de 166 px para 178 px para acomodar os cinco pacientes visíveis sem sobreposição.
 - Mantidos os limites de cinco pacientes visíveis, o indicador de excedentes, os cliques, arrastar/soltar, cores, calendário semanal e layout desktop. Escopo restrito à função de abreviação mobile no JS e às regras CSS específicas do calendário mensal mobile.
+
+
+## 2026-12-23 — Correção de nome duplicado nos chips do calendário UTI
+- Corrigida a exibição simultânea dos spans `.uti-name-desktop` e `.uti-name-mobile` em larguras desktop: a versão mobile fica oculta por padrão e só é ativada pela regra já existente do calendário mensal mobile (até 767 px).
+- Mantida a versão desktop com ícone e nome curto; no mensal mobile, permanecem os dois primeiros nomes e o layout compacto em até duas linhas. A visualização semanal mobile continua sem mudança.
+- Escopo exclusivo: visibilidade CSS do span mobile em `index.html`; não altera tamanho de fonte, altura dos chips, dados, filtros, navegação, cliques ou arrastar/soltar.
+- Validação estática: conferida a regra padrão `display:none` e a sobrescrita do calendário mensal mobile. Confirmar visualmente após o deploy.
