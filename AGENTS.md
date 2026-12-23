@@ -1498,3 +1498,12 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A lista de pacientes passa a ocupar somente a altura necessária conforme a quantidade de registros. A altura da linha do calendário acompanha o conteúdo, como no desktop.
 - O botão `+ Adicionar` permanece no rodapé do cartão, após a lista, sem forçar espaço vazio nos dias com pacientes. Dias sem pacientes podem usar o espaço livre da linha para manter o botão alinhado ao final.
 - Escopo exclusivo: CSS de `#secUTI #utiCalendario.uti-week-view` até 767 px; sem alteração do renderizador, permissões, inclusão, calendário mensal ou demais módulos.
+
+
+## 2026-12-23 — Simplificação do calendário UTI mobile nas visões semanal e mensal
+- As duas visualizações passam a dimensionar os cartões conforme o conteúdo real, sem altura mínima fixa de 178 px; a grade continua alinhando a altura de cada linha pelo cartão mais alto.
+- A ação de inclusão nos dias atuais/futuros permanece no rodapé, mas no mobile é apresentada somente como um pequeno botão quadrado com ícone “+”, sem texto e sem faixa verde de largura total.
+- A quantidade de pacientes deixa de usar badge circular colorida: aparece como número discreto, sem fundo, borda ou formato de cápsula. Dias sem pacientes não exibem contador zero.
+- Mantidos o limite de pacientes visíveis, nomes, cores de ocupação dos dias, acessibilidade por `aria-label`/ `title`, eventos, permissões, datas, fluxo de inclusão, arrastar/soltar e apresentação desktop.
+- Escopo restrito ao CSS mobile e à condição de exibição do contador no renderizador da Gestão de UTI. Nenhuma consulta, RPC, dado ou regra de negócio foi alterada.
+- Arquivos: `index.html`, `assets/app-main.20261216.v6.js` e este registro.
