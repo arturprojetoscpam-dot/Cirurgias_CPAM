@@ -1477,3 +1477,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Em telas de até 767 px, o semanal passa a usar o mesmo padrão de leitura aprovado no mensal: nomes dos pacientes em vez de ícones, dois primeiros nomes em até duas linhas, chips de 26 px e cartões diários com altura mínima de 178 px.
 - O indicador “+N” mantém o padrão compacto do mensal. O botão de inclusão, os limites de pacientes visíveis, cores por quantidade, cliques, painel lateral, arrastar/soltar e regras de permissão/datas permanecem inalterados.
 - Escopo: classe de estado em assets/app-main.20261216.v6.js, CSS estritamente limitado a #secUTI #utiCalendario.uti-week-view em index.html e este registro. Desktop, visualização mensal, dados, consultas, RPCs e demais telas não são alterados.
+
+
+## 2026-12-23 — Contador circular no cabeçalho dos dias (semanal mobile)
+- Na visualização semanal em telas de até 767 px, a quantidade de registros de cada dia passa a aparecer em uma bolinha verde institucional escura, com número branco centralizado.
+- O contador continua sendo exibido somente quando há registros e mantém o valor calculado pelo renderizador existente.
+- Escopo exclusivo do CSS do contador em `#secUTI #utiCalendario.uti-week-view`; desktop, mensal, dados, contagens, permissões e ações permanecem inalterados.
+- Arquivos: `index.html` e este registro.
