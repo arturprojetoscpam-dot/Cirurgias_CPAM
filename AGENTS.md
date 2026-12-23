@@ -1484,3 +1484,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - O contador continua sendo exibido somente quando há registros e mantém o valor calculado pelo renderizador existente.
 - Escopo exclusivo do CSS do contador em `#secUTI #utiCalendario.uti-week-view`; desktop, mensal, dados, contagens, permissões e ações permanecem inalterados.
 - Arquivos: `index.html` e este registro.
+
+
+## 2026-12-23 — Correção do botão e contador na semana mobile da Gestão de UTI
+- O botão `+ Adicionar` volta a exibir ícone e texto branco sobre fundo verde institucional escuro, ocupando a largura disponível no rodapé do cartão semanal mobile.
+- A lista de pacientes/área vazia usa espaço flexível para manter a ação no final do cartão.
+- A contagem semanal passa a exibir também `0` nos dias sem registros; os dias com registros continuam usando a contagem real.
+- Correção limitada ao renderizador do contador e aos estilos de `#secUTI #utiCalendario.uti-week-view` em telas de até 767 px. Fluxo de inclusão, permissões, datas, dados, visualização mensal e demais telas permanecem inalterados.
