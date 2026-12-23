@@ -1330,3 +1330,8 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A confirmação só executa a RPC existente após validação do motivo e das permissões. Cancelar, fechar no X ou clicar fora apenas fecha o modal, sem salvar.
 - O modal central é exclusivo do fluxo de arrastar e soltar. Manter o painel lateral atual para consulta normal ao clicar em pacientes e para o fluxo de alteração manual no mobile; não substituir nem remover o drawer.
 - Layout responsivo: largura máxima de 36rem, conteúdo com rolagem interna em telas baixas e ações empilhadas em telas estreitas. Não alterar outros módulos, regras de dados, histórico, permissões ou consultas.
+
+## 2026-12-23 — Ajuste tipográfico do modal central de movimentação da Gestão de UTI
+- Reduzida discretamente a hierarquia tipográfica do modal de confirmação do arrastar e soltar: título de 18 px para 16 px; nome do paciente de 16 px para 14 px; datas de 14 px para 13 px; dados complementares de 12 px para 11 px; campos de entrada de 14 px para 13 px.
+- Mantidos os rótulos pequenos, contraste, pesos tipográficos, espaçamentos, dimensões dos controles, organização dos cartões, cores, validações e ações. O ajuste é restrito ao HTML do modal `utiAbrirModalMovimento` em `assets/app-main.20261216.v6.js`.
+- Nenhuma regra de calendário, painel lateral, banco de dados, RPC, permissão ou outro módulo foi alterada. JavaScript validado sintaticamente após a edição.
