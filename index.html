@@ -13115,9 +13115,12 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
 /* Correção final mobile semanal UTI: botão Adicionar textual no rodapé e contador sempre visível. */
 @media(max-width:767px){
   #appShell #secUTI #utiCalendario.uti-week-view .uti-day-card{
-    display:flex!important;flex-direction:column!important;min-height:178px!important;
+    display:flex!important;flex-direction:column!important;min-height:0!important;height:auto!important;
   }
-  #appShell #secUTI #utiCalendario.uti-week-view .uti-patient-list,
+  /* A lista acompanha a quantidade real de pacientes; somente dias vazios podem crescer para alinhar a ação. */
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-patient-list{
+    flex:0 0 auto!important;min-height:0!important;
+  }
   #appShell #secUTI #utiCalendario.uti-week-view .uti-empty-day{
     flex:1 1 auto!important;min-height:0!important;
   }
@@ -13143,7 +13146,6 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
     font-size:10px!important;font-weight:800!important;line-height:1!important;
   }
 }
-
 </style>
 </body>
 </html>
