@@ -270,7 +270,7 @@ async function cpamCarregarModulosClinicos(){
   }
   if(cpamModulosClinicosPromise)return cpamModulosClinicosPromise;
   cpamModulosClinicosPromise=(async()=>{
-    const estilos=['/evolucao-medica.css?v=20261201-4','/laudo-internacao.css?v=20261208-03','/laudo-apac.css?v=20261222-nome-paciente-1'];
+    const estilos=['/evolucao-medica.css?v=20261201-4','/laudo-internacao.css?v=20261208-03','/laudo-apac.css?v=20261222-nome-paciente-1','/odontologia.css?v=20261223-1'];
     await Promise.all(estilos.map(href=>new Promise((resolve,reject)=>{
       if(document.querySelector('link[data-cpam-modulo-style="'+href+'"]'))return resolve();
       const link=document.createElement('link');
@@ -286,7 +286,8 @@ async function cpamCarregarModulosClinicos(){
       '/laudo-internacao.js?v=20261209-06',
       '/laudo-apac.js?v=20261222-nome-paciente-1',
       '/receituario-medico.js?v=20261204-03',
-      '/controle-biopsias.js?v=20261220-01'
+      '/controle-biopsias.js?v=20261220-01',
+      '/odontologia.js?v=20261223-2'
     ];
     for(const src of scripts){
       if(window.__cpamScriptsClinicos&&window.__cpamScriptsClinicos[src])continue;
@@ -3135,6 +3136,12 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
             const metodo=substituir?'replaceState':'pushState';
             history[metodo]({rota:destino,cpam:true,rotaAnterior},'',destino);
         }
+        window.cpamAbrirOdontologiaPaciente=()=>{
+            const paciente=pacienteHistoricoAtual;
+            if(!paciente?.id){exibirToast('Abra primeiro o prontuário de um paciente.','aviso');return;}
+            const destino='/pacientes/id/'+encodeURIComponent(paciente.id)+'/odontologia';
+            definirRota(destino,false);resolverRotaAtual();
+        };
         window.cpamAbrirLaudoApacPaciente=()=>{
             const paciente=pacienteHistoricoAtual||window.cpamApacPacienteAtual;
             if(!paciente?.id){exibirToast('Abra primeiro o prontuário de um paciente.','aviso');return;}
@@ -3224,7 +3231,7 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                         if(!apacRotaAindaAtiva())return;
                         pacienteHistoricoAtual=paciente;window.cpamApacPacienteAtual=paciente;
                         window.cpamApacModoCirurgia=false;window.cpamApacModoRotaPaciente=true;window.cpamApacCirurgiaAtual=null;
-                        ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secUTI','secGastro','secControleBiopsias'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+                        ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secUTI','secGastro','secControleBiopsias','secOdontologia'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
                         const tela=document.getElementById('secLaudoApac');if(!tela)throw new Error('A tela própria do Laudo APAC não foi encontrada.');tela.classList.remove('hidden');tela.style.setProperty('display','block','important');
                         const titulo=document.getElementById('secLaudoApacTitulo'),subtitulo=document.getElementById('secLaudoApacSubtitulo');
                         if(titulo)titulo.textContent='Laudo APAC';if(subtitulo)subtitulo.textContent=(paciente.nome_paciente||'Paciente')+' · Prontuário '+String(paciente.codigo_paciente||'—');
