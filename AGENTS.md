@@ -1322,3 +1322,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - O motivo passou a ser obrigatório tanto para reagendamento de cirurgia quanto para movimentação de paciente avulso. As RPCs existentes continuam responsáveis por validar permissões, datas, vínculos e gravar o histórico; não alterar filtros nem critérios de inclusão na Gestão de UTI.
 - Em dispositivos móveis, manter o fluxo pelo painel do paciente: abrir o paciente, alterar a data e confirmar com motivo obrigatório. Não depender do arrastar nativo, que não é consistente em telas touch.
 - Escopo: somente assets/app-main.20261216.v6.js e esta documentação. Preservar o calendário, cores por quantidade, lista de pacientes, modal/drawer, histórico e regras de permissão.
+
+
+## 2026-12-23 — Modal central de confirmação do arrastar e soltar na Gestão de UTI
+- Ao soltar um paciente em outra data, abrir modal centralizado na viewport, com overlay escuro, cartão branco, cabeçalho CPAM/verde institucional, cantos arredondados, bordas suaves e rodapé de ações.
+- Organizar as informações em blocos: identificação e tipo de programação, data atual, nova data selecionada, dados complementares da cirurgia (quando houver), campo de nova data editável e motivo obrigatório.
+- A confirmação só executa a RPC existente após validação do motivo e das permissões. Cancelar, fechar no X ou clicar fora apenas fecha o modal, sem salvar.
+- O modal central é exclusivo do fluxo de arrastar e soltar. Manter o painel lateral atual para consulta normal ao clicar em pacientes e para o fluxo de alteração manual no mobile; não substituir nem remover o drawer.
+- Layout responsivo: largura máxima de 36rem, conteúdo com rolagem interna em telas baixas e ações empilhadas em telas estreitas. Não alterar outros módulos, regras de dados, histórico, permissões ou consultas.
