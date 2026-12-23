@@ -66,7 +66,20 @@
 #secUTI .uti-more-link.uti-load-2{color:#065f46}
 #secUTI .uti-more-link.uti-load-3{color:#14532d}
 #secUTI .uti-more-link.uti-load-4{color:#064e3b;font-weight:800}
-#secUTI .uti-day-add{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;border:1px solid #a7f3d0;border-radius:6px;background:#ecfdf5;color:#047857;font-size:11px;transition:background .15s,border-color .15s}#secUTI .uti-day-add:hover{border-color:#34d399;background:#d1fae5}#secUTI .uti-day-add:focus-visible{outline:2px solid #047857;outline-offset:2px}
+/* Indicadores com filete lateral: categorias sem badges internos. */
+#secUTI .uti-kpi{border:1px solid #e5e7eb;border-left-width:4px;box-shadow:none!important}
+#secUTI .uti-kpi-programados{border-left-color:#0f5132}
+#secUTI .uti-kpi-mes{border-left-color:#198754}
+#secUTI .uti-kpi-avulsos{border-left-color:#d97706}
+#secUTI .uti-kpi-proximo{border-left-color:#0f766e}
+#secUTI .uti-month-summary{display:inline-flex;align-items:center;margin-top:3px;padding:3px 8px;border:1px solid #d1fae5;border-radius:999px;background:#f0fdf4;color:#14532d;font-size:10px;font-weight:700;line-height:1.25}
+#secUTI .uti-next-patient{display:flex;min-width:0;flex-direction:column;gap:2px;line-height:1.25}
+#secUTI .uti-next-date{color:#0f766e;font-size:11px;font-weight:800}
+#secUTI .uti-next-name{display:block;overflow:hidden;color:#0f172a;font-size:14px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}
+#secUTI .uti-day-count{margin-left:auto;min-width:0;height:auto;padding:0 2px;border:0;border-radius:0;background:transparent!important;color:#14532d!important;font-size:12px;font-weight:800;line-height:1}
+#secUTI .uti-day-add{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;flex:0 0 25px;margin-left:3px;border:1px solid #0f5132;border-radius:8px;background:#0f5132;color:#fff;font-size:12px;box-shadow:0 2px 5px rgba(15,81,50,.2);transition:transform .15s,background .15s,border-color .15s,box-shadow .15s}
+#secUTI .uti-day-add:hover{transform:translateY(-1px);border-color:#198754;background:#198754;box-shadow:0 3px 8px rgba(15,81,50,.28)}
+#secUTI .uti-day-add:focus-visible{outline:2px solid #047857;outline-offset:2px}
 #secUTI .uti-day-top{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:27px;border-bottom:1px solid #e2e8f0;padding-bottom:6px}
 #secUTI .uti-day-open{display:inline-flex;align-items:center;gap:5px;min-width:0;border:0;background:transparent;padding:0;text-align:left}
 #secUTI .uti-day-open:focus-visible,#secUTI .uti-patient-link:focus-visible,#secUTI .uti-more-link:focus-visible{outline:2px solid #0f766e;outline-offset:2px;border-radius:6px}
@@ -76,11 +89,11 @@
 #secUTI .uti-day-month{font-size:11px;font-weight:800;letter-spacing:.06em;color:#475569}
 #secUTI .uti-day-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:999px;background:#dcfce7;color:#166534;padding:0 6px;font-size:10px;font-weight:800}
 #secUTI .uti-patient-list{display:flex;flex-direction:column;gap:4px;min-width:0}
-#secUTI .uti-patient-link{display:flex;align-items:center;gap:6px;width:100%;height:28px;min-width:0;border:1px solid rgba(167,243,208,.8);border-radius:6px;background:#ecfdf5;padding:0 7px;text-align:left;color:#064e3b;font-size:7px;font-weight:600;line-height:1}
+#secUTI .uti-patient-link{display:flex;align-items:center;gap:6px;width:100%;height:28px;min-width:0;border:1px solid rgba(167,243,208,.8);border-radius:6px;background:#ecfdf5;padding:0 7px;text-align:left;color:#064e3b;font-size:9px;font-weight:600;line-height:1.1}
 #secUTI .uti-patient-link:hover{border-color:#6ee7b7;background:#d1fae5}
 /* Evita renderizar simultaneamente as versões desktop e mobile do mesmo nome. */
 #secUTI .uti-patient-link .uti-name-mobile{display:none}
-#secUTI .uti-patient-link .uti-name-desktop{font-size:7px!important;line-height:1!important}
+#secUTI .uti-patient-link .uti-name-desktop{font-size:9px!important;line-height:1.1!important}
 #secUTI .uti-patient-link i{flex:0 0 14px;width:14px;font-size:14px;color:#047857}
 #secUTI .uti-more-link{align-self:flex-start;border:0;background:transparent;padding:2px 3px;color:#047857;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 #secUTI .uti-empty-day{flex:1;min-height:24px;border-radius:6px;transition:background .15s}
@@ -129,11 +142,11 @@
 }
 /* No calendário mensal, os nomes substituem os ícones somente em telas abaixo de md. */
 @media(max-width:767px){
- #secUTI #utiCalendario.uti-month-view .uti-patient-link{justify-content:flex-start;width:100%;height:26px;min-height:26px;min-width:0;padding:0 4px;font-size:7px;line-height:1.05;gap:0}
+ #secUTI #utiCalendario.uti-month-view .uti-patient-link{justify-content:flex-start;width:100%;height:26px;min-height:26px;min-width:0;padding:0 4px;font-size:8px;line-height:1.1;gap:0}
  #secUTI #utiCalendario.uti-month-view .uti-day-card{min-height:178px}
  #secUTI #utiCalendario.uti-month-view .uti-patient-link>i{display:none}
  #secUTI #utiCalendario.uti-month-view .uti-patient-link .uti-name-desktop{display:none}
- #secUTI #utiCalendario.uti-month-view .uti-patient-link .uti-name-mobile{font-size:7px!important;display:-webkit-box;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:normal;line-height:1.05;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ #secUTI #utiCalendario.uti-month-view .uti-patient-link .uti-name-mobile{font-size:8px!important;display:-webkit-box;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:normal;line-height:1.1;-webkit-line-clamp:2;-webkit-box-orient:vertical}
  #secUTI #utiCalendario.uti-month-view .uti-more-link{font-size:9px;white-space:nowrap;text-decoration:none}
  #secUTI #utiCalendario.uti-month-view .uti-more-full{display:none}
 }
@@ -156,6 +169,7 @@
  body:has(#secUTI:not(.hidden)) #secUTI .uti-calendar-head>div{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  body:has(#secUTI:not(.hidden)) #secUTI .uti-day-card.uti-today,
  body:has(#secUTI:not(.hidden)) #secUTI .uti-day-card.uti-has-surgery{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body:has(#secUTI:not(.hidden)) #secUTI .uti-kpi{print-color-adjust:exact;-webkit-print-color-adjust:exact}
  body:has(#secUTI:not(.hidden)) #secUTI .uti-patient-link{height:23px;font-size:8px}
  body:has(#secUTI:not(.hidden)) #secUTI .uti-more-link{font-size:8px}
 }
@@ -8611,17 +8625,17 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     <button type="button" onclick="utiCarregar()" class="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate"></i>Atualizar</button>
   </header>
   <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-    <div class="rounded-xl border border-slate-200 bg-white p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Pacientes programados</p><strong id="utiTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
-    <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Neste mês</p><strong id="utiMesTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
-    <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Pacientes avulsos</p><strong id="utiAvulsosTotal" class="mt-1 block text-2xl font-extrabold text-amber-800">—</strong></div>
-    <div class="col-span-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:col-span-1"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Próximo paciente</p><strong id="utiProxima" class="mt-1 block truncate text-sm font-extrabold text-emerald-800">—</strong></div>
+    <div class="uti-kpi uti-kpi-programados rounded-xl border border-slate-200 bg-white p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Pacientes programados</p><strong id="utiTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
+    <div class="uti-kpi uti-kpi-mes rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Neste mês</p><strong id="utiMesTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
+    <div class="uti-kpi uti-kpi-avulsos rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Pacientes avulsos</p><strong id="utiAvulsosTotal" class="mt-1 block text-2xl font-extrabold text-amber-800">—</strong></div>
+    <div class="uti-kpi uti-kpi-proximo col-span-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:col-span-1"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Próximo paciente</p><strong id="utiProxima" class="uti-next-patient mt-1 block text-sm font-extrabold text-emerald-800">—</strong></div>
   </div>
   <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">
         <div class="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white p-1">
           <button id="utiMesAnterior" type="button" class="no-print h-9 w-9 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800" aria-label="Mês anterior"><i class="fa-solid fa-chevron-left"></i></button>
-          <div class="min-w-[175px] px-2 text-center"><h3 id="utiMesTitulo" class="text-base font-extrabold text-slate-900">—</h3><p id="utiMesResumo" class="text-[10px] text-slate-500">—</p></div>
+          <div class="min-w-[175px] px-2 text-center"><h3 id="utiMesTitulo" class="text-base font-extrabold text-slate-900">—</h3><p id="utiMesResumo" class="uti-month-summary text-[10px] text-slate-600">—</p></div>
           <button id="utiProximoMes" type="button" class="no-print h-9 w-9 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800" aria-label="Próximo mês"><i class="fa-solid fa-chevron-right"></i></button>
         </div>
         <button id="utiIrHoje" type="button" class="no-print min-h-9 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 hover:border-emerald-300 hover:text-emerald-800">Hoje</button>
