@@ -125,11 +125,11 @@
 }
 /* No calendário mensal, os nomes substituem os ícones somente em telas abaixo de md. */
 @media(max-width:767px){
- #secUTI #utiCalendario.uti-month-view .uti-patient-link{justify-content:flex-start;width:100%;min-width:0;padding:0 5px;font-size:7.5px;gap:0}
- #secUTI #utiCalendario.uti-month-view .uti-day-card{min-height:166px}
+ #secUTI #utiCalendario.uti-month-view .uti-patient-link{justify-content:flex-start;width:100%;height:26px;min-height:26px;min-width:0;padding:0 4px;font-size:8px;line-height:1.05;gap:0}
+ #secUTI #utiCalendario.uti-month-view .uti-day-card{min-height:178px}
  #secUTI #utiCalendario.uti-month-view .uti-patient-link>i{display:none}
  #secUTI #utiCalendario.uti-month-view .uti-patient-link .uti-name-desktop{display:none}
- #secUTI #utiCalendario.uti-month-view .uti-patient-link .uti-name-mobile{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #secUTI #utiCalendario.uti-month-view .uti-patient-link .uti-name-mobile{display:-webkit-box;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:normal;line-height:1.05;-webkit-line-clamp:2;-webkit-box-orient:vertical}
  #secUTI #utiCalendario.uti-month-view .uti-more-link{font-size:9px;white-space:nowrap;text-decoration:none}
  #secUTI #utiCalendario.uti-month-view .uti-more-full{display:none}
 }
