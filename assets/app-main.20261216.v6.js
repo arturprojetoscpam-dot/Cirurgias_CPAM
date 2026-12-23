@@ -4192,7 +4192,7 @@ function utiMontarCelulas(){
  return Array.from({length:total},(_,i)=>{const d=new Date(inicio);d.setDate(inicio.getDate()+i);return {data:utiDataISO(d),dia:d.getDate(),mes:d.getMonth(),noMes:d.getMonth()===utiMes};});
 }
 function utiNomeCurto(nome){const partes=String(nome||'Paciente').trim().split(/\s+/).filter(Boolean);return partes.length<=2?partes.join(' '):partes[0]+' '+partes[partes.length-1];}
-function utiNomeMobile(nome){const partes=String(nome||'Paciente').trim().split(/\s+/).filter(Boolean);return partes.length>1?partes[0]+' '+partes[1].charAt(0).toLocaleUpperCase('pt-BR')+'.':(partes[0]||'Paciente');}
+function utiNomeMobile(nome){const partes=String(nome||'Paciente').trim().split(/\s+/).filter(Boolean);return partes.length>1?partes.slice(0,2).join(' '):(partes[0]||'Paciente');}
 function utiRenderizar(){
  const cal=document.getElementById('utiCalendario');if(!cal)return;
  cal.classList.toggle('uti-month-view',utiVisao==='mensal');
