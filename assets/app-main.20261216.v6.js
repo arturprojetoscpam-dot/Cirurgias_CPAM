@@ -3214,6 +3214,35 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 void pacientesHojeAbrirCadastroUrgenciaPelaRota();
                 return;
             }
+            const rotaOdontologiaPaciente=caminho.match(/^\\/pacientes\\/id\\/([^/]+)\\/odontologia(?:\\/imprimir\\/([^/]+))?$/);
+            if(rotaOdontologiaPaciente){
+                if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
+                const requisicaoOdonto=window.__cpamOdontoRouteRequestId=(Number(window.__cpamOdontoRouteRequestId)||0)+1;
+                const odontoRotaAindaAtiva=()=>window.__cpamOdontoRouteRequestId===requisicaoOdonto&&caminhoAtual()===caminho;
+                void (async function(){
+                    try{
+                        const pacienteId=decodeURIComponent(rotaOdontologiaPaciente[1]);
+                        const registroId=rotaOdontologiaPaciente[2]?decodeURIComponent(rotaOdontologiaPaciente[2]):null;
+                        let paciente=pacienteHistoricoAtual;
+                        if(!paciente||String(paciente.id)!==String(pacienteId)){
+                            const consulta=await supabaseClient.from('pacientes').select(CAMPOS_PACIENTE_MODAL).eq('id',pacienteId).single();
+                            if(consulta.error||!consulta.data)throw consulta.error||new Error('Paciente não encontrado.');
+                            paciente=consulta.data;
+                        }
+                        if(!odontoRotaAindaAtiva())return;
+                        pacienteHistoricoAtual=paciente;window.cpamApacPacienteAtual=paciente;
+                        ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secUTI','secGastro','secControleBiopsias','secLaudoApac'].forEach(id=>document.getElementById(id)?.classList.add('hidden'));
+                        await cpamCarregarModulosClinicos();
+                        if(!odontoRotaAindaAtiva())return;
+                        if(typeof window.cpamOdontologiaAbrir!=='function')throw new Error('O módulo de Odontologia não foi carregado.');
+                        window.cpamOdontologiaAbrir(paciente,registroId,!!registroId);
+                    }catch(error){
+                        if(!odontoRotaAindaAtiva())return;
+                        console.error('Falha ao abrir a rota de Odontologia:',error);
+                        exibirToast('Não foi possível abrir a Odontologia: '+(error.message||'verifique os dados e tente novamente.'),'erro');
+                    }
+                })();return;
+            }
             const rotaLaudoApacPaciente=caminho.match(/^\/pacientes\/id\/([^/]+)\/laudo-apac$/);
             if(rotaLaudoApacPaciente){
                 if(!perfilAtual){definirRota('/login',true);mostrarLogin(false);return;}
