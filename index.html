@@ -48,19 +48,19 @@
 #secUTI .uti-day-card.uti-outside{background:rgba(248,250,252,.8)}
 #secUTI .uti-day-card.uti-has-surgery{background:rgba(236,253,245,.34)}
 #secUTI .uti-day-card.uti-today{background:#f0fdf4}
-/* Intensidade visual progressiva conforme o número de cirurgias do dia. */
-#secUTI .uti-day-card.uti-load-1{background:#9bf0b9}
-#secUTI .uti-day-card.uti-load-2{background:#90efac}
-#secUTI .uti-day-card.uti-load-3{background:#86efac}
-#secUTI .uti-day-count.uti-load-1{background:#dcfce7;color:#166534}
-#secUTI .uti-day-count.uti-load-2{background:#86efac;color:#14532d}
-#secUTI .uti-day-count.uti-load-3{background:#4ade80;color:#14532d}
-#secUTI .uti-day-count.uti-load-4{background:#166534;color:#fff}
-#secUTI .uti-patient-link.uti-load-1{background:#ecfdf5;border-color:#bbf7d0;color:#065f46}
-#secUTI .uti-patient-link.uti-load-2{background:#d1fae5;border-color:#86efac;color:#064e3b}
-#secUTI .uti-patient-link.uti-load-3{background:#86efac;border-color:#4ade80;color:#14532d}
-#secUTI .uti-patient-link.uti-load-4{background:#166534;border-color:#14532d;color:#fff}
-#secUTI .uti-patient-link.uti-load-4 i{color:#fff}
+/* Intensidade suave e progressiva conforme a quantidade de pacientes do dia. */
+#secUTI .uti-day-card.uti-load-1{background:#edf5ee}
+#secUTI .uti-day-card.uti-load-2{background:#e1eee3}
+#secUTI .uti-day-card.uti-load-3{background:#d2e5d6}
+#secUTI .uti-day-count.uti-load-1{background:#e4efe6;color:#245b38}
+#secUTI .uti-day-count.uti-load-2{background:#d7e8da;color:#245b38}
+#secUTI .uti-day-count.uti-load-3{background:#c9dfce;color:#1f5133}
+#secUTI .uti-day-count.uti-load-4{background:#c9dfce;color:#1f5133}
+#secUTI .uti-patient-link.uti-load-1{background:#f5f9f5;border-color:#dce9de;color:#285b3b}
+#secUTI .uti-patient-link.uti-load-2{background:#edf5ee;border-color:#d0e2d3;color:#245b38}
+#secUTI .uti-patient-link.uti-load-3{background:#e1eee3;border-color:#c4dac9;color:#1f5133}
+#secUTI .uti-patient-link.uti-load-4{background:#e1eee3;border-color:#c4dac9;color:#1f5133}
+#secUTI .uti-patient-link.uti-load-4 i{color:inherit}
 #secUTI .uti-more-link.uti-load-1{color:#047857}
 #secUTI .uti-more-link.uti-load-2{color:#065f46}
 #secUTI .uti-more-link.uti-load-3{color:#14532d}
@@ -8637,7 +8637,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
     <button id="utiAdicionarPaciente" type="button" class="hidden inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#123C32] px-3 py-2 text-xs font-extrabold text-white hover:bg-emerald-900"><i class="fa-solid fa-user-plus"></i>Adicionar paciente</button>
     <button type="button" onclick="utiCarregar()" class="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate"></i>Atualizar</button>
   </header>
-  <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+  <div class="uti-kpi-grid">
     <div class="uti-kpi uti-kpi-programados rounded-xl border border-slate-200 bg-white p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Pacientes programados</p><strong id="utiTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
     <div class="uti-kpi uti-kpi-mes rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Neste mês</p><strong id="utiMesTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
     <div class="uti-kpi uti-kpi-avulsos rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Pacientes avulsos</p><strong id="utiAvulsosTotal" class="mt-1 block text-2xl font-extrabold text-amber-800">—</strong></div>
@@ -13038,3 +13038,38 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
 </style>
 </body>
 </html>
+/* Gestão de UTI — proporção dos indicadores, verde suave e ação de inclusão discreta. */
+#appShell #secUTI .uti-kpi-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)!important;
+  gap:12px!important;
+}
+#appShell #secUTI .uti-day-add{
+  width:auto!important;
+  min-width:0!important;
+  min-height:26px!important;
+  align-self:flex-end!important;
+  margin-top:auto!important;
+  padding:4px 9px!important;
+  gap:5px!important;
+  border:1px solid #c8dccd!important;
+  border-radius:7px!important;
+  background:#f1f7f2!important;
+  color:#245b38!important;
+  font-size:9px!important;
+  font-weight:700!important;
+  box-shadow:none!important;
+}
+#appShell #secUTI .uti-day-add i,
+#appShell #secUTI .uti-day-add span{color:#245b38!important}
+#appShell #secUTI .uti-day-add:hover{background:#e5f0e7!important;border-color:#aacbb2!important}
+#appShell #secUTI .uti-day-add:focus-visible{outline:2px solid #176b43!important;outline-offset:2px!important}
+@media(min-width:701px) and (max-width:1023px){
+  #appShell #secUTI .uti-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #appShell #secUTI .uti-kpi-grid .uti-kpi-proximo{grid-column:span 2!important}
+}
+@media(max-width:700px){
+  #appShell #secUTI .uti-kpi-grid{grid-template-columns:minmax(0,1fr)!important}
+  #appShell #secUTI .uti-kpi-grid .uti-kpi-proximo{grid-column:auto!important}
+  #appShell #secUTI .uti-day-add{min-height:30px!important;padding:5px 10px!important;font-size:10px!important}
+}
