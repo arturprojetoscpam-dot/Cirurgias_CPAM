@@ -77,6 +77,8 @@
 #secUTI .uti-patient-list{display:flex;flex-direction:column;gap:4px;min-width:0}
 #secUTI .uti-patient-link{display:flex;align-items:center;gap:6px;width:100%;height:28px;min-width:0;border:1px solid rgba(167,243,208,.8);border-radius:6px;background:#ecfdf5;padding:0 7px;text-align:left;color:#064e3b;font-size:8px;font-weight:600;line-height:1}
 #secUTI .uti-patient-link:hover{border-color:#6ee7b7;background:#d1fae5}
+/* Evita renderizar simultaneamente as versões desktop e mobile do mesmo nome. */
+#secUTI .uti-patient-link .uti-name-mobile{display:none}
 #secUTI .uti-patient-link i{flex:0 0 14px;width:14px;font-size:14px;color:#047857}
 #secUTI .uti-more-link{align-self:flex-start;border:0;background:transparent;padding:2px 3px;color:#047857;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 #secUTI .uti-empty-day{flex:1;min-height:24px;border-radius:6px;transition:background .15s}
