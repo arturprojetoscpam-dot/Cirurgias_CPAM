@@ -181,6 +181,7 @@
         ['apac','Laudo APAC','fa-file-medical'],
         ['internacao','Laudo de Internação','fa-hospital'],
         ['gastro','Laudos Gastro','fa-file-waveform'],
+        ['odontologia','Odontologia','fa-tooth'],
         ['evolucao','Evolução','fa-notes-medical'],
         ['receituario','Receituário','fa-prescription'],
         ['resumoAlta','Resumo de alta','fa-file-circle-check'],
@@ -507,6 +508,11 @@
         if(valido==='agendadas')cpamProntuarioRenderizarAgendadas();
         if(valido==='checklists'&&typeof window.cpamChecklistRenderizarHistorico==='function')window.cpamChecklistRenderizarHistorico();
         if(valido==='gastro')cpamProntuarioRenderizarGastro();
+        if(valido==='odontologia'){
+            if(typeof window.cpamAbrirOdontologiaPaciente!=='function'){cpamEvoAviso('A rota própria da Odontologia não está disponível. Atualize a página e tente novamente.');return;}
+            window.cpamAbrirOdontologiaPaciente();
+            return;
+        }
         if(valido==='biopsias')cpamProntuarioRenderizarBiopsias();
         if(valido==='descricao')cpamProntuarioRenderizarDescricoes();
         if(valido==='internacao'&&typeof window.cpamLaudoInternacaoAbrir==='function')window.cpamLaudoInternacaoAbrir();
