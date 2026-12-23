@@ -1455,3 +1455,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A ação permanece vinculada ao mesmo fluxo existente `utiAbrirAdicionarPaciente(data)`, preservando a data selecionada, a pesquisa de paciente já cadastrado, as permissões e as validações.
 - Aplicado tamanho compacto no mobile para não competir com os nomes dos pacientes. Nenhuma consulta, RPC, regra de negócio, dado, navegação ou funcionalidade de movimentação foi alterada.
 - Arquivos: `assets/app-main.20261216.v6.js`, `index.html` e este registro.
+
+
+## 2026-12-23 — Refinamento visual dos indicadores e calendário da Gestão de UTI
+
+- Os quatro indicadores superiores usam proporção de colunas 20% + 20% + 20% + 40% em telas desktop (relação CSS 1:1:1:2), com “Próximo paciente” ocupando duas frações. Em tablets, os três primeiros ficam em duas colunas e o último ocupa a linha inteira; em celulares, os cards ficam empilhados.
+- A escala do fundo dos dias e dos chips foi suavizada: 1 paciente usa verde muito claro, 2 usa verde intermediário discreto e 3 ou mais usa o tom mais presente, sem fundo verde saturado nem texto branco. Contador e chips mantêm contraste e rótulos.
+- O botão “Adicionar” em cada dia passa a ser compacto, alinhado à direita no rodapé do cartão, com fundo verde-claro, borda suave e texto verde escuro. O clique, a permissão e a função `utiAbrirAdicionarPaciente` permanecem inalterados.
+- Escopo restrito a apresentação visual da rota `/uti`; não alterar consultas, dados, regras de negócio, permissões, calendário semanal/mensal ou fluxos de inclusão.
