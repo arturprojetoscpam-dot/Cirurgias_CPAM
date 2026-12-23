@@ -1354,3 +1354,9 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Modal de confirmação de arrastar/soltar: cartão passa a usar coluna flexível com altura máxima vinculada à viewport; cabeçalho e rodapé não encolhem, enquanto somente o conteúdo central rola internamente. Overlay também permite rolagem vertical em telas baixas, mantendo os botões Cancelar e Confirmar visíveis.
 - Calendário de Gestão de UTI: fonte dos nomes dos pacientes reduzida de 8 px para 7 px tanto na apresentação geral/desktop quanto no calendário mensal mobile. Mantidos nomes, truncamento, ícones, cores, dimensões dos chips, quantidade de pacientes e interações.
 - Escopo: somente o modal de movimentação em `assets/app-main.20261216.v6.js` e CSS específico dos chips em `index.html`; nenhuma RPC, regra de negócio, dado, permissão ou outro módulo alterado.
+
+
+## 2026-12-23 — Teste de fonte 5 px nos nomes do calendário UTI
+- Reduzido o tamanho da fonte dos nomes nos chips de pacientes de 7 px para 5 px, tanto na regra geral/desktop quanto na regra do calendário mensal mobile.
+- Alteração visual experimental solicitada para avaliação; preservados altura e largura dos chips, truncamento, nomes, ícones, cores, quantidade exibida, modal, movimentações e demais funcionalidades.
+- Escopo exclusivo: duas declarações `font-size` em `index.html` e este registro no `AGENTS.md`.
