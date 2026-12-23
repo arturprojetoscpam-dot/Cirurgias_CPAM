@@ -4268,10 +4268,56 @@ async function utiConfirmarMovimento(id,tipo){
  const data=document.getElementById('utiNovaData')?.value,motivo=(document.getElementById('utiMotivoMovimento')?.value||'').trim(),botao=document.getElementById('utiConfirmarMovimento');
  if(!data){exibirToast('Informe a nova data.','aviso');return;}if(!motivo){exibirToast('O motivo da movimentação é obrigatório.','aviso');return;}if((tipo==='avulso'&&!utiPodeIncluirAvulso())||(tipo==='cirurgia'&&!utiPodeReagendar())){exibirToast('Seu perfil não tem permissão para esta operação.','erro');return;}
  if(botao){botao.disabled=true;botao.textContent='Salvando...';}
- try{const rpc=tipo==='avulso'?'uti_mover_paciente_avulso':'uti_reagendar_cirurgia',args=tipo==='avulso'?{p_avulso_id:id,p_nova_data:data,p_motivo:motivo}:{p_agendamento_id:id,p_nova_data:data,p_motivo:motivo};const {error}=await supabaseClient.rpc(rpc,args);if(error)throw error;exibirToast(tipo==='avulso'?'Data de UTI atualizada.':'Cirurgia reagendada e data da UTI sincronizada.','sucesso');utiFecharPaciente();await utiCarregar();}
+ try{const rpc=tipo==='avulso'?'uti_mover_paciente_avulso':'uti_reagendar_cirurgia',args=tipo==='avulso'?{p_avulso_id:id,p_nova_data:data,p_motivo:motivo}:{p_agendamento_id:id,p_nova_data:data,p_motivo:motivo};const {error}=await supabaseClient.rpc(rpc,args);if(error)throw error;exibirToast(tipo==='avulso'?'Data de UTI atualizada.':'Cirurgia reagendada e data da UTI sincronizada.','sucesso');if(document.getElementById('utiModalMovimentoDrag'))utiFecharModalMovimento();else utiFecharPaciente();await utiCarregar();}
  catch(e){exibirToast(e.message||'Não foi possível salvar a alteração.','erro');if(botao){botao.disabled=false;botao.textContent=tipo==='avulso'?'Confirmar mudança da UTI':'Confirmar reagendamento';}}
 }
 
+function utiAbrirModalMovimento(id,novaData){
+ const r=utiRegistros.find(x=>String(x.id)===String(id));if(!r)return;
+ const p=utiPacientes[r.paciente_id]||{},prof=utiProfissionais[r.profissional_responsavel_id]||{},cir=r.cirurgia_vinculada||{},avulso=r.tipo==='avulso';
+ const permitido=avulso?utiPodeIncluirAvulso():utiPodeReagendar();
+ if(!permitido){exibirToast('Seu perfil não tem permissão para esta operação.','erro');return;}
+ utiFecharModalMovimento();
+ const nome=p.nome_paciente||r.nome_paciente||'Paciente não identificado';
+ const itens=avulso?[
+  ['Tipo de programação','Paciente avulso · sem cirurgia vinculada','fa-user-plus'],
+  ['Data atualmente programada',utiFormatarData(r.data_prevista),'fa-calendar-day']
+ ]:[
+  ['Tipo de programação','Paciente com cirurgia vinculada','fa-hospital-user'],
+  ['Procedimento',cir.Procedimento1||r.procedimento_nome||'Não informado','fa-stethoscope'],
+  ['Médico responsável',prof.nome||prof.nome_abreviado||cir.Medico||'Não informado','fa-user-doctor'],
+  ['Telefone',p.telefone||'Não informado','fa-phone']
+ ];
+ const modal=document.createElement('div');modal.id='utiModalMovimentoDrag';
+ modal.className='fixed inset-0 z-[12000] flex items-center justify-center bg-slate-950/60 p-3 sm:p-6';
+ modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','utiMovimentoTitulo');
+ modal.innerHTML='<div class="w-full max-w-xl max-h-[92dvh] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">'+
+  '<header class="flex items-start gap-3 border-b border-slate-200 bg-white px-4 py-4 sm:px-6">'+
+   '<span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-lg text-emerald-800"><i class="fa-solid fa-calendar-check"></i></span>'+
+   '<div class="min-w-0 flex-1"><p class="text-[10px] font-extrabold uppercase tracking-[.15em] text-emerald-800">CPAM · Gestão de UTI</p><h3 id="utiMovimentoTitulo" class="mt-1 text-lg font-extrabold text-slate-900">Confirmar '+(avulso?'mudança da UTI':'reagendamento')+'</h3><p class="mt-1 text-xs leading-relaxed text-slate-500">Confira os dados abaixo e informe o motivo antes de confirmar.</p></div>'+
+   '<button type="button" onclick="utiFecharModalMovimento()" aria-label="Fechar" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-800"><i class="fa-solid fa-xmark"></i></button>'+
+  '</header>'+
+  '<div class="max-h-[calc(92dvh-150px)] overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">'+
+   '<section class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4"><p class="text-[10px] font-extrabold uppercase tracking-wide text-emerald-800">Paciente</p><p class="mt-1 break-words text-base font-extrabold leading-snug text-slate-900">'+utiEsc(nome)+'</p><span class="mt-2 inline-flex rounded-full px-2.5 py-1 text-[10px] font-extrabold '+(avulso?'bg-amber-100 text-amber-900':'bg-emerald-100 text-emerald-900')+'">'+(avulso?'PACIENTE AVULSO':'CIRURGIA VINCULADA')+'</span></section>'+
+   '<div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">'+
+    '<div class="rounded-xl border border-slate-200 bg-slate-50 p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Data atual</p><p class="mt-1 text-sm font-extrabold text-slate-800">'+utiEsc(utiFormatarData(r.data_prevista))+'</p></div>'+
+    '<div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-emerald-800">Nova data selecionada</p><p class="mt-1 text-sm font-extrabold text-emerald-900">'+utiEsc(utiFormatarData(novaData))+'</p></div>'+
+   '</div>'+
+   (itens.length?'<section class="mt-4"><h4 class="mb-2 text-[10px] font-extrabold uppercase tracking-[.12em] text-slate-500">Dados da programação</h4><div class="grid grid-cols-1 gap-2 sm:grid-cols-2">'+itens.map(([label,value,icone])=>'<div class="rounded-xl border border-slate-200 bg-white p-3"><p class="text-[10px] font-bold text-slate-500"><i class="fa-solid '+icone+' mr-1.5 text-emerald-800"></i>'+utiEsc(label)+'</p><p class="mt-1 break-words text-xs font-bold leading-relaxed text-slate-800">'+utiEsc(value)+'</p></div>').join('')+'</div></section>':'')+
+   '<section class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4"><h4 class="text-xs font-extrabold text-slate-800">Dados da alteração</h4><label class="mt-3 block text-[11px] font-bold text-slate-700">'+(avulso?'Nova data de UTI':'Nova data da cirurgia')+'<input id="utiNovaData" type="date" min="'+utiDataISO(new Date(Date.now()+(avulso?0:86400000)))+'" value="'+utiEsc(novaData)+'" class="mt-1 min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-800 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-100"></label>'+
+   '<label class="mt-3 block text-[11px] font-bold text-slate-700">Motivo do reagendamento <span class="text-rose-700">*</span><textarea id="utiMotivoMovimento" rows="3" maxlength="1000" required placeholder="Descreva o motivo da alteração..." class="mt-1 w-full resize-y rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm font-normal text-slate-800 placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-100"></textarea><span class="mt-1 block text-[10px] font-normal text-slate-500">Campo obrigatório. O motivo será registrado no histórico da movimentação.</span></label></section>'+
+  '</div>'+
+  '<footer class="flex flex-col-reverse gap-2 border-t border-slate-200 bg-slate-50 px-4 py-3 sm:flex-row sm:justify-end sm:px-6"><button type="button" onclick="utiFecharModalMovimento()" class="min-h-11 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100">Cancelar</button><button id="utiConfirmarMovimento" type="button" onclick="utiConfirmarMovimento(&#39;'+utiEsc(r.id)+'&#39;,&#39;'+(avulso?'avulso':'cirurgia')+'&#39;)" class="min-h-11 rounded-xl bg-[#123C32] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2"><i class="fa-solid fa-check mr-2"></i>Confirmar alteração</button></footer>'+
+ '</div>';
+ modal.addEventListener('click',e=>{if(e.target===modal)utiFecharModalMovimento();});
+ modal.addEventListener('keydown',e=>{if(e.key==='Escape')utiFecharModalMovimento();});
+ document.body.appendChild(modal);document.body.classList.add('overflow-hidden');
+ setTimeout(()=>document.getElementById('utiMotivoMovimento')?.focus(),50);
+}
+function utiFecharModalMovimento(){
+ const modal=document.getElementById('utiModalMovimentoDrag');if(modal)modal.remove();
+ if(!document.getElementById('utiModalPaciente')?.classList.contains('is-open'))document.body.classList.remove('overflow-hidden');
+}
 function utiAbrirDrawer(){const painel=document.getElementById('utiModalPaciente');if(!painel)return;if(painel.parentElement!==document.body)document.body.appendChild(painel);painel.classList.remove('hidden');painel.classList.add('is-open');document.body.classList.add('uti-drawer-open');}
 function utiFecharPaciente(){const painel=document.getElementById('utiModalPaciente');if(painel){painel.classList.add('hidden');painel.classList.remove('is-open');}document.body.classList.remove('uti-drawer-open');}
 function utiImprimirCalendario(){
@@ -4306,7 +4352,7 @@ function utiConfigurarEventos(){
    const novaData=dia.dataset.utiDate,hoje=utiDataISO(new Date());
    if(novaData===String(registro.data_prevista).slice(0,10)){exibirToast('O paciente já está programado para esta data.','aviso');return;}
    if(registro.tipo==='cirurgia'?novaData<=hoje:novaData<hoje){exibirToast(registro.tipo==='cirurgia'?'A nova data da cirurgia deve ser posterior a hoje.':'A nova data de UTI não pode ser anterior a hoje.','aviso');return;}
-   utiAbrirPaciente(id,novaData);
+   utiAbrirModalMovimento(id,novaData);
   });
   cal.dataset.utiDragBound='1';
  }
