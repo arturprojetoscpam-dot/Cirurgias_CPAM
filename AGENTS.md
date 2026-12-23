@@ -1440,3 +1440,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Botão Hoje permanece alinhado verticalmente ao seletor.
 - Mantidos estilos dos KPIs, badges permitidos, navegação, grade, impressão e demais funcionalidades.
 - Arquivos: `index.html`, `assets/app-main.20261216.v6.js` e este registro.
+
+
+## 2026-12-23 — Intensidade do verde por quantidade de pacientes na Gestão de UTI
+- Escala dos cartões diários ajustada para 80%, 90% e 100% da tonalidade verde máxima para 1, 2 e 3 ou mais pacientes, respectivamente.
+- Três ou mais pacientes atingem a intensidade máxima; removido o nível adicional visual que antes existia para quatro pacientes.
+- Alteração limitada ao fundo dos cartões dos dias e ao limite de classe calculado no renderizador. Contadores, chips, dados, ações, navegação, impressão e demais telas preservados.
+- Arquivos: `index.html`, `assets/app-main.20261216.v6.js` e este registro.
