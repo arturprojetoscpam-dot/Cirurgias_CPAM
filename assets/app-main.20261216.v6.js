@@ -4198,6 +4198,7 @@ function utiRenderizar(){
  cal.classList.toggle('uti-month-view',utiVisao==='mensal');
  const titulo=document.getElementById('utiMesTitulo'),resumo=document.getElementById('utiMesResumo'),stats=utiRegistros.filter(r=>String(r.data_prevista).slice(0,7)===utiDataISO(new Date(utiAno,utiMes,1)).slice(0,7));
  if(titulo)titulo.textContent=utiMeses[utiMes]+' '+utiAno;if(resumo)resumo.textContent=stats.filter(r=>r.tipo==='cirurgia').length+' cirurgia(s) · '+stats.filter(r=>r.tipo==='avulso').length+' avulso(s)';
+ const hojeMes=new Date(),botaoHoje=document.getElementById('utiIrHoje');if(botaoHoje)botaoHoje.classList.toggle('is-away-from-current',utiAno!==hojeMes.getFullYear()||utiMes!==hojeMes.getMonth());
  const celulas=utiMontarCelulas(),semanas=[];for(let i=0;i<celulas.length;i+=7)semanas.push(celulas.slice(i,i+7));if(utiSemanaIndice>=semanas.length)utiSemanaIndice=semanas.length-1;
  const nav=document.getElementById('utiSemanaNav');if(nav)nav.classList.toggle('hidden',utiVisao!=='semanal');
  const sem=document.getElementById('utiVisaoSemanal'),men=document.getElementById('utiVisaoMensal');
