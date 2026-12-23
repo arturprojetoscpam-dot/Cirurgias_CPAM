@@ -13112,38 +13112,44 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
 
 
 
-/* Correção final mobile semanal UTI: botão Adicionar textual no rodapé e contador sempre visível. */
+/* Calendário UTI mobile: altura natural nas duas visões, ação + discreta e contagem sem badge. */
 @media(max-width:767px){
-  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-card{
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-card,
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-day-card{
     display:flex!important;flex-direction:column!important;min-height:0!important;height:auto!important;
   }
-  /* A lista acompanha a quantidade real de pacientes; somente dias vazios podem crescer para alinhar a ação. */
-  #appShell #secUTI #utiCalendario.uti-week-view .uti-patient-list{
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-patient-list,
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-patient-list{
     flex:0 0 auto!important;min-height:0!important;
   }
-  #appShell #secUTI #utiCalendario.uti-week-view .uti-empty-day{
-    flex:1 1 auto!important;min-height:0!important;
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-empty-day,
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-empty-day{
+    flex:0 0 0!important;min-height:0!important;
   }
-  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-add{
-    display:flex!important;align-items:center!important;justify-content:center!important;
-    align-self:stretch!important;width:100%!important;min-width:0!important;
-    height:25px!important;min-height:25px!important;margin: auto 0 0!important;
-    padding:2px 1px!important;gap:3px!important;border:1px solid #123c32!important;
-    border-radius:7px!important;background:#123c32!important;color:#fff!important;
-    font-size:7px!important;font-weight:800!important;line-height:1!important;
-  }
-  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-add i{
-    display:inline-block!important;color:#fff!important;font-size:9px!important;line-height:1!important;
-  }
-  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-add span{
-    display:inline!important;color:#fff!important;font-size:7px!important;line-height:1!important;
-    white-space:nowrap!important;
-  }
-  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-count{
+  /* A inclusão é um pequeno + no rodapé, sem faixa ou texto em colunas estreitas. */
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-add,
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-day-add{
     display:inline-flex!important;align-items:center!important;justify-content:center!important;
-    width:20px!important;height:20px!important;min-width:20px!important;padding:0!important;
-    border:0!important;border-radius:50%!important;background:#14532d!important;color:#fff!important;
-    font-size:10px!important;font-weight:800!important;line-height:1!important;
+    align-self:flex-end!important;flex:0 0 23px!important;width:23px!important;min-width:23px!important;
+    height:23px!important;min-height:23px!important;margin:3px 0 0!important;padding:0!important;
+    gap:0!important;border:1px solid #cbded0!important;border-radius:7px!important;
+    background:#edf5ee!important;color:#245b38!important;font-size:0!important;line-height:1!important;
+    box-shadow:none!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-add i,
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-day-add i{
+    display:block!important;color:#245b38!important;font-size:11px!important;line-height:1!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-add span,
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-day-add span{display:none!important}
+  /* Número simples ao lado do dia, sem círculo, fundo ou contorno. */
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-day-count,
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-day-count{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    min-width:0!important;width:auto!important;height:auto!important;margin-left:auto!important;
+    padding:0 2px!important;border:0!important;border-radius:0!important;background:transparent!important;
+    color:#647568!important;font-size:9px!important;font-weight:600!important;line-height:1.2!important;
+    box-shadow:none!important;
   }
 }
 </style>
