@@ -1020,6 +1020,7 @@ refresh();
 (function(){
   var embedded = new URLSearchParams(location.search).get("embedded") === "1";
   if (!embedded) return;
+  var printButton = $("btnPrint"); if (printButton) printButton.style.display = "none";
   var foot = document.querySelector("footer.foot");
   if (foot) foot.textContent = "Esta avaliação é vinculada ao prontuário do paciente e deve ser salva pelo botão do módulo Odontologia.";
   function aplicarContexto(msg){
