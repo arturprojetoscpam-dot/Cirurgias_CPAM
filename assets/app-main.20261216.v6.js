@@ -4196,6 +4196,7 @@ function utiNomeMobile(nome){const partes=String(nome||'Paciente').trim().split(
 function utiRenderizar(){
  const cal=document.getElementById('utiCalendario');if(!cal)return;
  cal.classList.toggle('uti-month-view',utiVisao==='mensal');
+ cal.classList.toggle('uti-week-view',utiVisao==='semanal');
  const celulas=utiMontarCelulas(),semanas=[];for(let i=0;i<celulas.length;i+=7)semanas.push(celulas.slice(i,i+7));if(utiSemanaIndice>=semanas.length)utiSemanaIndice=semanas.length-1;
  const titulo=document.getElementById('utiMesTitulo'),resumo=document.getElementById('utiMesResumo'),stats=utiRegistros.filter(r=>String(r.data_prevista).slice(0,7)===utiDataISO(new Date(utiAno,utiMes,1)).slice(0,7));
  const totalCirurgias=stats.filter(r=>r.tipo==='cirurgia').length,totalAvulsos=stats.filter(r=>r.tipo==='avulso').length;
