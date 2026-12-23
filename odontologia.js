@@ -75,11 +75,12 @@ async function imprimirAtual(){
  }catch(e){try{popup.close();}catch(_){}aviso('Não foi possível preparar a impressão: '+(e.message||''),'error');}
 }
 async function abrirImpressao(paciente,recordId){
+ const rotaEsperada=location.pathname;
  pacienteAtual=paciente;modoImpressao=true;registroAtual=null;
  const app=document.getElementById('appShell')||document.body;
  let root=document.getElementById('secOdontologia');if(!root){root=document.createElement('section');root.id='secOdontologia';app.appendChild(root);}
  root.className='cpam-odonto-print-route';root.classList.remove('hidden');
- const r=await supabaseClient.from(TABLE).select('*').eq('id',recordId).eq('paciente_id',paciente.id).single();if(r.error)throw r.error;registroAtual=r.data;
+ const r=await supabaseClient.from(TABLE).select('*').eq('id',recordId).eq('paciente_id',paciente.id).single();if(location.pathname!==rotaEsperada||!rotaEsperada.includes('/odontologia/imprimir/'))return;if(r.error)throw r.error;registroAtual=r.data;
  root.innerHTML='<iframe id="cpamOdontoPrintFrame" title="Impressão da avaliação odontológica" src="/ficha-de-avaliacao-odontologica.html?embedded=1&print=1&v=20261223-2"></iframe>';
  frame=document.getElementById('cpamOdontoPrintFrame');frameReady=false;contextoPendente=null;alvoHandler();
  frame.addEventListener('load',()=>{});
