@@ -1463,3 +1463,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A escala do fundo dos dias e dos chips foi suavizada: 1 paciente usa verde muito claro, 2 usa verde intermediário discreto e 3 ou mais usa o tom mais presente, sem fundo verde saturado nem texto branco. Contador e chips mantêm contraste e rótulos.
 - O botão “Adicionar” em cada dia passa a ser compacto, alinhado à direita no rodapé do cartão, com fundo verde-claro, borda suave e texto verde escuro. O clique, a permissão e a função `utiAbrirAdicionarPaciente` permanecem inalterados.
 - Escopo restrito a apresentação visual da rota `/uti`; não alterar consultas, dados, regras de negócio, permissões, calendário semanal/mensal ou fluxos de inclusão.
+
+
+## 2026-12-23 — Ajuste mobile do botão Adicionar no calendário UTI
+- Em telas de até 700 px, a ação no rodapé de cada dia passa a ser um botão quadrado de 28 × 28 px, centralizado, com fundo verde institucional escuro e ícone de mais branco.
+- O texto visual “Adicionar” fica oculto apenas no mobile para evitar quebra, corte ou aperto nas sete colunas do calendário. O botão mantém `aria-label` e `title` descritivos, além do mesmo evento `utiAbrirAdicionarPaciente(data)`.
+- Desktop permanece com o botão textual existente. Permissões, datas, fluxo de pesquisa, programação e demais funcionalidades não foram alterados.
+- Escopo exclusivo: CSS responsivo do botão em `index.html` e este registro.
