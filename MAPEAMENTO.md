@@ -194,7 +194,7 @@ Uma etapa só pode ser marcada como concluída quando:
 
 ## 7. Próximo passo
 
-**Próxima etapa sugerida: Etapa 3 — Mapa de JavaScript e estado compartilhado.**
+**Próxima etapa sugerida: Etapa 6 — Matriz de risco e arquitetura-alvo.**
 
 Aguardar solicitação de Artur antes de iniciar. Até lá, não realizar alterações no código funcional, configurações, banco de dados ou publicação.
 
@@ -603,7 +603,7 @@ Esta etapa não propõe uma nova identidade visual nem altera decisões de desig
 
 A Etapa 4 está concluída como mapeamento estático de CSS e identidade visual: foram identificadas as camadas de estilo, a concentração no HTML, as sobreposições, os breakpoints, os módulos clínicos e o fluxo de geração do Tailwind. Os riscos e os limites da análise foram registrados.
 
-**Próxima etapa sugerida:** Etapa 5 — Mapa de componentes e contratos compartilhados. O foco será identificar componentes reutilizados, estruturas HTML compartilhadas, funções de interface e contratos entre módulos, sem alterar seu funcionamento. A Etapa 5 somente começa mediante autorização específica.
+**Próxima etapa sugerida:** Etapa 6 — Matriz de risco e arquitetura-alvo. As Etapas 1 a 5 já produziram os mapas estruturais, de navegação, JavaScript/estado, CSS e componentes/contratos. A Etapa 6 deverá consolidar os riscos e propor uma sequência segura de mudanças, sem autorizar implementação automaticamente.
 
 
 ### 8.5. Etapa 5 — Mapa de componentes e contratos compartilhados (2026-12-24)
