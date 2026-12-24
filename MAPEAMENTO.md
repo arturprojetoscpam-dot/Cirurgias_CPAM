@@ -123,6 +123,8 @@ Investigar:
 
 **Entregável:** catálogo de componentes com proposta de manter, criar variante, separar ou investigar mais.
 
+**Situação:** concluída por análise estática em 2026-12-24. Ver registro detalhado na seção 8.5.
+
 ### Etapa 6 — Matriz de risco e arquitetura-alvo
 
 **Objetivo:** consolidar os mapas em um plano de reorganização executável.
@@ -602,3 +604,59 @@ Esta etapa não propõe uma nova identidade visual nem altera decisões de desig
 A Etapa 4 está concluída como mapeamento estático de CSS e identidade visual: foram identificadas as camadas de estilo, a concentração no HTML, as sobreposições, os breakpoints, os módulos clínicos e o fluxo de geração do Tailwind. Os riscos e os limites da análise foram registrados.
 
 **Próxima etapa sugerida:** Etapa 5 — Mapa de componentes e contratos compartilhados. O foco será identificar componentes reutilizados, estruturas HTML compartilhadas, funções de interface e contratos entre módulos, sem alterar seu funcionamento. A Etapa 5 somente começa mediante autorização específica.
+
+
+### 8.5. Etapa 5 — Mapa de componentes e contratos compartilhados (2026-12-24)
+
+- **Etapa:** 5 — concluída por análise estática.
+- **Escopo analisado:** padrões de interface e estruturas HTML produzidas por JavaScript; funções e classes utilizadas por mais de um módulo; contratos de estado, navegação, sessão, notificações, contexto do paciente e comunicação entre documentos e módulos.
+- **Arquivos e referências consultados:** `AGENTS.md`; `MAPEAMENTO.md`; `index.html`; `assets/app-main.20261216.v6.js`; `evolucao-medica.js`; `checklist-cirurgia-segura.js`; `laudo-internacao.js`; `laudo-apac.js`; `receituario-medico.js`; `controle-biopsias.js`; `odontologia.js`; folhas CSS clínicas e modelos HTML relacionados a documentos e Odontologia.
+- **Referência Git consultada:** branch `main`, HEAD `512677e975a95ba610fdc2fb43d8918a14b474a7` antes deste registro documental.
+- **Descobertas confirmadas:**
+  1. A interface não está organizada em uma biblioteca única de componentes. Grande parte é construída com HTML/CSS e JavaScript que cria ou atualiza elementos diretamente no DOM.
+  2. Existem padrões visuais e estruturais recorrentes — identificação do paciente, cabeçalhos, botões, formulários, listagens, estados vazios/carregando/erro, modais e documentos — mas sem evidência suficiente para afirmar que todos sejam instâncias de um mesmo componente técnico.
+  3. APAC e Laudo de Internação compartilham um conjunto relevante de classes CSS com prefixo `.cpam-aih-*`, incluindo estruturas de documento, toolbar, formulário e ações. Isso sustenta a hipótese de uma base visual comum, mas não autoriza fundir os fluxos, modelos ou regras dos documentos.
+  4. Evolução Médica e Receituário compartilham alguns padrões de apresentação de prontuário/listagem, incluindo classes como `.cpam-prontuario-page-intro`, `.cpam-prontuario-empty`, `.cpam-evo-list-loading`, `.cpam-evo-list-error` e `.cpam-evo-action-view`. A semelhança visual não comprova identidade de comportamento ou de contrato.
+  5. Os módulos clínicos dependem de contratos globais e de contexto, entre eles `supabaseClient`, `usuarioAtual`, `perfilAtual`, `pacienteHistoricoAtual`, `pacienteModalAtual`, funções de navegação, abertura de prontuário e notificações. Esses nomes devem ser rastreados antes de qualquer movimentação ou renomeação.
+  6. Odontologia possui um contrato específico entre `odontologia.js` e `ficha-de-avaliacao-odontologica.html`, por iframe e `postMessage`. Foram observados tipos de mensagem `cpam-odontologia-context`, `cpam-odontologia-get-state`, `cpam-odontologia-state`, `cpam-odontologia-ready` e `cpam-odontologia-print-request`. O listener verifica `event.origin) contra `location.origin` e também a janela de origem. Esse protocolo é uma dependência funcional que deve ser preservada.
+  7. Os documentos clínicos têm necessidades próprias de conteúdo, salvamento, permissões, histórico e impressão. A padronização visual deve ser separada da unificação de comportamento.
+- **Catálogo e proposta de tratamento futuro:**
+
+| Padrão/componente | Evidência observada | Diretriz para arquitetura futura |
+|---|---|---|
+| Identificação do paciente | Estruturas recorrentes em módulos clínicos. | Manter coerência visual; criar variantes somente após comparar campos e contexto de cada uso. |
+| Cabeçalhos de seção/documento | Padrões institucionais recorrentes, com ações específicas. | Compartilhar a linguagem visual, preservando títulos, ações e contratos de cada tela. |
+| Botões e ações | Classes e estruturas de ação presentes em diferentes módulos. | Reutilizar padrões de apresentação sem substituir handlers ou permissões locais. |
+| Estados de carregamento, erro e vazio | Classes e mensagens recorrentes em listagens. | Candidato a abstração controlada, após verificar acessibilidade, conteúdo e ciclo assíncrono. |
+| Formulários | Campos e agrupamentos próprios em cada módulo clínico. | Manter formulários independentes; compartilhar apenas controles comprovadamente equivalentes. |
+| Modais | Diferentes fluxos e responsabilidades em módulos diversos. | Não criar modal universal sem mapear foco, fechamento, salvamento, z-index e permissões. |
+| Tabelas/listagens | Listas e históricos com dados e ações específicos. | Avaliar estrutura comum por família de listagem, sem forçar uma tabela genérica. |
+| Documentos e impressão | APAC, Internação, evolução, receituário e Odontologia. | Preservar templates, campos, regras e impressão específicos; compartilhar somente identidade institucional. |
+| Contrato de iframe da Odontologia | Mensagens tipadas e validação de origem/janela. | Tratar como protocolo explícito; não renomear mensagens nem alterar origem sem atualização coordenada dos dois lados. |
+
+- **Hipóteses ainda não confirmadas:**
+  - Alguns padrões podem ser unificados tecnicamente, mas a análise estática de nomes/classes não comprova equivalência completa de DOM, acessibilidade, eventos, ciclo de vida ou comportamento.
+  - Não foi construído um grafo exaustivo de todas as chamadas entre funções globais e todos os módulos. A matriz desta etapa é orientativa, não um inventário completo de cada referência.
+  - Não foi confirmado em execução se estilos compartilhados de APAC/Internação causam interferência quando os documentos são alternados ou abertos na mesma sessão.
+- **Riscos identificados:**
+  1. Mover ou renomear função global pode interromper chamadas indiretas feitas por HTML inline ou outro módulo.
+  2. Substituir handlers locais por um componente genérico pode alterar permissões, validações, persistência ou navegação.
+  3. Unificar modais sem respeitar stacking contexts, foco, rolagem e fechamento pode reintroduzir problemas de sobreposição com a topbar.
+  4. Unificar identificação do paciente sem variantes pode ocultar campos relevantes ou trocar identificadores entre BE VITAI, prontuário ambulatorial e ID local.
+  5. Alterar classes compartilhadas pode afetar mais de um documento ou módulo clínico.
+  6. Alterar o protocolo de Odontologia sem sincronizar iframe e página hospedeira pode impedir carregamento, recuperação de estado, salvamento ou impressão.
+  7. Padronizar documentos somente pela aparência pode modificar conteúdo clínico ou regras documentais, o que está fora do escopo de uma reorganização visual.
+- **Diretrizes preliminares para arquitetura-alvo:**
+  - Preservar como contratos compartilhados a sessão, o perfil, as permissões, o cliente Supabase, a navegação e os mecanismos globais de notificação, até que a Etapa 6 defina limites e estratégia.
+  - Considerar variantes controladas para identificação do paciente, cabeçalhos e estados de interface, em vez de um componente rígido que tente atender todos os cenários.
+  - Manter independentes os fluxos clínicos, modelos de documento, regras de persistência, permissões e ações específicas.
+  - Tratar classes genéricas e protocolos entre arquivos como contratos até que todas as referências sejam verificadas.
+- **O que não foi feito:**
+  - Nenhuma alteração em HTML, CSS, JavaScript, modelos ou configuração.
+  - Nenhuma extração, fusão, renomeação ou remoção de componentes/funções/classes.
+  - Nenhuma alteração em banco, migrations, RLS, Edge Functions, integrações VITAI/SISREG ou dados.
+  - Nenhum build, teste automatizado, teste funcional no navegador, medição de rede ou teste de impressão.
+  - Nenhum deploy manual.
+- **Testes/verificações executados e resultado:** leitura estática dos arquivos e comparação textual de funções, classes, variáveis globais e mensagens do protocolo Odontologia. Não houve execução da aplicação; portanto, os resultados não comprovam equivalência funcional nem ausência de regressões.
+- **Pendências:** a Etapa 6 deverá consolidar as descobertas das Etapas 1 a 5 em matriz de risco e arquitetura-alvo, definindo limites de módulos, contratos a preservar, sequência de mudanças pequenas, testes e reversão.
+- **Próxima etapa sugerida:** Etapa 6 — Matriz de risco e arquitetura-alvo. Iniciar somente mediante autorização expressa de Artur.
