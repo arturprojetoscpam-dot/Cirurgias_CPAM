@@ -869,3 +869,52 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Limite do registro:** a aprovação geral do responsável é preservada como evidência de validação manual; os cenários sem resultado individual continuam sem classificação detalhada.
 
 **Próxima etapa:** Etapa 8 — iniciar a reorganização gradual, começando pela identificação e delimitação de um primeiro recorte pequeno, isolado e de baixo risco. Nenhuma alteração funcional está autorizada além do escopo que vier a ser definido e verificado nessa etapa.
+
+
+### 8.8. Etapa 8 — Primeiro recorte de reorganização (CSS da programação da Regulação)
+
+**Data:** 24/12/2026  
+**Objetivo:** iniciar a reorganização com uma extração pequena de CSS de escopo local, preservando o HTML visual e a ordem da cascata.
+
+#### 1. Escopo executado
+
+- Extraídos dois blocos de estilo consecutivos que tratavam dos campos/contêineres da programação cirúrgica da Regulação: `#regularDataPrevista`, `#regularObservacao` e `#regularResumoAgendaProcedimento`.
+- Criado o arquivo `styles/regulacao-data.css`.
+- No `index.html`, os dois blocos inline foram substituídos por uma referência ao novo arquivo CSS, posicionada no mesmo ponto da sequência original, antes dos estilos seguintes da agenda.
+- As declarações foram preservadas; não houve consolidação de seletores nem alteração intencional de valores, prioridades ou breakpoints.
+
+#### 2. Justificativa do recorte
+
+- As regras usam identificadores locais da programação da Regulação.
+- Os blocos são pequenos e consecutivos, sem regras de autenticação, navegação global, modal, prontuário ou impressão.
+- O recorte evita mexer no grande bloco global e nos estilos do login, que têm sobreposições e histórico de ajustes.
+- A referência externa foi colocada no lugar dos blocos originais para preservar sua ordem relativa na cascata.
+
+#### 3. Arquivos alterados
+
+- `index.html`: substituição dos dois blocos inline por `<link rel="stylesheet" href="/styles/regulacao-data.css">`.
+- `styles/regulacao-data.css`: novo arquivo com as regras extraídas.
+- `MAPEAMENTO.md`: registro desta etapa.
+
+#### 4. Verificações realizadas
+
+- Conferido que os dois blocos de origem são consecutivos e antecedem os demais refinamentos do seletor de data da Regulação.
+- Conferido que a nova referência aparece uma única vez no ponto da substituição.
+- O conteúdo das declarações foi mantido, removendo apenas as tags `<style>` e espaços externos.
+- Não foi executado build, teste automatizado, navegador, inspeção de rede ou comparação visual nesta alteração.
+- A extração requer confirmação no navegador para validar carregamento do arquivo, cascata final, responsividade e ausência de FOUC.
+
+#### 5. Limites e riscos remanescentes
+
+- Uma folha externa pode apresentar comportamento de carregamento diferente de CSS inline, embora a referência tenha sido colocada na mesma posição do documento.
+- A validação estática não comprova que a folha será servida corretamente em produção nem que a cascata computada ficará idêntica em todos os estados.
+- Não foram alterados regras de negócio, eventos, HTML dos controles, consultas, permissões, dados ou integrações.
+- Se a tela de programação da Regulação apresentar diferença, a reversão é simples: restaurar os dois blocos inline e remover a referência/arquivo novo.
+
+#### 6. Resultado e próxima etapa
+
+**Feito:** primeira extração localizada de CSS, mantendo as declarações originais e a posição da folha na sequência do documento.
+
+**Não feito:** nenhuma mudança em JavaScript, navegação, autenticação, Supabase, VITAI/SISREG, documentos, banco ou dados; nenhum teste funcional ou visual.
+
+**Próxima etapa sugerida:** validar a tela de programação da Regulação em desktop e mobile. Somente após essa confirmação, escolher o próximo recorte. Não avançar para extrações maiores nem para refatoração JavaScript antes dessa validação.

@@ -1,0 +1,7 @@
+/* Refinamento visual restrito à programação cirúrgica da Regulação */
+#appShell #regularDataPrevista{border:1px solid #cbd5e1!important;border-radius:12px!important;background:#fff!important;color:#0f172a!important;min-width:0!important;max-width:100%!important;white-space:nowrap!important;font-family:'Inter',sans-serif!important;font-variant-numeric:tabular-nums!important;}
+#appShell #regularObservacao{border:1px solid #d1d5db!important;border-radius:12px!important;padding:12px 14px!important;min-height:104px!important;line-height:1.55!important;}
+#appShell #regularResumoAgendaProcedimento{border-color:#e2e8f0!important;}
+
+/* Alinhamento da data e campos da programação cirúrgica */
+#appShell #regularDataPrevista{text-align:center!important;text-align-last:center!important;}
