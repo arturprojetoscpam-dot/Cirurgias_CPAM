@@ -52,7 +52,7 @@ Checklist:
 - [x] Registrar o commit-base observado.
 - [ ] Registrar inventário completo e atualizado de arquivos por função.
 
-**Situação:** reconhecimento inicial realizado; inventário detalhado ainda pendente.
+**Situação:** reconhecimento inicial realizado. Inventário estrutural registrado na seção de execução de 2026-12-24.
 
 ### Etapa 1 — Inventário estrutural completo
 
@@ -67,6 +67,8 @@ Investigar:
 
 **Entregável:** árvore comentada do repositório, distinguindo arquivos ativos, históricos, auxiliares e ainda não classificados.
 
+**Situação:** concluída por análise estática em 2026-12-24. Ver registro detalhado ao final deste documento.
+
 ### Etapa 2 — Mapa de inicialização, rotas e navegação
 
 **Objetivo:** entender como o sistema inicia e como cada tela é aberta.
@@ -79,6 +81,8 @@ Investigar:
 - Eventos globais e dependências da navegação.
 
 **Entregável:** diagrama textual do ciclo de inicialização e tabela de rotas/telas com seus pontos de entrada.
+
+**Situação:** concluída por análise estática em 2026-12-24. Ver registro detalhado ao final deste documento.
 
 ### Etapa 3 — Mapa de JavaScript e estado compartilhado
 
@@ -188,6 +192,96 @@ Uma etapa só pode ser marcada como concluída quando:
 
 ## 7. Próximo passo
 
-**Próxima etapa sugerida: Etapa 1 — Inventário estrutural completo.**
+**Próxima etapa sugerida: Etapa 3 — Mapa de JavaScript e estado compartilhado.**
 
 Aguardar solicitação de Artur antes de iniciar. Até lá, não realizar alterações no código funcional, configurações, banco de dados ou publicação.
+
+
+---
+
+## 8. Registros de execução
+
+### 8.1. Etapa 1 — Inventário estrutural completo (2026-12-24)
+
+- **Etapa:** 1 — concluída por análise estática.
+- **Escopo analisado:** árvore completa da branch `main`, arquivos centrais, configuração de build/publicação/cache, módulos separados, funções Supabase e migrations.
+- **Arquivos e referências consultados:** árvore Git recursiva; `index.html`; `assets/app-main.20261216.v6.js`; `AGENTS.md`; `README.md`; `package.json`; `vercel.json`; `tailwind.config.cjs`; workflow `.github/workflows/tailwind-preview.yml`; `integracao-timed-local/README.md`; arquivos de módulos e árvore `supabase/`.
+- **Referência Git consultada:** `main`, HEAD `d6ee2268e8c8c8357cd19a792536382be6d53928` antes deste registro documental.
+- **Descobertas confirmadas:**
+  - Árvore com 126 entradas: 14 diretórios e 112 arquivos.
+  - `index.html` com 1.024.147 caracteres; bundle principal `assets/app-main.20261216.v6.js` com 792.787 caracteres.
+  - O HTML referencia o bundle v6 e `/assets/tailwind.generated.css`; o CSS Tailwind é gerado no build.
+  - Existem sete módulos JavaScript clínicos separados, quatro folhas CSS clínicas carregadas pelo mecanismo de módulos e cinco Edge Functions.
+  - A pasta `supabase/migrations/` contém 53 migrations.
+  - Foram confirmados dois pares de blobs idênticos: `SUS.png`/`SUSlogo.png` e `assets/app-main.20261216.js`/`assets/app-main.20261216.v2.js`.
+  - `vercel.json` define rewrite geral para `index.html`, build por npm e cache imutável explícito para bundles v2 e v3. A entrada HTML atual referencia v6.
+- **Hipóteses ainda não confirmadas:** alguns modelos HTML, imagens e bundles históricos podem ser utilizados por fluxos indiretos. Não foram classificados como descartáveis.
+- **Riscos identificados:** concentração de HTML/CSS/JS em `index.html`; bundle principal extenso; módulos carregados por mecanismo compartilhado; múltiplas versões históricas e regras de cache não alinhadas nominalmente com o bundle atual.
+- **O que não foi feito:** nenhuma alteração em código, configuração, banco, migrations, Edge Functions ou recursos; nenhum arquivo removido ou renomeado; nenhum build, teste de navegador ou deploy.
+- **Testes/verificações executados e resultado:** leitura da árvore Git e dos arquivos. Análise estática apenas; não houve execução da aplicação.
+- **Pendências:** rastrear referências indiretas e confirmar a utilização real de recursos ainda não classificados nas etapas específicas.
+- **Próxima etapa sugerida:** Etapa 2 — mapa de inicialização, rotas e navegação.
+
+### 8.2. Etapa 2 — Mapa de inicialização, rotas e navegação (2026-12-24)
+
+- **Etapa:** 2 — concluída por análise estática.
+- **Escopo analisado:** ordem de scripts no HTML, bootstrap do bundle, restauração de sessão, validação de perfil, resolução de rotas, histórico do navegador, navegação entre seções e carregamento de módulos clínicos.
+- **Arquivos e referências consultados:** `index.html` (cabeçalho, blocos de scripts e permissões individuais); `assets/app-main.20261216.v6.js` (bootstrap, `ativarSessao`, `mostrarLogin`, `cpamCarregarModulosClinicos`, `definirRota`, `resolverRotaAtual`, `navegarSistema`); `vercel.json`; `AGENTS.md` (carregamento sob demanda e protocolo de rotas).
+- **Descobertas confirmadas — ciclo de inicialização:**
+  1. O navegador recebe `index.html`; o Vercel reescreve caminhos não atendidos por arquivos para a entrada HTML.
+  2. O HTML carrega Tailwind compilado, o cliente Supabase JS externo e, em seguida, os blocos de script na ordem declarada.
+  3. O bundle principal v6 é carregado antes de seis blocos inline subsequentes; esses blocos também declaram funções e estado global, inclusive dados da Regulação e permissões individuais.
+  4. No evento `DOMContentLoaded`, o bundle registra `onAuthStateChange`, trata eventos de sessão, recuperação de senha e logout, e chama `supabaseClient.auth.getSession()` para restaurar a sessão inicial.
+  5. As rotas públicas `/cadastro` e `/cadastro/confirmado` são exibidas antes da conclusão da consulta da sessão. Tokens de definição de senha e recuperação têm tratamento próprio.
+  6. Para sessão autenticada, `ativarSessao` consulta `user_profiles`, verifica perfil ativo, carrega acesso Gastro e permissões individuais, prepara o shell e então chama `resolverRotaAtual()`.
+  7. Sem sessão válida, o fluxo mostra o login. O callback de autenticação também reage a login, recuperação de senha e logout.
+- **Descobertas confirmadas — roteamento e histórico:**
+  - `caminhoAtual()` utiliza `location.pathname`; remove a barra final, exceto na raiz.
+  - `definirRota()` utiliza `history.pushState` ou `history.replaceState`, mantendo metadados como rota anterior.
+  - `resolverRotaAtual()` interpreta a URL e encaminha para `navegarSistema()` ou para fluxos específicos de prontuário, cirurgia, Odontologia, APAC, checklist e Gastro.
+  - O evento global `popstate` chama novamente `resolverRotaAtual()`, permitindo tratar Voltar/Avançar do navegador.
+  - Não foi encontrado listener `hashchange` no bundle analisado; há apenas tratamento de compatibilidade para um formato legado `#/pacientes/novo`.
+  - O `vercel.json` contém rewrite geral para `index.html`, necessário para que rotas internas possam abrir diretamente no servidor.
+- **Rotas/telas identificadas — áreas principais:**
+
+| Área | Rotas reconhecidas |
+|---|---|
+| Autenticação | `/`, `/login`, `/cadastro`, `/cadastro/confirmado` |
+| Início | `/inicio` |
+| Pesquisa e pacientes | `/pesquisar-paciente`, `/pacientes`, `/pacientes/novo`, `/pacientes/:id`, `/pacientes/:id/editar`, `/pacientes/id/:id`, legado `/prontuariopacientes/:id` |
+| Cirurgias e Bloco | `/pacientes-agendados-hoje`, `/mapa-cirurgico`, `/pendencias-bloco`, `/agendamentos-eletivos`, `/cirurgias/:id`, `/cirurgias/:id/editar`, `/cirurgias/:id/finalizacao`, `/cirurgias/:id/confirmacao`, `/cirurgias/:id/checklist` |
+| Regulação | `/regular-cirurgia`, `/pacientes-regulados`, `/cirurgias/agendamento/:id`, `/pendenciarespostabloco/:id`, `/pacientes/novo/cirurgia-urgencia`, `/pacientes/id/:id/cirurgias/nova`, `/pacientes/id/:id/cirurgias/nova-urgencia` |
+| Biópsias | `/controle-biopsias`, `/cirurgias/:id/laudo-apac` |
+| Prontuário clínico | `/pacientes/id/:id/odontologia`, `/pacientes/id/:id/odontologia/imprimir/:registroId`, `/pacientes/id/:id/laudo-apac` |
+| Gastroenterologia | `/gastroenterologia`, `/gastroenterologia/pacientes`, `/gastroenterologia/prontuario/:id` |
+| Gestão e apoio | `/uti`, `/agenda-procedimentos`, `/cancelamentos`, `/dashboards`, `/auditoria`, `/usuarios`, `/usuarios/novo`, `/vinculos-profissionais`, `/profissionais` |
+
+  **Nota:** a tabela agrupa padrões de rota observados no código; não representa teste funcional de cada URL. Algumas rotas são tratadas por expressões regulares e outras por um mapa de destinos.
+- **Descobertas confirmadas — navegação e montagem:**
+  - `navegarSistema(destino)` centraliza a troca de seções: oculta um conjunto amplo de seções, revela a seção do destino, aplica verificações de permissão, atualiza o item ativo do menu, fecha a sidebar e restaura ou redefine a rolagem.
+  - O mapa `rotasDestino` converte destinos internos em URLs. Acesso Rápido possui caminho próprio: chama a navegação e atualiza o histórico diretamente.
+  - A navegação combina controle de rota, visibilidade por classes/estilo inline, permissões e inicialização de dados. Portanto, não é apenas um roteador isolado.
+  - A inicialização de algumas telas usa `cpamTelasExecutarUmaVez`, com cache em memória por usuário. Há telas que consultam novamente ao entrar, mesmo quando outras usam inicialização única.
+  - O prontuário e as rotas de documentos usam consultas assíncronas; verificadores de rota/request ID são usados em Odontologia e APAC para impedir que uma resposta atrasada renderize conteúdo depois da saída da rota.
+- **Carregamento sob demanda confirmado:**
+  - `cpamCarregarModulosClinicos()` injeta quatro folhas CSS e carrega sequencialmente sete scripts clínicos, marcando scripts carregados e mantendo uma Promise compartilhada.
+  - O caminho observado em `navegarSistema` dispara esse carregamento ao entrar em `controleBiopsias` ou `pendenciasBloco`, se os módulos ainda não estiverem carregados.
+  - Rotas específicas de Odontologia, APAC e checklist também garantem a disponibilidade do módulo necessário antes de abrir a funcionalidade.
+  - O código documenta a regra de não bloquear login e Acesso Rápido com módulos clínicos.
+- **Permissões e segurança de navegação:**
+  - O HTML inline define o catálogo `CPAM_MODULOS_PERMISSAO`, funções de capacidade e overrides individuais.
+  - O bundle consulta `cpamModuloPorDestino` e `cpamTemModulo` para validar o destino; também há verificações adicionais por função/perfil e acesso Gastro.
+  - A visibilidade do menu não é a única barreira: `navegarSistema` e `resolverRotaAtual` também fazem verificações para destinos restritos.
+- **Hipóteses ainda não confirmadas:** a análise estática não comprova a experiência de URL direta, retorno/avanço, recarga, navegação rápida nem ausência de flash de seções no navegador. Também não foi percorrido todo o grafo de chamadas dos scripts inline e módulos.
+- **Riscos identificados:**
+  1. Alto acoplamento entre `resolverRotaAtual`, `navegarSistema`, `definirRota` e manipulação direta de visibilidade das seções.
+  2. Dependência de ordem entre bundle principal e scripts inline globais no HTML.
+  3. Estado global e cache de inicialização/rolagem por usuário atravessam telas.
+  4. Rotas com carregamentos assíncronos exigem invalidação de tarefas quando o usuário navega para outro destino.
+  5. Acesso Rápido atualiza histórico por caminho distinto do roteador principal.
+  6. Permissões estão divididas entre perfil, capacidades, overrides individuais, acesso Gastro e verificações no roteador.
+- **O que não foi feito:** nenhuma alteração funcional, nenhuma alteração de rotas, listeners, permissões ou carregadores; nenhum acesso a dados de pacientes; nenhum teste no navegador, build ou deploy.
+- **Testes/verificações executados e resultado:** leitura estática dos arquivos e extração de referências. Não foram executados testes automatizados nem navegação real.
+- **Pendências:** aprofundar na Etapa 3 as variáveis globais, contratos de função, estado do prontuário, eventos, listeners, caches e dependências entre scripts inline e módulos.
+- **Próxima etapa sugerida:** Etapa 3 — Mapa de JavaScript e estado compartilhado.
+
