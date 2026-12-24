@@ -285,3 +285,172 @@ Aguardar solicitação de Artur antes de iniciar. Até lá, não realizar altera
 - **Pendências:** aprofundar na Etapa 3 as variáveis globais, contratos de função, estado do prontuário, eventos, listeners, caches e dependências entre scripts inline e módulos.
 - **Próxima etapa sugerida:** Etapa 3 — Mapa de JavaScript e estado compartilhado.
 
+
+
+## 8.3. Etapa 3 — Mapa de JavaScript e estado compartilhado
+
+**Situação:** análise estática concluída; nenhuma reorganização de código foi realizada.
+
+### Objetivo desta etapa
+
+Esta etapa procura explicar como o JavaScript do Cirurgias_CPAM mantém as informações necessárias para as telas funcionarem em conjunto. Em termos simples: além de saber quais páginas existem, precisamos entender de onde vêm os dados, onde ficam guardados enquanto o usuário navega e quais funções uma tela utiliza para conversar com outra.
+
+O objetivo é reduzir o risco de que uma futura separação ou reorganização de arquivos provoque perda de contexto, carregamento incorreto, acesso indevido ou falha em uma funcionalidade que hoje depende de outra.
+
+### 1. Visão geral: como o JavaScript está organizado
+
+A análise encontrou três camadas que trabalham em conjunto:
+
+1. **Bundle principal — `assets/app-main.20261216.v6.js`:** concentra autenticação, sessão, navegação, roteamento, controle de telas, carregamento de módulos e diversas funcionalidades do sistema.
+2. **Scripts inline do `index.html`:** complementam o bundle com declarações globais, permissões e lógica de áreas como Regulação. Isso significa que parte do comportamento do sistema não está em um arquivo JavaScript externo.
+3. **Módulos clínicos carregados sob demanda:** sete arquivos JavaScript são carregados pelo mecanismo `cpamCarregarModulosClinicos()`. Eles não são totalmente independentes: reutilizam dados, funções e serviços que já existem na aplicação principal.
+
+**Por que isso importa:** mover uma função para outro arquivo não é uma operação puramente visual. Antes é necessário identificar quem a chama, quais variáveis ela lê ou altera e em que momento essas dependências já estão disponíveis.
+
+### 2. Estado compartilhado: informações que atravessam telas
+
+O projeto mantém variáveis em escopo global e outras em escopos funcionais. Entre os estados identificados no código estão:
+
+| Variável ou grupo | O que representa | Por que deve ser preservado |
+|---|---|---|
+| `usuarioAtual` | Usuário autenticado na sessão atual. | É utilizado para identificar quem está operando o sistema e para relacionar ações ao usuário. |
+| `perfilAtual` | Perfil carregado de `user_profiles`, incluindo função e situação de acesso. | Participa das decisões de acesso e da apresentação de elementos da interface. |
+| `todosRegistros` e `registrosFiltrados` | Coleções de registros utilizadas por telas e filtros. | Alterações na forma de carregar ou limpar essas coleções podem afetar listagens e resultados. |
+| `pacienteHistoricoAtual` | Contexto do paciente aberto no prontuário/histórico. | Documentos e telas clínicas podem depender de qual paciente está selecionado. |
+| `pacienteModalAtual` | Contexto do paciente em fluxos de modal, cadastro ou edição. | Evita misturar o paciente de uma operação com o de outra. |
+| `regularPacienteAtual` | Paciente atualmente selecionado na Regulação. | Sustenta a continuidade do preenchimento e da confirmação na área de Regulação. |
+| `agendaEletivaRequestToken` | Controle de requisições da agenda eletiva. | Ajuda a distinguir solicitações e evitar que respostas antigas substituam resultados mais recentes. |
+| `sisregConsultaController` e estados relacionados | Controle de uma consulta SISREG em andamento e de sua interface. | Permite cancelar a busca ao sair da tela e restaurar os controles correspondentes. |
+| `cpamTelasInicializadas`, `cpamScrollTelas` e estados associados | Cache de inicialização e posição de rolagem das telas. | Mantêm o comportamento de retorno às telas e evitam inicializações repetidas em determinados fluxos. |
+
+A tabela apresenta exemplos relevantes identificados, não um inventário exaustivo de todas as variáveis do repositório.
+
+#### Relação entre usuário, perfil e permissões
+
+O fluxo de sessão observado em `ativarSessao(usuario)`:
+
+1. recebe o usuário autenticado pelo Supabase Auth;
+2. consulta o registro correspondente em `user_profiles`;
+3. verifica se o perfil existe e está ativo;
+4. atribui `usuarioAtual` e `perfilAtual`;
+5. atualiza o acesso à Gastroenterologia e carrega permissões individuais;
+6. prepara a interface e encaminha para a rota solicitada.
+
+O perfil e as permissões não são a mesma coisa: o perfil informa a função geral do usuário, enquanto outras verificações complementam o acesso a módulos e capacidades. Uma futura reorganização deve preservar essa composição, sem substituir as verificações existentes por simples ocultação de botões.
+
+#### Limpeza de estado ao sair da sessão
+
+Foi identificado que o fluxo de retorno ao login limpa dados e controles como usuário, perfil, registros carregados, cache de telas e controle de sessão. Essa limpeza é importante para evitar que informações de uma sessão permaneçam disponíveis visualmente após logout ou troca de usuário.
+
+**Risco:** alterar a limpeza sem conhecer todos os consumidores pode deixar dados antigos na tela ou apagar um contexto ainda necessário em uma navegação válida.
+
+### 3. Dependências entre o bundle principal e os módulos clínicos
+
+O carregador `cpamCarregarModulosClinicos()`, localizado no bundle principal, é responsável por preparar recursos clínicos:
+
+- injeta quatro folhas de estilo;
+- carrega sete scripts em sequência;
+- registra os scripts carregados em `window.__cpamScriptsClinicos`;
+- mantém uma Promise compartilhada para evitar carregamentos concorrentes duplicados;
+- verifica ao final se a função de abertura do módulo APAC foi registrada.
+
+Os sete scripts observados são:
+
+| Arquivo | Área | Observação de integração |
+|---|---|---|
+| `evolucao-medica.js` | Evolução médica | Integra o prontuário e os serviços compartilhados da aplicação. |
+| `checklist-cirurgia-segura.js` | Checklist cirúrgico | É aberto por fluxo próprio de cirurgia e depende da infraestrutura de navegação e dados do sistema. |
+| `laudo-internacao.js` | Laudo de internação | Utiliza o contexto clínico e os recursos de documento da aplicação. |
+| `laudo-apac.js` | Laudo APAC | Relaciona paciente, cirurgia, permissões e fluxo de emissão do documento. |
+| `receituario-medico.js` | Receituário | Integra paciente, profissional e recursos compartilhados do sistema. |
+| `controle-biopsias.js` | Controle de biópsias | Integra listagens, navegação, permissões e operações no Supabase. |
+| `odontologia.js` | Odontologia | Possui comunicação adicional com formulário carregado em iframe. |
+
+A tabela descreve o papel funcional e as relações identificadas na leitura estática; não deve ser interpretada como contrato completo de cada função exportada.
+
+#### Atenção especial à Odontologia
+
+Foi identificado um mecanismo de comunicação entre a aplicação e o formulário de Odontologia por meio de iframe e mensagens `postMessage`. Esse mecanismo é uma dependência de integração própria. Se o módulo, sua rota ou o formulário forem movidos, será necessário preservar a origem autorizada das mensagens, o formato dos dados trocados e o momento em que o contexto do paciente é disponibilizado.
+
+Não foi realizado teste de ponta a ponta dessa comunicação nesta etapa.
+
+### 4. Eventos, navegação e ciclo de vida das telas
+
+O sistema combina eventos do navegador, funções globais e ações de navegação:
+
+- o fluxo de autenticação reage às mudanças de sessão;
+- o evento `popstate` solicita nova resolução da rota quando o usuário usa Voltar ou Avançar;
+- `definirRota()` atualiza o histórico com `pushState` ou `replaceState`;
+- `resolverRotaAtual()` identifica a rota e encaminha para o fluxo adequado;
+- `navegarSistema()` troca a seção visível, verifica permissões e inicia ou atualiza os dados da tela.
+
+A navegação, portanto, também controla o ciclo de vida de partes da aplicação. Não basta trocar a URL: algumas telas precisam ser inicializadas, outras precisam atualizar dados, e algumas precisam cancelar operações iniciadas antes da mudança de rota.
+
+### 5. Carregamentos assíncronos, cancelamento e cache
+
+Foram encontrados mecanismos que ajudam a controlar tarefas que não terminam imediatamente:
+
+- **Promise compartilhada no carregador clínico:** evita que várias solicitações simultâneas iniciem carregamentos duplicados dos módulos.
+- **Tokens de requisição:** permitem distinguir solicitações, como na agenda eletiva, para reduzir o risco de respostas antigas sobrescreverem resultados recentes.
+- **AbortController na consulta SISREG:** o código observado cancela a consulta em andamento ao sair da Regulação e restaura o botão e os campos da busca.
+- **Controle de rota/request ID em fluxos específicos:** Odontologia e APAC possuem verificações para impedir que uma resposta atrasada atualize uma tela depois que o usuário já mudou de rota.
+- **Cache de inicialização por usuário:** `cpamTelasExecutarUmaVez` e estruturas relacionadas evitam repetir determinadas inicializações. Outras telas foram explicitamente configuradas para consultar novamente ao entrar.
+
+Esses mecanismos têm finalidades diferentes e não devem ser substituídos por uma solução única sem testes. Cancelar uma consulta, ignorar uma resposta antiga e reutilizar uma inicialização já concluída são comportamentos distintos.
+
+### 6. Integrações com Supabase, VITAI e SISREG
+
+#### Supabase
+
+O cliente Supabase é compartilhado pela aplicação. A autenticação e a leitura de perfil participam da entrada no sistema; os módulos e telas também realizam operações de dados conforme suas responsabilidades.
+
+A análise desta etapa identificou referências a tabelas e chamadas no código, mas não pretendeu auditar políticas RLS, estrutura completa do banco ou conteúdo de registros. Esses itens permanecem fora do escopo.
+
+#### VITAI e SISREG
+
+As integrações identificadas utilizam as Edge Functions do projeto, mantendo a comunicação externa mediada pelo backend:
+
+- VITAI: integração associada à Edge Function `vitai-direct`;
+- SISREG: integração associada à Edge Function `sisreg-direct`.
+
+Também foram encontrados controles de interface para estados de conexão e para operações em andamento.
+
+**Ponto de atenção sobre verificações automáticas:** a leitura estática identificou verificações de status acionadas em determinados eventos de interface, como a entrada em Regulação para o SISREG e o fluxo de cadastro relacionado ao VITAI. Também existem atualizações de progresso durante uma operação iniciada pelo usuário. Isso deve ser distinguido de polling permanente: a presença de um temporizador de progresso não prova, por si só, que há consultas contínuas ao serviço externo. A frequência e o comportamento real precisam ser confirmados por leitura específica dos trechos de integração e, se autorizado, por testes controlados.
+
+Nenhuma chamada externa foi executada para esta etapa e nenhuma Edge Function foi alterada.
+
+### 7. Riscos consolidados desta etapa
+
+| Risco | Por que merece atenção | Cuidados necessários antes de reorganizar |
+|---|---|---|
+| Estado global compartilhado | Uma tela pode depender de variável definida ou atualizada em outro ponto. | Mapear leitores, escritores e momento de inicialização de cada estado. |
+| Ordem de carregamento | O bundle, os scripts inline e os módulos têm dependências temporais. | Preservar a ordem e validar disponibilidade das funções antes de abrir telas. |
+| Contexto do paciente | Prontuário e documentos compartilham a identificação do paciente. | Rastrear a origem do identificador e impedir mistura de contextos. |
+| Permissões em camadas | Perfil, capacidades, overrides e acessos específicos participam da autorização. | Não reduzir permissões a controles visuais ou a uma única condição. |
+| Respostas assíncronas atrasadas | Uma resposta pode chegar após a navegação para outra tela. | Preservar cancelamento, tokens e validações de rota. |
+| Cache por usuário | Cache incorreto pode reaproveitar dados de outra sessão ou impedir atualização necessária. | Validar limpeza no logout, troca de usuário e reentrada na tela. |
+| Comunicação por iframe | Odontologia depende de mensagens entre contextos. | Preservar validação de origem, contrato das mensagens e contexto do paciente. |
+| Integrações externas | VITAI/SISREG têm regras próprias de acionamento e autenticação. | Não introduzir polling ou chamadas automáticas adicionais; manter as Edge Functions como camada de integração. |
+
+### 8. O que foi feito, o que não foi e limites da conclusão
+
+**Feito nesta etapa:**
+- leitura do `AGENTS.md`, do bundle principal, dos scripts clínicos e de trechos relevantes do `index.html`;
+- identificação de estados compartilhados, fluxo de sessão, carregador clínico, mecanismos de navegação e exemplos de controle assíncrono;
+- registro das relações arquiteturais e dos riscos em linguagem explicativa.
+
+**Não foi feito:**
+- nenhuma edição de JavaScript, HTML, CSS ou configuração;
+- nenhuma alteração de banco, RLS, migration ou Edge Function;
+- nenhuma chamada real ao VITAI ou SISREG;
+- nenhuma leitura ou alteração de dados de pacientes;
+- nenhum build, teste automatizado ou validação funcional no navegador;
+- nenhuma remoção, movimentação ou renomeação de arquivo.
+
+**Limite da análise:** este é um mapa arquitetural estático e orientativo. A lista de estados e dependências é representativa, não um grafo completo de todas as referências do projeto. Para uma futura reorganização, os contratos de cada módulo e os fluxos críticos deverão ser aprofundados antes de qualquer mudança.
+
+### 9. Critério de conclusão e próxima etapa
+
+A Etapa 3 está concluída como mapeamento estático: os principais grupos de estado compartilhado, dependências entre camadas, carregamento clínico, ciclo de vida das telas e riscos de integração foram documentados.
+
+**Próxima etapa sugerida:** Etapa 4 — Mapa de CSS e identidade visual. Nela, o trabalho será identificar folhas de estilo, CSS inline, estilos globais e escopos por tela, registrando sobreposições e riscos de impacto visual. Nenhuma alteração de estilo será feita sem autorização específica.
