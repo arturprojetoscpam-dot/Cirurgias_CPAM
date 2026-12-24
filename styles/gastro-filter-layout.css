@@ -1,0 +1,18 @@
+/* Duas linhas independentes de filtros: principais e complementares. */
+#appShell #gastroPainelPrincipal .gastro-filters-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+  min-width:0!important;
+}
+#appShell #gastroPainelPrincipal .gastro-filter-row{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+  min-width:0!important;
+}
+#appShell #gastroPainelPrincipal .gastro-filter-row>label{min-width:0!important;max-width:100%!important;}
+@media(min-width:640px){
+  #appShell #gastroPainelPrincipal .gastro-filter-primary{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+  #appShell #gastroPainelPrincipal .gastro-filter-secondary{grid-template-columns:minmax(0,1fr) minmax(220px,.42fr)!important;}
+}

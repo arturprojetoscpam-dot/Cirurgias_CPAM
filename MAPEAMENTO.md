@@ -973,3 +973,58 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Pendente:** conferir o histórico de cirurgias vinculadas em desktop e mobile, observando a coluna de data e a apresentação dos demais campos. A confirmação do recorte anterior não substitui esta validação.
 
 **Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Não iniciar refatoração JavaScript ou consolidação de estilos compartilhados nesta fase.
+
+
+**Validação manual informada após a publicação:**
+
+- Em 24/12/2026, após conferir o histórico de cirurgias vinculadas, o responsável informou que o resultado estava perfeito e autorizou a continuidade.
+- Registro classificado como confirmação manual do responsável; não representa teste automatizado nem inspeção independente do agente.
+
+
+### 8.10. Etapa 8 — Terceiro recorte de reorganização (CSS do layout dos filtros da Gastroenterologia)
+
+**Data:** 24/12/2026  
+**Objetivo:** extrair um bloco pequeno de apresentação, limitado ao painel principal de filtros da Gastroenterologia.
+
+#### 1. Escopo executado
+
+- Extraído o bloco inline identificado como `gastro-filter-layout-fix`, com três regras principais e duas regras dentro de uma media query.
+- Criado o arquivo `styles/gastro-filter-layout.css`.
+- No `index.html`, substituído somente o bloco `<style>` pela referência externa, no mesmo ponto da sequência de estilos.
+- Preservados seletores, propriedades, valores, prioridades, breakpoint de 640px e ordem das declarações.
+
+#### 2. Justificativa e dependências verificadas
+
+- Todos os seletores estão ancorados em `#appShell #gastroPainelPrincipal`; o escopo não é global.
+- A inspeção do bundle principal confirmou que `gastroPainelPrincipal` participa do fluxo de exibição/carregamento da Gastroenterologia.
+- As classes de layout são aplicadas na estrutura de filtros presente no HTML; não foi necessário alterar JavaScript nem a montagem dos filtros.
+- A folha permanece na posição original relativa aos estilos seguintes, preservando a ordem da cascata.
+
+#### 3. Arquivos alterados
+
+- `index.html`: referência a `/styles/gastro-filter-layout.css` no lugar do bloco inline.
+- `styles/gastro-filter-layout.css`: novo arquivo com as regras originais.
+- `MAPEAMENTO.md`: registro deste recorte e da validação manual informada para o recorte anterior.
+
+#### 4. Verificações estáticas realizadas
+
+- Confirmado que o bloco no repositório corresponde ao conteúdo inspecionado antes da alteração.
+- Confirmado que a referência aparece uma única vez e ocupa a posição do bloco original.
+- Confirmado que as regras e a media query foram preservadas.
+- Confirmado que os seletores estão limitados ao painel principal da Gastroenterologia.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador nesta alteração.
+
+#### 5. Limites e riscos remanescentes
+
+- A análise estática não comprova a entrega HTTP da folha externa nem a equivalência da cascata computada em todos os estados da tela.
+- A extração precisa de conferência visual no painel da Gastroenterologia em desktop e mobile, especialmente a disposição dos filtros antes e depois do breakpoint de 640px.
+- Não foram alterados scripts, regras de atendimento, dados, consultas, persistência, permissões, banco, migrations, RLS, Edge Functions ou integrações.
+- Reversão: restaurar o bloco inline original no mesmo ponto e remover a referência e o arquivo criado.
+
+#### 6. Resultado e próxima validação
+
+**Feito:** terceiro recorte pequeno de CSS extraído, restrito à apresentação dos filtros da Gastroenterologia.
+
+**Pendente:** conferir a tela de Gastroenterologia em desktop e mobile, incluindo a organização dos filtros e os campos complementares. A validação dos recortes anteriores não substitui esta conferência.
+
+**Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração.
