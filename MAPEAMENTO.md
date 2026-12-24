@@ -858,6 +858,14 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 - inspeção do `package.json` e da árvore versionada para identificar os recursos de build/teste presentes;
 - definição de estratégia, matriz de cenários, prioridades, resultados esperados e critérios de aprovação.
 
-**Não feito:** execução dos cenários da matriz. Todos permanecem **Não executados** até que sejam testados em ambiente apropriado.
+**Validação manual informada pelo responsável (24/12/2026):**
 
-**Próxima etapa sugerida:** revisar a matriz com o responsável pelo sistema e executar a validação controlada antes de iniciar qualquer reorganização funcional. A Etapa 8 não está autorizada por este registro e exige solicitação específica.
+- O responsável informou que acabou de testar o sistema e que está tudo funcionando bem.
+- Resultado registrado: **aprovado em avaliação manual geral, conforme relato do responsável**.
+- O relato confirma a avaliação prática geral feita pelo responsável, mas não discrimina cada cenário, perfil, rota, integração ou documento da matriz. Por isso, as linhas individuais da matriz não são marcadas automaticamente como aprovadas.
+- Não foram apresentados nesta conversa registros de teste, capturas, passos individuais ou resultados separados por cenário.
+- Esta atualização não representa execução de testes automatizados, build adicional ou validação independente pelo agente.
+
+**Limite do registro:** a aprovação geral do responsável é preservada como evidência de validação manual; os cenários sem resultado individual continuam sem classificação detalhada.
+
+**Próxima etapa:** Etapa 8 — iniciar a reorganização gradual, começando pela identificação e delimitação de um primeiro recorte pequeno, isolado e de baixo risco. Nenhuma alteração funcional está autorizada além do escopo que vier a ser definido e verificado nessa etapa.
