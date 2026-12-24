@@ -918,3 +918,58 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Não feito:** nenhuma mudança em JavaScript, navegação, autenticação, Supabase, VITAI/SISREG, documentos, banco ou dados; nenhum teste funcional ou visual.
 
 **Próxima etapa sugerida:** validar a tela de programação da Regulação em desktop e mobile. Somente após essa confirmação, escolher o próximo recorte. Não avançar para extrações maiores nem para refatoração JavaScript antes dessa validação.
+
+
+**Validação manual informada após a publicação:**
+
+- Em 24/12/2026, após conferir a tela de programação da Regulação, o responsável informou que o resultado estava perfeito naquele momento.
+- Registro classificado como confirmação manual do responsável; não representa teste automatizado nem inspeção independente do agente. Não foram fornecidas evidências ou resultados separados por dispositivo/cenário.
+
+
+### 8.9. Etapa 8 — Segundo recorte de reorganização (CSS da data no histórico de cirurgias vinculadas)
+
+**Data:** 24/12/2026  
+**Objetivo:** continuar a extração gradual com um bloco CSS muito pequeno e restrito à célula de data da tabela de cirurgias vinculadas no histórico do paciente.
+
+#### 1. Escopo executado
+
+- Extraído o bloco identificado como `cpam-cirurgias-vinculadas-title-date-tune`, com duas regras CSS.
+- Criado o arquivo `styles/historico-cirurgias-data.css`.
+- No `index.html`, o bloco inline foi substituído por uma referência ao novo arquivo, no mesmo ponto do `<head>` e da sequência original de estilos.
+- As declarações, seletores, valores, prioridades e ordem interna foram preservados; apenas as tags `<style>` foram substituídas pela referência externa.
+
+#### 2. Justificativa e dependências verificadas
+
+- Os seletores estão limitados a `#secHistoricoCirurgias #gridCirurgias td.cpam-cirurgia-data` e ao elemento `.cpam-desktop-cell` dentro dessa célula.
+- A inspeção do bundle principal confirmou que a linha da tabela é montada dinamicamente e contém as classes `cpam-cirurgia-data` e `cpam-desktop-cell`; a extração não modifica essa montagem.
+- A inspeção confirmou que o bloco está no `<head>`, imediatamente antes do bloco de CSS mobile do histórico. A referência foi mantida na mesma posição relativa.
+- O seletor não altera os demais campos, a consulta do histórico, os eventos da linha ou a navegação para detalhes.
+
+#### 3. Arquivos alterados
+
+- `index.html`: substituição do bloco inline por `<link rel="stylesheet" href="/styles/historico-cirurgias-data.css">`.
+- `styles/historico-cirurgias-data.css`: novo arquivo com as duas regras originais.
+- `MAPEAMENTO.md`: registro deste recorte e da validação manual informada para o recorte anterior.
+
+#### 4. Verificações estáticas realizadas
+
+- Confirmado que o bloco-alvo corresponde exatamente ao conteúdo inspecionado antes da alteração.
+- Confirmado que a referência nova aparece uma única vez e substitui o bloco na mesma posição.
+- Confirmado que as duas regras e seus valores foram preservados no novo arquivo.
+- Confirmado no bundle principal o uso das classes pela linha dinâmica da tabela.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador nesta alteração.
+
+#### 5. Limites e riscos remanescentes
+
+- A análise estática não comprova a entrega HTTP do novo arquivo nem a equivalência da cascata computada em todos os estados.
+- Como no recorte anterior, a extração de CSS inline para folha externa requer conferência visual no navegador, incluindo desktop e mobile.
+- Não foram alterados JavaScript, HTML estrutural da tabela, consulta, persistência, permissões, autenticação, contexto do paciente, documentos, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão simples: restaurar o bloco `<style>` original no mesmo ponto e remover a referência e o arquivo novo.
+
+#### 6. Resultado e próxima validação
+
+**Feito:** segundo recorte pequeno de CSS extraído, com escopo restrito à apresentação da data na tabela de cirurgias vinculadas.
+
+**Pendente:** conferir o histórico de cirurgias vinculadas em desktop e mobile, observando a coluna de data e a apresentação dos demais campos. A confirmação do recorte anterior não substitui esta validação.
+
+**Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Não iniciar refatoração JavaScript ou consolidação de estilos compartilhados nesta fase.
