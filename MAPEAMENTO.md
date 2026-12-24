@@ -454,3 +454,151 @@ Nenhuma chamada externa foi executada para esta etapa e nenhuma Edge Function fo
 A Etapa 3 está concluída como mapeamento estático: os principais grupos de estado compartilhado, dependências entre camadas, carregamento clínico, ciclo de vida das telas e riscos de integração foram documentados.
 
 **Próxima etapa sugerida:** Etapa 4 — Mapa de CSS e identidade visual. Nela, o trabalho será identificar folhas de estilo, CSS inline, estilos globais e escopos por tela, registrando sobreposições e riscos de impacto visual. Nenhuma alteração de estilo será feita sem autorização específica.
+
+## 8.4. Etapa 4 — Mapa de CSS e identidade visual
+
+**Objetivo:** identificar onde os estilos da aplicação estão definidos, como são carregados, quais áreas compartilham regras e quais pontos merecem cuidado antes de qualquer reorganização visual.
+
+**Escopo:** análise estática de `index.html`, das folhas CSS dos módulos clínicos, da entrada e configuração do Tailwind, do bundle principal e das configurações de build/deploy. Esta etapa não altera aparência ou comportamento.
+
+### 1. Visão geral da organização dos estilos
+
+A aplicação utiliza três camadas principais de estilos:
+
+1. **CSS incorporado ao `index.html`:** concentra estilos globais e ajustes específicos de diversas telas.
+2. **CSS dos módulos clínicos:** folhas separadas para Evolução Médica, Laudo APAC, Laudo de Internação e Odontologia. Elas são adicionadas à página pelo carregador de módulos clínicos, sob demanda.
+3. **Tailwind compilado:** a entrada `styles/tailwind.css` contém as diretivas `@tailwind base`, `@tailwind components` e `@tailwind utilities`. A compilação gera `assets/tailwind.generated.css`, referenciado pelo HTML e incluído no processo de build.
+
+Essa separação é importante: o CSS inline atende a muitas telas da aplicação, enquanto os módulos clínicos têm arquivos próprios e o Tailwind fornece a camada de utilitários compilados.
+
+### 2. Dimensão do CSS incorporado ao HTML
+
+Na versão analisada do `index.html`, foram encontrados:
+
+| Indicador | Resultado da leitura estática |
+|---|---:|
+| Blocos `<style>` | 93 |
+| Caracteres de CSS nesses blocos | 624.312 |
+| Ocorrências de `!important` | 9.647 |
+| Regras `@media` | 282 |
+| Atributos HTML `style=` | 24 |
+
+Os números representam ocorrências textuais na versão examinada; não equivalem necessariamente à quantidade de regras únicas ou de problemas.
+
+Os blocos incluem estilos de autenticação e cadastro, cabeçalho, página inicial, agenda, prontuário, cirurgias, regulação e outras telas. Há blocos com identificadores descritivos, mas também blocos sem identificador. Isso torna mais difícil localizar a origem e a finalidade de cada ajuste apenas pela leitura do HTML.
+
+**Interpretação:** o arquivo concentra muitas responsabilidades visuais. Antes de mover ou consolidar regras, será necessário identificar a tela proprietária, a ordem de precedência e os elementos realmente afetados.
+
+### 3. Repetição de seletores e prioridade
+
+Foram encontrados seletores repetidos em blocos diferentes. Exemplos observados:
+
+- `#authScreen .login-form-wrap`: 42 ocorrências;
+- `#authScreen.login-screen`: 37 ocorrências;
+- `#authScreen .login-brand`: 35 ocorrências;
+- `#authScreen .login-card`: 32 ocorrências;
+- `#appShell .cpam-date-arrow`: 22 ocorrências;
+- `#secInicio .cpam-home-card`: 16 ocorrências.
+
+Também foram contabilizadas 9.647 ocorrências de `!important` nos estilos inline. A presença de `!important` pode ser intencional para preservar ajustes específicos, mas o volume elevado indica que a cascata depende bastante de prioridades explícitas.
+
+**Risco:** remover um bloco aparentemente antigo ou repetido pode fazer reaparecer uma aparência anterior, alterar o layout em um breakpoint ou afetar uma tela que compartilha o mesmo seletor. A ordem dos blocos no HTML também é parte do comportamento visual atual.
+
+### 4. Responsividade e pontos de quebra
+
+Foram identificadas 282 ocorrências de `@media` nos blocos inline, com condições variadas para largura, altura, impressão e preferências de movimento.
+
+Entre as larguras observadas estão 359/360 px, 380/390 px, 420 px, 480 px, 520 px, 560 px, 600/620/640 px, 650/700 px, 760/767/768 px, 850/851 px, 900 px, 1023/1024 px, 1100 px e 1280 px. Também há condições combinando largura e altura, além de regras para `hover:none`, impressão e movimento reduzido.
+
+Os pontos de quebra diferentes não são automaticamente incorretos: algumas telas podem exigir adaptações específicas. Porém, sem um mapa de quais componentes usam cada faixa, uma consolidação global pode prejudicar o comportamento em celulares pequenos, tablets ou telas intermediárias.
+
+**Cuidado futuro:** validar separadamente as telas críticas em larguras pequenas, intermediárias e desktop. Não substituir todas as media queries por uma escala única sem evidência visual e funcional.
+
+### 5. Folhas de estilo dos módulos clínicos
+
+Foram localizadas quatro folhas CSS externas:
+
+| Arquivo | Tamanho aproximado | Observações |
+|---|---:|---|
+| `evolucao-medica.css` | 19,1 KB | 172 seletores identificados; possui regras responsivas próprias. |
+| `laudo-apac.css` | 6,6 KB | 55 seletores; regras responsivas até 640 px. |
+| `laudo-internacao.css` | 5,2 KB | 53 seletores; compartilha nomes de classes com APAC. |
+| `odontologia.css` | 5,0 KB | 57 seletores; regras responsivas para 900 px e 600 px. |
+
+O carregador `cpamCarregarModulosClinicos()` declara os quatro arquivos CSS e solicita seu carregamento em conjunto antes de prosseguir com a sequência de scripts clínicos.
+
+#### Sobreposição entre APAC e Internação
+
+A comparação estática encontrou 15 seletores compartilhados entre `laudo-apac.css` e `laudo-internacao.css`, incluindo `.cpam-aih-document`, `.cpam-aih-actions`, `.cpam-aih-toolbar`, `.cpam-aih-form` e estados de status.
+
+Isso não prova que exista conflito visual: os dois documentos podem compartilhar intencionalmente uma estrutura visual. Entretanto, se elementos com essas classes estiverem presentes simultaneamente, as regras podem se influenciar conforme a ordem de carregamento e a especificidade.
+
+**Cuidado futuro:** antes de renomear classes ou separar esses estilos, verificar o HTML produzido por cada módulo e testar ambos os documentos, inclusive quando alternados na mesma sessão.
+
+### 6. Tailwind e geração do arquivo compilado
+
+A entrada `styles/tailwind.css` contém as três diretivas padrão do Tailwind. A configuração `tailwind.config.cjs` define os caminhos examinados para encontrar classes, e o `package.json` contém o comando de compilação usado no build.
+
+O arquivo `assets/tailwind.generated.css` é referenciado pela aplicação, mas não aparece como arquivo versionado na árvore da branch analisada. A leitura indica que ele é gerado durante o processo de build.
+
+**Risco:** uma alteração nos caminhos de conteúdo do Tailwind, na entrada CSS ou no comando de compilação pode remover utilitários necessários do CSS gerado. A verificação adequada deve incluir o build e a conferência do artefato gerado, não apenas a leitura do arquivo-fonte.
+
+### 7. Carregamento e integração com JavaScript
+
+Os módulos clínicos têm seus CSS adicionados dinamicamente pelo carregador compartilhado. O código verifica a presença de links identificados pelo atributo `data-cpam-modulo-style`, aguarda o carregamento dos estilos e possui limite de tempo para falha.
+
+Também foram encontrados fluxos específicos que solicitam novamente a folha `laudo-apac.css` com parâmetros de versão diferentes. Isso merece conferência posterior para entender se são caminhos alternativos intencionais ou se podem resultar em carregamentos redundantes; não foi feita medição de rede nesta etapa.
+
+O ponto essencial é que os estilos não dependem somente do HTML inicial: a navegação e a inicialização dos módulos podem adicionar CSS durante a sessão.
+
+### 8. Identidade visual e diretrizes de preservação
+
+A reorganização futura deve preservar a identidade institucional CPAM já estabelecida no projeto:
+
+- predominância de verde institucional e branco;
+- aparência sóbria, sem cores neon;
+- contraste e legibilidade nos estados normal, foco, hover, selecionado e desabilitado;
+- hierarquia visual consistente entre cabeçalho, conteúdo, cartões, formulários e ações;
+- adaptação cuidadosa para celular, tablet e desktop;
+- preservação dos estilos específicos de documentos e impressão.
+
+Esta etapa não propõe uma nova identidade visual nem altera decisões de design já aprovadas. O objetivo é mapear a estrutura existente para que futuras correções sejam localizadas e previsíveis.
+
+### 9. Riscos consolidados e cuidados para a próxima fase
+
+| Risco | Por que merece atenção | Cuidado antes de qualquer mudança |
+|---|---|---|
+| CSS muito concentrado no HTML | Dificulta localizar a origem de uma regra e entender sua abrangência. | Identificar tela proprietária e dependências antes de mover blocos. |
+| Seletores repetidos | Regras posteriores podem substituir ou complementar regras anteriores. | Comparar ordem, especificidade e resultado visual antes de remover duplicações. |
+| Uso elevado de `!important` | Pode tornar ajustes novos difíceis de aplicar sem novas exceções. | Não retirar prioridades em lote; testar cada componente afetado. |
+| Breakpoints variados | Telas diferentes podem depender de faixas específicas. | Validar celular pequeno, intermediário, tablet e desktop. |
+| Classes compartilhadas entre APAC e Internação | Um documento pode receber regras destinadas ao outro. | Preservar contratos compartilhados ou criar escopos com testes dos dois módulos. |
+| CSS carregado sob demanda | A tela pode depender de uma folha que ainda não foi carregada. | Preservar espera, tratamento de falha e ordem de inicialização. |
+| Tailwind gerado no build | Utilitários podem desaparecer se o conteúdo não for detectado. | Validar a compilação e o CSS final após mudanças na configuração. |
+| Estilos específicos de impressão | Alterações de tela podem afetar documentos A4. | Testar visualização e impressão dos documentos relevantes. |
+
+### 10. O que foi feito, o que não foi e limites da conclusão
+
+**Feito nesta etapa:**
+- leitura estática do HTML e dos 93 blocos de estilo incorporados;
+- levantamento dos seletores repetidos, ocorrências de `!important` e regras responsivas;
+- leitura das quatro folhas CSS dos módulos clínicos;
+- comparação dos seletores compartilhados entre APAC e Internação;
+- conferência da entrada/configuração Tailwind e do fluxo de carregamento dos estilos;
+- registro dos riscos e dos cuidados para futuras alterações.
+
+**Não foi feito:**
+- nenhuma edição de HTML, CSS, JavaScript ou configuração;
+- nenhuma remoção, movimentação, renomeação ou consolidação de estilos;
+- nenhuma mudança no Tailwind ou no processo de build;
+- nenhum build, teste automatizado, medição de rede ou teste visual em navegador;
+- nenhuma alteração em banco, RLS, migrations, Edge Functions ou dados;
+- nenhum deploy manual.
+
+**Limite da análise:** as contagens são levantamentos estáticos da versão examinada. Elas não demonstram, isoladamente, que seletores repetidos causem defeitos, que módulos tenham conflito em execução ou que uma tela esteja visualmente incorreta. Essas conclusões exigiriam inspeção do DOM renderizado, cascata computada, rede e testes visuais em diferentes tamanhos de tela.
+
+### 11. Critério de conclusão e próxima etapa
+
+A Etapa 4 está concluída como mapeamento estático de CSS e identidade visual: foram identificadas as camadas de estilo, a concentração no HTML, as sobreposições, os breakpoints, os módulos clínicos e o fluxo de geração do Tailwind. Os riscos e os limites da análise foram registrados.
+
+**Próxima etapa sugerida:** Etapa 5 — Mapa de componentes e contratos compartilhados. O foco será identificar componentes reutilizados, estruturas HTML compartilhadas, funções de interface e contratos entre módulos, sem alterar seu funcionamento. A Etapa 5 somente começa mediante autorização específica.
