@@ -194,9 +194,9 @@ Uma etapa só pode ser marcada como concluída quando:
 
 ## 7. Próximo passo
 
-**Próxima etapa sugerida: Etapa 6 — Matriz de risco e arquitetura-alvo.**
+**Próxima etapa sugerida: Etapa 7 — Linha de base de validação.**
 
-Aguardar solicitação de Artur antes de iniciar. Até lá, não realizar alterações no código funcional, configurações, banco de dados ou publicação.
+A Etapa 6 consolidou os riscos, os contratos a preservar e a arquitetura-alvo incremental. A Etapa 7 deverá definir os cenários e critérios de regressão antes de qualquer reorganização funcional. Iniciar somente mediante solicitação expressa de Artur.
 
 
 ---
@@ -603,7 +603,7 @@ Esta etapa não propõe uma nova identidade visual nem altera decisões de desig
 
 A Etapa 4 está concluída como mapeamento estático de CSS e identidade visual: foram identificadas as camadas de estilo, a concentração no HTML, as sobreposições, os breakpoints, os módulos clínicos e o fluxo de geração do Tailwind. Os riscos e os limites da análise foram registrados.
 
-**Próxima etapa sugerida:** Etapa 6 — Matriz de risco e arquitetura-alvo. As Etapas 1 a 5 já produziram os mapas estruturais, de navegação, JavaScript/estado, CSS e componentes/contratos. A Etapa 6 deverá consolidar os riscos e propor uma sequência segura de mudanças, sem autorizar implementação automaticamente.
+**Próxima etapa sugerida:** Etapa 7 — Linha de base de validação. A Etapa 6 consolidou os riscos e propôs uma sequência segura de mudanças. A próxima etapa deverá definir como verificar a preservação do comportamento antes de qualquer implementação.
 
 
 ### 8.5. Etapa 5 — Mapa de componentes e contratos compartilhados (2026-12-24)
@@ -658,5 +658,109 @@ A Etapa 4 está concluída como mapeamento estático de CSS e identidade visual:
   - Nenhum build, teste automatizado, teste funcional no navegador, medição de rede ou teste de impressão.
   - Nenhum deploy manual.
 - **Testes/verificações executados e resultado:** leitura estática dos arquivos e comparação textual de funções, classes, variáveis globais e mensagens do protocolo Odontologia. Não houve execução da aplicação; portanto, os resultados não comprovam equivalência funcional nem ausência de regressões.
-- **Pendências:** a Etapa 6 deverá consolidar as descobertas das Etapas 1 a 5 em matriz de risco e arquitetura-alvo, definindo limites de módulos, contratos a preservar, sequência de mudanças pequenas, testes e reversão.
-- **Próxima etapa sugerida:** Etapa 6 — Matriz de risco e arquitetura-alvo. Iniciar somente mediante autorização expressa de Artur.
+- **Pendências:** a matriz consolidada, os critérios de priorização e a arquitetura-alvo foram registrados na seção 8.6. Permanecem pendentes a linha de base de validação e a confirmação prática dos fluxos no navegador.
+- **Próxima etapa sugerida:** Etapa 7 — Linha de base de validação. Iniciar somente mediante autorização expressa de Artur.
+
+
+### 8.6. Etapa 6 — Matriz de risco e arquitetura-alvo (2026-12-24)
+
+- **Etapa:** 6 — concluída como consolidação arquitetural e planejamento, com base nos levantamentos estáticos das Etapas 1 a 5.
+- **Referência Git revalidada antes do registro:** branch `main`, HEAD `756e63790cde0aa06842e4661c935ffab4e6c3d1`.
+- **Referências consultadas nesta consolidação:** `AGENTS.md`; `MAPEAMENTO.md`, seções 1 a 8.5; estado da branch `main`; status do deployment associado ao commit-base.
+- **Estado de publicação observado:** deployment `dpl_2xSTKr55ErFi4mBFf3pisrqCDqSG`, associado ao commit `756e637`, retornou estado `READY` e alvo `production`. Isso confirma a conclusão do deployment, mas não representa validação funcional em navegador.
+
+#### 1. Matriz consolidada de risco
+
+A classificação é qualitativa e deriva do acoplamento e da criticidade dos fluxos identificados. Não é uma medição estatística de incidentes nem afirma que exista defeito ativo.
+
+| Área/contrato | Probabilidade de regressão ao reorganizar | Impacto potencial | Prioridade | Proteções obrigatórias |
+|---|---|---|---|---|
+| Sessão, autenticação e permissões | Média | Muito alto: bloquear acesso ou permitir acesso indevido | Crítica | Preservar ciclo de sessão, perfil, capacidades e overrides; testar login, logout, recuperação e perfis autorizados. |
+| Identificação/contexto do paciente | Média | Muito alto: associar operação ou documento ao paciente/contexto incorreto | Crítica | Distinguir BE VITAI, prontuário ambulatorial e ID local; validar origem e destino dos identificadores em cada fluxo. |
+| Persistência e contratos Supabase | Média | Muito alto: falha ou alteração indevida de registros | Crítica | Não alterar schema, migrations, RLS ou payloads durante refatoração de frontend; testar salvar, reabrir e consultar em ambiente controlado. |
+| VITAI/SISREG e Edge Functions | Média | Muito alto: indisponibilidade ou acionamento indevido de integração | Crítica | Manter Edge Functions como fronteira; não adicionar polling; preservar autenticação, parâmetros e acionamento explícito pelo usuário. |
+| Navegação, rotas e ordem de carregamento | Alta | Alto: tela incorreta, rota inacessível ou função indisponível | Alta | Preservar URLs, histórico, ordem de scripts, carregamento sob demanda e verificações de permissão. |
+| Estado assíncrono, tokens e cache | Média/alta | Alto: resposta atrasada sobrescrever tela ou dados de sessão | Alta | Preservar cancelamentos, request IDs, validações de rota, isolamento por usuário e limpeza no logout. |
+| Documentos clínicos e impressão | Média | Alto: perda de conteúdo, salvamento, histórico ou impressão | Alta | Separar padronização visual de regras clínicas; testar pré-visualização, impressão e reabertura dos documentos afetados. |
+| CSS global, cascata e Tailwind | Alta | Alto: regressões visuais em telas não relacionadas | Alta | Não remover regras em lote; rastrear ordem/especificidade; validar CSS gerado, breakpoints, estados e impressão. |
+| Odontologia e protocolo iframe | Média | Alto: falha de contexto, estado ou impressão | Alta | Atualizar hospedeiro e iframe de forma coordenada; preservar nomes de mensagens, origem e validação da janela. |
+| Padrões visuais/componentes recorrentes | Média | Médio/alto: handlers, validações ou acessibilidade alterados | Média-alta | Abstrair somente após provar equivalência; manter variantes e handlers específicos. |
+| Bundles e arquivos históricos | Indeterminada sem rastreamento completo | Alto se um recurso ainda for referenciado | Média-alta | Não remover, renomear ou substituir sem rastrear referências diretas/indiretas e plano de reversão. |
+
+#### 2. Arquitetura-alvo por responsabilidade
+
+A proposta é organizar gradualmente as responsabilidades, sem impor uma nova tecnologia nem exigir movimentação imediata de arquivos:
+
+1. **Entrada e navegação:** HTML de entrada, bootstrap, autenticação, resolução de rotas, histórico e montagem das telas.
+2. **Contratos e serviços compartilhados:** sessão, perfil, permissões, contexto do paciente, cliente Supabase, notificações e utilitários realmente compartilhados.
+3. **Módulos funcionais:** Cirurgias, Regulação, Prontuário, Odontologia, Gastroenterologia, UTI, Biópsias e demais áreas, mantendo regras e ciclo de vida próprios.
+4. **Apresentação e documentos:** estilos, padrões visuais, formulários, estados de interface, templates e impressão. Compartilhar apresentação não deve fundir regras clínicas.
+5. **Infraestrutura e integrações:** Supabase, Edge Functions, VITAI, SISREG, geração Tailwind, build e publicação Vercel.
+
+Essa divisão é um modelo lógico de responsabilidades, não uma decisão de criar imediatamente diretórios, migrar arquivos ou substituir o bundle atual.
+
+#### 3. Contratos que devem permanecer estáveis
+
+- **Autenticação/permissões:** preservar sessão, perfil, capacidades, overrides e verificações no fluxo de navegação.
+- **Contexto do paciente:** não tratar BE VITAI, prontuário ambulatorial e ID local como identificadores intercambiáveis.
+- **Navegação:** preservar URLs, acesso direto, histórico, retorno, inicialização e fechamento/abertura das telas.
+- **Persistência:** manter tabelas, payloads, regras de salvamento e integridade; alterações de banco ficam fora do escopo desta reorganização.
+- **Integrações:** VITAI/SISREG continuam mediadas por Edge Functions e acionadas conforme o fluxo explícito do usuário; não introduzir polling adicional.
+- **Odontologia:** manter o contrato `postMessage` entre hospedeiro e iframe, incluindo tipos de mensagem, origem e janela esperada.
+- **Documentos:** preservar campos, conteúdo clínico, permissões, salvamento, histórico e impressão específicos de cada documento.
+- **Identidade visual:** preservar linguagem CPAM verde/branco, sem neon, contraste, responsividade e padrões institucionais definidos em `AGENTS.md`.
+
+#### 4. Sequência recomendada para futuras mudanças
+
+| Ordem | Ação futura | Risco inicial | Critério de entrada |
+|---|---|---|---|
+| 1 | Estabelecer linha de base de validação | Baixo | Definir rotas críticas, perfis, fluxos e ambiente de teste sem dados reais. |
+| 2 | Isolar padrões visuais pequenos e comprovadamente equivalentes | Médio | Comparar DOM, eventos, acessibilidade e CSS dos usos; testar telas vizinhas. |
+| 3 | Organizar CSS por responsabilidade, sem limpeza em lote | Médio/alto | Rastrear seletores, ordem, especificidade e estilos de impressão. |
+| 4 | Formalizar contratos dos módulos clínicos | Alto | Mapear chamadas, estados, inicialização e dependências cruzadas. |
+| 5 | Reduzir dependências globais de JavaScript gradualmente | Muito alto | Ter testes de sessão, permissões, contexto do paciente, navegação e persistência. |
+| 6 | Avaliar separação física de arquivos/módulos | Alto | Demonstrar que a separação mantém carregamento, URLs, contratos e rollback. |
+
+A sequência é conservadora de propósito: primeiro tornar a validação repetível; depois atuar em áreas menores; deixar autenticação, paciente, persistência e integrações para quando houver cobertura suficiente.
+
+#### 5. Plano mínimo de validação, detecção e reversão por mudança
+
+Toda futura alteração deverá ter:
+- escopo fechado, arquivos e telas afetados, além do que ficará explicitamente intocado;
+- rastreamento de leitores, escritores, chamadores, eventos e seletores compartilhados;
+- comparação antes/depois com os mesmos cenários;
+- revisão do diff para excluir mudanças incidentais em regras clínicas, permissões e persistência;
+- commit pequeno e reversível, com referência clara ao estado anterior;
+- validação do módulo modificado e das telas vizinhas;
+- interrupção imediata se surgir diferença não explicada.
+
+A ausência de testes automatizados não deve ser interpretada como aprovação: nesses casos, registrar as verificações manuais necessárias e suas limitações.
+
+#### 6. Hipóteses e limitações
+
+- As prioridades são avaliações qualitativas baseadas nos mapas anteriores, não probabilidades calculadas a partir de telemetria.
+- A análise não construiu um grafo exaustivo de todas as chamadas globais, seletores e dependências indiretas.
+- Não foi medida a frequência de falhas em produção nem executada uma bateria funcional.
+- A arquitetura-alvo não define ainda nomes finais de pastas, APIs internas ou a extração concreta de funções/componentes; isso depende da Etapa 7 e de decisões posteriores.
+- A conclusão do deployment `READY` não comprova que todas as rotas e fluxos clínicos foram testados no navegador.
+
+#### 7. O que foi feito e o que não foi
+
+**Feito:**
+- consolidação qualitativa dos riscos identificados nas Etapas 1 a 5;
+- definição de prioridades e proteções para os contratos mais sensíveis;
+- proposta de arquitetura lógica por responsabilidade;
+- sequência recomendada de mudanças pequenas;
+- critérios mínimos de validação, detecção e reversão;
+- revalidação do HEAD da `main` e do status do deployment correspondente.
+
+**Não foi feito:**
+- nenhuma alteração funcional em HTML, CSS, JavaScript ou configuração;
+- nenhuma movimentação, renomeação ou remoção de arquivos;
+- nenhuma mudança em banco, migrations, RLS, Edge Functions, VITAI/SISREG ou dados;
+- nenhum build, teste automatizado, teste funcional ou validação visual em navegador nesta etapa;
+- nenhum deploy manual.
+
+- **Verificações executadas e resultado:** leitura do `AGENTS.md`, conferência do estado da `main`, revisão dos registros das Etapas 1 a 5 e consulta do deployment-base. A análise desta etapa é documental e arquitetural.
+- **Pendências:** construir a linha de base de validação, incluindo rotas críticas, perfis, fluxos de paciente, documentos, integrações acionadas manualmente e matriz desktop/mobile.
+- **Próxima etapa sugerida:** Etapa 7 — Linha de base de validação. Iniciar somente mediante solicitação expressa de Artur.
