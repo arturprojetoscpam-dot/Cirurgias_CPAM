@@ -764,3 +764,100 @@ A ausência de testes automatizados não deve ser interpretada como aprovação:
 - **Verificações executadas e resultado:** leitura do `AGENTS.md`, conferência do estado da `main`, revisão dos registros das Etapas 1 a 5 e consulta do deployment-base. A análise desta etapa é documental e arquitetural.
 - **Pendências:** construir a linha de base de validação, incluindo rotas críticas, perfis, fluxos de paciente, documentos, integrações acionadas manualmente e matriz desktop/mobile.
 - **Próxima etapa sugerida:** Etapa 7 — Linha de base de validação. Iniciar somente mediante solicitação expressa de Artur.
+
+
+### 8.7. Etapa 7 — Linha de base de validação
+
+**Objetivo:** definir uma referência repetível para verificar o funcionamento atual do Cirurgias_CPAM antes de qualquer reorganização de código. Esta etapa estabelece cenários, resultados esperados, prioridades, dependências e critérios de aprovação. Ela não equivale à execução de todos os testes.
+
+#### 1. Estado inicial e evidências consultadas
+
+- Branch consultada: `main`.
+- HEAD antes deste registro: `6fc54e78e06665ea902c2880d512795b12883360`.
+- Deployment correspondente: `dpl_AxBmKq9RcRywmMHEuC6SkeMuJ2ht`.
+- Estado do deployment consultado: `READY`, alvo `production`.
+- Arquivo de configuração consultado: `package.json`.
+- O `package.json` disponibiliza somente o script `build`, que compila o CSS do Tailwind.
+- A árvore versionada consultada contém 126 entradas e não apresenta configuração/estrutura identificável de Playwright, Cypress, Jest ou Vitest.
+- O deployment `READY` confirma a conclusão da publicação, mas não comprova o funcionamento de todas as rotas, permissões, integrações ou documentos no navegador.
+
+#### 2. Estratégia de validação
+
+Os cenários devem ser executados em três grupos, mantendo os resultados separados:
+
+1. **Verificações não destrutivas:** abertura de telas, navegação, leitura de conteúdo de teste, responsividade e estados visuais. Não devem criar, editar ou excluir registros.
+2. **Verificações funcionais controladas:** cadastro, edição, cancelamento, finalização, salvamento e reabertura, exclusivamente com ambiente e registros de teste autorizados. Não utilizar pacientes reais como massa de teste.
+3. **Verificações de integração:** persistência Supabase e fluxos VITAI/SISREG, com credenciais e ambiente controlado. VITAI/SISREG devem ser acionados apenas por ação explícita do usuário; não introduzir polling nem chamadas automáticas.
+
+Cada execução deve receber um dos estados:
+- **Não executado:** cenário definido, mas ainda não testado.
+- **Aprovado:** resultado observado corresponde ao esperado.
+- **Reprovado:** resultado observado diverge do esperado; registrar evidência e impacto.
+- **Bloqueado:** depende de credencial, ambiente, dado de teste, serviço externo ou autorização indisponível.
+
+Não marcar como aprovado com base apenas em leitura de código, build concluído ou deployment `READY`.
+
+#### 3. Matriz de cenários e resultados esperados
+
+| Prioridade | Área | Cenário | Resultado esperado | Tipo / dependência |
+|---|---|---|---|---|
+| Crítica | Autenticação | Login e logout | Sessão inicia e termina corretamente; telas protegidas respeitam o estado da sessão. | Manual; conta de teste |
+| Crítica | Permissões | Acesso com administrador, coordenação, cadastro e consulta | Cada perfil visualiza e executa somente ações autorizadas; acesso direto a rota também respeita permissões. | Manual; contas de teste |
+| Crítica | Contexto do paciente | Abrir prontuário e alternar pacientes | Nome, BE VITAI, prontuário ambulatorial e ID local permanecem corretamente associados, sem cruzamento de contexto. | Manual; pacientes fictícios/controlados |
+| Crítica | Cirurgias | Consultar, cadastrar, editar, cancelar e finalizar | Dados e estados seguem as regras vigentes; uma operação não altera outro procedimento ou paciente. | Funcional; registros de teste |
+| Crítica | Persistência | Salvar e reabrir registro | O conteúdo persistido corresponde ao informado; reabertura não duplica nem perde dados. | Funcional; ambiente controlado |
+| Alta | Navegação | Abrir rota diretamente, atualizar, voltar e avançar | Rota, seção, sessão e contexto permanecem coerentes; não há tela indevida ou inicialização duplicada. | Manual; conta de teste |
+| Alta | Pacientes | Pesquisar e abrir cadastro existente | Resultado correto e identificadores apresentados sem confusão; não criar duplicata ao localizar paciente existente. | Manual/funcional; dados de teste |
+| Alta | Regulação | Abrir, pesquisar e salvar fluxo de regulação | Fluxo não depende indevidamente de resposta SISREG; campos e estados permanecem coerentes. | Funcional; dados de teste |
+| Alta | VITAI/SISREG | Acionar consulta em cada fluxo previsto | Requisição ocorre somente após ação explícita; retorno, erro, timeout e alternativa SISREG/VITAI são tratados sem sobrescrever contexto incorreto. | Integração; credenciais e ambiente autorizados |
+| Alta | Prontuário | Abrir histórico e módulos clínicos | Módulos carregam no contexto correto; falha ou atraso de um módulo não corrompe os demais. | Manual/funcional; conta e dados de teste |
+| Alta | Odontologia | Abrir rota, carregar ficha e trocar mensagens com iframe | Contexto é transmitido e recebido pela janela/origem esperadas; estado e solicitação de impressão funcionam. | Manual/funcional; registro de teste |
+| Alta | Documentos | Gerar, salvar, reabrir e imprimir documentos | Conteúdo e campos são preservados; impressão segue padrão institucional, A4, sem cortes ou páginas em branco. | Funcional; dados fictícios e pré-visualização |
+| Alta | Biópsias/APAC | Conferir laboratório, dados e emissão de laudo | Regras de biópsia e laboratório são preservadas; APAC respeita a existência de biópsia e os dados do procedimento. | Funcional; dados de teste |
+| Alta | Checklist | Abrir, preencher, salvar e imprimir checklist | Abertura após confirmação, persistência e impressão funcionam; não surge tela vazia ou estado de carregamento permanente. | Funcional; cirurgia de teste |
+| Média-alta | UTI/calendário | Alternar visualizações, incluir e reagendar | Datas, dias, quantidades e ações permanecem corretos em visões mensal e semanal. | Funcional; agenda de teste |
+| Média | Gastroenterologia | Abrir módulo e executar consulta autorizada | Rota, permissões, filtros e conteúdo permanecem disponíveis conforme o perfil. | Manual/funcional; conta de teste |
+| Média | Responsividade | Conferir telas em desktop, tablet e celular | Sem sobreposição, rolagem horizontal indevida, controles inacessíveis ou texto ilegível. | Manual; tamanhos de viewport |
+| Média | Acessibilidade visual | Conferir foco, hover, desabilitado e contraste | Texto e controles permanecem legíveis e operáveis por teclado; cor não é o único indicador de estado. | Manual; desktop e mobile |
+| Média | Build | Executar o script de build do projeto | CSS Tailwind é gerado sem erro e o artefato corresponde à configuração atual. | Automatizável; ambiente local controlado |
+
+#### 4. Sequência recomendada para execução
+
+1. Confirmar ambiente, versão e contas de teste; nunca usar dados reais como massa de teste.
+2. Executar primeiro as verificações não destrutivas de autenticação, permissões, rotas e responsividade.
+3. Com autorização e registros fictícios, executar os fluxos de paciente, cirurgia, regulação, prontuário e documentos.
+4. Validar integrações separadamente, sem disparos automáticos e sem repetir chamadas externas desnecessariamente.
+5. Registrar evidências mínimas sem expor dados pessoais: rota, perfil de teste, horário, resultado, mensagem de erro e captura sem identificação sensível.
+6. Repetir os cenários relevantes após qualquer mudança futura e comparar com esta linha de base.
+
+#### 5. Critérios para considerar a linha de base executada
+
+- Todos os cenários críticos devem ter resultado registrado; nenhum pode ser implicitamente aprovado.
+- Falhas devem conter passos de reprodução, resultado esperado, resultado observado e impacto.
+- Cenários bloqueados devem indicar a dependência concreta, sem tentar contorná-la com credenciais ou dados reais.
+- Os fluxos de maior risco — sessão/permissões, contexto do paciente, persistência, cirurgia/finalização, documentos e integrações — devem ser verificados em ambiente controlado antes de refatorações nessas áreas.
+- Uma mudança futura só pode ser considerada validada quando os testes aplicáveis forem repetidos e as telas vizinhas/contratos relacionados forem conferidos.
+
+#### 6. Limites, riscos e itens não executados nesta etapa
+
+- A matriz é um plano de validação, não um relatório de aprovação funcional.
+- A ausência de configuração de testes automatizados na árvore consultada não prova que nenhuma verificação externa exista; significa apenas que ela não foi identificada no repositório nesta inspeção.
+- Não foi executado build nesta etapa.
+- Não foram executados testes no navegador, testes funcionais, testes de impressão ou testes de integração.
+- Não foram usadas contas, credenciais ou dados de pacientes.
+- Não foram acionadas VITAI, SISREG ou Edge Functions.
+- Não houve alteração em HTML, CSS, JavaScript, configuração, banco, migrations, RLS, Edge Functions ou dados.
+- Não foram criados testes automatizados nem alterado o pipeline de CI/CD.
+- Nenhum deploy manual foi realizado.
+
+#### 7. Registro de conclusão da etapa
+
+**Feito:**
+- conferência das instruções do `AGENTS.md`;
+- revalidação da branch `main`, do commit-base e do deployment correspondente;
+- inspeção do `package.json` e da árvore versionada para identificar os recursos de build/teste presentes;
+- definição de estratégia, matriz de cenários, prioridades, resultados esperados e critérios de aprovação.
+
+**Não feito:** execução dos cenários da matriz. Todos permanecem **Não executados** até que sejam testados em ambiente apropriado.
+
+**Próxima etapa sugerida:** revisar a matriz com o responsável pelo sistema e executar a validação controlada antes de iniciar qualquer reorganização funcional. A Etapa 8 não está autorizada por este registro e exige solicitação específica.
