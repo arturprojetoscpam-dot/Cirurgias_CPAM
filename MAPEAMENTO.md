@@ -1139,3 +1139,53 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Pendente:** validação manual do cabeçalho em desktop, mobile e tela estreita. Não iniciar outro recorte antes dessa conferência.
 
 **Próxima etapa sugerida:** aguardar confirmação manual. Continuar com extrações CSS locais; qualquer mudança de JavaScript, navegação ou contratos compartilhados exige análise e autorização específicas.
+
+
+### 8.13. Etapa 8 — Sexto recorte de reorganização (animação direcional da agenda eletiva)
+
+**Data:** 25/12/2026  
+**Objetivo:** retirar do HTML um bloco de CSS de animação, limitado à transição direcional dos dias na agenda de cirurgias eletivas.
+
+#### 1. Escopo executado
+
+- Registrada a validação manual positiva do quinto recorte: em 25/12/2026, o responsável informou que a logo do cabeçalho estava perfeita após conferir desktop, mobile e tela estreita.
+- Extraído o bloco inline identificado como `agenda-days-directional-transition`.
+- Criado o arquivo `styles/agenda-days-transition.css`.
+- No `index.html`, substituído somente o bloco inline pela referência externa, no mesmo ponto da sequência de estilos.
+- Preservadas as duas animações direcionais, duração de 0,32s, curva de aceleração, seletores, classes, propriedades e regra de respeito a `prefers-reduced-motion: reduce`.
+
+#### 2. Justificativa e dependências verificadas
+
+- Os seletores de aplicação estão limitados a `#appShell #agendaSemanaCards`; as animações não são aplicadas globalmente a outros calendários ou módulos.
+- A inspeção do bundle principal confirmou que a função `atualizarSemanaAgendaEletiva()` adiciona e remove as classes `agenda-days-enter-next` e `agenda-days-enter-prev` no elemento `agendaSemanaCards` quando o período muda.
+- O CSS contém apenas definição e aplicação de animações; nenhum código JavaScript, cálculo de datas, filtro, consulta, montagem de dias ou estado da agenda foi alterado.
+- A referência externa ocupa a posição do bloco original, preservando a ordem relativa da cascata.
+
+#### 3. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência `/styles/agenda-days-transition.css`.
+- `styles/agenda-days-transition.css`: novo arquivo com as regras originais.
+- `MAPEAMENTO.md`: registro deste recorte e da validação manual informada para o recorte anterior.
+
+#### 4. Verificações estáticas realizadas
+
+- Confirmado que o bloco original aparece uma única vez no HTML e foi substituído na mesma posição.
+- Confirmado que a nova referência aparece uma única vez.
+- Confirmado que as regras, duração, direção, curva de animação e preferência por movimento reduzido foram preservadas.
+- Confirmado no bundle que as classes são aplicadas à agenda eletiva durante a mudança de período.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador pelo agente.
+
+#### 5. Limites e riscos remanescentes
+
+- A análise estática não comprova a entrega HTTP do arquivo CSS nem a equivalência visual em todos os navegadores.
+- A extração de CSS inline para arquivo externo deve ser conferida na agenda eletiva, especialmente ao avançar e retroceder períodos, e com a configuração de movimento reduzido do dispositivo.
+- Não foram alterados JavaScript, navegação, datas, consultas, persistência, permissões, autenticação, dados, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão simples: restaurar o bloco inline original no mesmo ponto e remover a referência e o arquivo novo.
+
+#### 6. Resultado e próxima validação
+
+**Feito:** sexto recorte de CSS extraído, restrito à animação direcional da agenda de cirurgias eletivas.
+
+**Pendente:** conferir a agenda eletiva ao navegar para períodos seguintes e anteriores, em desktop e mobile. Se possível, verificar também que a animação é desativada quando o dispositivo solicita movimento reduzido.
+
+**Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Permanecer em CSS local; mudanças em JavaScript, navegação ou contratos compartilhados exigem análise e autorização específicas.
