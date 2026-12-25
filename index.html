@@ -7297,30 +7297,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
   }
 </style>
 
-<style id="regulados-card-tipografia">
-/* Tipografia explícita: cards de Pacientes Regulados são montados dinamicamente. */
-.regulados-card .regulados-nome-paciente {
-  display:block !important;
-  width:100% !important;
-  min-width:0 !important;
-  max-width:100% !important;
-  font-size:clamp(1.5rem, 1.8vw, 1.625rem) !important;
-  line-height:1.04 !important;
-  font-weight:800 !important;
-  text-transform:uppercase !important;
-  letter-spacing:-.035em !important;
-  color:#173B2B !important;
-  overflow-wrap:anywhere !important;
-  white-space:normal !important;
-}
-.regulados-card .regulados-nome-paciente:hover { color:#065F46 !important; }
-@media (max-width:640px) {
-  .regulados-card .regulados-nome-paciente { font-size:1.45rem !important; line-height:1.1 !important; }
-}
-@media print {
-  .regulados-card .regulados-nome-paciente { font-size:25pt !important; color:#111827 !important; }
-}
-</style>
+<link rel="stylesheet" href="/styles/regulados-card-tipografia.css">
 
 <style id="cpam-mobile-quick-access-fix">
 @media(max-width:767px){

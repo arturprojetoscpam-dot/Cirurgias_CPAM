@@ -1028,3 +1028,58 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Pendente:** conferir a tela de Gastroenterologia em desktop e mobile, incluindo a organização dos filtros e os campos complementares. A validação dos recortes anteriores não substitui esta conferência.
 
 **Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração.
+
+
+**Validação manual informada após a publicação:**
+
+- Em 25/12/2026, após conferir a tela de Gastroenterologia, o responsável informou que a alteração estava funcionando e autorizou a continuidade.
+- Registro classificado como confirmação manual do responsável; não representa teste automatizado nem inspeção independente do agente.
+
+
+### 8.11. Etapa 8 — Quarto recorte de reorganização (tipografia dos cards de Pacientes Regulados)
+
+**Data:** 25/12/2026  
+**Objetivo:** retirar do HTML um bloco CSS pequeno e localizado que controla exclusivamente a apresentação do nome do paciente nos cards de Pacientes Regulados.
+
+#### 1. Escopo executado
+
+- Extraído o bloco inline identificado como `regulados-card-tipografia`.
+- Criado o arquivo `styles/regulados-card-tipografia.css`.
+- No `index.html`, substituído apenas o bloco inline por uma referência ao novo arquivo, no mesmo ponto da sequência de estilos.
+- Preservados seletores, propriedades, valores, prioridades, breakpoints de 640px e regras de impressão.
+
+#### 2. Justificativa e dependências verificadas
+
+- Os seletores estão limitados ao componente `.regulados-card .regulados-nome-paciente`; não há seletores de elemento genéricos nem regras globais de layout.
+- O próprio comentário do bloco identifica os cards como conteúdo montado dinamicamente; a extração não altera sua montagem nem o conteúdo exibido.
+- O bloco contém regras de tipografia e quebra de linha, ajuste mobile e tamanho/cor na impressão. Todas foram mantidas literalmente.
+- O bloco estava no documento principal; a referência externa ocupa a mesma posição relativa aos estilos seguintes para preservar a ordem da cascata.
+
+#### 3. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência `/styles/regulados-card-tipografia.css`.
+- `styles/regulados-card-tipografia.css`: novo arquivo com as regras originais.
+- `MAPEAMENTO.md`: registro deste recorte e da validação manual informada para o recorte anterior.
+
+#### 4. Verificações estáticas realizadas
+
+- Confirmado que o bloco de origem aparece uma única vez no `index.html`.
+- Confirmado que a referência nova aparece uma única vez e ocupa a posição do bloco original.
+- Confirmado que as regras de desktop, mobile e impressão foram preservadas sem alteração de declarações.
+- Confirmado que a classe do componente está presente na estrutura de apresentação dos Pacientes Regulados; não foi alterado o código que monta os cards.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador nesta alteração.
+
+#### 5. Limites e riscos remanescentes
+
+- A análise estática não comprova a entrega HTTP da folha externa nem a equivalência da cascata computada em todos os estados.
+- A tela de Pacientes Regulados deve ser conferida em desktop e mobile; se houver impressão dessa tela, conferir também a regra de impressão preservada.
+- Não foram alterados JavaScript, dados, consultas, persistência, permissões, autenticação, navegação, banco, migrations, RLS, Edge Functions ou integrações.
+- Reversão simples: restaurar o bloco inline original no mesmo ponto e remover a referência e o arquivo novo.
+
+#### 6. Resultado e próxima validação
+
+**Feito:** quarto recorte pequeno de CSS extraído, restrito à tipografia do nome nos cards de Pacientes Regulados.
+
+**Pendente:** confirmação manual da tela em desktop e mobile e, quando aplicável, da apresentação impressa. Não iniciar outro recorte antes dessa conferência.
+
+**Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Permanecer em CSS local e não avançar para refatoração JavaScript ou consolidação de estilos compartilhados sem nova análise e autorização.
