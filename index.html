@@ -5664,29 +5664,7 @@ body #toastContainer>*{pointer-events:auto!important}
 }
 </style>
 
-<style id="cpam-header-logo-size-improvement">
-  /* Logo CPAM com presença visual maior, mantendo proporção e responsividade */
-  #appShell>header.cpam-main-header .header-brand-logo{
-    display:block!important;
-    flex:0 0 auto!important;
-    width:auto!important;
-    height:48px!important;
-    max-width:170px!important;
-    object-fit:contain!important;
-  }
-  @media(max-width:850px){
-    #appShell>header.cpam-main-header .header-brand-logo{
-      height:42px!important;
-      max-width:125px!important;
-    }
-  }
-  @media(max-width:390px){
-    #appShell>header.cpam-main-header .header-brand-logo{
-      height:38px!important;
-      max-width:98px!important;
-    }
-  }
-</style>
+<link rel="stylesheet" href="/styles/header-logo-size.css">
 
 <style id="cpam-login-reference-style">
 /* Login CPAM: composição inspirada no cartão aprovado do AUTOMACAO-VITAI-SAME.

@@ -1083,3 +1083,59 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Pendente:** confirmação manual da tela em desktop e mobile e, quando aplicável, da apresentação impressa. Não iniciar outro recorte antes dessa conferência.
 
 **Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Permanecer em CSS local e não avançar para refatoração JavaScript ou consolidação de estilos compartilhados sem nova análise e autorização.
+
+
+**Validação manual informada após a publicação:**
+
+- Em 25/12/2026, o responsável confirmou que os cards de Pacientes Regulados estavam perfeitos após conferir a alteração publicada.
+- Registro de validação manual geral do recorte; não representa teste automatizado ou inspeção independente do agente.
+
+
+### 8.12. Etapa 8 — Quinto recorte de reorganização (dimensões responsivas da logo do cabeçalho)
+
+**Data:** 25/12/2026  
+**Objetivo:** retirar do HTML um bloco CSS pequeno e estritamente limitado ao dimensionamento da logo no cabeçalho principal.
+
+#### 1. Escopo executado
+
+- Extraído o bloco inline identificado como `cpam-header-logo-size-improvement`.
+- Criado `styles/header-logo-size.css`.
+- Substituído apenas o bloco inline pela referência externa no mesmo ponto da sequência de estilos.
+- Preservados seletor, propriedades, valores, prioridades e breakpoints de 850px e 390px.
+
+#### 2. Justificativa e dependências verificadas
+
+- O seletor está ancorado em `#appShell>header.cpam-main-header .header-brand-logo`; não altera imagens fora do cabeçalho principal.
+- O bloco modifica somente apresentação da logo: exibição, dimensões máximas, altura e ajuste da imagem com `object-fit:contain`.
+- As dimensões desktop, mobile e telas estreitas foram mantidas sem alteração.
+- Não há seletores de navegação, botões, conteúdo, permissões ou estado funcional.
+- A referência externa ocupa a posição do bloco original, preservando a ordem relativa da cascata.
+
+#### 3. Arquivos alterados
+
+- `index.html`: referência a `/styles/header-logo-size.css` no lugar do bloco inline.
+- `styles/header-logo-size.css`: novo arquivo com as regras originais.
+- `MAPEAMENTO.md`: registro deste recorte e da validação manual informada para o recorte anterior.
+
+#### 4. Verificações estáticas realizadas
+
+- Confirmado que o bloco de origem aparece uma única vez no HTML.
+- Confirmado que a referência nova aparece uma única vez e na posição do bloco original.
+- Confirmado que as regras e os breakpoints de 850px e 390px foram preservados.
+- Confirmado que o seletor está restrito à logo do cabeçalho principal.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador nesta alteração.
+
+#### 5. Limites e riscos remanescentes
+
+- A análise estática não comprova entrega HTTP da folha nem equivalência visual em todos os dispositivos.
+- Conferir o cabeçalho em desktop, mobile e tela estreita para confirmar que a logo não desloca os demais elementos.
+- Não foram alterados JavaScript, navegação, autenticação, permissões, dados, banco, migrations, RLS, Edge Functions ou integrações.
+- Reversão: restaurar o bloco inline original e remover a referência e o arquivo criado.
+
+#### 6. Resultado e próxima validação
+
+**Feito:** quinto recorte de CSS extraído, limitado às dimensões responsivas da logo do cabeçalho.
+
+**Pendente:** validação manual do cabeçalho em desktop, mobile e tela estreita. Não iniciar outro recorte antes dessa conferência.
+
+**Próxima etapa sugerida:** aguardar confirmação manual. Continuar com extrações CSS locais; qualquer mudança de JavaScript, navegação ou contratos compartilhados exige análise e autorização específicas.
