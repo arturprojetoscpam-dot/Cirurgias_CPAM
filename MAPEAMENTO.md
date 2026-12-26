@@ -1189,3 +1189,53 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Pendente:** conferir a agenda eletiva ao navegar para períodos seguintes e anteriores, em desktop e mobile. Se possível, verificar também que a animação é desativada quando o dispositivo solicita movimento reduzido.
 
 **Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Permanecer em CSS local; mudanças em JavaScript, navegação ou contratos compartilhados exigem análise e autorização específicas.
+
+
+### 8.14. Etapa 8 — Sétimo recorte de reorganização (contraste do resumo de agenda eletiva em dispositivos móveis)
+
+**Data:** 26/12/2026  
+**Objetivo:** retirar do HTML um bloco de CSS restrito à apresentação do resumo de agenda eletiva na tabela de pacientes agendados para hoje, em telas de até 767px.
+
+#### 1. Escopo executado
+
+- Registrada a validação manual positiva do sexto recorte: em 26/12/2026, o responsável confirmou que a navegação da agenda eletiva e as animações de avanço e retorno funcionam corretamente.
+- Extraído o bloco inline identificado como `cpam-eletivos-mobile-contrast`.
+- Criado o arquivo `styles/eletivos-mobile-contrast.css`.
+- No `index.html`, substituído somente o bloco inline pela referência externa, no mesmo ponto da sequência de estilos.
+- Preservados o breakpoint de 767px, os seletores, a visibilidade, o layout flexível, as cores, bordas e regras de preenchimento de cor do texto e ícones.
+
+#### 2. Justificativa e dependências verificadas
+
+- Os seletores estão limitados à seção `#secPacientesAgendadosHoje`, à tabela `#pacientesHojeTabela` e ao resumo `.cpam-agenda-eletiva-resumo`.
+- O bloco não utiliza seletores globais nem altera outros módulos ou tabelas.
+- A regra foi mantida integralmente, sem mudar declarações, prioridades, breakpoint ou ordem.
+- Nenhuma consulta, montagem de dados, evento ou regra de agendamento foi modificada.
+
+#### 3. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência `/styles/eletivos-mobile-contrast.css`.
+- `styles/eletivos-mobile-contrast.css`: novo arquivo com as regras originais.
+- `MAPEAMENTO.md`: registro deste recorte e da validação manual informada para o recorte anterior.
+
+#### 4. Verificações estáticas realizadas
+
+- Confirmado que o bloco de origem aparece uma única vez no HTML.
+- Confirmado que a referência externa aparece uma única vez e ocupa a posição do bloco original.
+- Confirmado que o arquivo novo preserva as regras, o breakpoint e os seletores originais.
+- Confirmado que o seletor está restrito à apresentação mobile do resumo de agenda eletiva em Pacientes Agendados Hoje.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador pelo agente.
+
+#### 5. Limites e riscos remanescentes
+
+- A análise estática não comprova a entrega HTTP da folha nem a equivalência visual em todos os dispositivos.
+- Como o bloco controla também visibilidade e modo de exibição, além das cores, conferir a linha/resumo de agenda eletiva na tela Pacientes Agendados Hoje em largura mobile.
+- Não foram alterados JavaScript, consultas, dados, agendamentos, navegação, persistência, permissões, autenticação, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão simples: restaurar o bloco inline original no mesmo ponto e remover a referência e o arquivo novo.
+
+#### 6. Resultado e próxima validação
+
+**Feito:** sétimo recorte de CSS extraído, restrito ao resumo de agenda eletiva em Pacientes Agendados Hoje na largura mobile.
+
+**Pendente:** conferir a tela Pacientes Agendados Hoje em celular, verificando se o resumo continua visível, legível e alinhado, sem alterar a apresentação desktop.
+
+**Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Permanecer em CSS local; mudanças em JavaScript, navegação ou contratos compartilhados exigem análise e autorização específicas.
