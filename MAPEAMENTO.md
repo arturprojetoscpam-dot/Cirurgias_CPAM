@@ -2240,3 +2240,13 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** conteúdo CSS comparado byte a byte com o bloco original; chaves balanceadas; escopo conferido; link inserido no mesmo ponto. O arquivo e a referência `styles/home-touch-layout.css` foram preservados.
 - **Validação manual após publicação:** conferir login em celular (título, logomarca, campos, botão entrar, opções, recuperação e cadastro) e confirmar que a versão desktop e o fluxo de cadastro permanecem como antes.
 - **Risco e reversão:** baixo, limitado à transferência de CSS. Para reverter, recolocar o conteúdo no bloco `style#cpam-login-mobile-fit` na posição original e remover o link e o arquivo externo.
+
+### 10.18. Extração do modal de confirmação de cadastro recebido
+
+- **Diagnóstico:** identificado um bloco inline independente, com 1.063 caracteres, responsável exclusivamente pela apresentação do modal `#cpamCadastroConcluido`: camada de fundo, estado aberto, caixa de diálogo, área de dados, ação principal e adaptação para telas de até 480px.
+- **Alteração:** CSS transferido integralmente para `styles/cadastro-success-modal.css`; o bloco inline foi substituído por um único link externo exatamente na posição original.
+- **Preservação:** seletores, declarações, valores, prioridades, dimensões, efeitos, breakpoint e ordem da cascata mantidos byte a byte. Todos os seletores permanecem limitados a `#cpamCadastroConcluido`.
+- **Escopo funcional:** nenhuma etapa de cadastro, envio de solicitação, aprovação administrativa, autenticação, evento, navegação, dado ou integração foi alterada. O modal continua sendo apenas a apresentação do estado de sucesso já controlado pela lógica existente.
+- **Verificação estática:** CSS copiado com 1.063 caracteres; grupos de seletores conferidos e restritos ao modal; chaves balanceadas; bloco inline substituído por um link único no mesmo ponto; arquivo externo inexistente antes da extração.
+- **Validação manual após publicação:** conferir a mensagem de sucesso, a caixa de informações e o botão de retorno em desktop e celular. Se for necessário acionar o fluxo, usar somente uma solicitação de teste em condições seguras, sem aprovar nem criar usuário real para validar o CSS.
+- **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o conteúdo no bloco inline original e remover o link e o arquivo externo.
