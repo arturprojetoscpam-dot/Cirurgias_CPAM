@@ -429,3 +429,129 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
   align-items:center!important;
 }
 #appShell #secUTI .uti-month-switch{justify-content:center!important}
+
+
+/* Gestão de UTI — composição mobile compacta e calendário dimensionado pela viewport. */
+.uti-mobile-summary{display:none}
+.uti-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.uti-more-mobile{display:none}
+@media(max-width:767px){
+  #appShell main:has(#secUTI:not(.hidden)){padding:6px!important;gap:0!important;overflow:hidden;min-height:0}
+  #appShell main:has(#secUTI:not(.hidden))>section:not(#secUTI){display:none!important}
+  #appShell #secUTI:not(.hidden){
+    display:flex!important;flex-direction:column;gap:6px!important;
+    height:calc(100dvh - 82px);min-height:0;max-height:calc(100dvh - 82px);
+    overflow:hidden;
+  }
+  #appShell #secUTI:not(.hidden)>*{margin-top:0!important}
+  #appShell #secUTI .uti-page-header{
+    flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;gap:8px;padding:8px 9px;border-radius:12px;box-shadow:none;
+  }
+  #appShell #secUTI .uti-header-identity{gap:8px;align-items:flex-start}
+  #appShell #secUTI .uti-header-icon{width:34px;height:34px;min-width:34px;border-radius:9px;font-size:15px}
+  #appShell #secUTI .uti-header-eyebrow{font-size:8px;letter-spacing:.12em;line-height:1.1}
+  #appShell #secUTI #utiTitulo{margin-top:1px;font-size:18px;line-height:1.15}
+  #appShell #secUTI .uti-header-description{display:none}
+  #appShell #secUTI .uti-mobile-summary{
+    display:block;margin-top:4px;color:#334155;font-size:10px;font-weight:600;line-height:1.35;
+  }
+  #appShell #secUTI .uti-mobile-summary>div:first-child{white-space:normal}
+  #appShell #secUTI .uti-mobile-summary span[id]{color:#14532d;font-weight:800;font-variant-numeric:tabular-nums}
+  #appShell #secUTI .uti-mobile-next{overflow:hidden;color:#475569;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+  #appShell #secUTI #utiMobileNext{color:#0f5132;font-weight:700}
+  #appShell #secUTI .uti-header-actions{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+  #appShell #secUTI #utiAdicionarPaciente{min-height:40px;height:40px;padding:0 9px;font-size:10px;white-space:nowrap}
+  #appShell #secUTI #utiAtualizar{width:40px;min-width:40px;height:40px;min-height:40px;padding:0;justify-content:center}
+  #appShell #secUTI #utiAtualizar span{display:none}
+  #appShell #secUTI .uti-kpi-grid{display:none!important}
+  #appShell #secUTI .uti-calendar-panel{
+    display:flex;flex:1 1 auto;flex-direction:column;min-height:0;
+    padding:6px!important;border-radius:12px;box-shadow:none;
+  }
+  #appShell #secUTI .uti-calendar-toolbar{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    gap:5px;flex:0 0 auto;
+  }
+  #appShell #secUTI .uti-calendar-period{min-width:0;gap:1px}
+  #appShell #secUTI .uti-period-controls{width:100%;flex-wrap:nowrap;gap:3px}
+  #appShell #secUTI .uti-month-switch{flex:1 1 auto;min-width:0;gap:0;padding:2px;border-radius:9px}
+  #appShell #secUTI .uti-month-switch>button{width:28px;height:32px;min-width:28px;padding:0}
+  #appShell #secUTI .uti-month-switch>div{min-width:0;padding:0 2px}
+  #appShell #secUTI #utiMesTitulo{font-size:13px!important;line-height:1.15!important;white-space:nowrap}
+  #appShell #secUTI #utiIrHoje{min-height:36px;height:36px;padding:0 7px;font-size:10px;white-space:nowrap}
+  #appShell #secUTI .uti-month-summary{margin:1px 0 0 3px!important;font-size:9px!important;line-height:1.2!important}
+  #appShell #secUTI .uti-calendar-options{flex-wrap:nowrap;gap:3px}
+  #appShell #secUTI .uti-view-switch{gap:0;padding:2px;border-radius:9px}
+  #appShell #secUTI .uti-view-switch button{min-height:32px;padding:0 6px;font-size:9px;white-space:nowrap}
+  #appShell #secUTI #utiImprimir{width:34px;min-width:34px;height:34px;min-height:34px;padding:0;justify-content:center}
+  #appShell #secUTI .uti-print-label{display:none}
+  #appShell #secUTI .uti-calendar-scroll{
+    display:flex;flex:1 1 auto;flex-direction:column;min-height:0;
+    overflow:hidden!important;margin-top:5px!important;
+  }
+  #appShell #secUTI .uti-calendar-grid{
+    display:flex;flex:1 1 auto;flex-direction:column;min-height:0;width:100%;height:100%;
+  }
+  #appShell #secUTI .uti-calendar-head{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex:0 0 23px;margin:0;border-radius:7px 7px 0 0}
+  #appShell #secUTI .uti-calendar-head>div{display:flex;align-items:center;justify-content:center;padding:1px 0;font-size:9px;line-height:1}
+  #appShell #secUTI .uti-calendar-days{
+    display:grid;flex:1 1 auto;min-height:0;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    grid-template-rows:repeat(var(--uti-week-count,6),minmax(0,1fr));
+    gap:1px;overflow:hidden;border-radius:0 0 7px 7px;
+  }
+  #appShell #secUTI .uti-day-card{
+    display:flex;min-width:0;min-height:0;height:auto;overflow:hidden;
+    flex-direction:column;align-items:stretch;gap:2px;padding:3px 2px;
+  }
+  #appShell #secUTI .uti-day-card.uti-today{border:1px solid #14532d}
+  #appShell #secUTI .uti-day-top{min-height:19px;gap:1px;padding:0 0 2px}
+  #appShell #secUTI .uti-day-open{width:auto;min-height:18px;justify-content:flex-start}
+  #appShell #secUTI .uti-day-number{min-width:19px;width:19px;height:19px;font-size:11px}
+  #appShell #secUTI .uti-day-count{min-width:15px;height:15px;padding:0 2px;font-size:9px;line-height:15px}
+  #appShell #secUTI .uti-patient-list{display:flex;flex:0 0 auto;min-width:0;min-height:0;align-items:stretch;gap:2px;overflow:hidden}
+  #appShell #secUTI .uti-patient-link,
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-patient-link,
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-patient-link{
+    display:flex;justify-content:flex-start;width:100%;height:15px;min-height:15px;
+    min-width:0;padding:0 2px;gap:0;border:0;border-radius:3px;
+    background:rgba(255,255,255,.78);font-size:10px;line-height:1.15;
+  }
+  #appShell #secUTI .uti-patient-link>i,
+  #appShell #secUTI .uti-patient-link .uti-name-desktop{display:none!important}
+  #appShell #secUTI .uti-patient-link .uti-name-mobile{
+    display:block!important;min-width:0;max-width:100%;overflow:hidden;
+    color:#17452d;font-size:10px!important;font-weight:700;line-height:15px!important;
+    text-overflow:ellipsis;white-space:nowrap;
+  }
+  #appShell #secUTI .uti-patient-link:nth-child(n+3){display:none!important}
+  #appShell #secUTI .uti-more-mobile{display:block;align-self:flex-start;margin:0;padding:0 2px;font-size:9px;line-height:12px;font-weight:800;text-decoration:none}
+  #appShell #secUTI .uti-more-desktop{display:none!important}
+  #appShell #secUTI .uti-empty-day{display:none;min-height:0}
+  #appShell #secUTI .uti-day-add{
+    display:inline-flex!important;align-self:flex-end!important;flex:0 0 19px!important;
+    width:19px!important;min-width:19px!important;height:19px!important;min-height:19px!important;
+    margin:auto 0 0!important;padding:0!important;border:1px solid #cbded0!important;
+    border-radius:5px!important;background:#edf5ee!important;color:#245b38!important;
+  }
+  #appShell #secUTI .uti-day-add i{font-size:10px!important;color:#245b38!important}
+  #appShell #secUTI .uti-day-add span{display:none!important}
+  #appShell #secUTI .uti-calendar-panel>p{flex:0 0 auto;margin:4px 1px 0!important;font-size:8px!important;line-height:1.2!important}
+  #appShell #secUTI .uti-calendar-panel>p i{margin-right:2px}
+}
+@media(max-width:380px){
+  #appShell #secUTI .uti-header-icon{display:none}
+  #appShell #secUTI .uti-page-header{grid-template-columns:minmax(0,1fr) auto;padding:7px}
+  #appShell #secUTI .uti-mobile-summary{font-size:9px}
+  #appShell #secUTI .uti-month-switch>button{width:25px;min-width:25px}
+  #appShell #secUTI .uti-month-switch>div{padding:0 1px}
+  #appShell #secUTI #utiMesTitulo{font-size:12px!important}
+  #appShell #secUTI #utiIrHoje{padding:0 5px}
+  #appShell #secUTI .uti-view-switch button{padding:0 5px;font-size:8px}
+  #appShell #secUTI .uti-day-card{padding:2px 1px}
+  #appShell #secUTI .uti-patient-link .uti-name-mobile{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #appShell #secUTI .uti-calendar-grid{animation:none!important}
+}
