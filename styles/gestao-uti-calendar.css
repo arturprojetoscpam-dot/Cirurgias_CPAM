@@ -846,3 +846,7 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
 @media(max-width:767px){
   body #appShell #secUTI:not(.hidden) .uti-page-header{row-gap:0!important}
 }
+
+@media(max-width:767px){
+  body #appShell #secUTI:not(.hidden) .uti-page-header{grid-template-rows:9px 21px auto!important}
+}
