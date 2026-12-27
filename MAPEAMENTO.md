@@ -2049,3 +2049,16 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Preservação:** não altera a largura das colunas, a altura do cabeçalho, o texto institucional, a logo SESPB, o conteúdo A4 ou qualquer comportamento funcional.
 - **Verificação:** alteração limitada ao seletor da logo Odontologia em `@media print`; conferência visual final permanece manual.
 - **Reversão:** remover `translateX(-8px)` da transformação da primeira logo.
+
+
+## 10. Organização estrutural dos estilos
+
+### 10.1. Extração do ajuste mobile do cabeçalho de Pesquisa de Pacientes
+
+- **Objetivo:** continuar a organização do CSS incorporado ao `index.html` somente quando o bloco tiver escopo claro e puder ser extraído sem alterar seu comportamento.
+- **Diagnóstico:** identificado o bloco `style#cpam-mobile-pesquisa-fixes`, com 1.518 caracteres, aplicado exclusivamente dentro de `@media(max-width:640px)` e limitado aos elementos de `#secPacientes`.
+- **Alteração:** conteúdo CSS transferido integralmente para `styles/pacientes-mobile-header.css`; o bloco inline foi substituído por uma referência externa no mesmo ponto do documento, preservando a ordem da cascata em relação às regras anteriores e posteriores.
+- **Preservação:** seletores, declarações, valores, prioridades `!important`, breakpoint, estrutura HTML, IDs, scripts, eventos, filtros, pesquisa e comportamento desktop permanecem inalterados. Nenhuma regra de negócio, banco, autenticação, integração ou dado foi tocado.
+- **Verificação estática:** conferir igualdade byte a byte entre o conteúdo CSS original e o novo arquivo, presença de uma única referência externa no ponto original, ausência de duplicação do ID antigo, equilíbrio de chaves e escopo exclusivo de `#secPacientes` em largura de até 640px.
+- **Validação pendente:** após o deployment READY, testar Pesquisa de Pacientes em celular (cabeçalho, botões, campos e alinhamento) e em desktop (garantir que não houve mudança visual).
+- **Risco e reversão:** baixo, limitado à transferência de um bloco de CSS. Para reverter, recolocar o conteúdo do arquivo no elemento `style#cpam-mobile-pesquisa-fixes` na posição original e remover a referência externa.
