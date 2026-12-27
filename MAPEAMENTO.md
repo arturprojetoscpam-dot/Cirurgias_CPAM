@@ -2094,3 +2094,13 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** comparar CSS byte a byte, confirmar que todos os seletores permanecem dentro de `#secDetalhesCirurgia`, link único no local original, ausência do bloco inline e chaves balanceadas.
 - **Validação manual:** após deployment READY, conferir a tela de Detalhes da Cirurgia em desktop e celular: título, subtítulo, alinhamento, espaçamento e adaptação da largura. Não é necessário editar ou salvar uma cirurgia.
 - **Risco e reversão:** baixo, limitado à transferência do CSS. Para reverter, recolocar o conteúdo em `style#cpam-detalhes-header-fix` na posição original e remover o link externo.
+
+
+### 10.5. Extração do layout responsivo do formulário de cirurgia
+
+- **Diagnóstico:** identificado o bloco `style#cpam-cir-procedure-layout`, com 1.552 caracteres, dedicado à grade dos campos do formulário `#formModalCirurgia`. O CSS define a distribuição em 12 colunas no desktop, duas colunas em tablets e uma coluna em celulares, além de foco visível, rótulos e área de OPME.
+- **Alteração:** conteúdo CSS transferido integralmente para `styles/cirurgia-procedure-form-layout.css`; a referência externa substitui o bloco inline exatamente na posição original.
+- **Preservação:** seletores, declarações, valores, prioridades, breakpoints (701px, 700px e 1023px) e ordem da cascata mantidos byte a byte. Nenhum campo, validação, evento, regra cirúrgica, salvamento, modal, dado ou integração foi alterado.
+- **Verificação estática:** comparar o arquivo extraído com o CSS original byte a byte; confirmar remoção do ID inline, link único no mesmo ponto, seletores limitados a `#formModalCirurgia` e chaves balanceadas.
+- **Validação manual:** após deployment READY, conferir o formulário de cirurgia em desktop, tablet e celular, especialmente grade dos campos, área de OPME e foco por teclado. Não é necessário salvar alterações para testar o layout.
+- **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o conteúdo em `style#cpam-cir-procedure-layout` na posição original e remover o link externo.

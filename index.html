@@ -7276,29 +7276,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 #txtBusca::placeholder{color:#94a3b8!important;opacity:1!important;font-weight:400!important}
 </style>
 
-<style id="cpam-cir-procedure-layout">
-  #formModalCirurgia .cpam-cir-procedure-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1rem;align-items:start}
-  #formModalCirurgia .cpam-cir-procedure-grid>[class*="cpam-cir-span-"]{min-width:0}
-  #formModalCirurgia .cpam-cir-span-2{grid-column:span 2}
-  #formModalCirurgia .cpam-cir-span-3{grid-column:span 3}
-  #formModalCirurgia .cpam-cir-span-4{grid-column:span 4}
-  #formModalCirurgia .cpam-cir-span-5{grid-column:span 5}
-  #formModalCirurgia .cpam-cir-span-7{grid-column:span 7}
-  #formModalCirurgia .cpam-cir-span-9{grid-column:span 9}
-  #formModalCirurgia .cpam-cir-span-full{grid-column:1/-1}
-  #formModalCirurgia .cpam-opme-textarea{min-height:112px!important;width:100%;resize:vertical}
-  #formModalCirurgia .cpam-cir-procedure-grid .campo-cirurgia:focus-visible{outline:2px solid #176B43!important;outline-offset:2px;border-color:#176B43!important}
-  #formModalCirurgia .cpam-cir-procedure-grid label{display:block;margin-bottom:.35rem;color:#172b23;font-weight:650}
-  @media(min-width:701px) and (max-width:1023px){
-    #formModalCirurgia .cpam-cir-procedure-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    #formModalCirurgia .cpam-cir-procedure-grid>[class*="cpam-cir-span-"]{grid-column:span 1}
-    #formModalCirurgia .cpam-cir-procedure-grid>.cpam-cir-span-full{grid-column:1/-1}
-  }
-  @media(max-width:700px){
-    #formModalCirurgia .cpam-cir-procedure-grid{grid-template-columns:minmax(0,1fr);gap:.85rem}
-    #formModalCirurgia .cpam-cir-procedure-grid>[class*="cpam-cir-span-"]{grid-column:1/-1}
-  }
-</style>
+<link rel="stylesheet" href="/styles/cirurgia-procedure-form-layout.css">
 
 <link rel="stylesheet" href="/styles/cir-team-layout.css">
 
