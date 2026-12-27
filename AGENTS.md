@@ -361,6 +361,40 @@ Toda tela, formulário, validação, relatório, consulta e alteração futura q
 - Não presuma que o projeto usa npm, Vite ou outro processo de build: confira os arquivos e a configuração atuais antes de escolher como testar.
 - Não altere arquivos de configuração de deploy ou rotas sem necessidade comprovada.
 
+## 7.1. Regra obrigatória de organização para novas telas, módulos e funcionalidades
+
+Esta regra vale sempre que uma tela, módulo, fluxo ou funcionalidade for criado ou ampliado. A organização deve ser planejada desde o primeiro commit, seguindo a arquitetura existente e evitando aumentar o acoplamento do `index.html`.
+
+### Antes de implementar
+- Identificar a tela/módulo responsável, o ponto de entrada, a rota, as permissões, os dados utilizados e as dependências compartilhadas.
+- Procurar componentes, funções, estilos e fluxos existentes que possam ser reutilizados. Reutilizar somente quando os contratos e comportamentos forem realmente equivalentes; não forçar uma abstração genérica.
+- Definir o limite do módulo e registrar quais interfaces ele oferece e quais serviços globais consome (sessão, usuário, permissões, paciente atual, navegação, notificações e cliente Supabase, quando aplicável).
+- Informar os arquivos que serão criados/alterados e como a funcionalidade será validada antes de iniciar mudanças de maior risco.
+
+### Organização obrigatória dos arquivos
+- **HTML/estrutura:** manter a tela integrada ao shell e ao mecanismo de navegação já existentes. No `index.html`, adicionar somente a estrutura indispensável quando esse for o padrão atual; não concentrar ali grandes blocos de lógica ou estilos novos.
+- **CSS:** colocar estilos próprios em arquivo separado dentro de `styles/`, com nome descritivo por módulo e responsabilidade. Escopar seletores à raiz identificável da tela/componente. Não criar regras globais para resolver problemas locais. Manter a ordem de cascata e o mecanismo de carregamento já adotados.
+- **JavaScript:** funcionalidades com lógica própria relevante devem ficar em módulo/arquivo JavaScript separado, seguindo o padrão de carregamento já utilizado pelo projeto. Evitar novos blocos inline extensos no `index.html`. Se uma função global for necessária para compatibilidade com HTML ou módulos existentes, manter uma interface pequena, com nome prefixado `cpam` ou do módulo, e documentar seus consumidores.
+- **Recursos:** manter imagens, modelos e arquivos auxiliares em locais coerentes com os recursos equivalentes já existentes. Não criar duplicatas de logos, bibliotecas ou modelos sem necessidade comprovada.
+- **Configuração e dependências:** não introduzir framework, biblioteca, ferramenta de build ou nova convenção de pastas por iniciativa própria. Se uma nova estrutura for necessária, mapear o impacto e obter aprovação antes.
+
+### Limites e contratos
+- Uma tela deve ser dona de seus estilos e estado local. Compartilhar estado ou CSS somente quando houver necessidade funcional comprovada e contrato explícito.
+- Não criar ou ampliar variáveis globais genéricas. Quando o compartilhamento for inevitável, usar namespace claro, documentar quem fornece/consome e preservar compatibilidade.
+- Rotas, permissões, inicialização de dados e carregamento sob demanda devem permanecer explícitos. Ocultar um item de menu não substitui a validação de acesso no fluxo de navegação e no backend.
+- Preservar contratos existentes de eventos, `postMessage`, funções chamadas por HTML, payloads, RPCs, Edge Functions e integração com VITAI/SISREG. Não renomear nem alterar contratos sem rastrear todos os consumidores.
+- Separar organização técnica de mudança funcional: não alterar regras clínicas, administrativas, validações, persistência ou permissões como efeito colateral de uma extração.
+- Não mover, renomear ou excluir arquivos históricos, bundles, rotas, tabelas ou migrations sem inventário de referências, avaliação de impacto e autorização expressa.
+
+### Documentação e validação
+- Atualizar `MAPEAMENTO.md` ao criar uma tela ou funcionalidade relevante, registrando objetivo, rota/ponto de entrada, arquivos proprietários, dependências, contratos, permissões, carregamento, testes e riscos.
+- Atualizar `AGENTS.md` somente quando surgir uma regra duradoura e reutilizável; não transformar o arquivo de regras em diário de implementação. O histórico e a fila de melhorias pertencem ao `MAPEAMENTO.md`.
+- Antes de concluir, verificar carregamento direto da rota, navegação interna, Voltar/Avançar e atualização da página; permissões por perfil; estados de carregamento/erro/vazio; contexto do paciente; salvamento e reabertura quando aplicável; telas vizinhas; desktop e mobile; impressão quando aplicável.
+- Verificar sintaxe, referências, ordem de carregamento e testes/build disponíveis. Distinguir claramente análise estática, testes executados e validação manual do responsável.
+- Entregar uma tela/módulo por vez, com diff pequeno e reversível. Após publicar, aguardar validação manual antes de iniciar a próxima reorganização.
+
+**Regra de decisão:** toda funcionalidade nova deve nascer organizada e isolada dentro dos limites possíveis da arquitetura atual. Melhorias estruturais em áreas antigas devem ocorrer de forma incremental, com mapeamento e autorização próprios; esta regra não autoriza uma migração tecnológica nem uma refatoração geral.
+
 ## 8. Testes e critérios para considerar uma alteração concluída
 
 Um commit realizado com sucesso não comprova que o sistema está funcionando.

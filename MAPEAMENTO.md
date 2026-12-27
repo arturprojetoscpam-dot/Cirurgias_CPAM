@@ -2291,3 +2291,76 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** alteração localizada no ícone do botão correto; nenhuma ocorrência de JavaScript, integração, registro de envio, navegação ou regra clínica foi alterada.
 - **Validação manual após publicação:** abrir Regulação → Pacientes Regulados → Avisos no WhatsApp e conferir a logo branca sobre o botão verde, tanto no estado “Contatar pelo WhatsApp” quanto no estado de reenvio.
 - **Risco e reversão:** mínimo, restrito à cor do ícone. Para reverter, restaurar `text-[#128C4A]` somente nesse ícone.
+
+## 11. Plano contínuo de organização e evolução da arquitetura (2026-12-27)
+
+Esta seção transforma o mapeamento anterior em uma fila permanente de melhorias. Ela deve ser consultada sempre que Artur solicitar continuidade da reorganização. A fila é um plano de trabalho, não autorização automática para alterar código.
+
+### 11.1. Retrato técnico confirmado na `main`
+
+- **Referência:** branch `main`, HEAD `feb56b57d8bf1be86aa5729a8d8f67063ccded71` (2026-12-27).
+- `index.html`: aproximadamente 951 mil caracteres e 12.141 linhas na leitura realizada.
+- CSS incorporado ao HTML: 54 blocos `<style>`, total aproximado de 550,9 mil caracteres; 44 blocos possuem `id` e 10 não possuem identificador.
+- JavaScript incorporado ao HTML: 7 blocos inline, total aproximado de 228,1 mil caracteres. Dois blocos concentram aproximadamente 122,3 mil e 91,4 mil caracteres. Os blocos maiores estão relacionados à agenda/programação e aos pacientes regulados; a separação exige rastrear funções globais e consumidores.
+- Folhas de estilo: 40 arquivos na pasta `styles/` e 43 referências CSS no HTML, incluindo duas referências à mesma folha externa do Font Awesome. A duplicidade deve ser investigada antes de qualquer remoção, pois uma das referências usa carregamento diferido para mídia de impressão.
+- JavaScript principal: `assets/app-main.20261216.v6.js`, aproximadamente 796 KB, é a versão referenciada pelo HTML. Existem seis arquivos `app-main` versionados no repositório; as versões não referenciadas diretamente não devem ser consideradas descartáveis sem rastrear cache, deploys e referências indiretas.
+- Já existem módulos JavaScript e CSS independentes para áreas clínicas, além do mecanismo `cpamCarregarModulosClinicos()` para carregamento sob demanda. Esse padrão deve ser aproveitado, sem presumir que todos os módulos tenham o mesmo ciclo de vida.
+- O `package.json` define o build do Tailwind, mas não contém scripts próprios de teste, lint ou verificação estática.
+- A árvore contém 53 migrations SQL e cinco diretórios de Edge Functions. Esses recursos são contratos importantes do sistema; a reorganização de frontend não deve modificá-los.
+
+**Limite da leitura:** os números são contagens estáticas do conteúdo e da árvore Git. Não comprovam, por si só, defeitos de execução, lentidão percebida, conflitos visuais ou arquivos sem uso.
+
+### 11.2. Oportunidades identificadas e fila priorizada
+
+| Prioridade | Frente de melhoria | Evidência/justificativa | Caminho seguro | Risco inicial |
+|---|---|---|---|---|
+| 1 | Inventário dos estilos ainda incorporados ao `index.html` | 54 blocos de estilo; 10 sem `id`; há blocos extensos e regras de diferentes telas no mesmo arquivo. | Mapear bloco → tela/componente → seletores → dependências → ordem da cascata; depois extrair somente blocos pequenos, isolados e aprovados, um por vez. | Baixo por recorte; médio se houver sobreposição. |
+| 2 | Separação dos grandes blocos inline de JavaScript | Dois blocos concentram cerca de 213,7 mil caracteres e contêm responsabilidades de áreas importantes. | Primeiro inventariar funções, variáveis, eventos, chamadas e consumidores; depois separar responsabilidades preservando nomes globais e ordem de execução. | Alto. |
+| 3 | Contratos de estado e funções globais | Módulos dependem de sessão, perfil, permissões, contexto do paciente, navegação e notificações. | Criar matriz fornecedor/consumidor e documentar interfaces; reduzir dependências somente quando houver testes e compatibilidade demonstrada. | Alto. |
+| 4 | Rotas, navegação e permissões | A navegação coordena URL, visibilidade, inicialização de dados e validações de acesso. | Consolidar a matriz rota → seção → permissão → inicialização → retorno do navegador; não alterar o roteador antes de cobrir os cenários críticos. | Alto/crítico. |
+| 5 | Carregamento sob demanda dos módulos | Já existe carregador clínico com CSS, scripts e Promise compartilhada; novas telas podem aumentar o carregamento inicial. | Mapear quais telas precisam de cada módulo e quando; preservar falhas, concorrência e contratos do carregador. | Médio/alto. |
+| 6 | Componentes e padrões compartilhados | Há padrões recorrentes de cabeçalhos, identificação de paciente, modais, campos, estados e listagens, mas nem todos têm contratos equivalentes. | Criar catálogo de padrões e variantes; abstrair somente componentes comprovadamente equivalentes, sem unificar regras clínicas ou handlers locais. | Médio/alto. |
+| 7 | Dependências e referências duplicadas | Font Awesome aparece duas vezes no HTML; há vários bundles históricos e recursos gráficos com nomes semelhantes. | Rastrear referências HTML/JS/CSS, cache e uso indireto. Só propor consolidação após comprovação; nenhuma exclusão automática. | Médio. |
+| 8 | Verificações automatizadas e linha de base | O build Tailwind existe, mas `package.json` não define comandos próprios de teste/lint. | Avaliar verificações de sintaxe, referências de arquivos, duplicidade de IDs, imports e build; introduzir automação somente sem alterar o deploy atual e após aprovação. | Médio. |
+| 9 | Organização da documentação técnica | `AGENTS.md` e `MAPEAMENTO.md` são extensos e acumulam regras, contexto histórico e registros. | Manter `AGENTS.md` como regras duradouras e acionáveis; manter `MAPEAMENTO.md` como inventário, decisões, histórico e fila. Avaliar divisão de documentos somente se a navegação continuar clara e sem perder regras. | Baixo para análise; médio para mover conteúdo. |
+| 10 | Inventário dos contratos de backend | Há 53 migrations e cinco Edge Functions, além de integrações e RPCs que sustentam fluxos críticos. | Manter um mapa de responsabilidade, consumidores e dependências apenas para consulta; qualquer mudança em SQL, RLS, RPC ou Edge Function exige tarefa e autorização próprias. | Crítico para implementação. |
+
+### 11.3. Sequência sugerida de trabalho
+
+**Fase A — Organização visual de baixo risco**
+1. Continuar o inventário dos blocos CSS restantes, identificando os proprietários e a ordem de cascata.
+2. Escolher recortes isolados e de baixo risco, extraindo um por vez para `styles/` e registrando cada um.
+3. Revisar os estilos compartilhados de APAC/Internação, login, prontuário e telas responsivas sem consolidar regras por semelhança superficial.
+
+**Fase B — Organização do JavaScript**
+4. Mapear detalhadamente os dois maiores blocos inline e classificar suas funções por responsabilidade.
+5. Registrar contratos globais e dependências antes de qualquer extração.
+6. Separar uma responsabilidade por vez em arquivos próprios, mantendo a API global necessária e a ordem de carregamento.
+
+**Fase C — Navegação e componentes**
+7. Atualizar a matriz de rotas, permissões, inicialização e carregamento sob demanda.
+8. Catalogar componentes compartilhados e suas variantes; só então propor abstrações pequenas.
+
+**Fase D — Qualidade e manutenção**
+9. Auditar referências duplicadas, bundles históricos, imagens e folhas de estilo; apresentar propostas sem excluir arquivos automaticamente.
+10. Avaliar verificações automatizadas e organizar a documentação de referência.
+11. Manter inventário de migrations, RPCs e Edge Functions como contratos protegidos, sem incluí-los em refatorações de frontend.
+
+### 11.4. Regras de execução desta fila
+
+- Executar somente a próxima etapa solicitada expressamente por Artur.
+- Em cada etapa, explicar o que será feito, por que foi escolhido, quais arquivos podem ser afetados e como será validado.
+- Revalidar `AGENTS.md`, `MAPEAMENTO.md`, `main`, HEAD e referências atuais antes de qualquer edição.
+- Fazer uma alteração por vez, com diff pequeno, reversível e sem combinar organização com redesign ou mudança funcional.
+- Não remover versões históricas, recursos duplicados ou código legado apenas por parecerem antigos; mapear dependências e solicitar autorização.
+- Preservar o arquivo `styles/home-touch-layout.css` e sua referência no HTML, pois ele corrige o Acesso Rápido no navegador Android em modo “site para computador”.
+- Preservar a descontinuação da antiga tela de resumo visual da agenda (`cpam-medical-agenda-summary-modern` e identificadores associados); não reativar nem remover seu código sem autorização.
+- Não tocar em banco, migrations, RLS, RPCs, Edge Functions, VITAI/SISREG ou dados durante recortes de CSS/JavaScript de frontend, salvo pedido específico.
+- Após cada publicação, aguardar a validação manual do responsável antes de avançar.
+
+### 11.5. Próximo passo recomendado
+
+**Próxima atividade: Etapa 11.1 — inventário dos blocos CSS ainda incorporados ao `index.html`, sem alterar código.** O objetivo será montar uma tabela com identificador, tamanho, tela proprietária, seletores, breakpoints, dependências e posição na cascata, para escolher o próximo recorte seguro.
+
+Antes de retomar extrações CSS, respeitar também a validação manual pendente das alterações recentes já publicadas. A atividade 11.1 é somente de análise e documentação; não autoriza movimentar estilos nem iniciar uma nova extração.
+
