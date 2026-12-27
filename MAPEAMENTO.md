@@ -2187,3 +2187,13 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** comparação do conteúdo extraído, remoção do ID inline, link único no ponto original, escopo da seção, chaves balanceadas e presença do arquivo `styles/home-touch-layout.css` do Acesso Rápido.
 - **Validação manual após publicação:** conferir o campo de busca em desktop e celular, incluindo ícone, alinhamento, altura, foco e digitação; confirmar que as demais áreas da seção e o Acesso Rápido permanecem inalterados.
 - **Risco e reversão:** baixo, restrito à transferência do CSS. Reversão: recolocar o conteúdo no bloco inline original e remover o link e o arquivo externo.
+
+
+### 10.13. Extração do padrão visual da busca do Histórico de Cirurgias
+
+- **Diagnóstico:** identificado o bloco `style#cpam-historico-busca-padrao-pesquisa` (1551 caracteres), responsável pela caixa de pesquisa, ícone, espaçamento do texto, placeholder e estado de foco no Histórico de Cirurgias.
+- **Alteração:** CSS transferido integralmente para `styles/historico-search-input-pattern.css`; o link externo substitui o bloco inline exatamente na posição original, preservando a ordem da cascata.
+- **Preservação:** regras, seletores, declarações, valores, prioridades e dimensões mantidos byte a byte. O seletor `#txtBusca` foi mantido sem alteração, pois o HTML contém uma única ocorrência desse ID. Nenhuma lógica de pesquisa, filtro, navegação, histórico ou dado foi alterada.
+- **Verificação estática:** tamanho e conteúdo do bloco conferidos; ID único; chaves balanceadas; link único no ponto original; arquivo `styles/home-touch-layout.css` do Acesso Rápido presente e inalterado. `AGENTS.md` consultado.
+- **Validação manual após publicação:** conferir a busca do Histórico de Cirurgias em desktop e celular: posição do ícone, recuo do texto, altura, placeholder, foco e digitação. Confirmar que a busca do Controle de Biópsias e o Acesso Rápido continuam normais.
+- **Risco e reversão:** baixo, restrito à transferência de CSS. Reversão: recolocar o bloco original no mesmo ponto e remover o link e o arquivo externo.
