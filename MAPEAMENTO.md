@@ -1630,6 +1630,64 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 
 **Feito:** décimo quarto recorte de CSS extraído, limitado à camada visual e ao posicionamento das notificações globais.
 
-**Pendente:** deployment automático deste commit e validação manual em desktop e mobile.
+**Validação manual aprovada:** em 26/12/2026, o responsável confirmou: “Tá perfeito pode prosseguir”. O deployment `dpl_J1XFh85qKgxvTFqTjr9U29MiWw3L`, do commit `6767e66187513eeb6c980a1a95355a1921e9bc3e`, foi confirmado como **READY** em produção.
 
 **Próxima etapa sugerida:** aguardar a confirmação manual deste recorte antes de selecionar outro trecho. Permanecer em extrações CSS locais; mudanças em JavaScript, navegação ou contratos compartilhados continuam fora do escopo sem análise e autorização específicas.
+
+
+### 8.22. Etapa 8 — Décimo quinto recorte de reorganização (avisos e limites da programação cirúrgica)
+
+**Data:** 26/12/2026  
+**Objetivo:** separar do HTML as regras visuais dos avisos de profissional obrigatório e dos limites do resumo da programação cirúrgica, mantendo o escopo restrito à Regulação.
+
+#### 1. Validação do recorte anterior
+
+- Em 26/12/2026, o responsável confirmou: “Tá perfeito pode prosseguir”, aprovando manualmente o recorte 8.21 (posicionamento das notificações globais).
+- O deployment do commit `6767e66187513eeb6c980a1a95355a1921e9bc3e` foi consultado na Vercel e confirmado como **READY**, com alvo de produção.
+- A branch `main` foi conferida antes da alteração e estava no commit `6767e66187513eeb6c980a1a95355a1921e9bc3e`.
+
+#### 2. Escopo executado
+
+- Extraído o bloco identificado como `cpam-agenda-inline-warning-and-limits`.
+- Criado `styles/regular-agenda-warnings.css` com o conteúdo CSS original, sem reescrever seletores, propriedades, valores ou prioridades.
+- No `index.html`, substituído somente o bloco `<style>` pela referência `<link rel="stylesheet" href="/styles/regular-agenda-warnings.css">`, na mesma posição.
+- Preservados os estilos do aviso de profissional obrigatório, dos campos em estado de atenção e das notas de limite do resumo da agenda.
+
+#### 3. Justificativa e dependências verificadas
+
+- Todos os seletores estão limitados ao `#appShell` e aos elementos da programação cirúrgica.
+- As classes `cpam-inline-doctor-warning`, `cpam-doctor-required`, `cpam-summary-limit-note` e `cpam-summary-limits-wrap` já existem no HTML ou são utilizadas pelo código atual.
+- Não foram encontrados blocos CSS posteriores que repitam os seletores específicos extraídos.
+- A referência externa ocupa exatamente a posição do bloco original, preservando a ordem da cascata.
+- O arquivo de destino não existia na branch antes da alteração.
+- O JavaScript que aplica estados, valida profissionais e apresenta os limites não foi alterado.
+
+#### 4. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência externa na mesma posição.
+- `styles/regular-agenda-warnings.css`: novo arquivo com o CSS original.
+- `MAPEAMENTO.md`: aprovação manual do recorte 8.21 e documentação deste recorte.
+
+#### 5. Verificações estáticas realizadas
+
+- Confirmado que o bloco de origem aparece exatamente uma vez.
+- Confirmado que o conteúdo CSS extraído corresponde integralmente ao bloco original.
+- Confirmado que a referência externa substitui o bloco na mesma posição.
+- Confirmado que os seletores específicos não aparecem novamente em regras CSS posteriores.
+- Confirmado que as classes funcionais permanecem referenciadas no HTML e no código existente.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador pelo agente.
+
+#### 6. Limites, riscos e reversão
+
+- A análise estática não comprova a entrega HTTP da nova folha nem a equivalência visual em todos os navegadores.
+- A validação manual deverá conferir o aviso de profissional obrigatório, o destaque do campo e a nota de limite do resumo da programação, sem alterar registros reais.
+- Não foram alterados JavaScript, autenticação, navegação, permissões, dados, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão: restaurar o bloco `<style>` original no mesmo ponto do HTML e remover a referência e o arquivo CSS novo.
+
+#### 7. Resultado e próxima validação
+
+**Feito:** décimo quinto recorte de CSS extraído, restrito aos avisos e limites da programação cirúrgica.
+
+**Pendente:** deployment automático deste commit e validação manual em desktop e mobile.
+
+**Próxima etapa sugerida:** aguardar a confirmação manual deste recorte antes de selecionar outro trecho. A revisão geral prevista após o recorte 8.25 continua mantida.
