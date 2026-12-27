@@ -2461,3 +2461,11 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Hover discreto; a animação respeita `prefers-reduced-motion`.
 - Alteração restrita a `styles/pacientes-regulados-actions.css`. Nenhuma estrutura, contador, condição, handler ou fluxo de WhatsApp foi alterado.
 - Validação estática: regras limitadas a `#secPacientesRegulados .regulados-header-whatsapp`; validação visual em desktop e celular permanece manual após o deploy.
+
+
+### Ajuste fino — sombras dos botões do cabeçalho (2026-12-27)
+- **Regular novo procedimento:** mantém fundo verde SISREG e contorno verde; a sombra inferior foi reduzida para uma linha amarela fina de 2 px. Ao pressionar, o botão desce 2 px e a sombra desaparece, mantendo o efeito tátil sem volume exagerado.
+- **Avisos no WhatsApp:** permanece com fundo branco e recebe sombra inferior preta fina de 2 px, com o mesmo comportamento de pressionar.
+- O botão de WhatsApp permanece branco também no hover; ícone verde e contador neutro são preservados.
+- Alteração somente nas regras CSS locais dos dois controles. Sem alterações em estrutura, contagem, handlers, permissões ou fluxos.
+- Respeitada a preferência por movimento reduzido. Validação visual manual permanece pendente após o deploy.
