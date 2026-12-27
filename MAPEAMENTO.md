@@ -1746,6 +1746,63 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 
 **Feito:** décimo sexto recorte de CSS extraído, limitado à apresentação dos indicadores resumidos da agenda eletiva.
 
+**Validação manual aprovada:** em 26/12/2026, o responsável confirmou: “Tá perfeito Pode prosseguir”, aprovando o recorte 8.23 (indicadores resumidos da agenda eletiva) após validação manual. O deployment do commit `a39c6db0d318104703f7a624dc600ed4ac5dda52` foi confirmado como **READY**, com alias de produção.
+
+**Próxima etapa sugerida:** prosseguir para o recorte 8.24, mantendo a revisão geral prevista após o recorte 8.25.
+
+
+### 8.24. Etapa 8 — Décimo sétimo recorte de reorganização (cartões de seleção de dia da agenda)
+
+**Data:** 26/12/2026  
+**Objetivo:** retirar do HTML um bloco CSS pequeno e isolado que define dimensões, hover, seleção, foco e ajuste mobile dos cartões de seleção de dia da agenda cirúrgica, sem alterar a interação ou os dados.
+
+#### 1. Validação do recorte anterior
+
+- Em 26/12/2026, o responsável confirmou: “Tá perfeito Pode prosseguir”, aprovando manualmente o recorte 8.23 (indicadores resumidos da agenda eletiva).
+- O deployment do commit `a39c6db0d318104703f7a624dc600ed4ac5dda52` foi consultado na Vercel e confirmado como **READY**, com alias de produção.
+- A branch `main` foi conferida antes da alteração e estava no commit `a39c6db0d318104703f7a624dc600ed4ac5dda52`.
+
+#### 2. Escopo executado
+
+- Extraído o bloco identificado como `agenda-dia-cards-contrast`.
+- Criado `styles/agenda-day-card-contrast.css` com o conteúdo CSS interno original, preservando comentários, seletores, propriedades, valores, prioridades e media query.
+- No `index.html`, substituído somente o bloco `<style>` pela referência `<link rel="stylesheet" href="/styles/agenda-day-card-contrast.css">`, na mesma posição.
+- Preservados o tamanho mínimo dos cartões, o arredondamento, os estados hover/selecionado/foco e os ajustes para telas de até 480px.
+
+#### 3. Justificativa e dependências verificadas
+
+- Todos os seletores são limitados a `#appShell .agenda-dia-card` e seus descendentes/estados.
+- Os seletores extraídos não aparecem em regras CSS anteriores ou posteriores no HTML, portanto não foi identificada sobrescrita em outra posição da cascata.
+- O CSS contém apenas apresentação; a classe de seleção e os eventos permanecem sob controle do código existente.
+- O arquivo de destino não existia na branch antes da alteração.
+
+#### 4. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência externa na mesma posição.
+- `styles/agenda-day-card-contrast.css`: novo arquivo com o CSS original.
+- `MAPEAMENTO.md`: aprovação manual do recorte 8.23 e documentação deste recorte.
+
+#### 5. Verificações estáticas realizadas
+
+- Confirmado que o bloco de origem aparece exatamente uma vez e contém 885 caracteres.
+- Confirmado que o conteúdo extraído corresponde integralmente ao CSS interno original.
+- Confirmado que a referência externa substitui o bloco na mesma posição do documento.
+- Confirmado que os seletores específicos não se repetem antes ou depois do bloco.
+- Confirmado que o destino não existia na branch.
+- Nenhum arquivo JavaScript, marcação funcional, evento, dado, cálculo, consulta ou regra de negócio foi alterado.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador pelo agente.
+
+#### 6. Limites, riscos e reversão
+
+- A análise estática não comprova a entrega HTTP da folha nem a equivalência visual em todos os navegadores.
+- A validação manual deverá conferir a seleção de dias, hover, foco por teclado e dimensões dos cartões em desktop e celular (incluindo telas estreitas), sem modificar registros reais.
+- Não foram alterados JavaScript, autenticação, navegação, permissões, dados, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão: restaurar o bloco `<style>` original no mesmo ponto do HTML e remover a referência e o arquivo CSS novo.
+
+#### 7. Resultado e próxima validação
+
+**Feito:** décimo sétimo recorte de CSS extraído, restrito aos cartões de seleção de dia da agenda.
+
 **Pendente:** deployment automático deste commit e validação manual em desktop e mobile.
 
 **Próxima etapa sugerida:** aguardar a confirmação manual deste recorte antes de selecionar outro trecho. A revisão geral prevista após o recorte 8.25 continua mantida.

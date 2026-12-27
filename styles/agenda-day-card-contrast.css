@@ -1,0 +1,7 @@
+
+#appShell .agenda-dia-card{min-height:72px!important;border-radius:12px!important;outline:none!important;}
+#appShell .agenda-dia-card:not(.is-selected):hover{border-color:#2563eb!important;background:#eff6ff!important;color:#1e3a8a!important;box-shadow:0 3px 10px rgba(37,99,235,.12)!important;transform:translateY(-1px);}
+#appShell .agenda-dia-card:not(.is-selected):hover span{color:#1e40af!important;}
+#appShell .agenda-dia-card.is-selected{border-color:#1d4ed8!important;background:#2563eb!important;color:#fff!important;box-shadow:0 4px 12px rgba(37,99,235,.24)!important;}
+#appShell .agenda-dia-card:focus-visible{outline:3px solid #93c5fd!important;outline-offset:2px!important;}
+@media(max-width:480px){#appShell .agenda-dia-card{min-height:64px!important;padding:6px 2px!important;border-radius:10px!important}#appShell .agenda-dia-card .text-base{font-size:13px!important}}
