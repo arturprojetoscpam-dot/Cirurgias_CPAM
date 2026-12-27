@@ -1985,3 +1985,11 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - A alteração do ponto de montagem é localizada, mas afeta a disposição da tela dentro do layout principal; validar desktop e mobile.
 - A extração do CSS deve manter a ordem original das regras; a nova referência é inserida no mesmo ponto do documento.
 - Reversão: restaurar os arquivos anteriores e a referência original do CSS inline, preservando a versão anterior do módulo e seus identificadores de cache.
+
+
+#### 9.2. Ajuste de sintaxe no gerador da folha HTML independente
+
+- Durante a checagem sintática posterior ao primeiro deployment, foi identificado que o trecho que monta o HTML baixável da impressão continha escape duplicado de aspas, causando erro de sintaxe no script inline da ficha.
+- O trecho foi corrigido para usar strings JavaScript delimitadas por aspas simples, mantendo as aspas duplas dos atributos HTML sem escape.
+- A checagem sintática do script inline será repetida antes de considerar esta correção pronta.
+- O ajuste não altera os dados, os campos, o salvamento ou o protocolo de comunicação do módulo.

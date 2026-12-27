@@ -744,11 +744,11 @@ $("printClose").addEventListener("click", function(){
   closeOverlay($("printOverlay"));
 });
 $("printGo").addEventListener("click", function(){
-  var doc = "<!doctype html><html lang=\\"pt-BR\\"><head><meta charset=\\"utf-8\\">" +
-    "<meta name=\\"viewport\\" content=\\"width=device-width,initial-scale=1\\">" +
-    "<title>Ficha de Avaliação Odontológica</title>" +
-    "<link rel=\\"stylesheet\\" href=\\"https://cirurgiascpam.vercel.app/odontologia-form.css?v=20261226-odonto-layout-1\\">" +
-    "</head><body class=\\"cpam-odonto-print-document\\">" + sheetHtml() + "</body></html>";
+  var doc = '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>Ficha de Avaliação Odontológica</title>' +
+    '<link rel="stylesheet" href="https://cirurgiascpam.vercel.app/odontologia-form.css?v=20261226-odonto-layout-1">' +
+    '</head><body class="cpam-odonto-print-document">' + sheetHtml() + '</body></html>';
   var blob = new Blob([doc], {type:"text/html;charset=utf-8"});
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
