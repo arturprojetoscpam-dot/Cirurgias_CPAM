@@ -1,0 +1,47 @@
+
+#secDetalhesCirurgia .detalhe-cirurgia-page-header{
+  position:relative!important;top:auto!important;z-index:1!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-areas:"heading actions" "patient patient"!important;
+  align-items:center!important;gap:14px 22px!important;
+  width:100%!important;min-width:0!important;min-height:0!important;
+  margin:0!important;padding:16px 18px!important;overflow:visible!important;
+}
+#secDetalhesCirurgia .detalhe-cirurgia-page-header .cpam-page-heading{
+  grid-area:heading!important;min-width:0!important;width:100%!important;
+  margin:0!important;padding:0!important;
+}
+#secDetalhesCirurgia .detalhe-cirurgia-page-header .cpam-page-heading h1{color:#fff!important}
+#secDetalhesCirurgia .detalhe-cirurgia-page-header .cpam-page-heading p{overflow-wrap:anywhere!important}
+#secDetalhesCirurgia .detalhe-cirurgia-page-header .detalhe-header-procedure{
+  display:block!important;max-width:100%!important;overflow-wrap:anywhere!important;
+}
+#secDetalhesCirurgia .detalhe-cirurgia-page-header .detalhe-header-actions{
+  grid-area:actions!important;display:flex!important;flex-wrap:wrap!important;
+  justify-content:flex-end!important;align-items:center!important;gap:7px!important;
+  min-width:0!important;margin:0!important;
+}
+#secDetalhesCirurgia .detalhe-cirurgia-page-header .cpam-patient-summary-card{
+  grid-area:patient!important;display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(180px,auto)!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;gap:10px 22px!important;
+}
+@media(max-width:767px){
+  #secDetalhesCirurgia .detalhe-cirurgia-page-header{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-areas:"heading" "patient" "actions"!important;
+    gap:11px!important;padding:12px!important;
+  }
+  #secDetalhesCirurgia .detalhe-cirurgia-page-header .cpam-patient-summary-card{
+    grid-template-columns:minmax(0,1fr) minmax(0,auto)!important;
+    gap:8px 10px!important;padding:10px!important;
+  }
+  #secDetalhesCirurgia .detalhe-cirurgia-page-header .detalhe-header-actions{
+    justify-content:flex-start!important;justify-self:stretch!important;
+    width:100%!important;gap:6px!important;
+  }
+  #secDetalhesCirurgia .detalhe-cirurgia-page-header .detalhe-header-actions button{
+    min-height:34px!important;padding:7px 9px!important;font-size:11px!important;
+  }
+}

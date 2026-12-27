@@ -2083,3 +2083,14 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** comparar o conteúdo extraído byte a byte com o bloco original; confirmar remoção do ID inline, uma única referência ao novo arquivo no mesmo ponto, escopo limitado a `#secControleBiopsias` e chaves balanceadas.
 - **Validação manual:** após o deployment READY, conferir Controle de Biópsias em desktop e celular: indicadores e seleção por status, busca, filtro, paginação e comportamento responsivo. Não é necessário modificar registros para testar.
 - **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o conteúdo do arquivo em `style#cpam-biopsias-visual-pagination` na posição original e remover a referência externa.
+
+
+
+### 10.4. Extração do cabeçalho de Detalhes da Cirurgia
+
+- **Diagnóstico:** identificado o bloco `style#cpam-detalhes-header-fix`, com regras de apresentação do cabeçalho da tela de Detalhes da Cirurgia, todas limitadas a `#secDetalhesCirurgia`.
+- **Alteração:** CSS transferido integralmente para `styles/detalhes-cirurgia-header.css`; link inserido no mesmo ponto do bloco original.
+- **Preservação:** mantidos seletores, declarações, valores, breakpoints, prioridades e ordem. Nenhum componente, dado, navegação, regra cirúrgica ou comportamento foi alterado.
+- **Verificação estática:** comparar CSS byte a byte, confirmar que todos os seletores permanecem dentro de `#secDetalhesCirurgia`, link único no local original, ausência do bloco inline e chaves balanceadas.
+- **Validação manual:** após deployment READY, conferir a tela de Detalhes da Cirurgia em desktop e celular: título, subtítulo, alinhamento, espaçamento e adaptação da largura. Não é necessário editar ou salvar uma cirurgia.
+- **Risco e reversão:** baixo, limitado à transferência do CSS. Para reverter, recolocar o conteúdo em `style#cpam-detalhes-header-fix` na posição original e remover o link externo.
