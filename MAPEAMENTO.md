@@ -2446,3 +2446,10 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - package.json oferece somente o script npm run build (Tailwind); não há scripts próprios de lint ou testes automatizados.
 - **Validação visual pendente:** conferir larguras de 360 px e 390 px e desktop, abrir/fechar o menu com toque e teclado, testar Escape e retorno do foco, e percorrer ações de WhatsApp, confirmação, impressão e reagendamento com dados fictícios.
 - Não considerar a validação visual concluída até a conferência manual da tela no navegador.
+
+
+### Ajuste visual posterior — identidade SISREG dos botões do cabeçalho
+- O botão **Regular novo procedimento** recuperou a aparência de botão SISREG: verde escuro, contorno verde escuro, faixa/sombra inferior amarela e sombra de profundidade.
+- Ao pressionar, o botão desloca-se para baixo e reduz a sombra, simulando a sensação física de pressionar um botão. A regra respeita preferência por movimento reduzido.
+- **Avisos no WhatsApp** recuperou o tratamento secundário anterior: fundo branco, contorno discreto, ícone verde e contador neutro.
+- Alteração somente em CSS local; estrutura, handlers, contagem e ações permaneceram intactos.
