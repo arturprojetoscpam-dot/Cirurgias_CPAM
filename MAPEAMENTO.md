@@ -2197,3 +2197,13 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** tamanho e conteúdo do bloco conferidos; ID único; chaves balanceadas; link único no ponto original; arquivo `styles/home-touch-layout.css` do Acesso Rápido presente e inalterado. `AGENTS.md` consultado.
 - **Validação manual após publicação:** conferir a busca do Histórico de Cirurgias em desktop e celular: posição do ícone, recuo do texto, altura, placeholder, foco e digitação. Confirmar que a busca do Controle de Biópsias e o Acesso Rápido continuam normais.
 - **Risco e reversão:** baixo, restrito à transferência de CSS. Reversão: recolocar o bloco original no mesmo ponto e remover o link e o arquivo externo.
+
+
+### 10.14. Extração dos ajustes de rolagem compacta da autenticação
+
+- **Diagnóstico:** identificado o bloco `style#cpam-auth-compact-scroll-fix` (4.977 caracteres), dedicado aos ajustes de dimensões, posicionamento e rolagem da tela de autenticação.
+- **Alteração:** CSS transferido integralmente para `styles/auth-compact-scroll-fix.css`; o link externo substitui o bloco inline exatamente na posição original, preservando a ordem da cascata.
+- **Preservação:** seletores, declarações, valores, prioridades, breakpoints e regras de rolagem foram mantidos byte a byte. Os seletores permanecem limitados à autenticação (`#authScreen` e condições de presença da própria tela). Nenhum formulário, rota, campo, validação, evento, autenticação ou fluxo de cadastro foi alterado.
+- **Verificação estática:** CSS extraído sem alterações; chaves balanceadas; seletores conferidos; ID inline removido; link único na posição original; arquivo `styles/home-touch-layout.css` e sua referência confirmados presentes.
+- **Validação manual após publicação:** conferir login e solicitação de acesso em desktop e celular, especialmente rolagem até todos os campos e botões, proporção do painel, ausência de cortes e manutenção do layout já aprovado.
+- **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o conteúdo em `style#cpam-auth-compact-scroll-fix` no mesmo ponto e remover o link e o arquivo externo.
