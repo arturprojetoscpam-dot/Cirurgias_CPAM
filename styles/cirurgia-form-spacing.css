@@ -48,9 +48,7 @@
   }
 }
 
-/* Normaliza o intervalo efetivo em labels que precedem diretamente um campo. */
-#secCadastroCirurgia #formModalCirurgia label.label-cirurgia + input.campo-cirurgia,
-#secCadastroCirurgia #formModalCirurgia label.label-cirurgia + select.campo-cirurgia,
-#secCadastroCirurgia #formModalCirurgia label.label-cirurgia + textarea.campo-cirurgia{
-  margin-top:-2px!important;
+/* Campos em bloco eliminam o espaço de linha-base entre label e controle. */
+#secCadastroCirurgia #formModalCirurgia .campo-cirurgia{
+  display:block;
 }
