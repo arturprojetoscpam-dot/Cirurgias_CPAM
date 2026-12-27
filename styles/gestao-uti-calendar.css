@@ -560,7 +560,8 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
 
 /* Gestão de UTI — composição mobile conforme estrutura aprovada. */
 @media(max-width:767px){
-  #appShell #secUTI:not(.hidden){margin-top:-16px!important}
+  #appShell > main:has(#secUTI:not(.hidden)){padding-top:8px!important}
+  #appShell #secUTI:not(.hidden){margin-top:0!important}
   #appShell #secUTI .uti-page-header{
     display:grid!important;grid-template-columns:30px minmax(0,1fr) auto!important;
     grid-template-rows:auto auto auto!important;align-items:start!important;
