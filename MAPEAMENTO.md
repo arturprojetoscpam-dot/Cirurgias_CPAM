@@ -1341,3 +1341,59 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Pendente:** validação manual do login em desktop, verificando o degradê e a separação do painel branco; conferir também que a apresentação mobile permaneceu inalterada.
 
 **Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Permanecer em CSS local; mudanças em JavaScript, navegação ou contratos compartilhados exigem análise e autorização específicas.
+
+
+### 8.17. Etapa 8 — Décimo recorte de reorganização (espaçamento da marca no login mobile)
+
+**Data:** 26/12/2026  
+**Objetivo:** retirar do HTML um bloco CSS pequeno, limitado ao espaçamento entre a logo e o título institucional do cartão de identificação do login em telas de até 850px.
+
+#### 1. Validação do recorte anterior
+
+- Registrada a confirmação manual positiva do nono recorte: em 26/12/2026, o responsável confirmou que o degradê do painel verde do login desktop, a separação do painel branco e a apresentação mobile permaneceram corretos.
+- O deployment correspondente ao commit `44e467c740a91c1a2a0452076d0f02801f6a2d21` foi consultado na Vercel e estava **READY**, com alvo de produção.
+
+#### 2. Escopo executado
+
+- Extraído o bloco inline identificado como `cpam-login-mobile-title-breathing-room-20261221`.
+- Criado o arquivo `styles/login-mobile-title-spacing.css`.
+- No `index.html`, substituído somente o bloco inline pela referência `/styles/login-mobile-title-spacing.css`, na mesma posição da sequência de estilos.
+- Preservados integralmente o comentário, a media query de 850px, os seletores, as propriedades, os valores, as prioridades `!important` e a ordem das declarações.
+
+#### 3. Justificativa e dependências verificadas
+
+- Os seletores estão limitados a `#authScreen .login-mobile-brand-card` e aos elementos internos `.login-mobile-institution` e `.login-card-logo`.
+- A regra é aplicada somente até 850px; não altera o painel de identificação desktop.
+- O bloco ajusta exclusivamente `margin-top`, `padding-top`, `position`, `top` e `margin-bottom` desses elementos.
+- Não modifica a estrutura HTML, dimensões gerais dos painéis, campos, botões, cadastro, recuperação de senha ou autenticação.
+- A referência externa ocupa a posição original do bloco, preservando a ordem relativa da cascata.
+
+#### 4. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência `/styles/login-mobile-title-spacing.css`.
+- `styles/login-mobile-title-spacing.css`: novo arquivo com as regras originais.
+- `MAPEAMENTO.md`: registro deste recorte e da validação manual informada para o recorte anterior.
+
+#### 5. Verificações estáticas realizadas
+
+- Confirmado que o bloco de origem foi localizado uma única vez.
+- Confirmado que o conteúdo extraído corresponde integralmente ao CSS original inspecionado.
+- Confirmado que a referência externa aparece uma única vez e substitui o bloco na mesma posição.
+- Confirmado que o arquivo novo preserva o breakpoint, os seletores, as declarações e os valores.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador pelo agente.
+
+#### 6. Limites e riscos remanescentes
+
+- A análise estática não comprova a entrega HTTP da folha nem a equivalência visual em todos os navegadores.
+- Conferir o cartão institucional do login em celular e em largura próxima ao limite de 850px, observando o respiro entre logo e título.
+- Em desktop acima de 850px, esta regra não deve se aplicar, conforme a media query original.
+- Não foram alterados JavaScript, autenticação, cadastro, recuperação de senha, navegação, permissões, dados, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão simples: restaurar o bloco inline original no mesmo ponto e remover a referência e o arquivo novo.
+
+#### 7. Resultado e próxima validação
+
+**Feito:** décimo recorte de CSS extraído, restrito ao espaçamento da marca no cartão de login mobile.
+
+**Pendente:** validação manual do login em celular e, se possível, em largura próxima a 850px. Conferir o espaço entre logo e título e confirmar que o desktop permaneceu inalterado.
+
+**Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Permanecer em CSS local; mudanças em JavaScript, navegação ou contratos compartilhados exigem análise e autorização específicas.

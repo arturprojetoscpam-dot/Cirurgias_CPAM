@@ -1,0 +1,13 @@
+
+/* Respiro visível entre a logo e o título; aplicado no CSS real da página. */
+@media(max-width:850px){
+  #authScreen .login-mobile-brand-card .login-mobile-institution{
+    margin-top:4.5px!important;
+    padding-top:9px!important;
+    position:relative!important;
+    top:0!important;
+  }
+  #authScreen .login-mobile-brand-card .login-card-logo{
+    margin-bottom:0!important;
+  }
+}
