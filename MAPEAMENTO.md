@@ -2104,3 +2104,14 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** comparar o arquivo extraído com o CSS original byte a byte; confirmar remoção do ID inline, link único no mesmo ponto, seletores limitados a `#formModalCirurgia` e chaves balanceadas.
 - **Validação manual:** após deployment READY, conferir o formulário de cirurgia em desktop, tablet e celular, especialmente grade dos campos, área de OPME e foco por teclado. Não é necessário salvar alterações para testar o layout.
 - **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o conteúdo em `style#cpam-cir-procedure-layout` na posição original e remover o link externo.
+
+
+### 10.6. Acesso rápido adaptado a celulares em modo “site para computador”
+
+- **Diagnóstico:** a captura enviada mostra o Android exibindo o sistema em modo desktop. Nesse modo, o navegador mantém um viewport de layout largo e as media queries convencionais por largura deixam de reconhecer o celular; por isso os cards continuam em duas colunas e com altura de desktop.
+- **Alteração:** criado `styles/home-touch-layout.css`, carregado ao final do documento para prevalecer sobre os ajustes anteriores. A regra usa `(hover: none) and (pointer: coarse)`, característica de interação tátil, sem depender apenas da largura declarada pelo navegador.
+- **Escopo:** somente a tela inicial `#secInicio` e seus cards. Em dispositivos táteis, os cards passam a uma coluna, com altura pelo conteúdo, espaçamento compacto e tipografia adequada. O ajuste de altura reduz um pouco o espaçamento superior em telas baixas.
+- **Preservação:** não altera rotas, ações, permissões, conteúdo dos cards, lógica dos módulos ou telas internas. Em computadores com mouse/trackpad, a regra não se aplica e o grid desktop permanece como está.
+- **Verificação estática:** link único ao final do HTML; seletores restritos à home; regras dentro de media queries de interação tátil; chaves balanceadas.
+- **Validação manual:** após deployment READY, abrir a página inicial no Android com “Site para computador” ativado e conferir uma coluna, cards compactos e rolagem vertical; depois conferir no computador convencional que a grade desktop continua igual.
+- **Risco e reversão:** baixo e restrito ao layout da home. Para reverter, remover o link e o arquivo `styles/home-touch-layout.css`.
