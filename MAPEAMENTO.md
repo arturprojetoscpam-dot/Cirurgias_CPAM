@@ -2612,3 +2612,10 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - **Arquivos:** novo `styles/cirurgia-form-spacing.css`, carregado por `index.html`; atualização deste registro.
 - **Preservação:** nenhum campo, texto, ordem, validação, handler, regra de negócio ou funcionalidade foi alterado. CSS limitado ao formulário de registro de cirurgia.
 - **Validação pendente nesta alteração:** inspeção visual desktop/mobile das transições entre as três seções com dados fictícios e build disponível.
+
+
+- **Validação concluída:** fixture baseada no HTML real do formulário, com identificação e valores inteiramente fictícios, executada em Chromium em desktop (1440px) e mobile (390px).
+- Nas duas larguras, as transições das seções 1→2 e 2→3 mediram 30px; o intervalo título→primeiro grupo de campos mediu 16px; os pares label→campo medidos mediram 6px.
+- `npm run build` concluído com sucesso. Aviso Browserslist sobre `caniuse-lite` desatualizado não bloqueou a compilação.
+- **Observação fora do escopo:** a fixture ainda registra `scrollWidth=452px` no viewport de 390px, tanto com quanto sem a nova folha de espaçamento. A origem é o campo CRM na grade da equipe cirúrgica, cuja largura excede a coluna em mobile; como é um problema de largura/layout preexistente e não faz parte desta solicitação de espaçamento, não foi alterado.
+- Nenhum dado real foi usado; o teste é visual/estrutural e não executa salvamento nem regras de negócio.
