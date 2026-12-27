@@ -841,3 +841,8 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
   body #appShell #secUTI:not(.hidden) .uti-view-switch button{font-size:8.5px!important;padding:0 2px!important}
   body #appShell #secUTI:not(.hidden) #utiImprimir{width:30px!important;min-width:30px!important;max-width:30px!important}
 }
+
+/* Remove o espaçamento entre as linhas do cabeçalho sem mover as ações alinhadas ao topo. */
+@media(max-width:767px){
+  body #appShell #secUTI:not(.hidden) .uti-page-header{row-gap:0!important}
+}
