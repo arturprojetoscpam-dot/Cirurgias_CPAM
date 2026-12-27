@@ -2397,3 +2397,13 @@ Permitir que a visão mensal da Gestão de UTI apresente o mês inteiro dentro d
 - Alternar para a visão semanal e voltar à mensal.
 - Conferir a adaptação mobile e a impressão.
 - Aguardar validação manual antes de iniciar qualquer outra etapa.
+
+
+### 13. Gestão de UTI — compactação dos indicadores e alinhamento do resumo (2026-12-27)
+
+- Reduzido o espaçamento entre os cards de indicadores e a altura interna de cada card, mantendo a proporção horizontal já definida.
+- Diminuídos os números e textos do painel de indicadores; o nome do próximo paciente passa a ocupar menos espaço, com truncamento preservado.
+- Centralizado o resumo de cirurgias e pacientes avulsos diretamente abaixo do título do mês.
+- Centralizado o conjunto do seletor de mês e resumo dentro da coluna esquerda do cabeçalho do calendário.
+- Alteração restrita ao CSS específico da Gestão de UTI. Sem mudança em HTML, JavaScript, dados, consultas, permissões ou regras de agendamento.
+- Validar em desktop e mobile: leitura dos quatro indicadores, nome do próximo paciente, centralização do resumo mensal, alternância semanal/mensal e aproveitamento vertical do calendário.
