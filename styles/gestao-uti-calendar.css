@@ -766,3 +766,78 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
 
 
 @media(prefers-reduced-motion:reduce){body #appShell #secUTI .uti-calendar-grid{animation:none!important}}
+
+/* Refinos finais mobile — título compacto e controles do calendário com altura única. */
+@media(max-width:767px){
+  body #appShell #secUTI:not(.hidden) .uti-header-eyebrow{margin:0!important;line-height:1.05!important}
+  body #appShell #secUTI:not(.hidden) #utiTitulo{margin:1px 0 0!important;padding:0!important;line-height:1.05!important}
+  body #appShell #secUTI:not(.hidden) .uti-calendar-toolbar{
+    --altura-controle-calendario:44px;display:grid!important;
+    grid-template-columns:minmax(0,1fr) 38px 92px 32px!important;
+    grid-template-rows:var(--altura-controle-calendario)!important;align-items:stretch!important;
+    column-gap:3px!important;row-gap:0!important;width:100%!important;min-width:0!important;
+  }
+  body #appShell #secUTI:not(.hidden) .uti-month-switch,
+  body #appShell #secUTI:not(.hidden) #utiIrHoje,
+  body #appShell #secUTI:not(.hidden) .uti-view-switch,
+  body #appShell #secUTI:not(.hidden) #utiImprimir{
+    box-sizing:border-box!important;height:var(--altura-controle-calendario)!important;
+    min-height:var(--altura-controle-calendario)!important;max-height:var(--altura-controle-calendario)!important;
+    align-self:stretch!important;margin-top:0!important;margin-bottom:0!important;
+  }
+  body #appShell #secUTI:not(.hidden) .uti-month-switch{
+    display:grid!important;grid-template-columns:36px minmax(0,1fr) 36px!important;
+    align-items:stretch!important;justify-content:stretch!important;gap:0!important;padding:0!important;border:0!important;
+    outline:1px solid #e2e8f0!important;outline-offset:-1px!important;border-radius:9px!important;overflow:visible!important;
+  }
+  body #appShell #secUTI:not(.hidden) .uti-month-switch>button,
+  body #appShell #secUTI:not(.hidden) .uti-month-switch #utiMesAnterior,
+  body #appShell #secUTI:not(.hidden) .uti-month-switch #utiProximoMes{
+    display:flex!important;box-sizing:border-box!important;width:36px!important;min-width:36px!important;max-width:36px!important;
+    height:var(--altura-controle-calendario)!important;min-height:var(--altura-controle-calendario)!important;
+    align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important;
+  }
+  body #appShell #secUTI:not(.hidden) .uti-month-switch>div{
+    display:flex!important;box-sizing:border-box!important;width:100%!important;height:100%!important;min-width:0!important;
+    align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important;
+  }
+  body #appShell #secUTI:not(.hidden) #utiMesTitulo{
+    display:flex!important;box-sizing:border-box!important;width:100%!important;height:100%!important;min-width:0!important;
+    align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;text-align:center!important;
+    font-size:10px!important;line-height:1.05!important;letter-spacing:-.02em!important;
+    white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;
+  }
+  body #appShell #secUTI:not(.hidden) .uti-month-switch .uti-month-summary{top:calc(100% + 2px)!important;left:0!important}
+  body #appShell #secUTI:not(.hidden) #utiIrHoje{
+    display:flex!important;box-sizing:border-box!important;grid-column:2!important;grid-row:1!important;
+    width:100%!important;min-width:0!important;max-width:none!important;align-items:center!important;justify-content:center!important;
+    padding:0 3px!important;font-size:9px!important;line-height:1!important;white-space:nowrap!important;
+  }
+  body #appShell #secUTI:not(.hidden) .uti-view-switch{
+    display:flex!important;box-sizing:border-box!important;grid-column:3!important;grid-row:1!important;
+    width:100%!important;min-width:0!important;max-width:none!important;align-items:stretch!important;justify-content:stretch!important;
+    gap:0!important;padding:0!important;border:0!important;outline:1px solid #e2e8f0!important;outline-offset:-1px!important;
+    border-radius:9px!important;overflow:hidden!important;
+  }
+  body #appShell #secUTI:not(.hidden) .uti-view-switch button,
+  body #appShell #secUTI:not(.hidden) .uti-view-switch .uti-view-button{
+    display:flex!important;box-sizing:border-box!important;flex:1 1 50%!important;width:50%!important;min-width:0!important;
+    height:var(--altura-controle-calendario)!important;min-height:var(--altura-controle-calendario)!important;
+    max-height:var(--altura-controle-calendario)!important;align-items:center!important;justify-content:center!important;
+    margin:0!important;padding:0 3px!important;border:0!important;border-radius:0!important;
+    font-size:9px!important;line-height:1!important;white-space:nowrap!important;
+  }
+  body #appShell #secUTI:not(.hidden) #utiImprimir{
+    display:flex!important;box-sizing:border-box!important;grid-column:4!important;grid-row:1!important;
+    flex:0 0 32px!important;width:32px!important;min-width:32px!important;max-width:32px!important;
+    align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important;border-radius:9px!important;
+  }
+  body #appShell #secUTI:not(.hidden) #utiImprimir i{display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;line-height:1!important}
+}
+@media(max-width:380px){
+  body #appShell #secUTI:not(.hidden) .uti-calendar-toolbar{grid-template-columns:minmax(0,1fr) 36px 88px 30px!important;column-gap:2px!important}
+  body #appShell #secUTI:not(.hidden) .uti-month-switch{grid-template-columns:36px minmax(0,1fr) 36px!important}
+  body #appShell #secUTI:not(.hidden) #utiIrHoje{font-size:8.5px!important;padding:0 2px!important}
+  body #appShell #secUTI:not(.hidden) .uti-view-switch button{font-size:8.5px!important;padding:0 2px!important}
+  body #appShell #secUTI:not(.hidden) #utiImprimir{width:30px!important;min-width:30px!important;max-width:30px!important}
+}
