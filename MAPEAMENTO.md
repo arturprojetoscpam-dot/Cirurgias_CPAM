@@ -2156,3 +2156,13 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** arquivo presente na árvore Git; link existente aponta para o arquivo criado; seletores limitados a `#appShell #secInicio`; regras exclusivamente na media query de interação tátil; chaves balanceadas.
 - **Validação manual:** após deployment READY, testar no Android com “Site para computador” ativado e também em computador convencional para confirmar uma coluna compacta no primeiro e a grade desktop no segundo.
 - **Risco e reversão:** baixo, restrito ao CSS da home. Para reverter, remover o arquivo criado; o link pode ser removido junto caso o ajuste seja abandonado.
+
+
+### 10.10. Extração do ajuste mobile do cabeçalho e acesso rápido
+
+- **Diagnóstico:** bloco `style#cpam-mobile-quick-access-fix`, com 1.905 caracteres, responsável pelo alinhamento do cabeçalho principal em telas estreitas, botão de retorno ao Acesso Rápido e botão de perfil.
+- **Alteração:** conteúdo transferido integralmente para `styles/mobile-header-quick-access.css`; link inserido exatamente na posição original.
+- **Preservação:** media query de 767px, seletores, propriedades, valores, prioridades e ordem da cascata preservados byte a byte. Nenhum evento, navegação, perfil ou comportamento funcional foi alterado.
+- **Verificação estática:** comparação byte a byte; ID inline removido; link único; seletores limitados ao cabeçalho principal; chaves balanceadas.
+- **Validação manual:** após deployment READY, conferir cabeçalho no celular: marca, botão de acesso rápido e perfil; confirmar que desktop permanece inalterado.
+- **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o bloco original no mesmo local e remover o link e arquivo externo.
