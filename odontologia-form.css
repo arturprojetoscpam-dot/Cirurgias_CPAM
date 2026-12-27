@@ -232,31 +232,19 @@ html.cpam-odonto-embedded .sec-body{padding:2px 15px 15px}
 html.cpam-odonto-embedded .progress-wrap{margin-top:10px;padding-top:10px}
 html.cpam-odonto-embedded footer.foot{margin:0 12px 16px}
 
-/* Cabeçalho editorial da folha A4: título à esquerda e logo horizontal à direita. */
+/* Cabeçalho editorial: título em destaque abaixo da identificação institucional. */
 .print-document-heading{margin:14px 0 7px}
-.print-heading-row{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:18px;min-width:0;width:100%;
-}
-.print-heading-copy{order:1;min-width:0;flex:1}
+.print-heading-row{display:block;min-width:0;width:100%}
+.print-heading-copy{min-width:0;width:100%}
 .print-heading-copy h1{font-size:18px;letter-spacing:.01em}
 .print-heading-copy p{line-height:1.45}
-.print-heading-logo{
-  order:2;display:block;width:31%;max-width:220px;height:auto;max-height:78px;
-  flex:none;object-fit:contain;border:0;border-radius:0;padding:0;background:transparent;
-}
-.print-institution-card,.print-heading-logo{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-@media(max-width:640px){
-  .print-heading-row{align-items:center;gap:10px}
-  .print-heading-logo{width:29%;max-width:140px;max-height:55px}
-}
+.print-institution-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media print{
   .sheet-doc{font-size:11.5px;line-height:1.42}
   .print-institution-card{border-radius:8px;padding:10px 13px}
-  .logo-slot{width:104px;height:52px}
-  .print-heading-row{align-items:center;gap:16px}
-  .print-heading-copy{flex:1}
-  .print-heading-logo{width:31%;max-width:220px;height:auto;max-height:76px}
+  .logo-slot{width:132px;height:58px}
+  .print-heading-row{display:block}
+  .print-heading-copy{width:100%}
   .print-document-heading{margin:12px 0 5px}
   .print-card{padding:9px 12px 6px;margin-top:9px;border-radius:8px}
   .sheet-doc h2{font-size:12.5px}

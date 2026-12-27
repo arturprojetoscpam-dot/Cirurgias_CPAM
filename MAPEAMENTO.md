@@ -2016,3 +2016,15 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Preservação:** nenhuma alteração no HTML gerador da ficha, nos campos clínicos, dados do paciente, escala, cálculos, histórico, salvamento, contratos de comunicação, rotas ou cabeçalho institucional CPAM/SESPB.
 - **Verificação prevista:** conferir a sintaxe/estrutura do CSS, confirmar que os seletores alterados estão limitados ao cabeçalho da ficha e acompanhar o deployment. A pré-visualização e a impressão física/PDF devem ser validadas manualmente pelo responsável em A4.
 - **Risco e reversão:** baixo e restrito ao CSS do cabeçalho impresso; reverter o bloco desta subseção restaura a composição anterior sem afetar o funcionamento do módulo.
+
+
+#### 9.5. Marca Odontologia no cabeçalho institucional da impressão
+
+- **Data:** 26/12/2026.
+- **Solicitação:** substituir a logo CPAM do cabeçalho institucional pela logo horizontal de Odontologia.
+- **Alteração:** no cabeçalho superior da folha A4, a imagem `ODONTO.webp` passa a ocupar o espaço anteriormente usado por `logo-cpam.png`, à esquerda do nome institucional; a marca SESPB permanece à direita.
+- **Composição:** removida a repetição da logo Odontologia que aparecia ao lado do título da ficha. O título e a identificação do paciente permanecem alinhados à esquerda logo abaixo do cabeçalho institucional.
+- **Proporção:** ampliado discretamente o espaço da logo no cabeçalho para acomodar o formato horizontal, mantendo `object-fit: contain` e sem distorção.
+- **Preservação:** nome do Complexo Pediátrico Arlinda Marques, identificação CPAM · Bloco Cirúrgico, marca SESPB, conteúdo clínico, dados, salvamento, histórico, rotas e comunicação do iframe permanecem inalterados.
+- **Verificação:** alteração limitada ao HTML gerador da folha e aos estilos específicos de impressão; revisar estrutura do script e CSS e acompanhar o deployment. A pré-visualização final A4 deverá ser conferida manualmente.
+- **Reversão:** restaurar a referência da imagem CPAM e a imagem junto ao título, além do bloco CSS anterior, sem impacto nos dados ou na lógica clínica.
