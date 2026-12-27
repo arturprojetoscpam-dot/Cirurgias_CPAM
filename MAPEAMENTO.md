@@ -2486,3 +2486,13 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - O grupo de ações pode quebrar linha em telas estreitas; os dois botões mantêm suas dimensões e não comprimem o texto. O botão Atualizar mantém seu comportamento próprio.
 - Escopo restrito ao HTML do cabeçalho da tela e a `styles/pacientes-regulados-actions.css`; handlers, textos, ícones, contador, permissões e regras de negócio não foram alterados. O parâmetro de versão do CSS foi atualizado para evitar cache antigo.
 - Verificação estática de breakpoints: a 360 px e 390 px o contêiner usa flex-wrap e os botões mantêm largura intrínseca, podendo ocupar linhas separadas; a partir de 640 px o grupo alinha à direita em desktop. A conferência visual real em navegador nesses três tamanhos ainda depende de execução manual.
+
+
+### Ajuste fino — dimensões iguais dos botões do cabeçalho (2026-12-27)
+- Os botões **Regular novo procedimento** e **Avisos no WhatsApp** passam a dividir igualmente a largura disponível em telas acima de 420 px, usando crescimento flexível com base zero; o tamanho deixa de depender do comprimento dos textos ou do contador.
+- Em telas de até 420 px, o grupo passa a empilhar os dois botões, ambos com largura total e altura mínima de 44 px. Assim, os layouts de 360 px e 390 px não comprimem os textos.
+- Os dois controles compartilham padding de 10 px vertical e 12 px horizontal, fonte 12 px/750, raio de 10 px e borda preta de 1 px com `box-sizing:border-box`.
+- O contador mantém caixa fixa de 20 × 20 px e fica centralizado com ícone e texto; não participa do cálculo de largura ou altura do botão.
+- Cores e sombras inferiores foram preservadas: primário verde com sombra amarela; WhatsApp branco com sombra verde. O estado pressionado continua usando a mesma geometria compartilhada.
+- Alteração limitada a `styles/pacientes-regulados-actions.css` e ao parâmetro de cache da referência no `index.html`. Não foram alterados textos, ícones, handlers, contador funcional, permissões ou regras da tela.
+- Validação estática dos breakpoints: em 360 px e 390 px a regra empilha os botões e fixa ambos em 100% da largura do grupo; acima de 420 px ambos recebem `flex:1 1 0` e ocupam colunas de mesma largura. A validação visual real em navegador nesses tamanhos continua dependendo de conferência manual.
