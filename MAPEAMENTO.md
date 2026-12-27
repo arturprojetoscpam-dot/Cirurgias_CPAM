@@ -2177,3 +2177,13 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Validação manual após publicação:** conferir em desktop e celular a busca, filtro, distribuição das informações, faixa de ações e rolagem horizontal quando necessária. Não é necessário editar nem salvar registros.
 - **Risco e reversão:** baixo, restrito à transferência do CSS. Reversão: recolocar o conteúdo no bloco inline original e remover o link e o arquivo externo.
 
+
+
+### 10.12. Extração do padrão visual do campo de busca do Controle de Biópsias
+
+- **Diagnóstico:** identificado o bloco `style#cpam-biopsias-busca-padrao-pesquisa` (2004 caracteres), responsável por alinhar o campo de busca ao padrão já aprovado em Pesquisa de Pacientes, com wrapper sem borda e o próprio input como caixa visual.
+- **Alteração:** CSS transferido integralmente para `styles/biopsias-search-input-pattern.css`; a referência externa substitui o bloco inline exatamente na posição original.
+- **Preservação:** seletores, declarações, valores, dimensões, ícone, espaçamentos, estados e prioridades mantidos byte a byte. Todos os seletores continuam contendo o escopo `#secControleBiopsias`. Nenhuma lógica de busca, filtro, status, paginação, ação, registro ou dado foi alterada.
+- **Verificação estática:** comparação do conteúdo extraído, remoção do ID inline, link único no ponto original, escopo da seção, chaves balanceadas e presença do arquivo `styles/home-touch-layout.css` do Acesso Rápido.
+- **Validação manual após publicação:** conferir o campo de busca em desktop e celular, incluindo ícone, alinhamento, altura, foco e digitação; confirmar que as demais áreas da seção e o Acesso Rápido permanecem inalterados.
+- **Risco e reversão:** baixo, restrito à transferência do CSS. Reversão: recolocar o conteúdo no bloco inline original e remover o link e o arquivo externo.
