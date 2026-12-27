@@ -1993,3 +1993,14 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - O trecho foi corrigido para usar strings JavaScript delimitadas por aspas simples, mantendo as aspas duplas dos atributos HTML sem escape.
 - A checagem sintática do script inline será repetida antes de considerar esta correção pronta.
 - O ajuste não altera os dados, os campos, o salvamento ou o protocolo de comunicação do módulo.
+
+
+#### 9.3. Verificação final e publicação
+
+- A checagem sintática foi repetida após o ajuste 9.2: `odontologia.js`, `assets/app-main.20261216.v6.js` e o script inline da ficha foram compilados para verificação sintática, todos sem erro.
+- Os arquivos CSS do módulo e da ficha apresentaram contagem equilibrada de blocos; a referência externa do CSS da ficha, o ponto de montagem dentro do `main` e a presença da logo `ODONTO.webp` no documento impresso foram confirmados estaticamente.
+- Os cinco tipos de mensagem `postMessage` e as rotas existentes foram conferidos e preservados.
+- O primeiro deployment foi seguido por uma verificação sintática adicional que encontrou e corrigiu o escape duplicado no gerador de HTML independente. A correção foi publicada em novo commit antes da solicitação de teste manual.
+- **Deployment final:** `dpl_C4JYQNV53ZinG5pvv6cpzJhxiUQr`, commit `56210349aa1229b70ffd44f36f0702e07f989335`, produção, estado **READY**, com alias `https://cirurgiascpam.vercel.app`.
+- O build da Vercel concluiu a geração Tailwind e registrou `Build Completed in /vercel/output [4s]`.
+- **Pendente:** validação manual do responsável em desktop e celular, especialmente posicionamento junto ao menu e impressão A4. Não foi executado teste de interação em navegador pelo agente.
