@@ -2601,3 +2601,14 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Validação concluída em Chromium com fixture de conteúdo fictício nos três tamanhos solicitados. As alturas computadas do card do mês, Hoje, Semanal, Mensal e Imprimir foram exatamente 44px em todos os viewports; os cinco controles compartilharam o mesmo `getBoundingClientRect().top`. A largura total do documento permaneceu igual à viewport (360, 390 e 412px), sem overflow horizontal.
 - Distância geométrica entre o fim de “CPAM · BLOCO CIRÚRGICO” e o início de “Gestão de UTI”: aproximadamente 1,7px em 360px e 1,6px em 390px/412px, mantendo fonte e posição dos botões de ação.
 - `npm run build` concluído com sucesso; permanece apenas o aviso não bloqueante de base Browserslist desatualizada. A fixture verifica layout/CSS e não substitui teste funcional da aplicação autenticada.
+
+
+### 8.17. Ajuste de agrupamento e espaçamento do formulário de registro de cirurgia (2026-12-28)
+
+- **Escopo:** somente o formulário `#formModalCirurgia`, na tela `#secCadastroCirurgia`.
+- **Estrutura visual:** o formulário permanece em um único card com as três seções existentes. As seções 2 e 3 passam a iniciar com divisória superior e respiro de 30px antes do título; a primeira seção permanece sem separador adicional.
+- **Título e campos:** intervalo após a divisória/título até o primeiro grupo de campos fica na faixa de 14–16px.
+- **Campos:** labels recebem 6px até o próprio controle; grids do formulário mantêm 16px entre linhas/campos. Textos auxiliares permanecem próximos do campo correspondente.
+- **Arquivos:** novo `styles/cirurgia-form-spacing.css`, carregado por `index.html`; atualização deste registro.
+- **Preservação:** nenhum campo, texto, ordem, validação, handler, regra de negócio ou funcionalidade foi alterado. CSS limitado ao formulário de registro de cirurgia.
+- **Validação pendente nesta alteração:** inspeção visual desktop/mobile das transições entre as três seções com dados fictícios e build disponível.
