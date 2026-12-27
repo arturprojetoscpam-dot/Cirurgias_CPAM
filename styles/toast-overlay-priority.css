@@ -1,0 +1,15 @@
+
+/* Notificações globais sempre acima do cabeçalho e dos contextos sticky */
+body #toastContainer{
+  position:fixed!important;
+  top:1.25rem!important;
+  right:1.25rem!important;
+  z-index:2147483000!important;
+  isolation:isolate!important;
+  pointer-events:none!important;
+}
+body #toastContainer>*{pointer-events:auto!important}
+@media(max-width:640px){
+  body #toastContainer{top:.75rem!important;right:.75rem!important;left:.75rem!important;width:auto!important}
+  body #toastContainer>*{max-width:100%!important}
+}

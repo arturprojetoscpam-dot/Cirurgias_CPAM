@@ -1573,6 +1573,63 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 
 **Feito:** décimo terceiro recorte de CSS extraído, limitado à aparência temporária de sucesso dos botões dentro de `#appShell`.
 
-**Pendente:** deployment automático deste commit e validação manual do estado de sucesso e do retorno do botão ao estado original.
+**Validação manual aprovada:** em 26/12/2026, o responsável confirmou: “Tá ok Podemos prosseguir”. O deployment `dpl_HjrimZYz7h7EHzfw2eHWv8VEJpCV`, do commit `f4f2f444142a8332c9045687bf85ded93623b7bb`, foi confirmado como **READY** em produção.
+
+**Próxima etapa sugerida:** aguardar a confirmação manual deste recorte antes de selecionar outro trecho. Permanecer em extrações CSS locais; mudanças em JavaScript, navegação ou contratos compartilhados continuam fora do escopo sem análise e autorização específicas.
+
+
+### 8.21. Etapa 8 — Décimo quarto recorte de reorganização (camada das notificações globais)
+
+**Data:** 26/12/2026  
+**Objetivo:** retirar do HTML o bloco CSS responsável por manter as notificações globais acima do cabeçalho e dos elementos com posicionamento fixo, preservando sua apresentação em desktop e dispositivos móveis.
+
+#### 1. Validação do recorte anterior
+
+- Em 26/12/2026, o responsável confirmou: “Tá ok Podemos prosseguir”, aprovando manualmente o recorte 8.20 (estado visual de sucesso dos botões).
+- O deployment do commit `f4f2f444142a8332c9045687bf85ded93623b7bb` foi consultado na Vercel e confirmado como **READY**, com alvo de produção.
+- A branch `main` foi conferida antes da alteração e estava no commit `f4f2f444142a8332c9045687bf85ded93623b7bb`.
+
+#### 2. Escopo executado
+
+- Extraído o bloco identificado como `cpam-toast-overlay-priority`.
+- Criado `styles/toast-overlay-priority.css` com o conteúdo CSS original, sem reescrever seletores, propriedades, valores ou prioridades.
+- No `index.html`, substituído somente o bloco `<style>` pela referência `<link rel="stylesheet" href="/styles/toast-overlay-priority.css">`, na mesma posição.
+- Preservados o posicionamento fixo, o nível de empilhamento, o isolamento, o tratamento de eventos de ponteiro e o breakpoint mobile de 640px.
+
+#### 3. Justificativa e dependências verificadas
+
+- O bloco contém somente regras para `body #toastContainer` e seus elementos filhos.
+- O identificador `toastContainer` aparece uma única vez na marcação HTML; não foram encontrados outros blocos posteriores que redefinam as regras específicas extraídas.
+- A folha é dedicada à camada visual das notificações; nenhum evento, mensagem, temporizador ou lógica JavaScript foi alterado.
+- A referência externa ocupa exatamente a posição do bloco original, preservando a ordem da cascata.
+- O arquivo de destino não existia na branch antes da alteração.
+
+#### 4. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência externa na mesma posição.
+- `styles/toast-overlay-priority.css`: novo arquivo com o CSS original.
+- `MAPEAMENTO.md`: aprovação manual do recorte 8.20 e documentação deste recorte.
+
+#### 5. Verificações estáticas realizadas
+
+- Confirmado que o bloco de origem aparece exatamente uma vez.
+- Confirmado que o conteúdo CSS extraído corresponde integralmente ao bloco original.
+- Confirmado que a referência externa substitui o bloco na mesma posição.
+- Confirmado que o destino não existia antes da alteração.
+- Confirmado que não houve alteração em JavaScript, estrutura do contêiner, mensagens ou funcionamento das notificações.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador pelo agente.
+
+#### 6. Limites, riscos e reversão
+
+- A análise estática não comprova a entrega HTTP da nova folha nem a equivalência visual em todos os navegadores.
+- A validação manual deverá conferir se as notificações continuam visíveis acima do cabeçalho e dos elementos fixos, em desktop e mobile.
+- Não foram alterados autenticação, navegação, permissões, dados, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão: restaurar o bloco `<style>` original na posição anterior e remover a referência e o arquivo CSS novo.
+
+#### 7. Resultado e próxima validação
+
+**Feito:** décimo quarto recorte de CSS extraído, limitado à camada visual e ao posicionamento das notificações globais.
+
+**Pendente:** deployment automático deste commit e validação manual em desktop e mobile.
 
 **Próxima etapa sugerida:** aguardar a confirmação manual deste recorte antes de selecionar outro trecho. Permanecer em extrações CSS locais; mudanças em JavaScript, navegação ou contratos compartilhados continuam fora do escopo sem análise e autorização específicas.
