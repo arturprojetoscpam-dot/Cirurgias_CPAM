@@ -2407,3 +2407,42 @@ Permitir que a visão mensal da Gestão de UTI apresente o mês inteiro dentro d
 - Centralizado o conjunto do seletor de mês e resumo dentro da coluna esquerda do cabeçalho do calendário.
 - Alteração restrita ao CSS específico da Gestão de UTI. Sem mudança em HTML, JavaScript, dados, consultas, permissões ou regras de agendamento.
 - Validar em desktop e mobile: leitura dos quatro indicadores, nome do próximo paciente, centralização do resumo mensal, alternância semanal/mensal e aproveitamento vertical do calendário.
+
+
+## 14. Pacientes Regulados — hierarquia visual das ações (2026-12-27)
+
+### Objetivo
+Reduzir a quantidade de botões simultaneamente destacados nos cards, principalmente no celular, sem remover ações nem alterar as regras operacionais da Regulação.
+
+### Diagnóstico e decisão confirmada
+- A tela é #secPacientesRegulados, no index.html; a renderização dos cards ocorre em reguladosRenderizar().
+- Os botões eram montados como uma sequência de ações visíveis no rodapé do card. O aviso de WhatsApp também repetia ações já existentes no rodapé.
+- A condição escolhida pelo responsável para definir a ação principal é exatamente reguladosContatoPendente(r): data entre hoje e cinco dias, procedimento não cancelado nem realizado e ausência de contato confirmado em window.reguladosContatosWhatsApp.
+- Após o contato ser confirmado, a ação principal volta a ser **Acompanhar**; **Reenviar WhatsApp** permanece no menu quando o aviso de 0 a 5 dias continua aplicável.
+- O contador do cabeçalho e a definição de pendência continuam utilizando reguladosContatoPendente(r).
+
+### Alterações realizadas
+- Cabeçalho: **Regular novo procedimento** passou a ser a ação primária institucional; **Avisos no WhatsApp** ficou secundária e mantém o contador de pendências; **Atualizar** passou a ser um controle compacto com title e aria-label.
+- Cards: passaram a exibir somente uma ação principal e o controle **Mais ações**. A ação principal é **Contatar pelo WhatsApp** quando reguladosContatoPendente(r) é verdadeiro; nos demais casos é **Acompanhar**.
+- O menu preserva as ações existentes e seus atributos data-regulados-*: Resumo completo, WhatsApp/Reenviar WhatsApp, Registrar contato realizado, Aviso do Procedimento, Imprimir agendamento, Orientações da Ortopedia, Orientações para o Procedimento e Reagendar procedimento.
+- As condições de Gastro, Ortopedia, impressão e reagendamento continuam as mesmas. A elegibilidade de reagendamento permanece determinada por reguladosPodeEditar(r); nenhum handler foi substituído.
+- O bloco de aviso do card permanece informativo, mas seus botões foram transferidos para a ação principal ou para **Mais ações**, evitando duplicidade.
+- O menu usa o elemento nativo details/summary; Escape fecha o menu e devolve o foco ao controle **Mais ações**. Os itens têm área de toque mínima de 44 px e foco visível.
+- Indicadores e aviso de WhatsApp ficaram visualmente mais compactos, sem retirar números, textos ou filtros.
+- Os estilos foram isolados em styles/pacientes-regulados-actions.css, carregados pelo index.html e limitados a #secPacientesRegulados.
+
+### Arquivos envolvidos
+- index.html — hierarquia do cabeçalho, composição dos cards e menu acessível; preservados os handlers e parâmetros existentes.
+- styles/pacientes-regulados-actions.css — novo arquivo de estilos locais para cabeçalho, indicadores, aviso, ações e responsividade.
+- MAPEAMENTO.md — este registro.
+
+### Integridade funcional
+- Não foram alterados consultas, RPCs, banco de dados, migrations, permissões, regras de status, validação de telefone, registro de contato, abertura do WhatsApp ou fluxo de reagendamento.
+- Os botões movidos mantêm os atributos de ação que já eram consumidos por reguladosRenderizar(); a alteração reorganiza sua apresentação e não substitui os handlers.
+- A tela e os botões continuam submetidos às permissões existentes do módulo Regulação.
+
+### Validação
+- Análise estática dos blocos de renderização, condições de exibição e listeners existentes após a edição.
+- package.json oferece somente o script npm run build (Tailwind); não há scripts próprios de lint ou testes automatizados.
+- **Validação visual pendente:** conferir larguras de 360 px e 390 px e desktop, abrir/fechar o menu com toque e teclado, testar Escape e retorno do foco, e percorrer ações de WhatsApp, confirmação, impressão e reagendamento com dados fictícios.
+- Não considerar a validação visual concluída até a conferência manual da tela no navegador.
