@@ -23,7 +23,7 @@
     <title>Bloco Cirúrgico - CPAM</title>
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="/assets/tailwind.generated.css">
-    <link rel="stylesheet" href="/styles/gestao-uti-calendar.css?v=20261227-fullscreen-month">
+    <link rel="stylesheet" href="/styles/gestao-uti-calendar.css?v=20261227-mobile-month-v1">
     <link rel="stylesheet" href="/styles/pacientes-regulados-actions.css?v=20261227-natural-width-black-shadow-v3">
     <!-- Supabase JS Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -7735,13 +7735,17 @@
 </section>
 
 <section id="secUTI" class="hidden w-full space-y-4" aria-labelledby="utiTitulo">
-  <header class="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
-    <div class="flex min-w-0 items-center gap-3">
-      <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-lg text-emerald-800"><i class="fa-solid fa-bed-pulse"></i></span>
-      <div class="min-w-0"><p class="text-[10px] font-extrabold uppercase tracking-[.18em] text-emerald-800">CPAM · BLOCO CIRÚRGICO</p><h2 id="utiTitulo" class="mt-0.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Gestão de UTI</h2><p class="mt-1 text-xs text-slate-500">Programação de cirurgias com necessidade de UTI e pacientes avulsos já cadastrados no prontuário.</p></div>
+  <header class="uti-page-header flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
+    <div class="uti-header-identity flex min-w-0 items-center gap-3">
+      <span class="uti-header-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-lg text-emerald-800"><i class="fa-solid fa-bed-pulse" aria-hidden="true"></i></span>
+      <div class="min-w-0"><p class="uti-header-eyebrow text-[10px] font-extrabold uppercase tracking-[.18em] text-emerald-800">CPAM · BLOCO CIRÚRGICO</p><h2 id="utiTitulo" class="mt-0.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">Gestão de UTI</h2><p class="uti-header-description mt-1 text-xs text-slate-500">Programação de cirurgias com necessidade de UTI e pacientes avulsos já cadastrados no prontuário.</p>
+        <div class="uti-mobile-summary" aria-live="polite"><div><span id="utiMobileTotal">—</span> programados <span aria-hidden="true">·</span> <span id="utiMobileMes">—</span> neste mês <span aria-hidden="true">·</span> <span id="utiMobileAvulsos">—</span> avulsos</div><div class="uti-mobile-next">Próximo: <span id="utiMobileNext">—</span></div></div>
+      </div>
     </div>
-    <button id="utiAdicionarPaciente" type="button" class="hidden inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#123C32] px-3 py-2 text-xs font-extrabold text-white hover:bg-emerald-900"><i class="fa-solid fa-user-plus"></i>Adicionar paciente</button>
-    <button type="button" onclick="utiCarregar()" class="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate"></i>Atualizar</button>
+    <div class="uti-header-actions">
+      <button id="utiAdicionarPaciente" type="button" class="hidden inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#123C32] px-3 py-2 text-xs font-extrabold text-white hover:bg-emerald-900"><i class="fa-solid fa-user-plus" aria-hidden="true"></i>Adicionar paciente</button>
+      <button id="utiAtualizar" type="button" onclick="utiCarregar()" aria-label="Atualizar programação da UTI" title="Atualizar programação" class="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Atualizar</span></button>
+    </div>
   </header>
   <div class="uti-kpi-grid">
     <div class="uti-kpi uti-kpi-programados rounded-xl border border-slate-200 bg-white p-3"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Pacientes programados</p><strong id="utiTotal" class="mt-1 block text-2xl font-extrabold text-slate-900">—</strong></div>
@@ -7750,9 +7754,9 @@
     <div class="uti-kpi uti-kpi-proximo col-span-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm sm:col-span-1"><p class="text-[10px] font-bold uppercase tracking-wide text-slate-500">Próximo paciente</p><strong id="utiProxima" class="uti-next-patient mt-1 block text-sm font-extrabold text-emerald-800">—</strong></div>
   </div>
   <section class="uti-calendar-panel overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div class="flex flex-col items-start gap-1">
-        <div class="flex flex-wrap items-center gap-2">
+    <div class="uti-calendar-toolbar flex flex-wrap items-center justify-between gap-3">
+      <div class="uti-calendar-period flex flex-col items-start gap-1">
+        <div class="uti-period-controls flex flex-wrap items-center gap-2">
           <div class="uti-month-switch inline-flex items-center justify-between gap-1 rounded-xl border border-slate-200 bg-white p-1">
             <button id="utiMesAnterior" type="button" class="no-print h-9 w-9 shrink-0 rounded-lg text-slate-600 hover:bg-emerald-50 hover:text-emerald-800" aria-label="Período anterior"><i class="fa-solid fa-chevron-left"></i></button>
             <div class="min-w-[175px] flex-1 px-2 text-center"><h3 id="utiMesTitulo" class="w-full text-center text-base font-extrabold text-slate-900">—</h3></div>
@@ -7762,9 +7766,9 @@
         </div>
         <p id="utiMesResumo" class="uti-month-summary text-[10px] text-slate-600">—</p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="uti-calendar-options flex flex-wrap items-center gap-2">
         <div class="uti-view-switch inline-flex rounded-xl border border-slate-200 bg-slate-50 p-1"><button id="utiVisaoSemanal" type="button" class="no-print rounded-lg bg-emerald-800 px-3 py-2 text-xs font-bold text-white">Semanal</button><button id="utiVisaoMensal" type="button" class="no-print rounded-lg px-3 py-2 text-xs font-bold text-slate-600 hover:bg-white">Mensal</button></div>
-        <button id="utiImprimir" type="button" class="no-print inline-flex min-h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-print"></i>Imprimir</button>
+        <button id="utiImprimir" type="button" aria-label="Imprimir calendário da UTI" title="Imprimir calendário" class="no-print inline-flex min-h-9 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"><i class="fa-solid fa-print" aria-hidden="true"></i><span class="uti-print-label">Imprimir</span></button>
       </div>
     </div>
 
