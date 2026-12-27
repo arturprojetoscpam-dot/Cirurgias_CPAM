@@ -729,3 +729,86 @@ body #appShell #secUTI .uti-month-switch .uti-month-summary{
     font-size:8px!important;line-height:1.2!important;
   }
 }
+
+
+/* Gestão de UTI — hierarquia compacta do cabeçalho mobile em quatro linhas. */
+@media(max-width:767px){
+  #appShell #secUTI .uti-page-header{
+    display:grid!important;
+    grid-template-columns:30px minmax(0,1fr) auto!important;
+    grid-template-rows:auto auto auto!important;
+    align-items:center!important;
+    column-gap:6px!important;row-gap:3px!important;
+    padding:7px 8px!important;
+  }
+  #appShell #secUTI .uti-header-identity,
+  #appShell #secUTI .uti-header-identity>div{display:contents!important}
+  #appShell #secUTI .uti-header-icon{
+    display:flex!important;grid-column:1!important;grid-row:1!important;
+    width:30px!important;height:30px!important;min-width:30px!important;
+    align-self:center!important;
+  }
+  #appShell #secUTI .uti-header-eyebrow{
+    grid-column:2!important;grid-row:1!important;min-width:0!important;
+    align-self:center!important;font-size:8px!important;line-height:1.1!important;
+    letter-spacing:.09em!important;white-space:nowrap!important;
+  }
+  #appShell #secUTI .uti-header-actions{
+    grid-column:3!important;grid-row:1!important;
+    display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+    align-items:center!important;justify-content:flex-end!important;
+    gap:4px!important;min-width:0!important;
+  }
+  #appShell #secUTI #utiAdicionarPaciente{
+    display:inline-flex;flex:0 1 auto!important;width:auto!important;
+    max-width:122px!important;min-width:0!important;height:34px!important;
+    min-height:34px!important;padding:0 6px!important;font-size:9px!important;
+    line-height:1.05!important;white-space:nowrap!important;
+  }
+  #appShell #secUTI #utiAtualizar{
+    flex:0 0 34px!important;width:34px!important;min-width:34px!important;
+    height:34px!important;min-height:34px!important;
+  }
+  #appShell #secUTI #utiTitulo{
+    grid-column:1/-1!important;grid-row:2!important;margin:0!important;
+    padding:0!important;font-size:17px!important;line-height:1.15!important;
+  }
+  #appShell #secUTI .uti-mobile-summary{
+    grid-column:1/-1!important;grid-row:3!important;display:block!important;
+    min-width:0!important;margin:0!important;padding:0!important;
+    font-size:9px!important;font-weight:600!important;line-height:1.3!important;
+    color:#475569!important;
+  }
+  #appShell #secUTI .uti-mobile-summary>div:first-child{
+    white-space:normal!important;overflow-wrap:normal!important;
+  }
+  #appShell #secUTI .uti-mobile-next{
+    display:block!important;min-width:0!important;margin-top:1px!important;
+    overflow:visible!important;white-space:normal!important;
+    text-overflow:clip!important;overflow-wrap:anywhere!important;
+    font-size:9px!important;line-height:1.25!important;
+  }
+}
+@media(max-width:380px){
+  #appShell #secUTI .uti-page-header{
+    grid-template-columns:28px minmax(0,1fr) auto!important;
+    column-gap:5px!important;padding:6px 7px!important;
+  }
+  #appShell #secUTI .uti-header-icon{
+    display:flex!important;width:28px!important;height:28px!important;
+    min-width:28px!important;font-size:13px!important;
+  }
+  #appShell #secUTI .uti-header-eyebrow{
+    font-size:7px!important;letter-spacing:.055em!important;
+  }
+  #appShell #secUTI #utiAdicionarPaciente{
+    max-width:112px!important;height:32px!important;min-height:32px!important;
+    padding:0 5px!important;font-size:8px!important;
+  }
+  #appShell #secUTI #utiAtualizar{
+    flex-basis:32px!important;width:32px!important;min-width:32px!important;
+    height:32px!important;min-height:32px!important;
+  }
+  #appShell #secUTI #utiTitulo{font-size:16px!important}
+  #appShell #secUTI .uti-mobile-summary{font-size:8.5px!important}
+}
