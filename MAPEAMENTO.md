@@ -1806,3 +1806,63 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Pendente:** deployment automático deste commit e validação manual em desktop e mobile.
 
 **Próxima etapa sugerida:** aguardar a confirmação manual deste recorte antes de selecionar outro trecho. A revisão geral prevista após o recorte 8.25 continua mantida.
+
+**Validação manual aprovada:** em 26/12/2026, o responsável confirmou: “Tá perfeito pode prosseguir”, aprovando o recorte 8.24 após testar os cartões de seleção de dia na tela Regulação de Cirurgias, agenda eletiva. Foram conferidos aparência/dimensões, estado selecionado, hover no desktop, foco por teclado e comportamento mobile. O deployment `dpl_3aHNJF8K4Q1SPA8Udow1yykRTHVn`, do commit `7a294dbb4dc98dd0d61ee11b90ff25916574196b`, foi consultado na Vercel e confirmado como **READY** em produção.
+
+
+### 8.25. Etapa 8 — Décimo oitavo recorte de reorganização (camadas e posicionamento da lista de procedimentos)
+
+**Data:** 26/12/2026  
+**Objetivo:** retirar do HTML o bloco CSS que controla a camada de exibição da lista suspensa de procedimentos na Regulação de Cirurgias, preservando o posicionamento sobre a agenda, a rolagem interna e os estados de ocultação.
+
+#### 1. Validação do recorte anterior
+
+- Em 26/12/2026, o responsável confirmou: “Tá perfeito pode prosseguir”, aprovando manualmente o recorte 8.24 (cartões de seleção de dia da agenda) após teste na tela Regulação de Cirurgias, agenda eletiva, em desktop e mobile.
+- O deployment `dpl_3aHNJF8K4Q1SPA8Udow1yykRTHVn`, do commit `7a294dbb4dc98dd0d61ee11b90ff25916574196b`, foi consultado na Vercel e confirmado como **READY**, com alias de produção.
+- A branch `main` foi conferida antes da alteração e estava no commit `7a294dbb4dc98dd0d61ee11b90ff25916574196b`.
+
+#### 2. Escopo executado
+
+- Extraído o bloco identificado como `cpam-regular-procedure-dropdown-layer-20261222`.
+- Criado `styles/regular-procedure-dropdown-layer.css` com o conteúdo CSS interno original, sem reescrever comentários, seletores, propriedades, valores ou prioridades.
+- No `index.html`, substituído somente o bloco `<style>` pela referência `<link rel="stylesheet" href="/styles/regular-procedure-dropdown-layer.css">`, na mesma posição.
+- Preservados os níveis de empilhamento, o isolamento do contêiner, o posicionamento absoluto da lista, o limite e a rolagem interna, o fundo opaco, a sombra e os estados `hidden`/ `.hidden`.
+
+#### 3. Justificativa e dependências verificadas
+
+- Os seletores estão escopados a `#appShell #secRegularCirurgia` e aos elementos específicos da seção de solicitação de procedimentos.
+- Os seletores específicos não aparecem em outros blocos CSS do HTML; suas ocorrências restantes correspondem à marcação da própria seção.
+- A marcação contém uma única seção `.cpam-regular-procedure-section`, um campo `.cpam-regular-procedure-field` e o elemento `#regularResultadosProcedimento`.
+- O JavaScript que popula, abre e fecha a lista não foi alterado; as classes e o atributo de ocultação continuam sob controle do código existente.
+- O arquivo de destino não existia na branch antes da alteração.
+
+#### 4. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência externa na mesma posição.
+- `styles/regular-procedure-dropdown-layer.css`: novo arquivo com o CSS original.
+- `MAPEAMENTO.md`: registro da aprovação manual do recorte 8.24 e documentação deste recorte.
+
+#### 5. Verificações estáticas realizadas
+
+- Confirmado que o bloco de origem aparece exatamente uma vez e contém 1133 caracteres.
+- Confirmado que o conteúdo extraído corresponde integralmente ao CSS interno original.
+- Confirmado que a referência externa substitui o bloco na mesma posição do documento.
+- Confirmado que os seletores específicos não se repetem em outros blocos CSS e que os elementos correspondentes permanecem na marcação.
+- Confirmado que o arquivo de destino não existia antes da alteração.
+- Nenhum arquivo JavaScript, evento, dado, cálculo, consulta, regra de negócio ou integração foi alterado.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador pelo agente.
+
+#### 6. Limites, riscos e reversão
+
+- A análise estática não comprova a entrega HTTP da nova folha nem a equivalência visual em todos os navegadores.
+- A validação manual deverá conferir a abertura da lista de procedimentos na Regulação, se ela aparece acima da programação/agenda sem ser cortada, se a rolagem interna funciona quando há muitos resultados e se a lista fecha/oculta corretamente. Não é necessário salvar registros reais.
+- Não foram alterados JavaScript, autenticação, navegação, permissões, dados, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão: restaurar o bloco `<style>` original no mesmo ponto do HTML e remover a referência e o arquivo CSS novo.
+
+#### 7. Resultado e próxima validação
+
+**Feito:** décimo oitavo recorte CSS documentado, restrito à camada visual da lista suspensa de procedimentos da Regulação.
+
+**Pendente:** deployment automático deste commit e validação manual em desktop e mobile.
+
+**Próxima etapa:** após a validação do recorte 8.25, realizar a revisão geral da Etapa 8 e decidir com o responsável se há necessidade de novos recortes ou se a etapa pode ser encerrada.
