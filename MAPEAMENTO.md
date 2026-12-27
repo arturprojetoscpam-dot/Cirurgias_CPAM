@@ -1239,3 +1239,53 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Pendente:** conferir a tela Pacientes Agendados Hoje em celular, verificando se o resumo continua visível, legível e alinhado, sem alterar a apresentação desktop.
 
 **Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Permanecer em CSS local; mudanças em JavaScript, navegação ou contratos compartilhados exigem análise e autorização específicas.
+
+
+### 8.15. Etapa 8 — Oitavo recorte de reorganização (estilos do formulário de recuperação de senha)
+
+**Data:** 26/12/2026  
+**Objetivo:** retirar do HTML um pequeno bloco CSS dedicado exclusivamente à apresentação do formulário de recuperação de senha.
+
+#### 1. Escopo executado
+
+- Registrada a validação manual positiva do sétimo recorte: em 26/12/2026, o responsável confirmou que o resumo da agenda eletiva na tela Pacientes Agendados Hoje permaneceu perfeito em celular.
+- Extraído o bloco inline identificado como `cpam-password-recovery-style`.
+- Criado o arquivo `styles/password-recovery.css`.
+- No `index.html`, substituído somente o bloco inline pela referência externa, na mesma posição da sequência de estilos.
+- Preservadas integralmente as três regras CSS, sem alteração de seletores, propriedades, valores, prioridades ou ordem.
+
+#### 2. Justificativa e dependências verificadas
+
+- Os seletores estão limitados a `#authScreen #authRecuperarSenha` e aos elementos internos do formulário de recuperação de senha.
+- As regras ajustam somente a margem superior do formulário, a margem do link de retorno ao login e a opacidade/cursor do botão de envio quando desabilitado.
+- A estrutura HTML confirma que `#authRecuperarSenha` é um painel próprio, separado dos painéis de cadastro, login e criação de nova senha.
+- Não foram alterados o evento `enviarRecuperacaoSenha(event)`, a função `mostrarLogin()`, campos, validações, autenticação ou o fluxo de envio de e-mail.
+
+#### 3. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência `/styles/password-recovery.css`.
+- `styles/password-recovery.css`: novo arquivo com as três regras originais.
+- `MAPEAMENTO.md`: registro deste recorte e da validação manual informada para o recorte anterior.
+
+#### 4. Verificações estáticas realizadas
+
+- Confirmado que o bloco original aparece uma única vez no HTML.
+- Confirmado que a referência externa aparece uma única vez e substitui o bloco na mesma posição.
+- Confirmado que o arquivo novo contém as três regras originais sem mudanças nas declarações.
+- Confirmado que os seletores permanecem restritos ao painel de recuperação de senha.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador pelo agente.
+
+#### 5. Limites e riscos remanescentes
+
+- A análise estática não comprova a entrega HTTP da folha nem a equivalência visual em todos os navegadores.
+- A tela de recuperação de senha deve ser conferida visualmente, incluindo espaçamento, retorno ao login e estado desabilitado do botão durante o envio.
+- Não foram alterados JavaScript, autenticação, envio de e-mail, dados, navegação, permissões, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão simples: restaurar o bloco inline original no mesmo ponto e remover a referência e o arquivo novo.
+
+#### 6. Resultado e próxima validação
+
+**Feito:** oitavo recorte de CSS extraído, limitado ao formulário de recuperação de senha.
+
+**Pendente:** validação manual da tela de recuperação de senha em desktop e celular. Conferir o espaçamento do formulário, o link “Voltar para o login” e o comportamento visual do botão enquanto estiver desabilitado durante o envio.
+
+**Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Permanecer em CSS local; mudanças em JavaScript, navegação ou contratos compartilhados exigem análise e autorização específicas.
