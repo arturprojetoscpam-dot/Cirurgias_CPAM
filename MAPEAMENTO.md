@@ -2423,7 +2423,7 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 
 ### Alterações realizadas
 - Cabeçalho: **Regular novo procedimento** passou a ser a ação primária institucional; **Avisos no WhatsApp** ficou secundária e mantém o contador de pendências; **Atualizar** passou a ser um controle compacto com title e aria-label.
-- Cards: passaram a exibir somente uma ação principal e o controle **Mais ações**. A ação principal é **Contatar pelo WhatsApp** quando reguladosContatoPendente(r) é verdadeiro; nos demais casos é **Acompanhar**.
+- Cards: passaram a exibir somente uma ação principal e o controle **Mais ações**. A ação principal é **Contatar pelo WhatsApp** quando reguladosContatoPendente(r) é verdadeiro; nos demais casos é **Acompanhar**. Quando o WhatsApp ocupa a posição principal, **Acompanhar** continua disponível no menu.
 - O menu preserva as ações existentes e seus atributos data-regulados-*: Resumo completo, WhatsApp/Reenviar WhatsApp, Registrar contato realizado, Aviso do Procedimento, Imprimir agendamento, Orientações da Ortopedia, Orientações para o Procedimento e Reagendar procedimento.
 - As condições de Gastro, Ortopedia, impressão e reagendamento continuam as mesmas. A elegibilidade de reagendamento permanece determinada por reguladosPodeEditar(r); nenhum handler foi substituído.
 - O bloco de aviso do card permanece informativo, mas seus botões foram transferidos para a ação principal ou para **Mais ações**, evitando duplicidade.
