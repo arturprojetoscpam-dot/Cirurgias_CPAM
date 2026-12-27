@@ -1,0 +1,65 @@
+/* CPAM — contraste dos itens ativos nas listas de autocomplete.
+   A regra fica após as demais folhas de estilo para vencer as utilitárias
+   hover:bg-emerald-50 e as cores cinzas definidas nos elementos internos. */
+
+#appShell :is(
+  [id$="_resultados"],
+  [id^="resultadosProfissionais"],
+  #resultadosProcedimentosCatalogo,
+  #regularResultadosProcedimento,
+  #regularResultadosPaciente,
+  #regularResultadosSISREG,
+  #regularOrientacaoResultados,
+  #resultadosPacientes,
+  #utiBuscaResultados,
+  #utiResultadoVITAI
+) > button:is(
+  :hover,
+  :focus-visible,
+  .active,
+  [aria-selected="true"],
+  [data-highlighted="true"],
+  [data-state="active"]
+) {
+  background-color: #14532d !important;
+  border-color: #86b99a !important;
+  color: #ffffff !important;
+}
+
+#appShell :is(
+  [id$="_resultados"],
+  [id^="resultadosProfissionais"],
+  #resultadosProcedimentosCatalogo,
+  #regularResultadosProcedimento,
+  #regularResultadosPaciente,
+  #regularResultadosSISREG,
+  #regularOrientacaoResultados,
+  #resultadosPacientes,
+  #utiBuscaResultados,
+  #utiResultadoVITAI
+) > button:is(
+  :hover,
+  :focus-visible,
+  .active,
+  [aria-selected="true"],
+  [data-highlighted="true"],
+  [data-state="active"]
+) * {
+  color: #ffffff !important;
+}
+
+#appShell :is(
+  [id$="_resultados"],
+  [id^="resultadosProfissionais"],
+  #resultadosProcedimentosCatalogo,
+  #regularResultadosProcedimento,
+  #regularResultadosPaciente,
+  #regularResultadosSISREG,
+  #regularOrientacaoResultados,
+  #resultadosPacientes,
+  #utiBuscaResultados,
+  #utiResultadoVITAI
+) > button:focus-visible {
+  outline: 2px solid #bbf7d0 !important;
+  outline-offset: -2px !important;
+}

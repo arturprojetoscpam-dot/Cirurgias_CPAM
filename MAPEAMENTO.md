@@ -1866,3 +1866,56 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Pendente:** deployment automático deste commit e validação manual em desktop e mobile.
 
 **Próxima etapa:** após a validação do recorte 8.25, realizar a revisão geral da Etapa 8 e decidir com o responsável se há necessidade de novos recortes ou se a etapa pode ser encerrada.
+
+### 8.26. Revisão geral da Etapa 8 e correção do contraste dos itens de autocomplete
+
+**Data:** 26/12/2026  
+**Status da revisão:** meta inicial de recortes CSS concluída; recortes anteriores aprovados manualmente pelo responsável. O recorte 8.25 foi publicado em produção e aprovado pelo responsável.
+
+#### 1. Resultado da revisão geral
+
+- Os recortes desta etapa mantiveram a estratégia de extração gradual: conteúdo CSS original transferido para arquivo externo e referência inserida no ponto correspondente do HTML.
+- A documentação registra os arquivos, o escopo, a preservação da ordem e os limites de validação de cada recorte.
+- Não foram identificadas, nesta revisão documental, alterações intencionais de JavaScript funcional, regras clínicas, permissões, integrações ou estrutura do banco de dados nos recortes CSS.
+- As validações manuais relatadas pelo responsável foram registradas; não se afirma execução de testes automatizados de navegador ou testes visuais pelo agente.
+- A meta inicial de recortes foi concluída. A revisão também identificou um problema visual transversal já solicitado anteriormente: contraste insuficiente nos estados hover/foco/seleção de opções de autocomplete.
+
+#### 2. Diagnóstico do problema de contraste
+
+- A solicitação anterior abrangia as listas de autocomplete, incluindo Diagnóstico/CID-10, e pedia que código, descrição e identificadores de categoria/subcategoria permanecessem legíveis quando a opção estivesse ativa.
+- A leitura do código atual mostrou que os itens ainda eram construídos com classes como `hover:bg-emerald-50`, enquanto seus descendentes mantinham cores explícitas como `text-slate-700`, `text-slate-500`, `text-slate-400` e `text-emerald-800`.
+- No autocomplete CID-10, por exemplo, código, descrição e categoria/subcategoria recebem cores diferentes diretamente nos elementos internos. O estado hover do botão muda o fundo, mas não redefine de forma centralizada a cor dos descendentes.
+- A correção anterior não estava efetivamente presente no código atual da branch `main`: os construtores continuavam contendo as classes de hover verde-claro e texto cinza. Portanto, não era apenas um problema de empilhamento de camadas (`z-index`); era uma combinação de classes de cor concorrentes e ausência de regra compartilhada com especificidade suficiente.
+
+#### 3. Correção aplicada
+
+- Criado `styles/autocomplete-option-contrast.css`.
+- O novo arquivo centraliza os estados `:hover`, `:focus-visible`, `.active`, `[aria-selected="true"]`, `[data-highlighted="true"]` e `[data-state="active"]` nas opções de autocomplete identificadas.
+- Nos estados ativos, o fundo passa a verde escuro institucional (`#14532d`) e o texto de todos os descendentes passa explicitamente a branco (`#ffffff`), incluindo código, descrição e rótulos de categoria/subcategoria. O foco por teclado recebe contorno verde-claro visível.
+- A regra foi limitada aos contêineres de resultados/autocomplete identificados no HTML e no JavaScript; não altera botões comuns, linhas de tabelas, menus genéricos ou estados inativos.
+- A folha foi adicionada depois das demais folhas de estilo do cabeçalho, para reduzir o risco de ser sobrescrita pela ordem da cascata. Os seletores incluem o escopo do aplicativo, identificadores dos contêineres e `!important` apenas nas propriedades de contraste dos estados ativos.
+- Nenhum JavaScript foi modificado; a pesquisa, seleção, preenchimento dos campos e fechamento das listas permanecem com os mesmos handlers.
+
+#### 4. Arquivos alterados
+
+- `index.html`: inclusão da referência à nova folha de estilos no cabeçalho, após a folha da lista de procedimentos da Regulação.
+- `styles/autocomplete-option-contrast.css`: novo arquivo de regras compartilhadas para contraste dos itens ativos.
+- `MAPEAMENTO.md`: registro da revisão geral e do diagnóstico/correção.
+
+#### 5. Verificações estáticas e limites
+
+- Confirmado que as classes de origem do problema ainda estavam presentes nos construtores CID-10 e em outros resultados de pesquisa do bundle principal.
+- Confirmado que a folha nova não existia na branch antes da alteração.
+- Confirmado que os seletores cobrem os painéis de resultados CID-10, profissionais, procedimentos e listas de pacientes/UTI identificados no HTML e no JavaScript.
+- Confirmado que a nova referência foi inserida uma única vez no cabeçalho, após as demais folhas externas existentes.
+- Nenhum teste automatizado, build, teste real de interação ou medição de contraste por navegador foi executado pelo agente. A verificação final depende do teste visual do responsável após o deployment.
+
+#### 6. Validação manual solicitada
+
+Na tela de prontuário/cirurgia, testar o autocomplete **Diagnóstico/CID-10** e conferir o item sob o mouse: fundo verde escuro, código branco, descrição branca e rótulo Categoria/Subcategoria branco e legível. Repetir em um autocomplete de procedimento ou profissional e navegar por teclado para conferir o foco. As opções não selecionadas devem manter sua aparência normal.
+
+**Não é necessário salvar ou alterar dados de pacientes para testar.**
+
+#### 7. Próxima etapa
+
+Aguardar o deployment automático e a validação manual da correção de contraste. Após a aprovação, a revisão geral da Etapa 8 estará concluída; novos recortes ou melhorias deverão ser planejados como uma etapa separada, com escopo e autorização próprios.
