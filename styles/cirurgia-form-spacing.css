@@ -1,0 +1,49 @@
+/* Espaçamento visual exclusivo do formulário de registro de cirurgia. */
+#secCadastroCirurgia #formModalCirurgia{
+  --cir-form-section-before:30px;
+  --cir-form-title-fields-gap:14px;
+  --cir-form-field-gap:16px;
+  --cir-form-label-input-gap:6px;
+}
+
+/* As seções 2 e 3 são novos grupos dentro do mesmo card: a divisória marca o início. */
+#secCadastroCirurgia #formModalCirurgia > section + section{
+  margin-top:var(--cir-form-section-before)!important;
+  border-top:1px solid #e2e8f0;
+  padding-top:0;
+}
+
+/* O cabeçalho pertence ao grupo seguinte; o primeiro campo fica mais perto dele. */
+#secCadastroCirurgia #formModalCirurgia > section > .flex.items-center.gap-2.border-b{
+  margin-bottom:var(--cir-form-title-fields-gap)!important;
+  padding-bottom:8px;
+}
+
+/* Labels e seus controles formam um par visual compacto. */
+#secCadastroCirurgia #formModalCirurgia .label-cirurgia{
+  display:block;
+  margin-bottom:var(--cir-form-label-input-gap)!important;
+}
+
+/* Mantém distância consistente entre campos/linhas, sem afetar outros formulários. */
+#secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid,
+#secCadastroCirurgia #formModalCirurgia .cpam-cir-team-grid,
+#secCadastroCirurgia #formModalCirurgia .cpam-cir-team-row,
+#secCadastroCirurgia #formModalCirurgia > section > .grid{
+  row-gap:var(--cir-form-field-gap)!important;
+}
+
+/* Textos auxiliares continuam ligados ao campo correspondente. */
+#secCadastroCirurgia #formModalCirurgia .campo-cirurgia + p,
+#secCadastroCirurgia #formModalCirurgia [aria-describedby] + p{
+  margin-top:5px!important;
+}
+
+@media(max-width:700px){
+  #secCadastroCirurgia #formModalCirurgia{
+    --cir-form-section-before:30px;
+    --cir-form-title-fields-gap:14px;
+    --cir-form-field-gap:16px;
+    --cir-form-label-input-gap:6px;
+  }
+}
