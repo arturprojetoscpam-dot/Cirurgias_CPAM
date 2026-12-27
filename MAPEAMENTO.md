@@ -2207,3 +2207,14 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** CSS extraído sem alterações; chaves balanceadas; seletores conferidos; ID inline removido; link único na posição original; arquivo `styles/home-touch-layout.css` e sua referência confirmados presentes.
 - **Validação manual após publicação:** conferir login e solicitação de acesso em desktop e celular, especialmente rolagem até todos os campos e botões, proporção do painel, ausência de cortes e manutenção do layout já aprovado.
 - **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o conteúdo em `style#cpam-auth-compact-scroll-fix` no mesmo ponto e remover o link e o arquivo externo.
+
+
+### 10.15. Extração da base visual da agenda da Regulação
+
+- **Diagnóstico:** identificado o bloco de CSS mobile-first da agenda da Regulação (6.648 caracteres), com regras de grade semanal, navegação de datas, atalhos e resumo dos profissionais.
+- **Alteração:** conteúdo transferido integralmente para `styles/regulation-agenda-base.css`; o link externo substitui o bloco inline exatamente na posição original, preservando a ordem da cascata.
+- **Preservação:** todas as regras, seletores, declarações, valores, prioridades e breakpoints foram mantidos byte a byte. Os 49 seletores de regras permanecem limitados ao contêiner `#appShell`. Os refinamentos posteriores do seletor de data permanecem nos seus locais originais e não foram combinados nem reordenados.
+- **Escopo funcional:** nenhuma regra de negócio, navegação, cálculo de agenda, seleção de datas, capacidade, profissional, paciente, evento ou dado foi alterada.
+- **Verificação estática:** CSS com 6.648 caracteres; 49 seletores conferidos; nenhum seletor fora de `#appShell`; chaves balanceadas; bloco inline substituído por um único link no mesmo ponto; presença do CSS tátil do Acesso Rápido confirmada.
+- **Validação manual após publicação:** conferir a agenda da Regulação em desktop e celular: semana, data selecionada, botões anterior/próximo, atalhos de data, resumo dos profissionais e adaptação em telas estreitas. Confirmar que a agenda continua navegável e que o Acesso Rápido mantém o layout aprovado.
+- **Risco e reversão:** baixo, restrito à transferência do CSS. Reversão: recolocar o bloco original no mesmo ponto e remover o link e o arquivo externo.
