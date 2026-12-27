@@ -2453,3 +2453,11 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Ao pressionar, o botão desloca-se para baixo e reduz a sombra, simulando a sensação física de pressionar um botão. A regra respeita preferência por movimento reduzido.
 - **Avisos no WhatsApp** recuperou o tratamento secundário anterior: fundo branco, contorno discreto, ícone verde e contador neutro.
 - Alteração somente em CSS local; estrutura, handlers, contagem e ações permaneceram intactos.
+
+
+### Refinamento visual — botão Avisos no WhatsApp
+- Corrigido o tratamento do botão **Avisos no WhatsApp** no cabeçalho de Pacientes Regulados: fundo branco, contorno escuro e sombra inferior preta, recuperando o aspecto visual solicitado.
+- Acrescentada a mesma resposta tátil do botão SISREG: ao pressionar, o controle desloca-se levemente para baixo e a sombra diminui, simulando o acionamento físico.
+- Hover discreto; a animação respeita `prefers-reduced-motion`.
+- Alteração restrita a `styles/pacientes-regulados-actions.css`. Nenhuma estrutura, contador, condição, handler ou fluxo de WhatsApp foi alterado.
+- Validação estática: regras limitadas a `#secPacientesRegulados .regulados-header-whatsapp`; validação visual em desktop e celular permanece manual após o deploy.
