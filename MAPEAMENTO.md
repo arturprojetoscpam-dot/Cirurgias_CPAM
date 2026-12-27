@@ -1518,3 +1518,61 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Pendente:** deployment automático deste commit e validação manual do modal em desktop e mobile.
 
 **Próxima etapa sugerida:** aguardar a confirmação manual deste recorte antes de escolher outro trecho. Permanecer em extrações CSS locais; mudanças em JavaScript, navegação ou contratos compartilhados continuam fora do escopo sem análise e autorização específicas.
+
+
+### 8.20. Etapa 8 — Décimo terceiro recorte de reorganização (estado visual de sucesso dos botões)
+
+**Data:** 26/12/2026  
+**Objetivo:** retirar do HTML uma regra CSS de um único seletor, responsável pela aparência temporária de sucesso dos botões dentro da aplicação.
+
+#### 1. Validação do recorte anterior
+
+- Em 26/12/2026, o responsável confirmou: “Tudo perfeito Pode prosseguir”. A confirmação registra a aprovação manual positiva do recorte 8.19 (layout da equipe cirúrgica).
+- O deployment do recorte 8.19, commit `9b344be72f626cf29bb0256bf0cb9d4360e48aaa`, foi consultado na Vercel e confirmado como **READY**, com alvo de produção.
+- A branch `main` foi conferida antes da alteração e estava no commit `9b344be72f626cf29bb0256bf0cb9d4360e48aaa`.
+
+#### 2. Escopo executado
+
+- Extraída a regra CSS que seleciona `#appShell button.cpam-botao-sucesso`.
+- Criado o arquivo `styles/button-success-feedback.css` com o conteúdo original da regra, sem reescrever propriedades ou valores.
+- No `index.html`, substituído somente o bloco `<style>` correspondente pela referência `<link rel="stylesheet" href="/styles/button-success-feedback.css">`, na mesma posição da sequência de estilos.
+- Preservados seletor, declarações, valores, prioridade `!important` e ordem relativa da cascata.
+
+#### 3. Justificativa e dependências verificadas
+
+- O seletor está limitado aos botões dentro de `#appShell` que recebem a classe `.cpam-botao-sucesso`.
+- A classe é aplicada e removida pelo código JavaScript existente para representar o estado temporário de sucesso; esse código não foi alterado.
+- A regra aparece uma única vez no CSS inline do `index.html`; não foi identificada outra regra CSS com o mesmo seletor no documento.
+- O bloco não contém media query nem regras adicionais, e não modifica dimensões, estrutura, eventos ou persistência dos botões.
+- A nova referência ocupa exatamente a posição do bloco original, preservando a ordem da cascata.
+
+#### 4. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência externa na mesma posição.
+- `styles/button-success-feedback.css`: novo arquivo com a regra original.
+- `MAPEAMENTO.md`: registro deste recorte e da aprovação manual do recorte 8.19.
+
+#### 5. Verificações estáticas realizadas
+
+- Confirmado que o bloco original aparece exatamente uma vez no HTML.
+- Confirmado que o seletor aparece uma única vez na regra CSS inline e que a classe é acionada pelo JavaScript existente.
+- Confirmado que o arquivo de destino ainda não existia na branch antes da alteração.
+- Confirmado que a referência externa substitui o bloco na mesma posição.
+- Confirmado que o CSS extraído preserva integralmente o seletor, as propriedades, os valores e as prioridades.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador pelo agente.
+
+#### 6. Limites, riscos e reversão
+
+- A análise estática não comprova a entrega HTTP da nova folha nem a equivalência visual em todos os navegadores.
+- A validação manual deverá acionar uma ação que apresente o estado de sucesso de um botão e conferir se a aparência temporária continua correta; depois, confirmar que o botão retorna ao estado original.
+- Como a classe pode ser usada em diferentes ações dentro do aplicativo, conferir pelo menos um fluxo em que o estado de sucesso seja exibido, sem necessidade de testar ou alterar dados reais.
+- Não foram alterados JavaScript, autenticação, navegação, permissões, dados, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão: restaurar o bloco `<style>` original no mesmo ponto do HTML e remover a referência e o arquivo CSS novo.
+
+#### 7. Resultado e próxima validação
+
+**Feito:** décimo terceiro recorte de CSS extraído, limitado à aparência temporária de sucesso dos botões dentro de `#appShell`.
+
+**Pendente:** deployment automático deste commit e validação manual do estado de sucesso e do retorno do botão ao estado original.
+
+**Próxima etapa sugerida:** aguardar a confirmação manual deste recorte antes de selecionar outro trecho. Permanecer em extrações CSS locais; mudanças em JavaScript, navegação ou contratos compartilhados continuam fora do escopo sem análise e autorização específicas.
