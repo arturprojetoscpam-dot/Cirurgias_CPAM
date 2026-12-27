@@ -2271,3 +2271,14 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** conteúdo extraído comparado exatamente ao bloco original; seletores conferidos; bloco inline removido; link único inserido no mesmo ponto; presença de `styles/home-touch-layout.css` preservada.
 - **Validação manual após publicação:** abrir a tela de criação de usuário e conferir rolagem vertical até o fim do formulário em desktop e celular; confirmar que a Gestão de Usuários e as demais telas continuam com a rolagem normal.
 - **Risco e reversão:** baixo, restrito à transferência do CSS. Para reverter, recolocar o conteúdo no bloco `style#cpam-new-user-page-scroll` na posição original e remover o link e o arquivo externo.
+
+
+### 10.21. Extração do agrupamento de rótulos e campos do cadastro
+
+- **Diagnóstico:** identificado o bloco `style#cpam-cadastro-label-input-gap-exato-20261222`, dedicado ao espaçamento entre rótulos, controles e textos auxiliares do formulário de solicitação de acesso.
+- **Alteração:** CSS transferido integralmente para `styles/cadastro-label-input-spacing.css`; o bloco inline foi substituído por um link externo exatamente na posição original.
+- **Preservação:** seletores, declarações, valores, prioridades, dimensões, alturas de 44px, espaçamentos de 4px/16px, cores, tipografia, breakpoint de 760px e ordem da cascata mantidos byte a byte. Todos os seletores permanecem limitados a `#authScreen.is-cadastro-rota`.
+- **Escopo funcional:** nenhuma lógica de cadastro, validação, envio de solicitação, aprovação, autenticação, evento, navegação, permissão ou dado foi alterada.
+- **Verificação estática:** CSS extraído sem reformatar; seletores e escopo conferidos; bloco inline removido; link único inserido no ponto original; arquivo `styles/home-touch-layout.css` e sua referência preservados.
+- **Validação manual após publicação:** conferir em desktop e celular o alinhamento entre rótulos, campos e ajudas; altura dos controles; campo de outra função; indicador de senha; rolagem e acesso aos botões. Confirmar que o login normal permanece inalterado.
+- **Risco e reversão:** baixo, restrito à transferência do CSS. Para reverter, recolocar o conteúdo no bloco `style#cpam-cadastro-label-input-gap-exato-20261222` na posição original e remover o link e o arquivo externo.
