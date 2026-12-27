@@ -2565,3 +2565,14 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Desktop permanece fora do novo bloco de estilos.
 - Cache CSS atualizado em index.html; alteração registrada neste mapeamento.
 - Validação visual real em 360px, 390px e 412px ainda precisa ser feita no navegador; não há inspeção visual automatizada disponível nesta execução.
+
+
+### 8.14. Correção da posição do título e alinhamento dos controles mobile — Gestão de UTI (2026-12-27)
+
+- Correção da interpretação anterior: **Gestão de UTI** permanece na coluna de identificação, imediatamente abaixo de “CPAM · BLOCO CIRÚRGICO”; não ocupa uma linha de largura total nem é empurrado para baixo.
+- O ícone CPAM permanece à esquerda, alinhado verticalmente ao conjunto da identificação. Os botões **Adicionar paciente** e **Atualizar** ficam na primeira linha, à direita.
+- As duas linhas de resumo (programados/neste mês/avulsos e próximo paciente) ficam alinhadas à esquerda, abaixo do título e dentro da coluna de identificação.
+- Os controles **Semanal** e **Mensal** ficam alinhados à extrema direita da barra do calendário. O resumo “cirurgia(s) · avulso(s)” permanece dentro do card/seletor do mês, centralizado imediatamente abaixo do nome do mês.
+- Alteração limitada a CSS mobile em `styles/gestao-uti-calendar.css`; HTML estrutural, JavaScript, handlers, contagens, dados, permissões, consultas e regras de agendamento permanecem inalterados. Desktop não recebe o novo override.
+- Cache CSS atualizado em `index.html` para evitar reaproveitamento da versão anterior.
+- Validação estática do posicionamento e dos seletores; conferência visual real em aparelho/navegador ainda necessária nos tamanhos 360px, 390px e 412px, nos modos semanal/mensal.
