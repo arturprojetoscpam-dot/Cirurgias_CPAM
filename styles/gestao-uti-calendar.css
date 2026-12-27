@@ -397,3 +397,35 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
   #appShell #secUTI .uti-patient-link{height:19px!important;flex-basis:19px!important;font-size:8px!important}
   #appShell #secUTI .uti-day-add{min-height:20px!important;padding:2px 6px!important}
 }
+
+
+/* Ajuste fino da Gestão de UTI — indicadores compactos e resumo mensal centralizado. */
+#appShell #secUTI>.uti-kpi-grid{gap:8px!important}
+#appShell #secUTI .uti-kpi{
+  min-height:0!important;
+  padding:9px 12px 9px 14px!important;
+  border-radius:10px!important;
+}
+#appShell #secUTI .uti-kpi>p{
+  font-size:9px!important;
+  letter-spacing:.045em!important;
+  line-height:1.2!important;
+}
+#appShell #secUTI .uti-kpi>strong{
+  margin-top:3px!important;
+  font-size:20px!important;
+  line-height:1.15!important;
+}
+#appShell #secUTI .uti-kpi-proximo>strong{font-size:12px!important}
+#appShell #secUTI .uti-next-patient{gap:1px!important;line-height:1.15!important}
+#appShell #secUTI .uti-next-date{font-size:10px!important}
+#appShell #secUTI .uti-next-name{font-size:12px!important;line-height:1.2!important}
+#appShell #secUTI .uti-month-summary{
+  width:100%!important;
+  margin:2px 0 0!important;
+  text-align:center!important;
+}
+#appShell #secUTI .uti-calendar-panel>div:first-child>div:first-child{
+  align-items:center!important;
+}
+#appShell #secUTI .uti-month-switch{justify-content:center!important}
