@@ -2496,3 +2496,13 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Cores e sombras inferiores foram preservadas: primário verde com sombra amarela; WhatsApp branco com sombra verde. O estado pressionado continua usando a mesma geometria compartilhada.
 - Alteração limitada a `styles/pacientes-regulados-actions.css` e ao parâmetro de cache da referência no `index.html`. Não foram alterados textos, ícones, handlers, contador funcional, permissões ou regras da tela.
 - Validação estática dos breakpoints: em 360 px e 390 px a regra empilha os botões e fixa ambos em 100% da largura do grupo; acima de 420 px ambos recebem `flex:1 1 0` e ocupam colunas de mesma largura. A validação visual real em navegador nesses tamanhos continua dependendo de conferência manual.
+
+
+### Correção — altura igual, largura natural e contorno preto na sombra (2026-12-27)
+- Correção da interpretação anterior: os botões **Regular novo procedimento** e **Avisos no WhatsApp** compartilham a mesma altura exata de 44 px, mas **não** recebem largura igual nem largura fixa. Cada um volta a ocupar somente a largura necessária ao seu conteúdo, preservando o comportamento visual anterior.
+- Mantidos o padding horizontal comum de 16 px, padding vertical de 10 px, fonte 12 px/750, raio de 10 px e alinhamento central dos elementos.
+- Aplicado contorno preto de 1 px na borda de cada botão e também no perímetro da sombra inferior. A sombra interna mantém a cor de cada variante: amarela `#F2C94C` no botão verde e verde `#176B43` no botão branco.
+- Ícone, texto e contador ficam centralizados no botão; o contador permanece no fluxo natural do conteúdo, sem alterar a altura comum de 44 px.
+- Removida a regra anterior que forçava larguras iguais, colunas flexíveis e empilhamento com largura total. O grupo volta a permitir quebra natural de linha, sem largura fixa dos botões.
+- Alterações somente em `styles/pacientes-regulados-actions.css`, na versão de cache do CSS em `index.html` e neste registro. Nenhum texto, handler, contador funcional, permissão ou regra operacional foi alterado.
+- Validação estática: ambos os botões têm `height:44px`, `min-height:44px`, `flex:0 0 auto` e `width:auto`; a largura é intrínseca e o contorno preto aparece também como camada externa da sombra. A conferência visual em navegador permanece necessária.
