@@ -1,29 +1,112 @@
 /* Pacientes Regulados — hierarquia local das ações e compactação responsiva */
 #secPacientesRegulados .regulados-header-actions{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) auto;
-  gap:.5rem;
+  display:flex;
   width:100%;
+  min-width:0;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-start;
+  gap:8px;
 }
-#secPacientesRegulados .regulados-header-primary{
-  grid-column:1 / -1;
-  grid-row:1;
-  width:100%;
-  min-height:44px;
-  white-space:nowrap;
-}
-#secPacientesRegulados .regulados-header-whatsapp{
-  grid-column:1;
-  grid-row:2;
+#secPacientesRegulados .regulados-header-button{
+  box-sizing:border-box;
+  display:inline-flex;
+  flex:0 0 auto;
   min-width:0;
   min-height:44px;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 16px;
+  border:1px solid;
+  border-radius:10px;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:750;
+  line-height:1.2;
+  text-align:center;
   white-space:nowrap;
+  cursor:pointer;
+  box-shadow:0 3px 0 var(--regulados-button-shadow);
+  transform:translateY(0);
+  transition:transform .1s ease,box-shadow .1s ease,background-color .15s ease,border-color .15s ease,color .15s ease;
+}
+#secPacientesRegulados .regulados-header-button > i{
+  flex:0 0 auto;
+  margin:0!important;
+  color:inherit!important;
+  font-size:14px;
+  line-height:1;
+}
+#secPacientesRegulados .regulados-header-primary{
+  --regulados-button-shadow:#F2C94C;
+  border-color:#0F5132;
+  color:#FFFFFF;
+  background:#176B43;
+}
+#secPacientesRegulados .regulados-header-whatsapp{
+  --regulados-button-shadow:#176B43;
+  border-color:#176B43;
+  color:#176B43;
+  background:#FFFFFF;
+}
+#secPacientesRegulados .regulados-header-button.regulados-header-primary:hover{
+  border-color:#0F5132;
+  color:#FFFFFF;
+  background:#145C3A;
+  box-shadow:0 3px 0 var(--regulados-button-shadow);
+}
+#secPacientesRegulados .regulados-header-button.regulados-header-whatsapp:hover{
+  border-color:#176B43;
+  color:#176B43;
+  background:#F7FAF7;
+  box-shadow:0 3px 0 var(--regulados-button-shadow);
+}
+#secPacientesRegulados .regulados-header-button:active{
+  transform:translateY(2px);
+  box-shadow:0 1px 0 var(--regulados-button-shadow);
+}
+#secPacientesRegulados .regulados-header-button:focus-visible{
+  outline:3px solid #0F5132;
+  outline-offset:3px;
+}
+#secPacientesRegulados .regulados-header-button:disabled,
+#secPacientesRegulados .regulados-header-button[aria-disabled="true"]{
+  cursor:not-allowed;
+  opacity:.55;
+  transform:none;
+  box-shadow:0 3px 0 var(--regulados-button-shadow);
+}
+#secPacientesRegulados .regulados-header-count{
+  display:inline-flex;
+  min-width:20px;
+  min-height:20px;
+  align-items:center;
+  justify-content:center;
+  margin:0!important;
+  padding:2px 6px;
+  border-radius:999px;
+  color:#176B43;
+  background:#EAF2E3;
+  font-size:10px;
+  font-weight:800;
+  line-height:1;
 }
 #secPacientesRegulados .regulados-header-refresh{
-  grid-column:2;
-  grid-row:2;
+  flex:0 0 44px;
   width:44px;
   min-height:44px;
+  margin-left:auto;
+}
+@media(min-width:640px){
+  #secPacientesRegulados .regulados-header-actions{
+    width:auto;
+    justify-content:flex-end;
+  }
+  #secPacientesRegulados .regulados-header-refresh{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  #secPacientesRegulados .regulados-header-button{transition:none}
 }
 #secPacientesRegulados .regulados-metric-grid{
   grid-template-columns:repeat(3,minmax(0,1fr));
@@ -279,119 +362,3 @@
 }
 
 
-/* Cabeçalho SISREG: botão elevado com resposta tátil ao pressionar */
-#secPacientesRegulados .regulados-header-primary{
-  border:2px solid #123c32;
-  border-bottom:5px solid #eab308;
-  border-radius:10px;
-  color:#fff;
-  background:#065f46;
-  box-shadow:0 3px 0 #123c32,0 5px 9px rgba(18,60,50,.16);
-  transform:translateY(0);
-  transition:transform .09s ease,box-shadow .09s ease,background-color .15s ease;
-}
-#secPacientesRegulados .regulados-header-primary:hover{
-  border-color:#123c32;
-  border-bottom-color:#facc15;
-  color:#fff;
-  background:#064e3b;
-  box-shadow:0 3px 0 #123c32,0 6px 11px rgba(18,60,50,.2);
-}
-#secPacientesRegulados .regulados-header-primary:active{
-  transform:translateY(3px);
-  border-bottom-width:2px;
-  box-shadow:0 0 0 #123c32,0 1px 3px rgba(18,60,50,.18);
-}
-
-/* WhatsApp volta ao tratamento discreto original: branco, contorno e ícone verde */
-#secPacientesRegulados .regulados-header-whatsapp{
-  border:1px solid #cbd5e1;
-  border-radius:12px;
-  color:#1e293b;
-  background:#fff;
-  box-shadow:0 1px 2px rgba(15,23,42,.06);
-  transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease;
-}
-#secPacientesRegulados .regulados-header-whatsapp:hover{
-  border-color:#86b99a;
-  color:#1e293b;
-  background:#f0fdf4;
-}
-#secPacientesRegulados .regulados-header-whatsapp > i{
-  color:#128c4a;
-}
-#secPacientesRegulados .regulados-header-whatsapp > span{
-  color:#475569;
-  background:#f1f5f9;
-}
-@media(prefers-reduced-motion:reduce){
-  #secPacientesRegulados .regulados-header-primary,
-  #secPacientesRegulados .regulados-header-whatsapp{
-    transition:none;
-  }
-}
-
-
-/* Avisos no WhatsApp: botão branco com sombra preta e resposta tátil */
-#secPacientesRegulados .regulados-header-whatsapp{
-  border:1px solid #1f2937;
-  color:#1f2937;
-  background:#fff;
-  box-shadow:0 3px 0 #1f2937,0 5px 8px rgba(0,0,0,.12);
-  transform:translateY(0);
-  transition:transform .09s ease,box-shadow .09s ease,background-color .15s ease,border-color .15s ease;
-}
-#secPacientesRegulados .regulados-header-whatsapp:hover{
-  border-color:#111827;
-  color:#111827;
-  background:#f8fafc;
-  box-shadow:0 3px 0 #111827,0 6px 10px rgba(0,0,0,.16);
-}
-#secPacientesRegulados .regulados-header-whatsapp:active{
-  transform:translateY(3px);
-  box-shadow:0 0 0 #1f2937,0 1px 3px rgba(0,0,0,.14);
-}
-@media(prefers-reduced-motion:reduce){
-  #secPacientesRegulados .regulados-header-whatsapp{
-    transition:none;
-  }
-}
-
-
-/* Ajuste fino das sombras dos botões do cabeçalho */
-#secPacientesRegulados .regulados-header-primary{
-  border-bottom:1px solid #eab308;
-  box-shadow:0 2px 0 #eab308;
-  transition:transform .09s ease,box-shadow .09s ease,background-color .15s ease;
-}
-#secPacientesRegulados .regulados-header-primary:hover{
-  border-bottom-color:#facc15;
-  box-shadow:0 2px 0 #facc15;
-}
-#secPacientesRegulados .regulados-header-primary:active{
-  transform:translateY(2px);
-  border-bottom-width:1px;
-  box-shadow:0 0 0 #eab308;
-}
-
-/* Avisos no WhatsApp permanece branco, com sombra preta fina */
-#secPacientesRegulados .regulados-header-whatsapp{
-  color:#1f2937;
-  background:#fff;
-  box-shadow:0 2px 0 #1f2937;
-  transition:transform .09s ease,box-shadow .09s ease,background-color .15s ease,border-color .15s ease;
-}
-#secPacientesRegulados .regulados-header-whatsapp:hover{
-  background:#fff;
-  box-shadow:0 2px 0 #111827;
-}
-#secPacientesRegulados .regulados-header-whatsapp:active{
-  transform:translateY(2px);
-  box-shadow:0 0 0 #1f2937;
-}
-@media(prefers-reduced-motion:reduce){
-  #secPacientesRegulados .regulados-header-primary,
-  #secPacientesRegulados .regulados-header-whatsapp{
-    transition:none;
-  }
-}
