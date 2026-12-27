@@ -6,221 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Ficha de Avaliação Odontológica</title>
-<style>
-:root{
-  /* Paleta institucional CPAM (AGENTS.md, secao 4.5) */
-  --green-dark:#176B43; --green-soft:#EAF2E3; --white:#FFFFFF;
-  --line:#E5E7EB; --red:#B83D42; --red-soft:#FCEEEE;
-  --bg:#F2F5EF; --card:#FFFFFF; --ink:#17211B; --muted:#3F4F45;
-  --border-strong:#C4D2C0; --field:#FFFFFF;
-  --shadow:0 2px 10px rgba(23,33,27,.07);
-  --amber:#7A4D00; --amber-bg:#FFF3D6; --orange:#8A4200; --orange-bg:#FDEBD7;
-  --radius:16px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
-button,input,textarea,select{font:inherit;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--green-dark);outline-offset:2px;border-radius:8px}
-svg.ic{width:17px;height:17px;flex:none}
-
-/* ---------- Cabecalho de secao (padrao 3.1) ---------- */
-header.top{position:sticky;top:0;z-index:60;padding:12px 18px 4px}
-.top-card{max-width:1020px;margin:0 auto;background:var(--white);
-  border:1px solid #D9E4D2;border-radius:var(--radius);box-shadow:var(--shadow);
-  padding:16px 18px 14px}
-.top-inner{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.top-icon{width:52px;height:52px;flex:none;border-radius:14px;background:var(--green-soft);
-  border:1px solid #CFE0C4;display:grid;place-items:center;color:var(--green-dark)}
-.top-icon svg{width:28px;height:28px}
-.top-titles{flex:1 1 260px;min-width:0}
-.eyebrow{font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--green-dark);margin:0 0 3px}
-.top h1{font-size:1.3rem;margin:0;line-height:1.2;color:var(--ink);font-weight:800}
-.top .subtitle{margin:4px 0 0;font-size:.88rem;color:var(--muted);line-height:1.4}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
-.btn{border-radius:10px;padding:11px 16px;min-height:44px;font-weight:700;font-size:.92rem;
-  display:inline-flex;align-items:center;gap:7px;border:1.5px solid transparent;background:none}
-.btn:active{transform:scale(.98)}
-.btn-primary{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}
-.btn-primary:hover{background:#125737}
-.btn-secondary{background:var(--white);color:var(--green-dark);border-color:var(--border-strong)}
-.btn-secondary:hover{background:var(--green-soft)}
-.btn-danger-outline{background:var(--white);color:var(--red);border-color:#E3B7B9}
-.btn-danger-outline:hover{background:var(--red-soft)}
-.progress-wrap{display:flex;align-items:center;gap:12px;font-size:.84rem;font-weight:600;
-  color:var(--muted);margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.progress-track{flex:1;height:8px;background:#DCE8D4;border-radius:99px;overflow:hidden}
-.progress-fill{height:100%;width:0;background:var(--green-dark);border-radius:99px;transition:width .35s}
-#progressPct{color:var(--green-dark);font-weight:800}
-
-/* ---------- Nav ---------- */
-nav.chips{max-width:1020px;margin:14px auto 0;padding:0 18px;display:flex;flex-wrap:wrap;gap:7px}
-nav.chips a{text-decoration:none;color:var(--ink);background:var(--white);border:1px solid var(--border-strong);
-  border-radius:999px;padding:9px 13px;font-size:.85rem;font-weight:600;min-height:38px;display:inline-flex;align-items:center;gap:6px}
-nav.chips a:hover{background:var(--green-soft)}
-nav.chips a .n{background:var(--green-soft);color:var(--green-dark);border-radius:99px;padding:1px 7px;font-size:.78rem;font-weight:800}
-nav.chips a.done{border-color:var(--green-dark)}
-nav.chips a.done .n{background:var(--green-dark);color:#fff}
-
-/* ---------- Sections / cards ---------- */
-main{max-width:1020px;margin:0 auto;padding:16px 18px 90px}
-section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  box-shadow:var(--shadow);margin:0 0 16px;overflow:hidden;scroll-margin-top:170px}
-.sec-head{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;text-align:left;
-  padding:16px 18px;min-height:56px}
-.sec-head:hover{background:#F7FAF3}
-.sec-num{background:var(--green-soft);border:1px solid #CFE0C4;color:var(--green-dark);font-weight:800;
-  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;font-size:.95rem}
-.sec-head h2{font-size:1.05rem;margin:0;flex:1;color:var(--green-dark);font-weight:800}
-.sec-state{font-size:.82rem;color:var(--muted);font-weight:700;white-space:nowrap}
-.sec-state.done{color:var(--green-dark)}
-.chev{flex:none;color:var(--muted);transition:transform .25s;font-size:1rem}
-section.card.closed .chev{transform:rotate(-90deg)}
-.sec-body{padding:2px 18px 18px;border-top:1px solid var(--line)}
-section.card.closed .sec-body{display:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding-top:14px}
-.field.wide{grid-column:1/-1}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.field{grid-column:1/-1}
-  header.top{position:static;padding:12px 12px 4px}
-  .top-inner{align-items:flex-start}.top-icon{margin-top:2px}
-  .top h1{font-size:1.15rem}.btn{padding:10px 13px;font-size:.88rem}
-  .actions{margin-left:0}section.card{scroll-margin-top:16px}
-  main,nav.chips{padding-left:12px;padding-right:12px}}
-label.flabel,.flabel{display:block;font-weight:700;font-size:.92rem;margin:0 0 7px;color:var(--ink)}
-.hint{font-weight:500;color:var(--muted);font-size:.8rem}
-input[type=text],input[type=date],input[type=time],input[type=number],textarea{
-  width:100%;background:var(--field);border:1.5px solid var(--border-strong);border-radius:10px;
-  padding:12px 13px;min-height:48px;font-size:1rem;color:var(--ink)}
-textarea{min-height:76px;resize:vertical;line-height:1.45}
-input:focus,textarea:focus{border-color:var(--green-dark);outline:none;box-shadow:0 0 0 3px var(--green-soft)}
-input::placeholder,textarea::placeholder{color:#54655A;opacity:1}
-
-/* ---------- Dropdown boxes ---------- */
-.pick-btn{width:100%;min-height:52px;background:var(--field);border:1.5px solid var(--border-strong);border-radius:10px;
-  padding:9px 12px;display:flex;align-items:center;gap:8px;text-align:left;color:var(--ink)}
-.pick-btn:hover{border-color:var(--green-dark)}
-.pick-btn[aria-expanded=true]{border-color:var(--green-dark);box-shadow:0 0 0 3px var(--green-soft)}
-.pick-val{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.98rem}
-.pick-val .ph{color:var(--muted)}
-.tag{background:var(--green-soft);color:#145C39;border:1px solid #9DBE97;
-  border-radius:999px;padding:4px 10px;font-size:.86rem;font-weight:700;line-height:1.25}
-.pick-chev{flex:none;color:var(--muted);transition:transform .2s}
-.pick-btn[aria-expanded=true] .pick-chev{transform:rotate(180deg)}
-.pick-panel{display:none;margin-top:8px;border:1.5px solid var(--border-strong);border-radius:12px;
-  padding:8px;background:var(--white)}
-.pick-panel.open{display:block}
-.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:none;border:0;
-  border-radius:10px;padding:11px 10px;min-height:46px;font-size:.97rem;line-height:1.35;color:var(--ink)}
-.opt:hover{background:var(--green-soft)}
-.opt .box{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid #6B7D70;
-  display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:800;background:#fff}
-.opt.multi .box{border-radius:7px}
-.opt.single .box{border-radius:50%}
-.opt[aria-checked=true]{background:var(--green-soft);font-weight:700}
-.opt[aria-checked=true] .box{background:var(--green-dark);border-color:var(--green-dark)}
-.opt .desc{display:block;font-weight:400;color:var(--muted);font-size:.86rem;margin-top:2px}
-.other-box{display:none;margin-top:10px}
-.other-box.show{display:block}
-.panel-foot{display:flex;justify-content:flex-end;padding:6px 2px 2px}
-.panel-foot button{background:var(--green-dark);color:#fff;border:0;border-radius:10px;
-  padding:9px 18px;min-height:42px;font-weight:700}
-.panel-foot button:hover{background:#125737}
-
-/* ---------- Scale ---------- */
-.scale-box{border:1.5px solid #B9D2AE;border-radius:14px;padding:16px;margin:2px 0 4px;background:#FBFDF9}
-.scale-box h3{margin:0 0 4px;font-size:1rem;color:var(--green-dark)}
-.note{font-size:.84rem;color:var(--muted);margin:4px 0 4px;line-height:1.5}
-.score-row{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-top:16px}
-.score-total{flex:1 1 200px;border-radius:12px;padding:14px 16px;background:var(--white);border:1.5px solid var(--line)}
-.score-total .big{font-size:1.9rem;font-weight:800;line-height:1;color:var(--ink)}
-.score-total .sub{font-size:.86rem;color:var(--muted);margin-top:5px;line-height:1.45}
-.classif{flex:1 1 220px;border-radius:12px;padding:14px 16px;border:1.5px solid var(--line);background:var(--white)}
-.classif .lbl{font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
-.classif .val{font-size:1.12rem;font-weight:800;margin-top:4px;color:var(--ink)}
-.classif.c-green{background:var(--green-soft);border-color:#9DBE97} .classif.c-green .val{color:#145C39}
-.classif.c-yellow{background:var(--amber-bg);border-color:#D9B45C} .classif.c-yellow .val{color:var(--amber)}
-.classif.c-orange{background:var(--orange-bg);border-color:#E0A35C} .classif.c-orange .val{color:var(--orange)}
-.classif.c-red{background:var(--red-soft);border-color:#E3B7B9} .classif.c-red .val{color:var(--red)}
-.evol{font-weight:800}
-.evol.up{color:#145C39} .evol.down{color:var(--red)} .evol.same{color:var(--muted)}
-#intubadoBody{display:none;margin-top:2px}
-#intubadoBody.show{display:block}
-.na-msg{color:var(--muted);font-size:.92rem;margin:14px 2px 2px;line-height:1.5}
-
-/* ---------- Modal (checklist 3.2) / toast ---------- */
-.overlay{position:fixed;inset:0;background:rgba(18,32,23,.55);z-index:200;display:none;
-  align-items:flex-end;justify-content:center;padding:0}
-.overlay.show{display:flex}
-.sheet{background:var(--white);color:var(--ink);width:100%;max-width:760px;max-height:92dvh;overflow-y:auto;
-  border-radius:18px 18px 0 0;padding:20px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-@media(min-width:700px){.overlay{align-items:center;padding:24px}.sheet{border-radius:18px}}
-.sheet h2{margin:0 0 8px;font-size:1.15rem;color:var(--green-dark)}
-.sheet p{color:var(--muted);line-height:1.55}
-.sheet .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:18px}
-.btn-danger{background:var(--red);color:#fff;border-color:var(--red)}
-.btn-danger:hover{background:#9E3136}
-.btn-plain{background:var(--white);color:var(--ink);border-color:var(--border-strong)}
-.btn-plain:hover{background:var(--green-soft)}
-#toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  background:var(--green-dark);color:#fff;padding:13px 20px;border-radius:12px;font-weight:700;font-size:.93rem;
-  opacity:0;pointer-events:none;transition:.3s;z-index:300;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(18,32,23,.3)}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-footer.foot{max-width:1020px;margin:0 auto;padding:0 18px 40px;color:var(--muted);font-size:.86rem;line-height:1.6}
-
-/* ---------- Documento impresso (padrao secao 4) ---------- */
-#printArea{display:none}
-.sheet-doc{color:#000;font-size:13px;line-height:1.5;font-family:Inter,"Segoe UI",Arial,Helvetica,sans-serif}
-.print-institution-card{display:flex;align-items:center;gap:16px;background:#fff;
-  border:1px solid var(--line);border-top:3px solid var(--green-dark);
-  border-radius:12px;padding:14px 18px}
-.logo-slot{width:118px;height:58px;flex:none;display:flex;align-items:center}
-.logo-slot.right{margin-left:auto;justify-content:flex-end}
-.print-logo{max-width:100%;max-height:100%;object-fit:contain}
-.print-institution-name{text-align:left}
-.inst-name{font-size:16px;font-weight:800;color:#000;line-height:1.3}
-.inst-sector{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--green-dark);margin-top:3px}
-.print-document-heading{margin:18px 0 4px;text-align:left}
-.print-document-heading h1{font-size:19px;font-weight:800;color:#000;margin:0;line-height:1.25}
-.print-document-heading p{font-size:12.5px;color:#000;margin:4px 0 0}
-.print-card{background:#fff;border:1px solid var(--line);border-radius:12px;
-  padding:12px 16px 8px;margin-top:12px}
-.sheet-doc h2{font-size:14px;font-weight:800;color:var(--green-dark);margin:0 0 6px;
-  padding-bottom:5px;border-bottom:1px solid var(--line)}
-.sheet-doc table{width:100%;border-collapse:collapse}
-.sheet-doc td{padding:4px 6px;vertical-align:top;border-bottom:1px solid var(--line);color:#000}
-.sheet-doc tr:last-child td{border-bottom:0}
-.sheet-doc td.k{width:36%;font-weight:700;color:#000}
-.sheet-doc .empty{color:#000;margin-top:14px}
-.sign{margin-top:26px;display:flex;gap:40px}
-.sign-block{flex:1}
-.sign-line{border-top:1px solid #000}
-.sign-space{height:2cm}
-.sign-caption{font-size:12px;color:#000;line-height:1.5}
-.sign-caption strong{display:block}
-@media(max-width:640px){
-  .logo-slot{width:50px;height:42px}
-  .print-institution-card{gap:10px;padding:12px}
-  .inst-name{font-size:13px}
-  .sign{flex-direction:column;gap:22px}
-}
-@media print{
-  body{background:#fff;padding:0}
-  header.top,nav.chips,main,footer.foot,#toast,.overlay{display:none!important}
-  #printArea{display:block}
-  .print-card{break-inside:avoid}
-  .sheet-doc h2{break-after:avoid}
-  .sheet-doc tr{break-inside:avoid}
-  .sign{break-inside:avoid}
-  @page{size:A4;margin:14mm 12mm 16mm;
-    @bottom-center{content:"Página " counter(page) " de " counter(pages);
-      font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#000}
-    @bottom-right{content:"Ficha de Avaliação Odontológica";
-      font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#000}}
-}
-</style>
+<link rel="stylesheet" href="/odontologia-form.css?v=20261226-odonto-layout-1">
 </head>
 <body>
 
@@ -854,20 +640,27 @@ function summaryText(){
 }
 function sheetHtml(){
   var data = summaryData();
+  var assetBase = location.origin;
   var head = '<div class="sheet-doc">' +
     '<header class="print-institution-card">' +
-      '<div class="logo-slot"><img src="logo-cpam.png" alt="Logo CPAM" class="print-logo" onerror="this.style.display=\'none\'"></div>' +
+      '<div class="logo-slot"><img src="' + assetBase + '/logo-cpam.png" alt="Logo CPAM" class="print-logo" onerror="this.style.display=\'none\'"></div>' +
       '<div class="print-institution-name">' +
         '<div class="inst-name">COMPLEXO PEDIÁTRICO ARLINDA MARQUES</div>' +
         '<div class="inst-sector">CPAM · Bloco Cirúrgico</div>' +
       '</div>' +
-      '<div class="logo-slot right"><img src="SESPB.png" alt="Logo Secretaria de Estado da Saúde da Paraíba" class="print-logo" onerror="this.style.display=\'none\'"></div>' +
+      '<div class="logo-slot right"><img src="' + assetBase + '/SESPB.png" alt="Logo Secretaria de Estado da Saúde da Paraíba" class="print-logo" onerror="this.style.display=\'none\'"></div>' +
     '</header>' +
     '<section class="print-document-heading">' +
-      '<h1>FICHA DE AVALIAÇÃO ODONTOLÓGICA</h1>' +
-      '<p>Paciente pediátrico' +
-      (state.data ? " · " + esc(fmtDate(state.data)) : "") +
-      (state.hora ? " às " + esc(state.hora) : "") + '</p>' +
+      '<div class="print-heading-row">' +
+        '<img src="' + assetBase + '/ODONTO.webp" alt="Logo Odontologia" class="print-heading-logo" onerror="this.style.display=\'none\'">' +
+        '<div class="print-heading-copy">' +
+          '<h1>FICHA DE AVALIAÇÃO ODONTOLÓGICA</h1>' +
+          '<p>' + (state.paciente ? 'Paciente: ' + esc(state.paciente) : 'Paciente pediátrico') +
+          (state.prontuario ? ' · Prontuário: ' + esc(state.prontuario) : '') +
+          (state.data ? ' · ' + esc(fmtDate(state.data)) : '') +
+          (state.hora ? ' às ' + esc(state.hora) : '') + '</p>' +
+        '</div>' +
+      '</div>' +
     '</section>';
   if (!data.length)
     return head + '<p class="empty">Nenhum campo preenchido ainda. Preencha a ficha e tente novamente.</p></div>';
@@ -951,32 +744,11 @@ $("printClose").addEventListener("click", function(){
   closeOverlay($("printOverlay"));
 });
 $("printGo").addEventListener("click", function(){
-  var doc = "<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\">" +
-    "<title>Ficha de Avaliação Odontológica</title><style>" +
-    "body{font-family:Inter,'Segoe UI',Arial,Helvetica,sans-serif;margin:0;color:#000}" +
-    ".sheet-doc{font-size:13px;line-height:1.5;color:#000}" +
-    ".print-institution-card{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid #E5E7EB;border-top:3px solid #176B43;border-radius:12px;padding:14px 18px}" +
-    ".logo-slot{width:118px;height:58px;flex:none;display:flex;align-items:center}" +
-    ".logo-slot.right{margin-left:auto;justify-content:flex-end}" +
-    ".print-logo{max-width:100%;max-height:100%;object-fit:contain}" +
-    ".inst-name{font-size:16px;font-weight:800;color:#000;line-height:1.3}" +
-    ".inst-sector{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#176B43;margin-top:3px}" +
-    ".print-document-heading{margin:18px 0 4px;text-align:left}" +
-    ".print-document-heading h1{font-size:19px;font-weight:800;color:#000;margin:0;line-height:1.25}" +
-    ".print-document-heading p{font-size:12.5px;color:#000;margin:4px 0 0}" +
-    ".print-card{background:#fff;border:1px solid #E5E7EB;border-radius:12px;padding:12px 16px 8px;margin-top:12px;break-inside:avoid}" +
-    ".sheet-doc h2{font-size:14px;font-weight:800;color:#176B43;margin:0 0 6px;padding-bottom:5px;border-bottom:1px solid #E5E7EB;break-after:avoid}" +
-    ".sheet-doc table{width:100%;border-collapse:collapse}" +
-    ".sheet-doc td{padding:4px 6px;vertical-align:top;border-bottom:1px solid #E5E7EB;color:#000}" +
-    ".sheet-doc tr{break-inside:avoid}.sheet-doc tr:last-child td{border-bottom:0}" +
-    ".sheet-doc td.k{width:36%;font-weight:700;color:#000}" +
-    ".sign{margin-top:26px;display:flex;gap:40px;break-inside:avoid}.sign-block{flex:1}" +
-    ".sign-line{border-top:1px solid #000}.sign-space{height:2cm}" +
-    ".sign-caption{font-size:12px;color:#000;line-height:1.5}.sign-caption strong{display:block}" +
-    "@page{size:A4;margin:14mm 12mm 16mm;" +
-    "@bottom-center{content:'Página ' counter(page) ' de ' counter(pages);font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#000}" +
-    "@bottom-right{content:'Ficha de Avaliação Odontológica';font-family:Arial,Helvetica,sans-serif;font-size:9pt;color:#000}}" +
-    "</style></head><body>" + sheetHtml() + "</body></html>";
+  var doc = "<!doctype html><html lang=\\"pt-BR\\"><head><meta charset=\\"utf-8\\">" +
+    "<meta name=\\"viewport\\" content=\\"width=device-width,initial-scale=1\\">" +
+    "<title>Ficha de Avaliação Odontológica</title>" +
+    "<link rel=\\"stylesheet\\" href=\\"https://cirurgiascpam.vercel.app/odontologia-form.css?v=20261226-odonto-layout-1\\">" +
+    "</head><body class=\\"cpam-odonto-print-document\\">" + sheetHtml() + "</body></html>";
   var blob = new Blob([doc], {type:"text/html;charset=utf-8"});
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -1020,6 +792,7 @@ refresh();
 (function(){
   var embedded = new URLSearchParams(location.search).get("embedded") === "1";
   if (!embedded) return;
+  document.documentElement.classList.add("cpam-odonto-embedded");
   var printButton = $("btnPrint"); if (printButton) printButton.style.display = "none";
   var clearButton = $("btnClear"); if (clearButton) clearButton.style.display = "none";
   var foot = document.querySelector("footer.foot");
@@ -1044,7 +817,18 @@ refresh();
     refresh();
     if (msg.print) {
       $("printArea").innerHTML = sheetHtml();
-      setTimeout(function(){ window.focus(); window.print(); }, 700);
+      var imagens = Array.prototype.slice.call(document.querySelectorAll("#printArea img"));
+      Promise.all(imagens.map(function(img){
+        if (img.complete) return Promise.resolve();
+        return new Promise(function(resolve){
+          var concluido = function(){ resolve(); };
+          img.addEventListener("load", concluido, {once:true});
+          img.addEventListener("error", concluido, {once:true});
+          setTimeout(concluido, 5000);
+        });
+      })).then(function(){
+        setTimeout(function(){ window.focus(); window.print(); }, 150);
+      });
     }
   }
   window.addEventListener("message", function(event){

@@ -1929,3 +1929,59 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Deployment validado:** `dpl_Ah4CTsANzXNTR42L29HzuKDAx1ex`, commit `4aa922cb98780b4b4d6f817bbf0eea5e31aa377c`, branch `main`, produção, estado **READY**.
 - **Encerramento:** revisão geral da Etapa 8 concluída, incluindo os recortes incrementais documentados e a correção transversal de contraste dos autocompletes. A validação visual final foi realizada pelo responsável no sistema publicado; não se atribui ao agente teste de navegador que não executou.
 - **Próximo passo:** nenhuma nova alteração iniciada. Melhorias ou reorganizações futuras deverão ser tratadas como nova etapa, com escopo e autorização próprios.
+
+
+## Etapa 9 — Aperfeiçoamento do módulo de Odontologia
+
+### 9.1. Integração da tela ao conteúdo principal e revisão visual/impressão
+
+**Data:** 26/12/2026  
+**Escopo autorizado:** corrigir a posição do módulo Odontologia em relação ao menu, harmonizar cabeçalho e área do título com a identidade CPAM, revisar a apresentação da ficha e a impressão A4, e incorporar a marca Odontologia à folha impressa.
+
+#### 1. Diagnóstico
+
+- A função `montarPagina()` criava `#secOdontologia` como filho direto de `#appShell`.
+- A estrutura do sistema coloca o menu lateral e a área principal dentro de um contêiner flexível. Ao anexar a seção fora desse contêiner, o módulo era renderizado depois da área que contém o menu, aparentando ficar abaixo do menu.
+- A ficha incorporada ainda mantinha seu próprio CSS dentro de um bloco `<style>` no HTML, dificultando a manutenção isolada.
+- O cabeçalho da impressão continha as marcas CPAM e SESPB, mas não incluía a logo específica de Odontologia.
+
+#### 2. Alterações planejadas/executadas
+
+- Reposicionar `#secOdontologia` dentro do elemento `main` do `#appShell`, ao lado do menu lateral, mantendo a rota própria existente.
+- Manter a tela de impressão em uma camada de tela cheia anexada ao `document.body`, separada do fluxo normal do menu.
+- Harmonizar o cabeçalho do módulo com o padrão de seções CPAM: identificação contextual, título, subtítulo, ações discretas e responsividade.
+- Extrair o CSS original da ficha para `odontologia-form.css`, preservando as regras existentes e acrescentando ajustes localizados para o modo incorporado e para a impressão.
+- Incluir `ODONTO.webp` junto ao título do documento impresso, preservando as marcas institucionais CPAM e SESPB.
+- Aguardar o carregamento das imagens da folha antes de abrir a caixa de impressão.
+- Atualizar os identificadores de cache dos arquivos do módulo para garantir que o navegador carregue as versões novas.
+
+#### 3. Preservação funcional
+
+- Não alterar os campos, opções, seções clínicas, escala de higiene oral, cálculos, resumo, histórico, tabela Supabase ou regras de salvamento.
+- Preservar os contratos de comunicação entre a página principal e o iframe: `cpam-odontologia-context`, `cpam-odontologia-get-state`, `cpam-odontologia-state`, `cpam-odontologia-ready` e `cpam-odontologia-print-request`, incluindo a validação de origem e janela de origem.
+- Manter as rotas `/pacientes/id/{ID}/odontologia` e `/pacientes/id/{ID}/odontologia/imprimir/{ID_DA_AVALIACAO}`.
+- Nenhuma migration, tabela, política RLS, Edge Function, integração VITAI/SISREG ou dado de paciente foi alterado.
+
+#### 4. Arquivos envolvidos
+
+- `odontologia.js`: posicionamento do contêiner e cache da ficha incorporada/impressa.
+- `odontologia.css`: refinamento visual localizado da tela hospedeira.
+- `ficha-de-avaliacao-odontologica.html`: referência externa ao CSS, marca odontológica na impressão e sincronização do carregamento das imagens.
+- `odontologia-form.css`: novo arquivo com o CSS que antes estava embutido na ficha, acrescido de ajustes específicos para incorporação e impressão.
+- `assets/app-main.20261216.v6.js`: atualização dos identificadores de cache do módulo.
+- `index.html`: atualização do identificador de cache do aplicativo principal.
+- `MAPEAMENTO.md`: registro desta etapa.
+
+#### 5. Verificações e validação
+
+- Verificar estaticamente que o CSS original da ficha foi transferido integralmente para o arquivo externo antes dos ajustes adicionais.
+- Conferir que os contratos `postMessage`, os nomes das rotas e as funções de salvar/carregar permanecem presentes.
+- A compilação/publicação da Vercel será acompanhada separadamente; ela não substitui a validação manual.
+- Após publicação, testar a posição do módulo ao lado do menu em desktop e celular, o cabeçalho e as ações, abrir uma avaliação existente sem salvar alterações, criar uma nova avaliação de teste sem dados reais, salvar somente se o responsável desejar, e conferir a impressão A4 com as três marcas e assinaturas.
+- Não afirmar teste de navegador pelo agente se ele não tiver sido executado.
+
+#### 6. Riscos e reversão
+
+- A alteração do ponto de montagem é localizada, mas afeta a disposição da tela dentro do layout principal; validar desktop e mobile.
+- A extração do CSS deve manter a ordem original das regras; a nova referência é inserida no mesmo ponto do documento.
+- Reversão: restaurar os arquivos anteriores e a referência original do CSS inline, preservando a versão anterior do módulo e seus identificadores de cache.
