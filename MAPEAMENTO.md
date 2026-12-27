@@ -2526,6 +2526,7 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
   - No mobile, exibe até dois nomes por dia, abrevia o sobrenome para inicial e oferece `+N` para abrir a programação completa daquele dia. Desktop conserva a quantidade e os nomes anteriores.
   - Mantidos contador, destaque de hoje, dias externos, fins de semana, cores de carga e distinção dos pacientes avulsos.
 - **Riscos identificados:** a altura efetivamente disponível varia com a barra do navegador e a topbar; a validação visual em aparelhos reais é necessária para confirmar a legibilidade em seis semanas.
+- **Ajuste de preservação desktop:** o agrupador das ações do cabeçalho usa `display:contents` fora do breakpoint mobile, mantendo os botões como itens diretos do cabeçalho no desktop; a regra desnecessária que ocultava outras seções foi removida.
 - **O que não foi feito:** nenhuma alteração em API, banco, RPC, Edge Function, permissão, handler de negócio, navegação, regra clínica ou impressão; nenhuma alteração deliberada no layout desktop.
 - **Testes/verificações:** análise estática dos trechos e dos contratos existentes. O projeto declara somente o script `npm run build` (Tailwind); não há scripts de lint/teste. A execução do build e a validação visual em 360×740, 390×844, 412×915, modo semanal e desktop ainda precisam ser confirmadas no ambiente de execução.
 - **Pendências:** validar visualmente os três tamanhos mobile, modo semanal, desktop, interação `+N`, inclusão diária, Atualizar e Imprimir; executar `npm run build` no ambiente do projeto.
