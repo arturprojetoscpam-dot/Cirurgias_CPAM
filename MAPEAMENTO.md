@@ -2469,3 +2469,10 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - O botão de WhatsApp permanece branco também no hover; ícone verde e contador neutro são preservados.
 - Alteração somente nas regras CSS locais dos dois controles. Sem alterações em estrutura, contagem, handlers, permissões ou fluxos.
 - Respeitada a preferência por movimento reduzido. Validação visual manual permanece pendente após o deploy.
+
+
+### Correção de carregamento — invalidação do cache dos botões do cabeçalho (2026-12-27)
+- A inspeção confirmou que o HTML dos botões possui as classes esperadas e que as regras CSS locais estavam presentes na versão publicada.
+- O endereço do stylesheet, porém, mantinha o mesmo parâmetro de versão usado antes dos últimos ajustes. Para evitar que navegador/CDN reutilize uma cópia antiga, o parâmetro foi atualizado para `v=20261227-actions-shadow-fix-2` no `index.html`.
+- Nenhum estilo, estrutura, handler ou regra funcional foi alterado nesta correção; ela força o carregamento do arquivo CSS já atualizado.
+- A versão anterior do deploy estava READY, mas isso não garantia que clientes estivessem baixando o CSS novo por causa do cache. A validação visual final ainda depende de conferir a tela após este novo deploy.
