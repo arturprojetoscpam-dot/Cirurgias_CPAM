@@ -270,3 +270,10 @@
     transition:none;
   }
 }
+
+#secPacientesRegulados .regulados-actions-trigger{
+  list-style:none;
+}
+#secPacientesRegulados .regulados-actions-trigger::marker{
+  content:"";
+}
