@@ -1454,6 +1454,67 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 
 **Feito:** décimo primeiro recorte de CSS extraído, limitado à tipografia da identificação institucional no login desktop.
 
-**Pendente:** deployment automático deste commit e validação manual do login desktop. Conferir também que a versão mobile permaneceu inalterada.
+**Concluído:** deployment automático READY e validação manual positiva em 26/12/2026. O responsável confirmou que o login desktop e o mobile permaneceram corretos, sem relatar problemas.
+
+**Validação manual do responsável — recorte 8.18:** em 26/12/2026, após testar a publicação, o responsável confirmou: “Sim estamos indo bem deu tudo certo Pode prosseguir”. A confirmação é registrada como aprovação manual positiva do recorte de tipografia da identificação institucional no login desktop. Não foram relatados problemas. Não se atribuem testes automatizados ou medições específicas que não foram informados.
+
 
 **Próxima etapa sugerida:** aguardar a confirmação manual deste recorte antes de selecionar outro trecho. Permanecer em extrações CSS locais; alterações em JavaScript, navegação ou contratos compartilhados continuam fora do escopo sem análise e autorização específicas.
+
+
+### 8.19. Etapa 8 — Décimo segundo recorte de reorganização (layout da equipe cirúrgica)
+
+**Data:** 26/12/2026  
+**Objetivo:** retirar do HTML um bloco CSS restrito à organização em grade dos campos de equipe cirúrgica no formulário/modal de cirurgia.
+
+#### 1. Validação do recorte anterior
+
+- O responsável testou a publicação do recorte 8.18 e confirmou: “Sim estamos indo bem deu tudo certo Pode prosseguir”.
+- A aprovação manual foi registrada na própria seção 8.18.
+- O deployment do recorte 8.18, commit `8f7337d82ee050be053464ce88d93275dc1a8c22`, foi consultado e confirmado como **READY**, com alvo de produção.
+- A branch `main` foi conferida antes da alteração e estava no commit `8f7337d82ee050be053464ce88d93275dc1a8c22`.
+
+#### 2. Escopo executado
+
+- Extraído o bloco inline identificado como `cpam-cir-team-layout`.
+- Criado `styles/cir-team-layout.css` com o conteúdo interno original do bloco, sem reescrever as regras.
+- No `index.html`, substituído somente o bloco inline pela referência `<link rel="stylesheet" href="/styles/cir-team-layout.css">`, na mesma posição.
+- Preservados seletores, propriedades, valores, ordem, breakpoint de 700px e comportamento responsivo definido pelo CSS original.
+
+#### 3. Justificativa e dependências verificadas
+
+- Todos os seletores estão ancorados em `#formModalCirurgia`, limitando a aplicação ao formulário/modal de cirurgia.
+- As classes `.cpam-cir-team-grid`, `.cpam-cir-team-row`, `.cpam-cir-team-professional`, `.cpam-cir-team-support` e `.cpam-cir-team-anesthesia` foram verificadas no HTML.
+- O bloco aparece uma única vez e não foram encontrados blocos CSS posteriores que repitam esses seletores.
+- A folha trata somente de layout CSS: grades, espaçamento, alinhamento e largura mínima. Nenhum campo, rótulo, evento ou regra de gravação foi alterado.
+- O arquivo de destino foi consultado e não foi encontrado na branch antes desta alteração.
+
+#### 4. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência externa na mesma posição.
+- `styles/cir-team-layout.css`: novo arquivo com o CSS original.
+- `MAPEAMENTO.md`: registro do recorte 8.19 e da aprovação manual do recorte 8.18.
+
+#### 5. Verificações estáticas realizadas
+
+- Confirmado que o bloco de origem aparece uma única vez.
+- Confirmado que o CSS extraído corresponde integralmente ao conteúdo original.
+- Confirmado que a referência externa substitui o bloco na mesma posição.
+- Confirmado que os seletores permanecem restritos ao `#formModalCirurgia`.
+- Confirmado que não houve alterações em JavaScript, estrutura do formulário, campos ou persistência.
+- Não foi executado build, teste automatizado, comparação visual, inspeção de rede ou teste no navegador pelo agente.
+
+#### 6. Limites, riscos e reversão
+
+- A análise estática não comprova a entrega HTTP da nova folha nem a equivalência visual em todos os navegadores.
+- A validação manual deverá abrir o formulário/modal de cirurgia e conferir a disposição dos campos da equipe em desktop e em largura móvel, especialmente a passagem para uma coluna no breakpoint de 700px.
+- Não foram alterados eventos, validações, gravação de cirurgia, autenticação, navegação, permissões, dados, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão: restaurar o bloco inline original na posição anterior e remover a referência e o arquivo CSS novo.
+
+#### 7. Resultado e próxima validação
+
+**Feito:** décimo segundo recorte de CSS extraído, limitado ao layout da equipe cirúrgica dentro de `#formModalCirurgia`.
+
+**Pendente:** deployment automático deste commit e validação manual do modal em desktop e mobile.
+
+**Próxima etapa sugerida:** aguardar a confirmação manual deste recorte antes de escolher outro trecho. Permanecer em extrações CSS locais; mudanças em JavaScript, navegação ou contratos compartilhados continuam fora do escopo sem análise e autorização específicas.
