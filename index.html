@@ -7066,32 +7066,7 @@ body:has(#secAdminCriarUsuario:not(.hidden)) {
 }
 </style>
 
-<style id="cpam-biopsias-visual-pagination">
-#secControleBiopsias .cpam-biopsia-kpi{display:flex;min-width:0;min-height:112px;align-items:center;justify-content:space-between;gap:10px;padding:15px;text-align:left;border:1px solid var(--kpi-border);border-top:4px solid var(--kpi-accent);border-radius:14px;background:linear-gradient(135deg,var(--kpi-bg),#fff 82%);box-shadow:0 2px 7px rgba(15,23,42,.045);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;cursor:pointer}
-#secControleBiopsias .cpam-biopsia-kpi:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,23,42,.09)}
-#secControleBiopsias .cpam-biopsia-kpi[aria-pressed="true"]{border-color:var(--kpi-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--kpi-accent) 18%,transparent),0 5px 14px rgba(15,23,42,.07)}
-#secControleBiopsias .cpam-biopsia-kpi-green{--kpi-accent:#15803D;--kpi-border:#BBE2C8;--kpi-bg:#EFFAF2}
-#secControleBiopsias .cpam-biopsia-kpi-blue{--kpi-accent:#2563EB;--kpi-border:#C7D9FC;--kpi-bg:#EFF5FF}
-#secControleBiopsias .cpam-biopsia-kpi-amber{--kpi-accent:#D97706;--kpi-border:#F5D7A5;--kpi-bg:#FFFAEB}
-#secControleBiopsias .cpam-biopsia-kpi-red{--kpi-accent:#DC2626;--kpi-border:#F5C6C6;--kpi-bg:#FFF1F1}
-#secControleBiopsias .cpam-biopsia-kpi-copy{display:flex;min-width:0;flex-direction:column;gap:8px}
-#secControleBiopsias .cpam-biopsia-kpi-label{font-size:10px;font-weight:800;letter-spacing:.055em;text-transform:uppercase;color:#475569;line-height:1.3}
-#secControleBiopsias .cpam-biopsia-kpi strong{font-size:30px;font-weight:800;line-height:1;color:var(--kpi-accent);font-variant-numeric:tabular-nums}
-#secControleBiopsias .cpam-biopsia-kpi-icon{display:flex;width:43px;height:43px;flex:0 0 43px;align-items:center;justify-content:center;border:1px solid var(--kpi-border);border-radius:12px;background:var(--kpi-bg);color:var(--kpi-accent);font-size:18px}
-#secControleBiopsias .cpam-biopsia-filter-label{display:block;margin-bottom:5px;font-size:13px;font-weight:700;color:#1E293B}
-#secControleBiopsias .cpam-biopsia-search{display:flex;min-width:0;height:42px;align-items:center;gap:9px;padding:0 12px;border:1px solid #CBD5E1;border-radius:9px;background:#fff;text-align:left;transition:border-color .15s,box-shadow .15s}
-#secControleBiopsias .cpam-biopsia-search:focus-within{border-color:#15803D;box-shadow:0 0 0 3px rgba(21,128,61,.12)}
-#secControleBiopsias .cpam-biopsia-search>i{flex:0 0 auto;color:#64748B;font-size:14px}
-#secControleBiopsias .cpam-biopsia-search input{width:100%;height:40px;padding-left:0!important;text-align:left;color:#1E293B;font-size:12px}
-#secControleBiopsias #cpamBiopsiasFiltro{height:42px;min-height:42px;font-size:12px}
-#secControleBiopsias .cpam-biopsia-pagination{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 2px;border-top:1px solid #E2E8F0;color:#475569;font-size:11px}
-#secControleBiopsias .cpam-biopsia-pagination-controls{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
-#secControleBiopsias .cpam-biopsia-page{min-width:32px;height:32px;padding:0 9px;border:1px solid #D8E1DC;border-radius:8px;background:#fff;color:#334155;font-size:11px;font-weight:700}
-#secControleBiopsias .cpam-biopsia-page[aria-current="page"]{border-color:#0F3D2E;background:#0F3D2E;color:#fff}
-#secControleBiopsias .cpam-biopsia-page:disabled{opacity:.4;cursor:not-allowed}
-#secControleBiopsias .cpam-biopsia-page-size{height:32px;border:1px solid #D8E1DC;border-radius:8px;background:#fff;padding:0 8px;color:#334155;font-size:11px}
-@media(max-width:520px){#secControleBiopsias .cpam-biopsia-kpi{min-height:100px;padding:11px}#secControleBiopsias .cpam-biopsia-kpi strong{font-size:27px}#secControleBiopsias .cpam-biopsia-kpi-icon{width:36px;height:36px;flex-basis:36px;font-size:15px}#secControleBiopsias .cpam-biopsia-pagination{align-items:flex-start;flex-direction:column}}
-</style>
+<link rel="stylesheet" href="/styles/biopsias-visual-pagination.css">
 
 
 <style id="cpam-topbar-biopsias-layout-refinement">

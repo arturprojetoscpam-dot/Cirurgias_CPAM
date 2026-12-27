@@ -2072,3 +2072,14 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** conteúdo CSS comparado integralmente, link único no ponto original, remoção do bloco inline, chaves balanceadas e escopo limitado a `#secAdmin`.
 - **Validação manual:** após deployment READY, testar a Gestão de Usuários em celular (cards, campos, ações e rolagem) e desktop (tabela e alinhamento).
 - **Risco e reversão:** baixo, restrito à movimentação do CSS. Para reverter, restaurar o conteúdo no `style#cpam-user-management-mobile` e retirar o link externo.
+
+
+
+### 10.3. Extração dos estilos visuais e paginação do Controle de Biópsias
+
+- **Diagnóstico:** identificado o bloco `style#cpam-biopsias-visual-pagination`, com regras exclusivas da seção `#secControleBiopsias`. O conjunto reúne a apresentação dos indicadores de situação, seus estados de seleção, rótulos, campo de busca, filtro e controles de paginação.
+- **Alteração:** conteúdo CSS transferido integralmente para `styles/biopsias-visual-pagination.css`; a referência externa foi colocada exatamente na posição original do bloco inline.
+- **Preservação:** seletores, declarações, valores, variáveis locais, cores, sombras, transições, breakpoints e ordem da cascata foram mantidos. Nenhum HTML, JavaScript, filtro, status de biópsia, navegação de páginas, dado clínico, tabela, permissão ou integração foi alterado.
+- **Verificação estática:** comparar o conteúdo extraído byte a byte com o bloco original; confirmar remoção do ID inline, uma única referência ao novo arquivo no mesmo ponto, escopo limitado a `#secControleBiopsias` e chaves balanceadas.
+- **Validação manual:** após o deployment READY, conferir Controle de Biópsias em desktop e celular: indicadores e seleção por status, busca, filtro, paginação e comportamento responsivo. Não é necessário modificar registros para testar.
+- **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o conteúdo do arquivo em `style#cpam-biopsias-visual-pagination` na posição original e remover a referência externa.
