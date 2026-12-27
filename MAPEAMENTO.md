@@ -1394,6 +1394,8 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 
 **Feito:** décimo recorte de CSS extraído, restrito ao espaçamento da marca no cartão de login mobile.
 
-**Pendente:** validação manual do login em celular e, se possível, em largura próxima a 850px. Conferir o espaço entre logo e título e confirmar que o desktop permaneceu inalterado.
+**Validação manual do responsável:** em 26/12/2026, o responsável confirmou: “Tudo perfeito como deve ser”. A confirmação aprova visualmente o recorte em sua validação manual. Não foram fornecidos resultados separados por largura/dispositivo, portanto o registro não afirma medições específicas além da avaliação geral positiva.
 
-**Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Permanecer em CSS local; mudanças em JavaScript, navegação ou contratos compartilhados exigem análise e autorização específicas.
+**Pendente:** nenhuma pendência visual foi relatada para este recorte. Permanecem os limites de que não houve teste automatizado ou validação independente pelo agente.
+
+**Próxima etapa sugerida:** selecionar outro recorte CSS local de baixo risco, após autorização do responsável. Mudanças em JavaScript, navegação ou contratos compartilhados continuam fora do escopo sem análise e autorização específicas.
