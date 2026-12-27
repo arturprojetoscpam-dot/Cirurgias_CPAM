@@ -2260,3 +2260,14 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** CSS copiado com 1.367 caracteres; seis grupos de seletores conferidos e limitados aos atalhos de data; chaves balanceadas; link único inserido na posição original; arquivo externo inexistente antes da alteração. A referência e o arquivo `styles/home-touch-layout.css` foram preservados.
 - **Validação manual após publicação:** conferir os atalhos de voltar/avançar data, dimensões, alinhamento, cores e estado visual em desktop e celular; confirmar que a seleção de datas e os demais controles da agenda continuam funcionando.
 - **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o conteúdo no bloco `style#cpam-date-row2-final` na posição original e remover o link e o arquivo externo.
+
+
+### 10.20. Extração do ajuste de rolagem da tela de criação de usuário
+
+- **Diagnóstico:** identificado o bloco `style#cpam-new-user-page-scroll`, dedicado exclusivamente a liberar a rolagem vertical da tela `#secAdminCriarUsuario` quando ela está visível.
+- **Alteração:** regras transferidas integralmente para `styles/new-user-page-scroll.css`; o bloco inline foi substituído por um link externo exatamente na posição original.
+- **Preservação:** seletores, declarações, valores, prioridades e ordem mantidos sem alteração. O escopo permanece condicionado à presença de `#secAdminCriarUsuario:not(.hidden)`; não foram ampliadas as regras para outras telas.
+- **Escopo funcional:** nenhuma lógica de criação de usuário, formulário, validação, permissão, autenticação, evento, navegação ou dado foi alterada.
+- **Verificação estática:** conteúdo extraído comparado exatamente ao bloco original; seletores conferidos; bloco inline removido; link único inserido no mesmo ponto; presença de `styles/home-touch-layout.css` preservada.
+- **Validação manual após publicação:** abrir a tela de criação de usuário e conferir rolagem vertical até o fim do formulário em desktop e celular; confirmar que a Gestão de Usuários e as demais telas continuam com a rolagem normal.
+- **Risco e reversão:** baixo, restrito à transferência do CSS. Para reverter, recolocar o conteúdo no bloco `style#cpam-new-user-page-scroll` na posição original e remover o link e o arquivo externo.

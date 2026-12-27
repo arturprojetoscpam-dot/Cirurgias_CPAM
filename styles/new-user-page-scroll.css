@@ -1,0 +1,20 @@
+
+/* A tela de criação de usuário mantém o layout original; libera a rolagem vertical da página. */
+html:has(#secAdminCriarUsuario:not(.hidden)),
+body:has(#secAdminCriarUsuario:not(.hidden)) {
+  height:auto!important;
+  min-height:100%!important;
+  overflow-y:auto!important;
+}
+#appShell:has(#secAdminCriarUsuario:not(.hidden)) {
+  height:auto!important;
+  min-height:100vh!important;
+  overflow:visible!important;
+}
+#secAdminCriarUsuario:not(.hidden) {
+  display:block!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
