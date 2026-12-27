@@ -2506,3 +2506,27 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Removida a regra anterior que forçava larguras iguais, colunas flexíveis e empilhamento com largura total. O grupo volta a permitir quebra natural de linha, sem largura fixa dos botões.
 - Alterações somente em `styles/pacientes-regulados-actions.css`, na versão de cache do CSS em `index.html` e neste registro. Nenhum texto, handler, contador funcional, permissão ou regra operacional foi alterado.
 - Validação estática: ambos os botões têm `height:44px`, `min-height:44px`, `flex:0 0 auto` e `width:auto`; a largura é intrínseca e o contorno preto aparece também como camada externa da sombra. A conferência visual em navegador permanece necessária.
+
+
+### 8.10. Adaptação mobile da Gestão de UTI — calendário mensal (2026-12-27)
+
+- **Etapa:** ajuste responsivo pontual, autorizado por Artur; sem refatoração ampla.
+- **Escopo analisado:** cabeçalho, indicadores, controles do calendário, renderização das células, estilos mobile e modo semanal/desktop.
+- **Arquivos e referências consultados:** `AGENTS.md`; `index.html` (seção `#secUTI`); `styles/gestao-uti-calendar.css`; `assets/app-main.20261216.v6.js`; `package.json`.
+- **Descobertas confirmadas:**
+  - Os indicadores existentes são: total de registros UTI carregados (cirurgias + avulsos), total no mês selecionado, total de avulsos e próximo registro futuro.
+  - A leitura atual da agenda regulada mantém o limite existente de 2.000 registros; a adaptação não altera consulta, filtros, RPCs, permissões ou regras de situação.
+  - O calendário gera quatro, cinco ou seis semanas conforme o mês; o dimensionamento mobile usa a quantidade já calculada pelo renderizador.
+  - Os nomes são botões individuais que abrem o paciente/cirurgia; o botão de dia abre a programação do dia. O controle de inclusão permanece com o handler original.
+- **Decisões de layout previstas/implementadas:**
+  - Cabeçalho compacto, descrição escondida apenas no mobile e resumo que espelha os valores já exibidos nos indicadores existentes.
+  - Cards KPI ocultos somente no mobile, sem apagar seus elementos nem seus dados.
+  - Controles em linha compacta; Atualizar e Imprimir permanecem com seus handlers, apresentando somente ícones no mobile e rótulos acessíveis.
+  - Calendário usa altura flexível com `dvh` e distribui igualmente as semanas.
+  - No mobile, exibe até dois nomes por dia, abrevia o sobrenome para inicial e oferece `+N` para abrir a programação completa daquele dia. Desktop conserva a quantidade e os nomes anteriores.
+  - Mantidos contador, destaque de hoje, dias externos, fins de semana, cores de carga e distinção dos pacientes avulsos.
+- **Riscos identificados:** a altura efetivamente disponível varia com a barra do navegador e a topbar; a validação visual em aparelhos reais é necessária para confirmar a legibilidade em seis semanas.
+- **O que não foi feito:** nenhuma alteração em API, banco, RPC, Edge Function, permissão, handler de negócio, navegação, regra clínica ou impressão; nenhuma alteração deliberada no layout desktop.
+- **Testes/verificações:** análise estática dos trechos e dos contratos existentes. O projeto declara somente o script `npm run build` (Tailwind); não há scripts de lint/teste. A execução do build e a validação visual em 360×740, 390×844, 412×915, modo semanal e desktop ainda precisam ser confirmadas no ambiente de execução.
+- **Pendências:** validar visualmente os três tamanhos mobile, modo semanal, desktop, interação `+N`, inclusão diária, Atualizar e Imprimir; executar `npm run build` no ambiente do projeto.
+- **Próximo passo:** revisar a prévia/deploy e registrar os resultados reais antes de marcar como validado.
