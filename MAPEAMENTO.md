@@ -1688,6 +1688,64 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 
 **Feito:** décimo quinto recorte de CSS extraído, restrito aos avisos e limites da programação cirúrgica.
 
+**Validação manual aprovada:** em 26/12/2026, o responsável confirmou: “Tá perfeito Pode prosseguir”. A confirmação aprova o recorte 8.22 após validação em desktop e mobile. O deployment automático foi confirmado como READY em produção.
+
+**Próxima etapa sugerida:** prosseguir para o recorte 8.23, mantendo a revisão geral prevista após o recorte 8.25.
+
+
+### 8.23. Etapa 8 — Décimo sexto recorte de reorganização (indicadores resumidos da agenda eletiva)
+
+**Data:** 26/12/2026  
+**Objetivo:** retirar do HTML o bloco CSS responsável pela apresentação dos quatro indicadores resumidos da agenda eletiva, preservando a disposição desktop e a adaptação para dispositivos móveis.
+
+#### 1. Validação do recorte anterior
+
+- Em 26/12/2026, o responsável confirmou: “Tá perfeito Pode prosseguir”, aprovando manualmente o recorte 8.22 (avisos e limites da programação cirúrgica).
+- O deployment do commit `2f6ec131b3778e1439644b105e141057e8792b98` foi consultado na Vercel e confirmado como **READY**, com alvo de produção.
+- A branch `main` foi conferida antes da alteração e estava no commit `2f6ec131b3778e1439644b105e141057e8792b98`.
+
+#### 2. Escopo executado
+
+- Extraído o bloco identificado como `agenda-resumo-indicadores-solid`.
+- Criado `styles/agenda-summary-indicators.css` com o conteúdo CSS interno original, sem reescrever seletores, propriedades, valores, comentários ou prioridades.
+- No `index.html`, substituído somente o bloco `<style>` pela referência `<link rel="stylesheet" href="/styles/agenda-summary-indicators.css">`, na mesma posição.
+- Preservadas a grade de quatro colunas no desktop, a grade de duas colunas em telas de até 640px, as dimensões, cores, tipografia e os filetes laterais dos quatro indicadores.
+
+#### 3. Justificativa e dependências verificadas
+
+- Todos os seletores estão ancorados em `#appShell #agendaResumoIndicadores`, limitando a regra ao contêiner específico dos indicadores da agenda.
+- O identificador `agendaResumoIndicadores` aparece uma única vez na marcação HTML.
+- Os seletores específicos do bloco não são repetidos em regras CSS anteriores ou posteriores; não foi identificado sobrescrita posterior para esses indicadores.
+- A marcação e o conteúdo dos indicadores continuam sendo produzidos pelo código existente. Nenhum cálculo, dado, evento, rótulo ou regra de negócio foi alterado.
+- O arquivo de destino não existia na branch antes da alteração.
+
+#### 4. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência externa na mesma posição.
+- `styles/agenda-summary-indicators.css`: novo arquivo com o CSS original.
+- `MAPEAMENTO.md`: registro da aprovação manual do recorte 8.22 e documentação deste recorte.
+
+#### 5. Verificações estáticas realizadas
+
+- Confirmado que o bloco de origem aparece exatamente uma vez e contém 2.079 caracteres.
+- Confirmado que o conteúdo extraído corresponde integralmente ao CSS interno original.
+- Confirmado que a referência externa substitui o bloco na mesma posição do documento.
+- Confirmado que o identificador do contêiner aparece uma única vez na marcação e que os seletores específicos não se repetem em outros blocos CSS.
+- Confirmado que o destino não existia antes da alteração.
+- Nenhum arquivo JavaScript, estrutura HTML dos indicadores, consulta ou regra funcional foi alterado.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador pelo agente.
+
+#### 6. Limites, riscos e reversão
+
+- A análise estática não comprova a entrega HTTP da nova folha nem a equivalência visual em todos os navegadores.
+- A validação manual deverá conferir os quatro indicadores da agenda eletiva em desktop e mobile, verificando a grade, os filetes coloridos, a legibilidade dos rótulos e dos números e a ausência de rolagem horizontal.
+- Não foram alterados JavaScript, autenticação, navegação, permissões, dados, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão: restaurar o bloco `<style>` original no mesmo ponto do HTML e remover a referência e o arquivo CSS novo.
+
+#### 7. Resultado e próxima validação
+
+**Feito:** décimo sexto recorte de CSS extraído, limitado à apresentação dos indicadores resumidos da agenda eletiva.
+
 **Pendente:** deployment automático deste commit e validação manual em desktop e mobile.
 
 **Próxima etapa sugerida:** aguardar a confirmação manual deste recorte antes de selecionar outro trecho. A revisão geral prevista após o recorte 8.25 continua mantida.
