@@ -2062,3 +2062,13 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** conferir igualdade byte a byte entre o conteúdo CSS original e o novo arquivo, presença de uma única referência externa no ponto original, ausência de duplicação do ID antigo, equilíbrio de chaves e escopo exclusivo de `#secPacientes` em largura de até 640px.
 - **Validação pendente:** após o deployment READY, testar Pesquisa de Pacientes em celular (cabeçalho, botões, campos e alinhamento) e em desktop (garantir que não houve mudança visual).
 - **Risco e reversão:** baixo, limitado à transferência de um bloco de CSS. Para reverter, recolocar o conteúdo do arquivo no elemento `style#cpam-mobile-pesquisa-fixes` na posição original e remover a referência externa.
+
+
+### 10.2. Extração dos estilos mobile da Gestão de Usuários
+
+- **Diagnóstico:** identificado o bloco `style#cpam-user-management-mobile`, com regras específicas para a tabela de usuários em dispositivos móveis e ajustes de alinhamento da tabela em desktop.
+- **Alteração:** transferido integralmente para `styles/user-management-mobile.css`; a referência externa ocupa exatamente a posição original do bloco inline.
+- **Preservação:** seletores, declarações, valores, breakpoints de 767px e 768px, ordem, prioridades e estrutura da tabela permanecem idênticos. Nenhum fluxo de cadastro, aprovação, permissões, autenticação ou persistência foi alterado.
+- **Verificação estática:** conteúdo CSS comparado integralmente, link único no ponto original, remoção do bloco inline, chaves balanceadas e escopo limitado a `#secAdmin`.
+- **Validação manual:** após deployment READY, testar a Gestão de Usuários em celular (cards, campos, ações e rolagem) e desktop (tabela e alinhamento).
+- **Risco e reversão:** baixo, restrito à movimentação do CSS. Para reverter, restaurar o conteúdo no `style#cpam-user-management-mobile` e retirar o link externo.
