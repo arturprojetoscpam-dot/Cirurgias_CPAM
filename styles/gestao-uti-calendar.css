@@ -704,3 +704,28 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
   #appShell #secUTI #utiIrHoje{min-width:39px;padding:0 5px;font-size:9px}
   #appShell #secUTI .uti-month-summary{font-size:7.5px!important}
 }
+
+
+/* Gestão de UTI — resumo mensal centralizado diretamente abaixo do nome do mês. */
+body #appShell #secUTI .uti-month-switch>div{
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+}
+body #appShell #secUTI .uti-month-switch .uti-month-summary{
+  display:block!important;width:max-content!important;max-width:100%!important;
+  margin:2px 0 0!important;text-align:center!important;
+  white-space:normal!important;
+}
+@media(max-width:767px){
+  body #appShell #secUTI .uti-month-switch>div{
+    display:flex!important;flex:1 1 0!important;width:auto!important;
+    min-width:0!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+  }
+  body #appShell #secUTI .uti-month-switch .uti-month-summary{
+    grid-column:auto!important;grid-row:auto!important;justify-self:auto!important;
+    align-self:center!important;width:max-content!important;max-width:100%!important;
+    margin:2px 0 0!important;text-align:center!important;
+    font-size:8px!important;line-height:1.2!important;
+  }
+}
