@@ -2531,3 +2531,18 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - **Testes/verificações:** análise estática dos trechos e dos contratos existentes. O projeto declara somente o script `npm run build` (Tailwind); não há scripts de lint/teste. A execução do build e a validação visual em 360×740, 390×844, 412×915, modo semanal e desktop ainda precisam ser confirmadas no ambiente de execução.
 - **Pendências:** validar visualmente os três tamanhos mobile, modo semanal, desktop, interação `+N`, inclusão diária, Atualizar e Imprimir; executar `npm run build` no ambiente do projeto.
 - **Próximo passo:** revisar a prévia/deploy e registrar os resultados reais antes de marcar como validado.
+
+
+### 8.11. Correção de bugs visuais mobile — Gestão de UTI (2026-12-27)
+
+- **Escopo:** correção incremental dos problemas relatados após a adaptação mobile; sem redesenho da tela.
+- **Arquivo visual:** `styles/gestao-uti-calendar.css` recebe overrides exclusivamente dentro de `#appShell #secUTI` e do breakpoint mobile.
+- **Cabeçalho:** ações agora ficam lado a lado, com o botão Atualizar alinhado à ação principal; resumo do próximo paciente pode quebrar linha e não recebe reticências forçadas.
+- **Toolbar:** período/Hoje/Imprimir formam a primeira linha; alternância Semanal/Mensal e resumo mensal formam a segunda. Os itens flexíveis recebem `min-width:0`; mês e ano não são truncados intencionalmente.
+- **Células:** semanas continuam divididas igualmente; células e linhas internas usam `min-height:0`, `box-sizing:border-box` e alturas de conteúdo explícitas. Chips passam a ter altura suficiente e alinhamento vertical central.
+- **Lista de pacientes:** até dois botões de paciente são exibidos e o botão `+N` permanece visível quando necessário; o seletor anterior que ocultava o terceiro filho também ocultava o `+N`, por isso a regra foi limitada aos botões de paciente.
+- **Inclusão diária:** botão `+` fica ancorado visualmente no canto inferior direito, com espaço reservado após a lista, sem sobrepor os nomes.
+- **Rodapé:** margem e padding inferior foram ampliados de forma compacta, respeitando `safe-area-inset-bottom`.
+- **Cache:** parâmetro do CSS atualizado em `index.html`.
+- **Preservação:** nenhuma mudança em dados, consultas, APIs, banco, regras, handlers, permissões, botões funcionais ou estrutura desktop. Não houve alteração de JavaScript.
+- **Validação pendente:** sem browser visual disponível nesta execução; conferir 360×740, 390×844, 412×915, modos mensal/semanal, desktop e interações com dados fictícios. O único script declarado no projeto é `npm run build`; não há scripts de lint ou testes automatizados.
