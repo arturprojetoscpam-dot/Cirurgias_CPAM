@@ -2040,3 +2040,12 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Preservação:** mantidos o formato A4, o conteúdo da ficha, o título, os dados do paciente, as assinaturas, as imagens originais e suas proporções. Nenhum campo, regra clínica, salvamento, histórico, rota ou integração foi alterado.
 - **Verificação:** conferir sintaxe e equilíbrio das regras CSS, confirmar que os seletores estão limitados à impressão e acompanhar o deployment. A conferência visual final da pré-visualização A4 permanece manual.
 - **Reversão:** remover o bloco de ajuste 9.6 para restaurar as dimensões e o espaçamento anteriores.
+
+#### 9.7. Deslocamento horizontal da logo Odontologia
+
+- **Data:** 27/12/2026.
+- **Solicitação:** deslocar discretamente a logo Odontologia mais para a esquerda no cabeçalho da impressão.
+- **Alteração:** aplicado deslocamento horizontal de 8px para a esquerda somente na imagem da primeira coluna do cabeçalho, mantendo a ampliação proporcional já definida.
+- **Preservação:** não altera a largura das colunas, a altura do cabeçalho, o texto institucional, a logo SESPB, o conteúdo A4 ou qualquer comportamento funcional.
+- **Verificação:** alteração limitada ao seletor da logo Odontologia em `@media print`; conferência visual final permanece manual.
+- **Reversão:** remover `translateX(-8px)` da transformação da primeira logo.

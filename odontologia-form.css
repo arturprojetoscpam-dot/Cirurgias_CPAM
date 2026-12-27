@@ -261,7 +261,7 @@ html.cpam-odonto-embedded footer.foot{margin:0 12px 16px}
   .logo-slot{width:124px}
   .logo-slot.right{width:132px}
   .logo-slot:first-child .print-logo{
-    transform:scale(1.28);
+    transform:translateX(-8px) scale(1.28);
     transform-origin:left center;
   }
   .logo-slot.right .print-logo{
