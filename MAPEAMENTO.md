@@ -2135,3 +2135,13 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** CSS idêntico ao original; ID inline removido; link único; seletores limitados ao resumo da agenda; chaves balanceadas.
 - **Validação manual:** após deployment READY, conferir o cabeçalho/contador de pacientes, identificação dos profissionais e metadados do resumo, em desktop e celular.
 - **Risco e reversão:** baixo, restrito à transferência do CSS. Para reverter, recolocar o conteúdo no bloco original e remover o link e arquivo externo.
+
+
+### 10.9. Extração dos cartões de capacidade e avisos da agenda
+
+- **Diagnóstico:** bloco `style#cpam-regular-warning-summary-cards`, com 3.935 caracteres. Reúne a apresentação do aviso de erro de médico e os cartões de capacidade/limites no resumo da agenda, além de regras visuais do cabeçalho do resumo.
+- **Alteração:** conteúdo transferido integralmente para `styles/regular-surgery-capacity-summary.css`; link externo inserido na posição original.
+- **Preservação:** seletores, declarações, valores, prioridades, gradientes, estados de limite excedido/lotado/desabilitado e breakpoints de 900px e 640px preservados byte a byte. Nenhuma lógica de capacidade, validação, agenda ou aviso foi alterada.
+- **Verificação estática:** comparação byte a byte; ID inline removido; link único no mesmo ponto; seletores limitados ao resumo da agenda; chaves balanceadas.
+- **Validação manual:** após deployment READY, conferir aviso de erro do médico, cartões de capacidade em situação normal/limite (sem alterar dados reais) e adaptação em desktop e celular.
+- **Risco e reversão:** baixo, restrito à transferência do CSS. Para reverter, recolocar o conteúdo no bloco original e remover o link e arquivo externo.
