@@ -2476,3 +2476,13 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - O endereço do stylesheet, porém, mantinha o mesmo parâmetro de versão usado antes dos últimos ajustes. Para evitar que navegador/CDN reutilize uma cópia antiga, o parâmetro foi atualizado para `v=20261227-actions-shadow-fix-2` no `index.html`.
 - Nenhum estilo, estrutura, handler ou regra funcional foi alterado nesta correção; ela força o carregamento do arquivo CSS já atualizado.
 - A versão anterior do deploy estava READY, mas isso não garantia que clientes estivessem baixando o CSS novo por causa do cache. A validação visual final ainda depende de conferir a tela após este novo deploy.
+
+
+### Padronização compartilhada — botões do cabeçalho de Pacientes Regulados (2026-12-27)
+- Os controles **Regular novo procedimento** e **Avisos no WhatsApp** agora compartilham a classe-base local `.regulados-header-button`, com variantes apenas de cor/sombra.
+- Geometria comum: altura mínima de 44 px, padding horizontal de 16 px, fonte 12 px/750, ícone com 14 px e intervalo de 8 px, borda de 1 px, raio de 10 px e sombra inferior de 3 px.
+- Variantes: primário verde com texto/ícone branco, borda verde-escura e sombra amarela; WhatsApp branco com texto/ícone verde, borda e sombra verdes. O contador usa fundo `#EAF2E3` e texto `#176B43`.
+- Hover, active (deslocamento de 2 px e sombra `0 1px 0`), foco visível, disabled e movimento reduzido usam regras compartilhadas.
+- O grupo de ações pode quebrar linha em telas estreitas; os dois botões mantêm suas dimensões e não comprimem o texto. O botão Atualizar mantém seu comportamento próprio.
+- Escopo restrito ao HTML do cabeçalho da tela e a `styles/pacientes-regulados-actions.css`; handlers, textos, ícones, contador, permissões e regras de negócio não foram alterados. O parâmetro de versão do CSS foi atualizado para evitar cache antigo.
+- Verificação estática de breakpoints: a 360 px e 390 px o contêiner usa flex-wrap e os botões mantêm largura intrínseca, podendo ocupar linhas separadas; a partir de 640 px o grupo alinha à direita em desktop. A conferência visual real em navegador nesses três tamanhos ainda depende de execução manual.
