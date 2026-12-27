@@ -1553,3 +1553,12 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A função usa locks transacionais por identificador, valida os mesmos papéis permitidos na inclusão de pacientes avulsos e não altera os dados demográficos de um paciente já existente (apenas preenche BE quando estiver vazia).
 - A pesquisa VITAI continua manual, acionada pelo usuário; não há polling nem consultas em segundo plano. O fluxo local de seleção de paciente existente permanece inalterado.
 - Arquivos: `assets/app-main.20261216.v6.js`, migração SQL `supabase/migrations/20261223210000_uti_adicionar_paciente_vitai.sql` e este registro.
+
+## Descontinuação — resumo visual legado da agenda de cirurgia
+
+- A visualização identificada pelo bloco `cpam-medical-agenda-summary-modern` e pelos componentes `regularResumoAgendaProcedimento`, `regularResumoAgendaStatus` e `regularResumoAgendaConteudo` está **descontinuada e não está mais em uso**.
+- Não tratar essa visualização como parte ativa do fluxo de trabalho. Não investir nela em melhorias, ajustes visuais, responsividade, testes de aceitação ou novas funcionalidades.
+- Não usar essa tela como referência para implementar ou padronizar outras áreas.
+- A existência de CSS, HTML ou funções legadas relacionadas a esses identificadores não significa que a funcionalidade esteja ativa.
+- Não reativar nem remover definitivamente código, rotas, dados ou dependências associados sem solicitação expressa. Uma eventual limpeza técnica exige primeiro mapear referências e dependências e apresentar o impacto.
+- Esta regra se limita aos identificadores legados citados. **Não se aplica à agenda/regulação ativa nem às demais telas atuais de programação cirúrgica.**

@@ -2222,10 +2222,11 @@ Aguardar o deployment automático e a validação manual da correção de contra
 
 ### 10.16. Extração do resumo visual da agenda de cirurgia
 
+- **Status funcional:** área legada descontinuada pelo responsável pelo projeto; não está mais em uso. Não deve receber novas melhorias nem ser considerada tela ativa para validação.
 - **Diagnóstico:** identificado o bloco `style#cpam-medical-agenda-summary-modern`, com 9.158 caracteres, responsável pela apresentação do resumo da agenda: identificação do procedimento, estado de carregamento, profissionais, limites/capacidade, avisos, estatísticas e tabela de pacientes.
 - **Alteração:** CSS transferido integralmente para `styles/regular-surgery-summary-modern.css`; a referência externa substitui o bloco inline exatamente na posição original.
 - **Preservação:** regras, seletores, declarações, valores, prioridades, estados visuais e breakpoint de 640px mantidos byte a byte. Os seletores permanecem limitados aos componentes do resumo da agenda dentro de `#appShell`; refinamentos posteriores em blocos separados permanecem em seus locais e ordem originais.
 - **Escopo funcional:** nenhuma lógica de agenda, capacidade, seleção de procedimento, profissional, paciente, status, evento, navegação ou dado foi alterada.
 - **Verificação estática:** CSS copiado sem alterações; escopo conferido; chaves balanceadas; bloco inline substituído por um único link na posição original. O arquivo `styles/home-touch-layout.css` e sua referência foram preservados.
-- **Validação manual após publicação:** conferir o resumo da agenda em desktop e celular: procedimento selecionado, profissionais, indicadores de capacidade, avisos, lista/tabela de pacientes, estados vazios e carregamento. Confirmar também que o calendário e o Acesso Rápido permanecem inalterados.
+- **Validação manual:** não realizar validação funcional dessa visualização descontinuada. A extração CSS é apenas uma reorganização técnica de código legado; não representa reativação nem confirmação de uso.
 - **Risco e reversão:** baixo, restrito à transferência do CSS. Para reverter, recolocar o conteúdo no bloco `style#cpam-medical-agenda-summary-modern` na posição original e remover o link e o arquivo externo.
