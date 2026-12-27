@@ -2364,3 +2364,36 @@ Esta seção transforma o mapeamento anterior em uma fila permanente de melhoria
 
 Antes de retomar extrações CSS, respeitar também a validação manual pendente das alterações recentes já publicadas. A atividade 11.1 é somente de análise e documentação; não autoriza movimentar estilos nem iniciar uma nova extração.
 
+## 12. Gestão de UTI — calendário mensal em tela integral (2026-12-27)
+
+### Objetivo
+Permitir que a visão mensal da Gestão de UTI apresente o mês inteiro dentro da área útil da tela no desktop, sem exigir rolagem vertical da página para enxergar as semanas.
+
+### Diagnóstico confirmado
+- A seção ativa é `#secUTI`, no `index.html`.
+- A visão mensal já é a visão inicial definida em `assets/app-main.20261216.v6.js` (`utiVisao='mensal'`); não foi necessário alterar essa regra.
+- O calendário possuía altura mínima fixa de 132 px por dia, além de um painel sem distribuição flexível de altura. Em meses com seis semanas, a grade ultrapassava a área visível.
+- Os estilos da UTI estavam divididos entre o primeiro bloco `<style>` do `index.html` e um bloco de regras adicionais no final do arquivo.
+
+### Alterações realizadas
+- Extraídos os estilos específicos da Gestão de UTI para `styles/gestao-uti-calendar.css`, incluindo estilos de calendário, indicadores, drawer, responsividade, impressão, animação e ajustes complementares.
+- Adicionada a referência da nova folha de estilo no `index.html`, após o CSS compilado do Tailwind.
+- Aplicada a classe estrutural `uti-calendar-panel` somente ao painel que contém o calendário.
+- No desktop (a partir de 1024 px), a área principal passa a usar a altura disponível abaixo da topbar; a seção UTI é organizada em coluna e o painel do calendário recebe o espaço restante.
+- As linhas da grade mensal distribuem a altura disponível; na visão semanal, a única linha ocupa o painel inteiro.
+- As listas de pacientes podem rolar dentro do próprio dia quando houver muitos registros, preservando a visualização geral do mês.
+- Em telas menores, foram preservadas as regras responsivas existentes; não foi aplicada a composição de tela integral do desktop.
+- Não houve alteração no JavaScript, nas consultas, permissões, RPCs, banco de dados ou regras de agendamento.
+
+### Arquivos envolvidos
+- `styles/gestao-uti-calendar.css` — novo arquivo com os estilos específicos da UTI.
+- `index.html` — referência do CSS, classe estrutural do painel e remoção dos blocos de CSS da UTI que foram extraídos.
+- `AGENTS.md` — nova regra permanente para organização de telas e funcionalidades futuras.
+
+### Validação necessária
+- Abrir Gestão de UTI em computador e conferir um mês com cinco semanas e outro com seis.
+- Confirmar que cabeçalho, indicadores, dias da semana e todas as semanas aparecem simultaneamente, sem rolagem vertical da página.
+- Conferir nomes, contadores, clique no paciente, abertura do dia, inclusão de avulso e rolagem interna quando houver muitos pacientes em um dia.
+- Alternar para a visão semanal e voltar à mensal.
+- Conferir a adaptação mobile e a impressão.
+- Aguardar validação manual antes de iniciar qualquer outra etapa.
