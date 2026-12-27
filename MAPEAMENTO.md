@@ -2576,3 +2576,12 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Alteração limitada a CSS mobile em `styles/gestao-uti-calendar.css`; HTML estrutural, JavaScript, handlers, contagens, dados, permissões, consultas e regras de agendamento permanecem inalterados. Desktop não recebe o novo override.
 - Cache CSS atualizado em `index.html` para evitar reaproveitamento da versão anterior.
 - Validação estática do posicionamento e dos seletores; conferência visual real em aparelho/navegador ainda necessária nos tamanhos 360px, 390px e 412px, nos modos semanal/mensal.
+
+
+### 8.15. Reestruturação precisa do layout mobile — Gestão de UTI (2026-12-28)
+
+- Cabeçalho: margem superior da tela reduzida para compensar o padding global do conteúdo e aproximar o card da topbar; padding superior interno reduzido. Ícone, identificação contextual e título ficam à esquerda; Adicionar paciente e Atualizar ficam à direita, alinhados ao topo. O título não é centralizado verticalmente em relação à altura total do card.
+- Informativos: bloco de indicadores movido para um elemento irmão das ações dentro do cabeçalho. Em mobile ocupa toda a largura interna, alinhado à esquerda; o próximo paciente começa em linha separada e pode quebrar o nome sem reticências.
+- Calendário: utiMesResumo retirado do interior do seletor do mês e movido para baixo dele, alinhado à esquerda. O seletor contém apenas setas e mês/ano. Mês, Hoje, Semanal, Mensal e Imprimir (ícone) compartilham uma faixa responsiva; resumo mensal ocupa a linha seguinte e o calendário começa logo depois.
+- Escopo: index.html (reposicionamento de elementos existentes e versão de cache) e styles/gestao-uti-calendar.css (overrides exclusivos #appShell #secUTI em breakpoints mobile). Nenhum ID foi duplicado ou removido; não houve alteração de JavaScript, handlers, permissões, dados, consultas ou regras.
+- Validação: pendente execução do build e inspeção visual em viewport 360px, 390px e 412px, incluindo modo Semanal e Mensal. O repositório declara somente npm run build; não há scripts de lint ou testes automatizados em package.json.
