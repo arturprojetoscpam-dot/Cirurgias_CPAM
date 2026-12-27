@@ -330,3 +330,29 @@
     transition:none;
   }
 }
+
+
+/* Avisos no WhatsApp: botão branco com sombra preta e resposta tátil */
+#secPacientesRegulados .regulados-header-whatsapp{
+  border:1px solid #1f2937;
+  color:#1f2937;
+  background:#fff;
+  box-shadow:0 3px 0 #1f2937,0 5px 8px rgba(0,0,0,.12);
+  transform:translateY(0);
+  transition:transform .09s ease,box-shadow .09s ease,background-color .15s ease,border-color .15s ease;
+}
+#secPacientesRegulados .regulados-header-whatsapp:hover{
+  border-color:#111827;
+  color:#111827;
+  background:#f8fafc;
+  box-shadow:0 3px 0 #111827,0 6px 10px rgba(0,0,0,.16);
+}
+#secPacientesRegulados .regulados-header-whatsapp:active{
+  transform:translateY(3px);
+  box-shadow:0 0 0 #1f2937,0 1px 3px rgba(0,0,0,.14);
+}
+@media(prefers-reduced-motion:reduce){
+  #secPacientesRegulados .regulados-header-whatsapp{
+    transition:none;
+  }
+}
