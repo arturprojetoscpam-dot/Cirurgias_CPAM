@@ -2115,3 +2115,13 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** link único ao final do HTML; seletores restritos à home; regras dentro de media queries de interação tátil; chaves balanceadas.
 - **Validação manual:** após deployment READY, abrir a página inicial no Android com “Site para computador” ativado e conferir uma coluna, cards compactos e rolagem vertical; depois conferir no computador convencional que a grade desktop continua igual.
 - **Risco e reversão:** baixo e restrito ao layout da home. Para reverter, remover o link e o arquivo `styles/home-touch-layout.css`.
+
+
+### 10.7. Extração dos refinamentos finais da agenda de cirurgia
+
+- **Diagnóstico:** identificado o bloco `style#cpam-regular-final-refinements`, com 1.670 caracteres. Reúne ajustes tipográficos e de contraste para a data semanal, disponibilidade e resumo/lista de pacientes da agenda de cirurgia.
+- **Alteração:** CSS transferido integralmente para `styles/regular-surgery-final-refinements.css`; referência externa inserida exatamente no lugar do bloco inline.
+- **Preservação:** seletores, declarações, valores, prioridades e breakpoint de 640px mantidos byte a byte e na mesma posição da cascata. O escopo permanece sob `#appShell` e classes/IDs da agenda. Nenhuma lógica, dado, agendamento ou regra operacional foi alterada.
+- **Verificação estática:** conteúdo comparado byte a byte; ID inline removido; um único link no local original; chaves balanceadas; seletores limitados aos componentes da agenda.
+- **Validação manual:** após deployment READY, conferir a agenda de cirurgia, principalmente rótulo da semana, disponibilidade, cabeçalho/contador de pacientes e tabela em desktop e celular.
+- **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o conteúdo em `style#cpam-regular-final-refinements` na posição original e remover o link e o arquivo externo.
