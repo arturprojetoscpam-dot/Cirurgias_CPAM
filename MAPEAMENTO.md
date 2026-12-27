@@ -2230,3 +2230,13 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** CSS copiado sem alterações; escopo conferido; chaves balanceadas; bloco inline substituído por um único link na posição original. O arquivo `styles/home-touch-layout.css` e sua referência foram preservados.
 - **Validação manual:** não realizar validação funcional dessa visualização descontinuada. A extração CSS é apenas uma reorganização técnica de código legado; não representa reativação nem confirmação de uso.
 - **Risco e reversão:** baixo, restrito à transferência do CSS. Para reverter, recolocar o conteúdo no bloco `style#cpam-medical-agenda-summary-modern` na posição original e remover o link e o arquivo externo.
+
+### 10.17. Extração dos ajustes de encaixe do login mobile
+
+- **Diagnóstico:** identificado o bloco `style#cpam-login-mobile-fit`, com 4.822 caracteres, dedicado ao encaixe responsivo da autenticação em telas de até 850 px.
+- **Alteração:** regras transferidas integralmente para `styles/login-mobile-fit.css`; o bloco inline foi substituído por um link externo exatamente na posição original.
+- **Preservação:** seletores, declarações, valores, prioridades, media queries, estados e ordem da cascata mantidos byte a byte. Todos os seletores permanecem restritos a `#authScreen`.
+- **Escopo funcional:** nenhuma lógica de login, cadastro, autenticação, permissões, sessão, eventos, navegação ou integração foi alterada. Os refinamentos de autenticação que aparecem em outros blocos continuam separados e na ordem original.
+- **Verificação estática:** conteúdo CSS comparado byte a byte com o bloco original; chaves balanceadas; escopo conferido; link inserido no mesmo ponto. O arquivo e a referência `styles/home-touch-layout.css` foram preservados.
+- **Validação manual após publicação:** conferir login em celular (título, logomarca, campos, botão entrar, opções, recuperação e cadastro) e confirmar que a versão desktop e o fluxo de cadastro permanecem como antes.
+- **Risco e reversão:** baixo, limitado à transferência de CSS. Para reverter, recolocar o conteúdo no bloco `style#cpam-login-mobile-fit` na posição original e remover o link e o arquivo externo.
