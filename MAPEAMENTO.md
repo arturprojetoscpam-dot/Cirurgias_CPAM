@@ -2546,3 +2546,12 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - **Cache:** parâmetro do CSS atualizado em `index.html`.
 - **Preservação:** nenhuma mudança em dados, consultas, APIs, banco, regras, handlers, permissões, botões funcionais ou estrutura desktop. Não houve alteração de JavaScript.
 - **Validação pendente:** sem browser visual disponível nesta execução; conferir 360×740, 390×844, 412×915, modos mensal/semanal, desktop e interações com dados fictícios. O único script declarado no projeto é `npm run build`; não há scripts de lint ou testes automatizados.
+
+
+### 8.12. Alinhamento do resumo mensal sob o título — Gestão de UTI (2026-12-27)
+
+- O texto de contagem mensal (cirurgias e avulsos) foi movido para dentro do mesmo contêiner do título do mês, ficando imediatamente abaixo dele e centralizado no mesmo eixo.
+- O ajuste vale para desktop e mobile; no mobile, o resumo deixa de ocupar a coluna ao lado dos botões Semanal/Mensal e passa a acompanhar diretamente o nome do mês.
+- O seletor de mês, as setas, o botão Hoje, os modos Semanal/Mensal e Imprimir mantêm seus elementos e handlers. Nenhuma lógica de contagem, consulta, dado, permissão ou regra de agendamento foi alterada.
+- Arquivos: `index.html` (posicionamento do elemento existente e atualização do cache CSS), `styles/gestao-uti-calendar.css` (alinhamento local) e `MAPEAMENTO.md` (registro).
+- Validação visual em navegador e nos tamanhos mobile permanece pendente; não foi possível executar inspeção visual nesta alteração.
