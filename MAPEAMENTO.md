@@ -2282,3 +2282,12 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** CSS extraído sem reformatar; seletores e escopo conferidos; bloco inline removido; link único inserido no ponto original; arquivo `styles/home-touch-layout.css` e sua referência preservados.
 - **Validação manual após publicação:** conferir em desktop e celular o alinhamento entre rótulos, campos e ajudas; altura dos controles; campo de outra função; indicador de senha; rolagem e acesso aos botões. Confirmar que o login normal permanece inalterado.
 - **Risco e reversão:** baixo, restrito à transferência do CSS. Para reverter, recolocar o conteúdo no bloco `style#cpam-cadastro-label-input-gap-exato-20261222` na posição original e remover o link e o arquivo externo.
+
+### 10.22. Contraste da logo do WhatsApp no painel de avisos da Regulação
+
+- **Diagnóstico:** no modal “Avisos no WhatsApp”, o botão verde “Contatar pelo WhatsApp” utilizava a classe `text-[#128C4A]` no ícone Font Awesome, deixando a logo verde sobre o fundo verde do próprio botão.
+- **Alteração:** somente a cor do ícone dentro do botão identificado por `data-painel-whatsapp` foi alterada para `text-white`.
+- **Preservação:** fundo verde, texto, dimensões, bordas, estados, ícone, rótulos, botões “Registrar envio” e “Fechar”, além de todos os eventos e fluxos de contato, permanecem inalterados. O botão “Avisos no WhatsApp” do cabeçalho e outros ícones do sistema não foram modificados.
+- **Verificação estática:** alteração localizada no ícone do botão correto; nenhuma ocorrência de JavaScript, integração, registro de envio, navegação ou regra clínica foi alterada.
+- **Validação manual após publicação:** abrir Regulação → Pacientes Regulados → Avisos no WhatsApp e conferir a logo branca sobre o botão verde, tanto no estado “Contatar pelo WhatsApp” quanto no estado de reenvio.
+- **Risco e reversão:** mínimo, restrito à cor do ícone. Para reverter, restaurar `text-[#128C4A]` somente nesse ícone.
