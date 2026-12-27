@@ -2028,3 +2028,15 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Preservação:** nome do Complexo Pediátrico Arlinda Marques, identificação CPAM · Bloco Cirúrgico, marca SESPB, conteúdo clínico, dados, salvamento, histórico, rotas e comunicação do iframe permanecem inalterados.
 - **Verificação:** alteração limitada ao HTML gerador da folha e aos estilos específicos de impressão; revisar estrutura do script e CSS e acompanhar o deployment. A pré-visualização final A4 deverá ser conferida manualmente.
 - **Reversão:** restaurar a referência da imagem CPAM e a imagem junto ao título, além do bloco CSS anterior, sem impacto nos dados ou na lógica clínica.
+
+
+#### 9.6. Proporção das marcas e aproximação da identificação institucional
+
+- **Data:** 26/12/2026.
+- **Solicitação:** aumentar visualmente as duas logos, aproximar o texto institucional da marca Odontologia e deslocar a identificação para a esquerda, sem aumentar a altura do cabeçalho.
+- **Alteração:** ajuste restrito ao CSS de impressão. A logo Odontologia recebe ampliação proporcional de 1,28× e a marca SESPB de 1,18×, com origem de transformação voltada para as bordas externas para aproveitar o espaço livre sem deformar as imagens.
+- **Alinhamento:** o intervalo entre os elementos é reduzido e a largura reservada à coluna esquerda é ajustada, aproximando a identificação institucional da logo Odontologia.
+- **Altura:** mantida a altura fixa de 58px das áreas de logo e sem aumento do padding vertical do card; o cabeçalho não ganha altura.
+- **Preservação:** mantidos o formato A4, o conteúdo da ficha, o título, os dados do paciente, as assinaturas, as imagens originais e suas proporções. Nenhum campo, regra clínica, salvamento, histórico, rota ou integração foi alterado.
+- **Verificação:** conferir sintaxe e equilíbrio das regras CSS, confirmar que os seletores estão limitados à impressão e acompanhar o deployment. A conferência visual final da pré-visualização A4 permanece manual.
+- **Reversão:** remover o bloco de ajuste 9.6 para restaurar as dimensões e o espaçamento anteriores.
