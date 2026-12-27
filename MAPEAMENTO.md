@@ -1289,3 +1289,55 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Pendente:** validação manual da tela de recuperação de senha em desktop e celular. Conferir o espaçamento do formulário, o link “Voltar para o login” e o comportamento visual do botão enquanto estiver desabilitado durante o envio.
 
 **Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Permanecer em CSS local; mudanças em JavaScript, navegação ou contratos compartilhados exigem análise e autorização específicas.
+
+
+### 8.16. Etapa 8 — Nono recorte de reorganização (degradê institucional do login desktop)
+
+**Data:** 26/12/2026  
+**Objetivo:** retirar do HTML um bloco CSS de apresentação restrito ao painel de identificação do login em telas desktop.
+
+#### 1. Escopo executado
+
+- Registrada a validação manual positiva do oitavo recorte: em 26/12/2026, o responsável confirmou que a tela de recuperação de senha, o espaçamento, o retorno ao login e o estado visual do botão estavam perfeitos.
+- Extraído o bloco inline identificado como `cpam-login-desktop-green-gradient-20261221`.
+- Criado o arquivo `styles/login-desktop-gradient.css`.
+- No `index.html`, substituído somente o bloco inline pela referência externa, no mesmo ponto da sequência de estilos.
+- Preservados o comentário, a media query de 851px, o seletor, o degradê, a prioridade `!important` e a declaração original.
+
+#### 2. Justificativa e dependências verificadas
+
+- A regra está restrita a `#authScreen .login-brand` e só se aplica a partir de 851px.
+- O elemento corresponde ao painel verde de identificação institucional no layout desktop do login.
+- A estrutura HTML mantém esse painel separado de `.login-panel`, onde ficam os formulários.
+- A regra não altera dimensões, posicionamento, conteúdo, campos, botões, autenticação, cadastro ou recuperação de senha.
+- A referência externa ocupa a posição original do bloco, preservando a ordem relativa da cascata.
+
+#### 3. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência `/styles/login-desktop-gradient.css`.
+- `styles/login-desktop-gradient.css`: novo arquivo com a regra original.
+- `MAPEAMENTO.md`: registro deste recorte e da validação manual informada para o recorte anterior.
+
+#### 4. Verificações estáticas realizadas
+
+- Confirmado que o bloco original aparece uma única vez no HTML.
+- Confirmado que a referência externa aparece uma única vez e substitui o bloco na mesma posição.
+- Confirmado que o novo arquivo preserva o comentário, a media query, o seletor e a declaração do degradê.
+- Confirmado que o degradê original aparece uma única vez no HTML antes da extração e que o seletor está limitado ao painel de login desktop.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador pelo agente.
+
+#### 5. Limites e riscos remanescentes
+
+- A análise estática não comprova a entrega HTTP da folha nem a equivalência visual em todos os navegadores.
+- Conferir o painel verde do login em desktop, especialmente a continuidade do degradê e a separação visual em relação ao painel branco.
+- Em telas de até 850px, a regra não deve se aplicar, conforme a media query original.
+- Não foram alterados JavaScript, autenticação, cadastro, recuperação de senha, navegação, permissões, dados, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão simples: restaurar o bloco inline original no mesmo ponto e remover a referência e o arquivo novo.
+
+#### 6. Resultado e próxima validação
+
+**Feito:** nono recorte de CSS extraído, limitado ao degradê do painel verde do login desktop.
+
+**Pendente:** validação manual do login em desktop, verificando o degradê e a separação do painel branco; conferir também que a apresentação mobile permaneceu inalterada.
+
+**Próxima etapa sugerida:** aguardar a validação manual deste recorte antes de escolher outra extração. Permanecer em CSS local; mudanças em JavaScript, navegação ou contratos compartilhados exigem análise e autorização específicas.
