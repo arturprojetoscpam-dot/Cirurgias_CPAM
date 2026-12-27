@@ -636,7 +636,9 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
     width:100%!important;min-width:0!important;max-width:none!important;height:34px!important;min-height:34px!important;
     gap:1px!important;padding:2px!important;overflow:visible!important;
   }
-  body #appShell #secUTI:not(.hidden) .uti-month-switch>button{
+  body #appShell #secUTI:not(.hidden) .uti-month-switch>button,
+  body #appShell #secUTI:not(.hidden) .uti-month-switch #utiMesAnterior,
+  body #appShell #secUTI:not(.hidden) .uti-month-switch #utiProximoMes{
     display:inline-flex!important;flex:0 0 22px!important;width:22px!important;min-width:22px!important;
     height:30px!important;min-height:30px!important;align-items:center!important;justify-content:center!important;padding:0!important;
   }
@@ -664,7 +666,8 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
     grid-column:3!important;grid-row:1!important;display:inline-flex!important;justify-self:end!important;
     width:max-content!important;max-width:100%!important;min-width:0!important;gap:1px!important;padding:2px!important;margin:0!important;
   }
-  body #appShell #secUTI:not(.hidden) .uti-view-switch button{
+  body #appShell #secUTI:not(.hidden) .uti-view-switch button,
+  body #appShell #secUTI:not(.hidden) .uti-view-switch .uti-view-button{
     display:inline-flex!important;flex:0 0 auto!important;min-width:0!important;min-height:30px!important;height:30px!important;
     padding:0 5px!important;font-size:8px!important;line-height:1.1!important;white-space:nowrap!important;
   }
@@ -686,7 +689,9 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
   body #appShell #secUTI:not(.hidden) #utiAdicionarPaciente{max-width:106px!important;height:32px!important;min-height:32px!important;padding:0 5px!important;font-size:8px!important}
   body #appShell #secUTI:not(.hidden) #utiAtualizar{flex-basis:32px!important;width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important}
   body #appShell #secUTI:not(.hidden) .uti-calendar-toolbar{grid-template-columns:minmax(0,1fr) auto auto 28px!important;column-gap:2px!important}
-  body #appShell #secUTI:not(.hidden) .uti-month-switch>button{flex-basis:20px!important;width:20px!important;min-width:20px!important}
+  body #appShell #secUTI:not(.hidden) .uti-month-switch>button,
+  body #appShell #secUTI:not(.hidden) .uti-month-switch #utiMesAnterior,
+  body #appShell #secUTI:not(.hidden) .uti-month-switch #utiProximoMes{flex-basis:20px!important;width:20px!important;min-width:20px!important}
   body #appShell #secUTI:not(.hidden) #utiMesTitulo{font-size:10px!important}
   body #appShell #secUTI:not(.hidden) #utiIrHoje{min-width:33px!important;padding:0 4px!important;font-size:8px!important}
   body #appShell #secUTI:not(.hidden) .uti-view-switch button{padding:0 4px!important;font-size:7.5px!important}
