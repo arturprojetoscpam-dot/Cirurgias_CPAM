@@ -2166,3 +2166,14 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** comparação byte a byte; ID inline removido; link único; seletores limitados ao cabeçalho principal; chaves balanceadas.
 - **Validação manual:** após deployment READY, conferir cabeçalho no celular: marca, botão de acesso rápido e perfil; confirmar que desktop permanece inalterado.
 - **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o bloco original no mesmo local e remover o link e arquivo externo.
+
+
+### 10.11. Extração do layout de informações do Controle de Biópsias
+
+- **Diagnóstico:** identificado o bloco `style#cpam-biopsias-grade-tres-colunas` (3287 caracteres), responsável pelo campo de busca, rótulo do filtro, grade de informações e faixa de ações da seção `#secControleBiopsias`.
+- **Alteração:** conteúdo transferido integralmente para `styles/biopsias-info-layout.css`; o link externo substitui o bloco inline na posição original.
+- **Preservação:** CSS mantido byte a byte, incluindo seletores, declarações, prioridades, dimensões e breakpoints de 760px e 480px. Nenhuma lógica de busca, filtro, status, paginação, ação, registro ou dado foi alterada.
+- **Verificação estática:** escopo restrito a `#secControleBiopsias`; chaves balanceadas; arquivo de layout tátil do Acesso Rápido confirmado presente e inalterado.
+- **Validação manual após publicação:** conferir em desktop e celular a busca, filtro, distribuição das informações, faixa de ações e rolagem horizontal quando necessária. Não é necessário editar nem salvar registros.
+- **Risco e reversão:** baixo, restrito à transferência do CSS. Reversão: recolocar o conteúdo no bloco inline original e remover o link e o arquivo externo.
+
