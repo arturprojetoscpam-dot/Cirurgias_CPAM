@@ -2004,3 +2004,15 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Deployment final:** `dpl_C4JYQNV53ZinG5pvv6cpzJhxiUQr`, commit `56210349aa1229b70ffd44f36f0702e07f989335`, produção, estado **READY**, com alias `https://cirurgiascpam.vercel.app`.
 - O build da Vercel concluiu a geração Tailwind e registrou `Build Completed in /vercel/output [4s]`.
 - **Pendente:** validação manual do responsável em desktop e celular, especialmente posicionamento junto ao menu e impressão A4. Não foi executado teste de interação em navegador pelo agente.
+
+
+#### 9.4. Reorganização do cabeçalho da impressão odontológica
+
+- **Data:** 26/12/2026.
+- **Solicitação:** ampliar a logo horizontal de Odontologia e posicioná-la à direita, deixando o título da ficha alinhado à esquerda.
+- **Alteração:** ajuste localizado em `odontologia-form.css`. O título e os dados do paciente ficam no bloco flexível à esquerda; a imagem `ODONTO.webp` fica à direita, com largura proporcional ao cabeçalho, limite de tamanho e altura automática.
+- **Proporção da marca:** removida a moldura quadrada e o tamanho fixo de 48/54 px que reduziam visualmente a logo. A imagem usa `object-fit: contain`, `height: auto` e limites de largura/altura, preservando sua proporção horizontal sem distorção ou corte.
+- **Responsividade:** mantida a composição horizontal em telas estreitas, com redução proporcional da largura máxima da logo.
+- **Preservação:** nenhuma alteração no HTML gerador da ficha, nos campos clínicos, dados do paciente, escala, cálculos, histórico, salvamento, contratos de comunicação, rotas ou cabeçalho institucional CPAM/SESPB.
+- **Verificação prevista:** conferir a sintaxe/estrutura do CSS, confirmar que os seletores alterados estão limitados ao cabeçalho da ficha e acompanhar o deployment. A pré-visualização e a impressão física/PDF devem ser validadas manualmente pelo responsável em A4.
+- **Risco e reversão:** baixo e restrito ao CSS do cabeçalho impresso; reverter o bloco desta subseção restaura a composição anterior sem afetar o funcionamento do módulo.
