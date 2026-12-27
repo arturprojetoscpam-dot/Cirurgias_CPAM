@@ -24,6 +24,18 @@ O sistema é utilizado em um contexto hospitalar e contém dados e fluxos operac
 
 Não trabalhe sobre uma cópia antiga do código nem presuma que o conteúdo de uma conversa anterior ainda corresponde à versão atual do repositório.
 
+### 2.1. Organização obrigatória de novas telas e funcionalidades
+
+- Antes de criar uma tela ou funcionalidade, identificar seu escopo, seus componentes e os arquivos proprietários.
+- Manter o CSS específico da tela em arquivo próprio dentro de `styles/`, com nome descritivo (por exemplo, `styles/gestao-uti-calendar.css`); evitar acumular regras locais em blocos genéricos do `index.html`.
+- Carregar a folha de estilo no ponto central de entrada, respeitando a ordem da cascata e sem duplicar regras já existentes.
+- Escopar seletores pelo identificador ou classe raiz da tela. Não usar seletores globais para corrigir problemas locais.
+- Manter a lógica JavaScript, o CSS e a estrutura HTML com responsabilidades claras; não misturar reorganização visual com alteração de regras de negócio.
+- Antes de extrair CSS, mapear todas as regras da tela, inclusive blocos adicionados em pontos diferentes do arquivo, breakpoints, impressão, animações e estados.
+- Preservar os comportamentos desktop e mobile existentes; testar ambos, além de navegação, permissões, modais e impressão quando forem afetados.
+- Registrar no `MAPEAMENTO.md` os arquivos envolvidos, dependências, decisões, riscos e validações pendentes.
+- Fazer uma extração por vez, com diff pequeno e reversível. Não remover arquivos históricos ou código sem comprovar que não possuem consumidores.
+
 ## 3. Regras de layout e identidade visual
 
 ## 3.0. Regra obrigatória de contraste e legibilidade da interface
