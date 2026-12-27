@@ -2596,3 +2596,8 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Sem alteração de HTML estrutural, JavaScript, handlers, consultas, dados, permissões, regras de negócio ou outros módulos. CSS restrito a `#appShell #secUTI` em breakpoints mobile.
 - Atualizada a versão de cache da folha de estilos para `v6`.
 - Validação prevista: Chromium com fixture de dados fictícios nos viewports 360px, 390px e 412px; medir alturas computadas e coordenadas verticais dos cinco alvos (card do mês, Hoje, Semanal, Mensal e Imprimir), conferir ausência de overflow horizontal e proximidade dos textos do cabeçalho. Build `npm run build` após os ajustes.
+
+
+- Validação concluída em Chromium com fixture de conteúdo fictício nos três tamanhos solicitados. As alturas computadas do card do mês, Hoje, Semanal, Mensal e Imprimir foram exatamente 44px em todos os viewports; os cinco controles compartilharam o mesmo `getBoundingClientRect().top`. A largura total do documento permaneceu igual à viewport (360, 390 e 412px), sem overflow horizontal.
+- Distância geométrica entre o fim de “CPAM · BLOCO CIRÚRGICO” e o início de “Gestão de UTI”: aproximadamente 1,7px em 360px e 1,6px em 390px/412px, mantendo fonte e posição dos botões de ação.
+- `npm run build` concluído com sucesso; permanece apenas o aviso não bloqueante de base Browserslist desatualizada. A fixture verifica layout/CSS e não substitui teste funcional da aplicação autenticada.
