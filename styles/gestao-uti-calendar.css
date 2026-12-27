@@ -433,11 +433,10 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
 
 /* Gestão de UTI — composição mobile compacta e calendário dimensionado pela viewport. */
 .uti-mobile-summary{display:none}
-.uti-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.uti-header-actions{display:contents}
 .uti-more-mobile{display:none}
 @media(max-width:767px){
   #appShell main:has(#secUTI:not(.hidden)){padding:6px!important;gap:0!important;overflow:hidden;min-height:0}
-  #appShell main:has(#secUTI:not(.hidden))>section:not(#secUTI){display:none!important}
   #appShell #secUTI:not(.hidden){
     display:flex!important;flex-direction:column;gap:6px!important;
     height:calc(100dvh - 82px);min-height:0;max-height:calc(100dvh - 82px);
