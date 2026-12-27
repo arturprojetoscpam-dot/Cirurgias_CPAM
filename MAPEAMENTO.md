@@ -2250,3 +2250,13 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** CSS copiado com 1.063 caracteres; grupos de seletores conferidos e restritos ao modal; chaves balanceadas; bloco inline substituído por um link único no mesmo ponto; arquivo externo inexistente antes da extração.
 - **Validação manual após publicação:** conferir a mensagem de sucesso, a caixa de informações e o botão de retorno em desktop e celular. Se for necessário acionar o fluxo, usar somente uma solicitação de teste em condições seguras, sem aprovar nem criar usuário real para validar o CSS.
 - **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o conteúdo no bloco inline original e remover o link e o arquivo externo.
+
+### 10.19. Extração dos atalhos de navegação por data da agenda
+
+- **Diagnóstico:** identificado o bloco `style#cpam-date-row2-final`, com 1.367 caracteres, responsável pelo alinhamento da linha de atalhos de data, pelas dimensões e cores dos botões de voltar/avançar e pelo ajuste responsivo em telas de até 640px.
+- **Alteração:** regras transferidas integralmente para `styles/agenda-date-shortcuts.css`; o bloco inline foi substituído por um link externo exatamente na posição original.
+- **Preservação:** seletores, declarações, valores, prioridades, dimensões, cores, sombras, breakpoint e ordem da cascata mantidos byte a byte. Todos os seletores permanecem limitados a `#appShell .cpam-date-*`.
+- **Escopo funcional:** nenhuma função JavaScript, evento de clique, navegação, data selecionada, regra de programação, integração ou dado foi alterado. A extração não reativa nem modifica a antiga tela de resumo visual da agenda, que permanece descontinuada.
+- **Verificação estática:** CSS copiado com 1.367 caracteres; seis grupos de seletores conferidos e limitados aos atalhos de data; chaves balanceadas; link único inserido na posição original; arquivo externo inexistente antes da alteração. A referência e o arquivo `styles/home-touch-layout.css` foram preservados.
+- **Validação manual após publicação:** conferir os atalhos de voltar/avançar data, dimensões, alinhamento, cores e estado visual em desktop e celular; confirmar que a seleção de datas e os demais controles da agenda continuam funcionando.
+- **Risco e reversão:** baixo, restrito à transferência de CSS. Para reverter, recolocar o conteúdo no bloco `style#cpam-date-row2-final` na posição original e remover o link e o arquivo externo.
