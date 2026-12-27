@@ -554,3 +554,153 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
 @media(prefers-reduced-motion:reduce){
   #appShell #secUTI .uti-calendar-grid{animation:none!important}
 }
+
+
+/* Correção pontual mobile — cabeçalho, toolbar, chips e botão de inclusão. */
+@media(max-width:767px){
+  #appShell #secUTI .uti-page-header{
+    grid-template-columns:minmax(0,1fr) auto;
+    column-gap:8px;row-gap:3px;padding:7px 8px;
+  }
+  #appShell #secUTI .uti-header-identity{min-width:0}
+  #appShell #secUTI .uti-header-actions{
+    display:flex;flex-direction:row;flex-wrap:nowrap;
+    align-items:center;justify-content:flex-end;gap:5px;min-width:0;
+  }
+  #appShell #secUTI #utiAdicionarPaciente{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:0;max-width:148px;width:auto;height:38px;min-height:38px;
+    padding:0 8px;font-size:10px;line-height:1.1;white-space:normal;
+  }
+  #appShell #secUTI #utiAtualizar{
+    display:inline-flex;flex:0 0 36px;width:36px;min-width:36px;
+    height:36px;min-height:36px;padding:0;align-items:center;justify-content:center;
+  }
+  #appShell #secUTI .uti-mobile-summary{line-height:1.3}
+  #appShell #secUTI .uti-mobile-next{
+    overflow:visible;white-space:normal;text-overflow:clip;
+    overflow-wrap:anywhere;line-height:1.25;
+  }
+
+  /* Duas linhas sem sobreposição: período/hoje/imprimir; visão/resumo. */
+  #appShell #secUTI .uti-calendar-toolbar{
+    display:grid;grid-template-columns:minmax(0,1fr) 34px;
+    grid-template-rows:auto auto;align-items:center;column-gap:5px;row-gap:4px;
+    min-width:0;width:100%;
+  }
+  #appShell #secUTI .uti-calendar-period,
+  #appShell #secUTI .uti-calendar-options{display:contents}
+  #appShell #secUTI .uti-period-controls{
+    grid-column:1;grid-row:1;display:flex;flex-wrap:nowrap;
+    align-items:center;gap:4px;width:100%;min-width:0;
+  }
+  #appShell #secUTI .uti-month-switch{
+    display:flex;flex:1 1 0;width:auto;min-width:0;max-width:100%;
+    align-items:center;gap:1px;padding:2px;
+  }
+  #appShell #secUTI .uti-month-switch>button{
+    flex:0 0 27px;width:27px;min-width:27px;height:32px;min-height:32px;padding:0;
+  }
+  #appShell #secUTI .uti-month-switch>div{
+    display:block;flex:1 1 0;width:0;min-width:0;padding:0 1px;overflow:visible;
+  }
+  #appShell #secUTI #utiMesTitulo{
+    display:block;width:100%;min-width:0;overflow:visible;
+    font-size:clamp(11px,3.2vw,13px)!important;
+    line-height:1.2!important;letter-spacing:-.02em;white-space:nowrap;
+  }
+  #appShell #secUTI #utiIrHoje{
+    flex:0 0 auto;width:auto;min-width:42px;height:34px;min-height:34px;
+    padding:0 6px;font-size:10px;white-space:nowrap;
+  }
+  #appShell #secUTI #utiImprimir{
+    grid-column:2;grid-row:1;display:inline-flex;
+    width:34px;min-width:34px;height:34px;min-height:34px;
+    align-items:center;justify-content:center;padding:0;
+  }
+  #appShell #secUTI .uti-view-switch{
+    grid-column:1;grid-row:2;display:inline-flex;justify-self:start;
+    width:max-content;max-width:100%;min-width:0;gap:2px;padding:2px;
+  }
+  #appShell #secUTI .uti-view-switch button{
+    flex:0 0 auto;min-width:0;min-height:30px;padding:0 8px;
+    font-size:10px;line-height:1.2;white-space:nowrap;
+  }
+  #appShell #secUTI .uti-month-summary{
+    grid-column:2;grid-row:2;justify-self:end;align-self:center;
+    width:auto;max-width:100%;min-width:0;margin:0!important;
+    overflow-wrap:anywhere;text-align:right!important;
+    font-size:8px!important;line-height:1.2!important;
+  }
+
+  /* Células sem altura mínima artificial; todos os filhos cabem na coluna. */
+  #appShell #secUTI .uti-calendar-scroll{min-height:0;padding-bottom:3px}
+  #appShell #secUTI .uti-calendar-grid{min-height:0;min-width:0}
+  #appShell #secUTI .uti-calendar-days{
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    grid-template-rows:repeat(var(--uti-week-count,6),minmax(0,1fr));
+    grid-auto-rows:minmax(0,1fr);align-content:stretch;min-height:0;
+  }
+  #appShell #secUTI .uti-day-card{
+    box-sizing:border-box;display:flex;flex-direction:column;
+    align-items:stretch;justify-content:flex-start;gap:2px;
+    min-width:0;min-height:0;height:100%;padding:2px 2px 3px;overflow:hidden;
+  }
+  #appShell #secUTI .uti-day-top{
+    display:flex;flex:0 0 19px;align-items:center;justify-content:space-between;
+    min-width:0;min-height:19px;height:19px;margin:0;padding:0 0 1px;
+  }
+  #appShell #secUTI .uti-day-open{display:inline-flex;flex:0 1 auto;min-width:0;height:19px;min-height:19px;align-items:center}
+  #appShell #secUTI .uti-day-number{flex:0 0 19px;width:19px;min-width:19px;height:19px;line-height:19px}
+  #appShell #secUTI .uti-day-count{flex:0 0 auto;min-width:14px;height:15px;line-height:15px}
+  #appShell #secUTI .uti-patient-list{
+    display:flex;flex:0 1 auto;flex-direction:column;align-items:stretch;
+    justify-content:flex-start;gap:2px;min-width:0;min-height:0;
+    width:100%;overflow:hidden;
+  }
+  #appShell #secUTI .uti-patient-link,
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-patient-link,
+  #appShell #secUTI #utiCalendario.uti-week-view .uti-patient-link{
+    box-sizing:border-box;display:flex;flex:0 0 17px;align-items:center;
+    width:100%;height:17px;min-height:17px;max-height:17px;
+    min-width:0;padding:1px 2px;border:0;border-radius:3px;
+    overflow:hidden;line-height:15px;
+  }
+  #appShell #secUTI .uti-patient-link .uti-name-mobile{
+    display:block!important;box-sizing:border-box;width:100%;min-width:0;max-width:100%;
+    height:15px;max-height:15px;overflow:hidden;
+    font-size:10px!important;font-weight:700;line-height:15px!important;
+    text-overflow:ellipsis;white-space:nowrap;
+  }
+  #appShell #secUTI .uti-patient-link:nth-of-type(n+3):not(.uti-more-mobile){display:none!important}
+  #appShell #secUTI .uti-more-mobile{
+    display:block;flex:0 0 13px;align-self:flex-start;
+    height:13px;min-height:13px;margin:0;padding:0 2px;
+    font-size:9px;line-height:13px;font-weight:800;
+  }
+  #appShell #secUTI .uti-empty-day{display:block;flex:1 1 auto;min-height:0}
+  #appShell #secUTI .uti-day-add{
+    position:relative;display:inline-flex!important;flex:0 0 24px!important;
+    align-self:flex-end!important;justify-content:center;align-items:center;
+    width:24px!important;min-width:24px!important;height:24px!important;
+    min-height:24px!important;max-height:24px!important;
+    margin:auto 0 0!important;padding:0!important;
+    box-sizing:border-box;border-radius:6px!important;
+  }
+  #appShell #secUTI .uti-day-add i{font-size:11px!important;line-height:1!important}
+  #appShell #secUTI .uti-calendar-panel>p{
+    box-sizing:border-box;flex:0 0 auto;margin:5px 0 0!important;
+    padding:2px 0 max(5px,env(safe-area-inset-bottom))!important;
+    font-size:8px!important;line-height:1.3!important;
+    white-space:normal;overflow:visible;
+  }
+}
+@media(max-width:380px){
+  #appShell #secUTI .uti-page-header{grid-template-columns:minmax(0,1fr) auto;column-gap:5px}
+  #appShell #secUTI #utiAdicionarPaciente{max-width:132px;padding:0 6px;font-size:9px}
+  #appShell #secUTI #utiAtualizar{flex-basis:34px;width:34px;min-width:34px;height:34px;min-height:34px}
+  #appShell #secUTI .uti-month-switch>button{flex-basis:25px;width:25px;min-width:25px}
+  #appShell #secUTI #utiMesTitulo{font-size:11px!important}
+  #appShell #secUTI #utiIrHoje{min-width:39px;padding:0 5px;font-size:9px}
+  #appShell #secUTI .uti-month-summary{font-size:7.5px!important}
+}
