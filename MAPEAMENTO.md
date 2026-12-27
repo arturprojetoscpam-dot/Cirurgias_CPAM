@@ -2145,3 +2145,14 @@ Aguardar o deployment automático e a validação manual da correção de contra
 - **Verificação estática:** comparação byte a byte; ID inline removido; link único no mesmo ponto; seletores limitados ao resumo da agenda; chaves balanceadas.
 - **Validação manual:** após deployment READY, conferir aviso de erro do médico, cartões de capacidade em situação normal/limite (sem alterar dados reais) e adaptação em desktop e celular.
 - **Risco e reversão:** baixo, restrito à transferência do CSS. Para reverter, recolocar o conteúdo no bloco original e remover o link e arquivo externo.
+
+
+### 10.6.1. Correção da publicação do layout tátil do Acesso Rápido
+
+- **Diagnóstico:** a auditoria da árvore de arquivos da branch `main` identificou que `index.html` mantinha o link para `/styles/home-touch-layout.css`, mas o arquivo não existia na árvore publicada. Por isso o navegador ignorava o ajuste específico para celulares em modo “Site para computador” e aplicava as regras de grade de desktop.
+- **Correção:** criado o arquivo ausente `styles/home-touch-layout.css`, mantendo o link existente no fim do documento. O CSS usa `(hover: none) and (pointer: coarse)` e limita seus efeitos à seção `#secInicio`.
+- **Resultado esperado:** em dispositivos táteis, inclusive com viewport largo forçado pelo modo desktop, Acesso Rápido fica em uma coluna, com cards de altura natural, ícones compactos e descrições sem esticar os cards. Computadores com mouse/trackpad mantêm o grid desktop.
+- **Preservação:** nenhuma regra, conteúdo, rota, ação, permissão ou lógica de módulo foi modificada. Não foram alterados os demais estilos da home nem qualquer tela interna.
+- **Verificação estática:** arquivo presente na árvore Git; link existente aponta para o arquivo criado; seletores limitados a `#appShell #secInicio`; regras exclusivamente na media query de interação tátil; chaves balanceadas.
+- **Validação manual:** após deployment READY, testar no Android com “Site para computador” ativado e também em computador convencional para confirmar uma coluna compacta no primeiro e a grade desktop no segundo.
+- **Risco e reversão:** baixo, restrito ao CSS da home. Para reverter, remover o arquivo criado; o link pode ser removido junto caso o ajuste seja abandonado.
