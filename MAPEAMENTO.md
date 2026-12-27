@@ -1399,3 +1399,61 @@ Não marcar como aprovado com base apenas em leitura de código, build concluíd
 **Pendente:** nenhuma pendência visual foi relatada para este recorte. Permanecem os limites de que não houve teste automatizado ou validação independente pelo agente.
 
 **Próxima etapa sugerida:** selecionar outro recorte CSS local de baixo risco, após autorização do responsável. Mudanças em JavaScript, navegação ou contratos compartilhados continuam fora do escopo sem análise e autorização específicas.
+
+
+### 8.18. Etapa 8 — Décimo primeiro recorte de reorganização (pesos tipográficos da identificação do login desktop)
+
+**Data:** 27/12/2026  
+**Objetivo:** retirar do HTML um bloco CSS de apresentação restrito aos pesos tipográficos e à permanência em uma linha do título e da identificação institucional no painel desktop do login.
+
+#### 1. Validação do recorte anterior
+
+- Registrada a validação manual positiva do décimo recorte: em 26/12/2026, o responsável confirmou: “Tudo perfeito como deve ser”.
+- O deployment automático do registro documental anterior, associado ao commit `af428c04fe7f474c65d08e591ca43b5b9f9ceadf`, foi consultado novamente e confirmado como **READY**, com alvo de produção.
+- A branch `main` foi conferida antes da alteração e estava no commit `af428c04fe7f474c65d08e591ca43b5b9f9ceadf`.
+
+#### 2. Escopo executado
+
+- Extraído o bloco inline identificado como `cpam-login-restore-stronger-brand-weights-20261221`.
+- Criado o arquivo `styles/login-desktop-brand-weights.css` com o conteúdo interno original do bloco, sem reescrever as regras.
+- No `index.html`, substituído somente o bloco inline pela referência `<link rel="stylesheet" href="/styles/login-desktop-brand-weights.css">`, na mesma posição da sequência de estilos.
+- Preservados o breakpoint de 851px, os seletores, as declarações, os valores, as prioridades `!important` e a ordem das regras.
+
+#### 3. Justificativa e dependências verificadas
+
+- As regras estão limitadas a `#authScreen .login-brand .login-desktop-identity` e aos elementos internos `h1` e `.login-institution).
+- O bloco atua somente a partir de 851px, portanto não se aplica ao layout mobile.
+- As propriedades tratadas são `font-weight` e `white-space`; não há alteração de dimensões, posicionamento, estrutura, campos ou comportamento dos formulários.
+- Os blocos de estilo desktop que vêm depois no HTML foram mantidos intactos. A nova referência ocupa exatamente a posição do bloco original, preservando a cascata.
+- O arquivo CSS novo não existia na branch antes desta alteração.
+
+#### 4. Arquivos alterados
+
+- `index.html`: substituição do bloco inline pela referência externa no mesmo ponto.
+- `styles/login-desktop-brand-weights.css`: novo arquivo com o conteúdo CSS original.
+- `MAPEAMENTO.md`: registro deste recorte, da validação anterior e dos limites de verificação.
+
+#### 5. Verificações estáticas realizadas
+
+- Confirmado que o bloco de origem aparece uma única vez no HTML.
+- Confirmado que o CSS extraído foi copiado integralmente para o arquivo novo.
+- Confirmado que a referência externa substitui o bloco na mesma posição.
+- Confirmado que o breakpoint, os seletores, as propriedades, os valores e as prioridades permanecem idênticos.
+- Confirmado que não foi necessário alterar JavaScript ou qualquer arquivo de regra funcional.
+- Não foi executado build, teste automatizado, inspeção de rede, comparação visual ou teste no navegador pelo agente.
+
+#### 6. Limites, riscos e reversão
+
+- A análise estática não comprova a entrega HTTP da nova folha nem a equivalência visual em todos os navegadores.
+- A validação manual deverá conferir a identificação institucional do login em desktop, especialmente o peso do título e do texto institucional e a permanência do título em uma linha.
+- O layout mobile não deve ser afetado, pois a regra original exige largura mínima de 851px.
+- Não foram alterados JavaScript, autenticação, cadastro, recuperação de senha, navegação, permissões, dados, banco, migrations, RLS, Edge Functions ou integrações VITAI/SISREG.
+- Reversão: restaurar o bloco inline original no mesmo ponto do HTML e remover a referência e o arquivo CSS novo.
+
+#### 7. Resultado e próxima validação
+
+**Feito:** décimo primeiro recorte de CSS extraído, limitado à tipografia da identificação institucional no login desktop.
+
+**Pendente:** deployment automático deste commit e validação manual do login desktop. Conferir também que a versão mobile permaneceu inalterada.
+
+**Próxima etapa sugerida:** aguardar a confirmação manual deste recorte antes de selecionar outro trecho. Permanecer em extrações CSS locais; alterações em JavaScript, navegação ou contratos compartilhados continuam fora do escopo sem análise e autorização específicas.
