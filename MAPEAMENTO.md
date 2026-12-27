@@ -1919,3 +1919,13 @@ Na tela de prontuário/cirurgia, testar o autocomplete **Diagnóstico/CID-10** e
 #### 7. Próxima etapa
 
 Aguardar o deployment automático e a validação manual da correção de contraste. Após a aprovação, a revisão geral da Etapa 8 estará concluída; novos recortes ou melhorias deverão ser planejados como uma etapa separada, com escopo e autorização próprios.
+
+
+#### 8. Validação manual final e encerramento da Etapa 8
+
+- **Data:** 26/12/2026 (data local informada na conversa).
+- **Aprovação do responsável:** após testar a correção de contraste publicada, o responsável confirmou: “Tá perfeito agora”.
+- **Resultado informado:** correção aprovada; não foram solicitados ajustes adicionais.
+- **Deployment validado:** `dpl_Ah4CTsANzXNTR42L29HzuKDAx1ex`, commit `4aa922cb98780b4b4d6f817bbf0eea5e31aa377c`, branch `main`, produção, estado **READY**.
+- **Encerramento:** revisão geral da Etapa 8 concluída, incluindo os recortes incrementais documentados e a correção transversal de contraste dos autocompletes. A validação visual final foi realizada pelo responsável no sistema publicado; não se atribui ao agente teste de navegador que não executou.
+- **Próximo passo:** nenhuma nova alteração iniciada. Melhorias ou reorganizações futuras deverão ser tratadas como nova etapa, com escopo e autorização próprios.
