@@ -2555,3 +2555,13 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - O seletor de mês, as setas, o botão Hoje, os modos Semanal/Mensal e Imprimir mantêm seus elementos e handlers. Nenhuma lógica de contagem, consulta, dado, permissão ou regra de agendamento foi alterada.
 - Arquivos: `index.html` (posicionamento do elemento existente e atualização do cache CSS), `styles/gestao-uti-calendar.css` (alinhamento local) e `MAPEAMENTO.md` (registro).
 - Validação visual em navegador e nos tamanhos mobile permanece pendente; não foi possível executar inspeção visual nesta alteração.
+
+
+### 8.13. Reorganização hierárquica do cabeçalho mobile — Gestão de UTI (2026-12-27)
+
+- O cabeçalho mobile passa a ter quatro níveis visuais: (1) ícone + identificação institucional à esquerda e ações Adicionar paciente/Atualizar à direita; (2) título Gestão de UTI em linha própria; (3) indicadores resumidos Programados, Neste mês e Avulsos; (4) Próximo paciente com data e nome em linha separada.
+- O ícone CPAM permanece visível também em telas estreitas; tamanhos e espaçamentos são reduzidos progressivamente até 380px para acomodar as ações sem empilhar os botões.
+- A reorganização usa CSS restrito ao cabeçalho da Gestão de UTI em breakpoints mobile. O HTML semântico, IDs, controles, handlers, dados, contagens, permissões e regras de agendamento permanecem os mesmos. Nenhuma alteração em JavaScript, banco, RPC ou integração.
+- Desktop permanece fora do novo bloco de estilos.
+- Cache CSS atualizado em index.html; alteração registrada neste mapeamento.
+- Validação visual real em 360px, 390px e 412px ainda precisa ser feita no navegador; não há inspeção visual automatizada disponível nesta execução.
