@@ -3,7 +3,7 @@
   --cir-form-section-before:18px;
   --cir-form-title-fields-gap:12px;
   --cir-form-field-gap:16px;
-  --cir-form-label-input-gap:6px;
+  --cir-form-label-input-gap:3px;
 }
 
 /* O cartão de segurança termina com a mesma distância visual do primeiro título. */
@@ -59,6 +59,6 @@
     --cir-form-section-before:18px;
     --cir-form-title-fields-gap:12px;
     --cir-form-field-gap:16px;
-    --cir-form-label-input-gap:6px;
+    --cir-form-label-input-gap:3px;
   }
 }
