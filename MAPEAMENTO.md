@@ -2692,3 +2692,13 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Indicadores desktop compactados com menor padding, altura mínima de 56px, tipografia e espaçamento menores. Valores e conteúdo permanecem inalterados.
 - Nenhuma regra de negócio, consulta, permissão ou dado foi alterado.
 - `npm run build` e `git diff --check` aprovados. Chromium em fixture isolada: desktop 1440×850 e mobile 390×500. A seção UTI começa oculta, abre quando ativada e volta a ficar oculta ao navegar; a rolagem vertical fica no documento, sem scroll vertical interno no calendário. Em desktop, os KPIs ficaram com 56px de altura mínima. A fixture não substitui teste autenticado com dados reais.
+
+
+## 2026-12-28 — Reorganização em linhas dos Dados do Procedimento (registro, edição e resposta do Bloco)
+
+- Causa identificada: o HTML usava classes proprietárias `cpam-cir-procedure-grid` e `cpam-cir-span-*`, mas a folha de estilo referenciada no `index.html` (`styles/cirurgia-procedure-form-layout.css`) não existia na branch `main`. Sem as regras de grade, os campos eram renderizados empilhados.
+- Reorganizado o HTML do grupo para refletir a sequência pedida: BE VITAI em linha própria; data, início, fim e turno na mesma linha; local, caráter e status na linha seguinte; especialidade e OPME; procedimento e código; diagnóstico/CID em largura total.
+- Criada a folha `styles/cirurgia-procedure-form-layout.css`, com grade de 12 colunas e seletores limitados a `#secCadastroCirurgia #formModalCirurgia`. Em telas estreitas, os campos retornam a uma coluna para preservar legibilidade e evitar controles comprimidos.
+- O formulário é compartilhado pelos fluxos de registro, edição e resposta do Bloco; a mudança visual atende aos três sem duplicar markup.
+- Preservados IDs, labels, opções, obrigatoriedade, handlers, autocomplete, catálogo de procedimentos/CID, OPME condicional, dados e regras de negócio. Nenhuma alteração em JavaScript, banco, RPC, permissões ou integrações.
+- Validação pendente: build e inspeção visual em desktop/tablet/mobile com dados fictícios; confirmar a ordem e as larguras computadas antes de publicar.
