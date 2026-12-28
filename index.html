@@ -6653,7 +6653,7 @@
 </style>
 
 <link rel="stylesheet" href="/styles/regulados-card-tipografia.css">
-<link rel="stylesheet" href="/styles/regulados-compact-table.css?v=20261228-whatsapp-actions-cards-2">
+<link rel="stylesheet" href="/styles/regulados-compact-table.css?v=20261228-regulados-a11y-3">
 
 <link rel="stylesheet" href="/styles/mobile-header-quick-access.css">
 
@@ -10032,9 +10032,9 @@ function reguladosRenderizarTabelaCompacta(box,registrosPagina,totalFiltrado){
   const ehGastro=reguladosEhGastro(r),imprimirGastro=reguladosPodeImprimirGastro(r),ehOrtopedia=reguladosEhOrtopedia(r),contatoPendente=reguladosContatoPendente(r),diasContato=reguladosDiasAteCirurgia(r.data_prevista),contatoRegistrado=window.reguladosContatosWhatsApp[String(r.id)]||null,avisoContato=diasContato!==null&&diasContato>=0&&diasContato<=5&&!reguladosEhCancelada(r)&&!reguladosEhRealizada(r);
   const botoes='<button type="button" data-regulados-resumo="'+escaparHtml(r.id)+'" class="regulados-menu-action"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><span>Resumo completo</span></button>'+(contatoPendente?'<button type="button" data-regulados-timeline="'+escaparHtml(r.id)+'" class="regulados-menu-action"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Acompanhar</span></button>':'')+(!reguladosEhCancelada(r)&&!reguladosEhRealizada(r)&&!avisoContato?'<button type="button" data-regulados-whatsapp="'+escaparHtml(r.id)+'" class="regulados-menu-action"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>WhatsApp</span></button>':'')+(avisoContato&&contatoRegistrado?'<button type="button" data-regulados-whatsapp="'+escaparHtml(r.id)+'" class="regulados-menu-action"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Reenviar WhatsApp</span></button>':'')+(avisoContato&&!contatoRegistrado?'<button type="button" data-regulados-contato-ok="'+escaparHtml(r.id)+'" class="regulados-menu-action"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>Registrar contato realizado</span></button>':'')+(ehGastro?(imprimirGastro?'<button type="button" data-regulados-imprimir="'+escaparHtml(r.id)+'" class="regulados-menu-action"><i class="fa-solid fa-print" aria-hidden="true"></i><span>Imprimir agendamento</span></button>':''):'<button type="button" data-regulados-aviso="'+escaparHtml(r.id)+'" class="regulados-menu-action"><i class="fa-solid fa-print" aria-hidden="true"></i><span>Aviso do Procedimento</span></button>')+(ehOrtopedia?'<button type="button" data-regulados-ortopedia="'+escaparHtml(r.id)+'" class="regulados-menu-action"><i class="fa-solid fa-print" aria-hidden="true"></i><span>Orientações da Ortopedia</span></button>':'')+(ehGastro||ehOrtopedia?'':'<button type="button" data-regulados-geral="'+escaparHtml(r.id)+'" class="regulados-menu-action"><i class="fa-solid fa-print" aria-hidden="true"></i><span>Orientações para o Procedimento</span></button>')+(elegivel?'<button type="button" data-regulados-editar="'+escaparHtml(r.id)+'" class="regulados-menu-action"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>Reagendar procedimento</span></button>':'');
   const status=reguladosRotuloSituacao(r),statusClass=respondida?(reguladosEhRealizada(r)?'is-realizada':reguladosEhCancelada(r)?'is-cancelada':'is-respondida'):'is-pendente';
-  return '<tr><td class="regulados-compact-number">'+String(i+1+(reguladosPagina-1)*REGULADOS_POR_PAGINA).padStart(2,'0')+'</td><td class="regulados-compact-patient"><div class="regulados-compact-patient-line"><button type="button" data-regulados-timeline="'+escaparHtml(r.id)+'">'+escaparHtml(nome)+'</button><span class="regulados-compact-whatsapp"><button type="button" data-regulados-whatsapp="'+escaparHtml(r.id)+'" aria-label="Abrir WhatsApp para '+escaparHtml(nome)+'" title="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button></span></div><small>Prontuário: '+escaparHtml(prontuario)+'</small></td><td class="regulados-compact-procedure">'+escaparHtml(procedimento||'Não informado')+'</td><td class="regulados-compact-doctor">'+escaparHtml(medico)+'</td><td class="regulados-compact-date"><strong>'+escaparHtml(reguladosDataBR(r.data_prevista))+'</strong><small>'+escaparHtml(turno)+' · '+escaparHtml(local)+'</small></td><td><span class="regulados-compact-status '+statusClass+'">'+escaparHtml(status)+'</span></td><td><details class="regulados-compact-actions"><summary aria-label="Ações do procedimento"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span>Ações</span></summary><div class="regulados-actions-panel" role="group" aria-label="Ações adicionais do procedimento">'+botoes+'</div></details></td></tr>';
+  return '<tr><td class="regulados-compact-number">'+String(i+1+(reguladosPagina-1)*REGULADOS_POR_PAGINA).padStart(2,'0')+'</td><td class="regulados-compact-patient"><div class="regulados-compact-patient-line"><button type="button" data-regulados-timeline="'+escaparHtml(r.id)+'" aria-label="Abrir acompanhamento de '+escaparHtml(nome)+'">'+escaparHtml(nome)+'</button><span class="regulados-compact-whatsapp"><button type="button" data-regulados-whatsapp="'+escaparHtml(r.id)+'" aria-label="Abrir WhatsApp para '+escaparHtml(nome)+'" title="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></button></span></div><small><span class="regulados-patient-record-label">Prontuário ambulatorial:</span> '+escaparHtml(prontuario)+'</small></td><td class="regulados-compact-procedure">'+escaparHtml(procedimento||'Não informado')+'</td><td class="regulados-compact-doctor">'+escaparHtml(medico)+'</td><td class="regulados-compact-date"><strong>'+escaparHtml(reguladosDataBR(r.data_prevista))+'</strong><small>'+escaparHtml(turno)+' · '+escaparHtml(local)+'</small></td><td><span class="regulados-compact-status '+statusClass+'">'+escaparHtml(status)+'</span></td><td><details class="regulados-compact-actions"><summary aria-label="Ações do procedimento"><i class="fa-solid fa-ellipsis" aria-hidden="true"></i><span>Ações</span></summary><div class="regulados-actions-panel" role="group" aria-label="Ações adicionais do procedimento">'+botoes+'</div></details></td></tr>';
  }).join('');
- box.innerHTML='<div class="regulados-compact-hint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Visualização experimental. Role horizontalmente para ver todas as colunas.</div><div class="regulados-compact-scroll"><table class="regulados-compact-table"><thead><tr><th>Nº</th><th>Paciente / prontuário</th><th>Procedimento</th><th>Médico</th><th>Data / turno / local</th><th>Situação</th><th>Ações</th></tr></thead><tbody>'+linhas+'</tbody></table></div>';
+ box.innerHTML='<div class="regulados-compact-hint" id="reguladosTabelaAjuda"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Em telas estreitas, deslize a tabela horizontalmente. Use Tab para acessar os botões e ações.</span></div><div class="regulados-compact-scroll" role="region" aria-label="Tabela de procedimentos regulados" aria-describedby="reguladosTabelaAjuda" tabindex="0"><table class="regulados-compact-table"><caption class="regulados-compact-caption">Procedimentos regulados — '+totalFiltrado+' registro(s)</caption><thead><tr><th scope="col">Nº</th><th scope="col">Paciente / prontuário ambulatorial</th><th scope="col">Procedimento</th><th scope="col">Médico</th><th scope="col">Data / turno / local</th><th scope="col">Situação</th><th scope="col">Ações</th></tr></thead><tbody>'+linhas+'</tbody></table></div>';
  if(totalFiltrado>REGULADOS_POR_PAGINA)box.insertAdjacentHTML('beforeend',reguladosHtmlPaginacao(totalFiltrado,reguladosPagina,REGULADOS_POR_PAGINA,'reguladosMudarPagina'));
  box.querySelectorAll('[data-regulados-timeline]').forEach(btn=>btn.addEventListener('click',()=>reguladosAbrirTimeline(btn.dataset.reguladosTimeline)));
  box.querySelectorAll('[data-regulados-whatsapp]').forEach(btn=>btn.addEventListener('click',()=>reguladosAbrirWhatsApp(btn.dataset.reguladosWhatsapp)));
@@ -10046,20 +10046,39 @@ function reguladosRenderizarTabelaCompacta(box,registrosPagina,totalFiltrado){
  box.querySelectorAll('[data-regulados-ortopedia]').forEach(btn=>btn.addEventListener('click',()=>reguladosImprimirOrientacoesOrtopedia(btn.dataset.reguladosOrtopedia)));
  box.querySelectorAll('[data-regulados-geral]').forEach(btn=>btn.addEventListener('click',()=>reguladosImprimirOrientacoesCirurgiaGeral(btn.dataset.reguladosGeral)));
  box.querySelectorAll('.regulados-compact-actions').forEach(menu=>{
- const summary=menu.querySelector('summary'),panel=menu.querySelector('.regulados-actions-panel');if(!summary||!panel)return;
- const restaurar=()=>{if(panel.parentNode===document.body){panel.classList.remove('regulados-compact-floating-panel');panel.removeAttribute('style');menu.appendChild(panel);}menu.open=false;};
- summary.addEventListener('click',event=>{
-  event.preventDefault();if(menu.open){restaurar();return;}
-  box.querySelectorAll('.regulados-compact-actions[open]').forEach(outro=>{const p=outro.querySelector('.regulados-actions-panel');if(p&&p.parentNode===document.body){p.classList.remove('regulados-compact-floating-panel');p.removeAttribute('style');outro.appendChild(p);}outro.open=false;});
-  menu.open=true;const rect=summary.getBoundingClientRect(),largura=Math.min(260,window.innerWidth-20),altura=Math.min(340,window.innerHeight-20);
-  panel.classList.add('regulados-compact-floating-panel');panel.style.width=largura+'px';panel.style.left=Math.max(10,Math.min(window.innerWidth-largura-10,rect.right-largura))+'px';
-  const estimada=Math.min(altura,Math.max(180,panel.scrollHeight||280));panel.style.top=(rect.bottom+estimada>window.innerHeight-10?Math.max(10,rect.top-estimada-6):Math.min(window.innerHeight-estimada-10,rect.bottom+6))+'px';
-  document.body.appendChild(panel);
+  const summary=menu.querySelector('summary'),panel=menu.querySelector('.regulados-actions-panel');if(!summary||!panel)return;
+  let aberto=false;
+  const reposicionar=()=>{
+   if(!aberto||panel.parentNode!==document.body)return;
+   const rect=summary.getBoundingClientRect(),largura=Math.min(250,window.innerWidth-20),maxAltura=Math.min(340,window.innerHeight-20);
+   panel.style.width=largura+'px';panel.style.maxHeight=maxAltura+'px';
+   const left=Math.max(10,Math.min(window.innerWidth-largura-10,rect.left));
+   const altura=Math.min(maxAltura,panel.scrollHeight||240);
+   const top=rect.bottom+altura+8<=window.innerHeight?rect.bottom+6:Math.max(10,rect.top-altura-6);
+   panel.style.left=left+'px';panel.style.top=top+'px';
+  };
+  const fechar=(devolverFoco=false)=>{
+   if(panel.parentNode===document.body){panel.classList.remove('regulados-compact-floating-panel');panel.removeAttribute('style');menu.appendChild(panel);}
+   aberto=false;menu.open=false;summary.setAttribute('aria-expanded','false');
+   if(devolverFoco)summary.focus();
+   document.removeEventListener('pointerdown',fora,true);document.removeEventListener('keydown',teclas,true);
+   window.removeEventListener('resize',reposicionar);window.removeEventListener('scroll',aoRolar,true);
+  };
+  const fora=e=>{if(!menu.contains(e.target)&&!panel.contains(e.target))fechar(false);};
+  const teclas=e=>{if(e.key==='Escape'){e.preventDefault();fechar(true);}};
+  const aoRolar=()=>fechar(false);
+  summary.setAttribute('aria-haspopup','true');summary.setAttribute('aria-expanded','false');
+  summary.addEventListener('click',event=>{
+   event.preventDefault();if(aberto){fechar(false);return;}
+   box.querySelectorAll('.regulados-compact-actions').forEach(outro=>{const s=outro.querySelector('summary'),p=outro.querySelector('.regulados-actions-panel');if(outro!==menu&&outro.open){if(p&&p.parentNode===document.body){p.classList.remove('regulados-compact-floating-panel');p.removeAttribute('style');outro.appendChild(p);}outro.open=false;if(s)s.setAttribute('aria-expanded','false');}});
+   aberto=true;menu.open=true;summary.setAttribute('aria-expanded','true');
+   panel.classList.add('regulados-compact-floating-panel');document.body.appendChild(panel);reposicionar();
+   document.addEventListener('pointerdown',fora,true);document.addEventListener('keydown',teclas,true);
+   window.addEventListener('resize',reposicionar);window.addEventListener('scroll',aoRolar,true);
+  });
+  panel.addEventListener('click',event=>{if(event.target.closest('button'))fechar(false);});
+  panel.querySelectorAll('button').forEach(btn=>{if(!btn.getAttribute('aria-label'))btn.setAttribute('aria-label',btn.textContent.trim());});
  });
- panel.addEventListener('click',event=>{if(event.target.closest('button'))restaurar();});
- menu.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.open){event.preventDefault();restaurar();summary.focus();}});
- window.addEventListener('scroll',()=>{if(menu.open)restaurar();},{passive:true,once:true});
-});
 }
 function reguladosRenderizar(){
  const box=document.getElementById('reguladosLista');if(!box)return;
