@@ -9869,10 +9869,10 @@ function reguladosWhatsAppAbrirEditor(configuracao=false,dados=null){
   if(!campo.value.trim()){erro.textContent='A mensagem não pode ficar vazia.';erro.classList.remove('hidden');campo.focus();return;}
   const n=String(telefone?.value||'').replace(/\D/g,'');let numero=n;if(numero.startsWith('00'))numero=numero.slice(2);if(numero.startsWith('55')&&(numero.length===12||numero.length===13))numero=numero.slice(2);if(numero.startsWith('0')&&(numero.length===11||numero.length===12))numero=numero.slice(1);
   if(numero.length!==10&&numero.length!==11){erro.textContent='Informe um telefone brasileiro válido com DDD (10 ou 11 dígitos).';erro.classList.remove('hidden');telefone?.focus();return;}
-  const botao=form.querySelector('button[type="submit"]');botao.disabled=true;botao.textContent='Preparando WhatsApp...';
+  const botao=form.querySelector('button[type="submit"]');botao.disabled=true;botao.textContent='Preparando WhatsApp...';const janela=window.open('about:blank','_blank');
   try{
    if(String(p.telefone||'').replace(/\D/g,'')!==numero){const {error}=await supabaseClient.from('pacientes').update({telefone:numero}).eq('id',p.id);if(error)throw error;p.telefone=numero;reguladosPacientes[r.paciente_id]=p;}
-   reguladosRegistrarTentativaWhatsApp(r.id);window.open('https://wa.me/55'+numero+'?text='+encodeURIComponent(campo.value.trim()),'_blank','noopener,noreferrer');fechar();reguladosAplicarFiltros();
+   reguladosRegistrarTentativaWhatsApp(r.id);const destino='https://wa.me/55'+numero+'?text='+encodeURIComponent(campo.value.trim());if(janela)janela.location.href=destino;else window.location.href=destino;fechar();reguladosAplicarFiltros();
   }catch(error){console.error('Preparação do WhatsApp:',error);erro.textContent=mensagemErroAmigavel(error,'Não foi possível atualizar o telefone do paciente.');erro.classList.remove('hidden');botao.disabled=false;botao.innerHTML='<i class="fa-brands fa-whatsapp mr-1.5"></i>Abrir WhatsApp';}
  });
  setTimeout(()=>campo.focus(),50);
