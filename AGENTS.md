@@ -1634,3 +1634,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Na impressão, a identificação do paciente deve aparecer uma única vez. O cartão principal contém nome, prontuário, data, horário e idade na data da avaliação; remover esses mesmos campos da seção de identificação repetida no corpo.
 - Preservar a possibilidade de imprimir avaliações já salvas por perfis somente de leitura; não tentar salvar alterações não autorizadas como etapa da impressão.
 - Perfil odontologista deve existir no cadastro administrativo e ser exibido corretamente na identificação do usuário. Ao associar o usuário ao profissional, usar o vínculo já existente user_profiles.profissional_id; não criar associação paralela.
+
+
+## Gestão de UTI — visão semanal e reagendamento por arraste
+- A visão semanal deve montar explicitamente sete datas consecutivas (domingo a sábado) a partir de uma data de início semanal própria. Não depender do índice de uma semana dentro da grade mensal para renderizar ou navegar, pois isso pode falhar ao atravessar a virada do mês.
+- Ao alternar para Semanal, iniciar na semana que contém hoje. Avançar/voltar deve deslocar exatamente sete dias, mantendo o domingo como primeiro dia e sábado como último.
+- No arraste de pacientes (cirurgias e avulsos), permitir qualquer nova data posterior a hoje, inclusive anterior à data atualmente programada. Bloquear hoje e todas as datas passadas em interface e na RPC correspondente. Não alterar permissões nem as regras de bloqueio de cirurgia após resposta do Bloco.
+- Distinguir movimentação de paciente avulso da inclusão inicial: a inclusão inicial pode manter a regra atual; a movimentação por arraste exige data estritamente futura.
+- Antes de concluir ajustes no calendário, testar os sete dias, pacientes reais, navegação semanal cruzando mês/ano, alternância mensal/semanal e arraste de cirurgia/avulso em desktop e celular.
