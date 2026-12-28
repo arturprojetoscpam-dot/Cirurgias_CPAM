@@ -122,7 +122,7 @@ var SECTIONS = [
    {id:"setor", label:"Setor / Leito", type:"text", placeholder:"Ex.: UTI Pediátrica — leito 4"},
    {id:"data", label:"Data", type:"date"},
    {id:"hora", label:"Hora", type:"time"},
-   {id:"profissional", label:"Profissional responsável", type:"text", placeholder:"Nome do(a) cirurgião(ã)-dentista", wide:true},
+   {id:"profissional", label:"Profissional responsável", type:"professional", placeholder:"Selecione o(a) cirurgião(ã)-dentista", wide:true},
    {id:"responsavel", label:"Responsável presente", type:"single",
     options:["Mãe","Pai","Responsável legal","Outro"]}
  ]},
@@ -270,6 +270,11 @@ function buildField(f){
   wrap.className = "field" + (f.wide ? " wide" : "");
   wrap.id = "wrap-" + f.id;
   var hint = f.hint ? ' <span class="hint">' + esc(f.hint) + "</span>" : "";
+  if (f.type === "professional"){
+    wrap.innerHTML = '<label class="flabel" for="in-profissional">' + esc(f.label) + hint + '</label><select id="in-profissional" required><option value="">Selecione um(a) cirurgião(ã)-dentista</option></select>';
+    wrap.querySelector("select").addEventListener("change",function(e){var opt=e.target.selectedOptions[0];state.profissional_id=e.target.value;state.profissional=opt?.dataset?.nome||"";refresh();});
+    return wrap;
+  }
   if (f.type === "text" || f.type === "date" || f.type === "time" || f.type === "number"){
     wrap.innerHTML = '<label class="flabel" for="in-' + f.id + '">' + esc(f.label) + hint + "</label>" +
       '<input id="in-' + f.id + '" type="' + f.type + '"' +
@@ -616,6 +621,7 @@ function summaryData(){
         return;
       }
       if (f.inner && !aplica) return;
+      if (["paciente","prontuario","idade","data","hora","profissional"].indexOf(f.id)>=0) return;
       if (!isFilled(f)) return;
       var v = (f.type === "single" || f.type === "multi")
         ? displayValue(f)
@@ -664,6 +670,7 @@ function sheetHtml(){
         (state.prontuario ? '<div class="print-patient-field principal"><span>Prontuário</span><strong>' + esc(state.prontuario) + '</strong></div>' : '') +
         (state.data ? '<div class="print-patient-field"><span>Data da avaliação</span><strong>' + esc(fmtDate(state.data)) + '</strong></div>' : '') +
         (state.hora ? '<div class="print-patient-field"><span>Horário</span><strong>' + esc(state.hora) + '</strong></div>' : '') +
+        (state.idade ? '<div class="print-patient-field"><span>Idade na avaliação</span><strong>' + esc(state.idade) + '</strong></div>' : '') +
       '</div>' +
     '</section>';
   if (!data.length)
@@ -801,7 +808,17 @@ refresh();
   var clearButton = $("btnClear"); if (clearButton) clearButton.style.display = "none";
   var foot = document.querySelector("footer.foot");
   if (foot) foot.textContent = "Esta avaliação é vinculada ao prontuário do paciente e deve ser salva pelo botão do módulo Odontologia.";
-  function aplicarContexto(msg){
+  function calcularIdadeOdonto(nascimento,dataAvaliacao){
+  if(!nascimento||!dataAvaliacao)return "";
+  var n=new Date(String(nascimento).slice(0,10)+"T12:00:00"),d=new Date(String(dataAvaliacao).slice(0,10)+"T12:00:00");
+  if(isNaN(n.getTime())||isNaN(d.getTime())||d<n)return "";
+  var a=d.getFullYear()-n.getFullYear();if(d.getMonth()<n.getMonth()||(d.getMonth()===n.getMonth()&&d.getDate()<n.getDate()))a--;
+  return a>=0?a+" anos":"";
+}
+var patientContext=null;
+function atualizarIdadeOdonto(){var el=$("in-idade");if(!el)return;state.idade=calcularIdadeOdonto(patientContext?.data_nascimento,state.data);el.value=state.idade;}
+function aplicarContexto(msg){
+    patientContext=msg.patient||patientContext;
     state = Object.assign({}, msg.state || {});
     otherState = Object.assign({}, msg.otherState || {});
     Object.keys(fieldById).forEach(function(id){
@@ -818,6 +835,17 @@ refresh();
       var pacienteCampo = $("in-paciente"); if (pacienteCampo) { pacienteCampo.value = state.paciente; pacienteCampo.readOnly = true; }
       var prontuarioCampo = $("in-prontuario"); if (prontuarioCampo) { prontuarioCampo.value = state.prontuario; prontuarioCampo.readOnly = true; }
     }
+    var profissionalSelect=$("in-profissional");
+    if(profissionalSelect){
+      var listaProf=Array.isArray(msg.professionals)?msg.professionals:[];
+      profissionalSelect.innerHTML='<option value="">Selecione um(a) cirurgião(ã)-dentista</option>'+listaProf.map(function(p){return '<option value="'+esc(p.id)+'" data-nome="'+esc(p.nome)+'">'+esc(p.nome)+(p.crm?' · CRO '+esc(p.crm):'')+'</option>';}).join("");
+      if(state.profissional_id&&listaProf.some(function(p){return p.id===state.profissional_id;}))profissionalSelect.value=state.profissional_id;
+      else if(state.profissional){var match=listaProf.find(function(p){return p.nome===state.profissional;});if(match){state.profissional_id=match.id;profissionalSelect.value=match.id;}}
+      var selected=profissionalSelect.selectedOptions[0];if(selected&&selected.value)state.profissional=selected.dataset.nome||selected.textContent.split(" · ")[0];
+    }
+    var idadeInput=$("in-idade");if(idadeInput)idadeInput.readOnly=true;
+    var dataInput=$("in-data");if(dataInput&&!dataInput.dataset.ageBound){dataInput.addEventListener("change",function(){state.data=dataInput.value;atualizarIdadeOdonto();});dataInput.dataset.ageBound="1";}
+    atualizarIdadeOdonto();
     refresh();
     if (msg.print) {
       $("printArea").innerHTML = sheetHtml();
