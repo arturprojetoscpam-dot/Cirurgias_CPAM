@@ -941,3 +941,15 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
     display:none!important;
   }
 }
+
+
+/* Página nomeada: limita o formato A4 paisagem à impressão da Gestão de UTI. */
+@media print{
+  @page uti-calendar-page{
+    size:A4 landscape;
+    margin:8mm;
+  }
+  body:has(#secUTI:not(.hidden)) #secUTI{
+    page:uti-calendar-page;
+  }
+}
