@@ -2757,3 +2757,38 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Verificação sintática concluída para odontologia.js, assets/app-main.20261216.v6.js e o script inline de ficha-de-avaliacao-odontologica.html.
 - Conferidas as referências de cache do carregador, CSS, JS e ficha incorporada.
 - Testes visuais e funcionais autenticados no navegador (lista real, salvamento, reabertura, impressão e celular/desktop) ainda precisam ser realizados após o deployment. Não considerar a alteração validada em produção antes dessa conferência.
+
+
+## 2026-12-28 — Odontologia: profissional responsável, permissões e idade histórica
+### Regras funcionais
+- Adicionado o perfil de acesso Odontologista ao cadastro administrativo de usuários e à identificação visual do perfil.
+- Apenas Administrador e Odontologista podem criar avaliações e editar rascunhos. Os perfis de leitura continuam podendo consultar o histórico e imprimir registros já salvos.
+- O controle é duplo: interface e políticas RLS no Supabase. INSERT e UPDATE de avaliações exigem administrador/odontologista; SELECT inclui odontologista e os perfis de leitura já existentes.
+- O responsável é escolhido em lista vinculada a public.profissionais, somente registros ativos com CBO 223288. Nome digitado manualmente não é aceito.
+- Quando user_profiles.profissional_id estiver associado ao usuário odontologista, o campo é pré-selecionado automaticamente. Administrador pode escolher outro cirurgião-dentista ativo.
+- Trigger no banco valida o profissional indicado em dados.state.profissional_id e grava o nome e registro profissional oficiais, evitando depender apenas do navegador.
+### Idade
+- A idade exibida na ficha passa a ser calculada na data da avaliação, não na data atual.
+- Cálculo em anos completos a partir de pacientes.data_nascimento e state.data, com ajuste pelo aniversário no ano da avaliação.
+- O campo fica somente leitura e é atualizado quando a data da avaliação é alterada.
+- A idade aparece no cartão de identificação da impressão junto ao nome, prontuário, data e horário.
+### Impressão sem duplicidade
+- O cartão de identificação permanece como fonte única dos dados cadastrais do paciente.
+- Os campos Paciente, Prontuário, Idade, Data, Hora e Profissional foram excluídos da tabela repetida da seção Identificação. O profissional continua identificado no bloco de assinatura.
+### Arquivos e serviços alterados
+- odontologia.js: autorização efetiva do perfil, carregamento do catálogo de dentistas, pré-seleção pelo vínculo profissional, validação de seleção e impressão de rascunhos existentes em modo de consulta.
+- ficha-de-avaliacao-odontologica.html: seletor oficial de dentista, cálculo da idade na data do atendimento e remoção dos campos duplicados no corpo impresso.
+- odontologia-form.css: estilo do seletor de profissional.
+- assets/app-main.20261216.v6.js e index.html: carregamento do vínculo profissional, rótulo do perfil e invalidação de cache.
+- index.html: opção Odontologista no cadastro administrativo.
+- supabase/functions/cpam-admin-create-user/index.ts: whitelist do novo perfil; função Edge cpam-admin-create-user publicada com sucesso (versão 7).
+- supabase/migrations/20261228170000_restrict_odontology_authorship_and_professional_catalog.sql: políticas e trigger de validação.
+- supabase/migrations/20261228171000_use_invoker_for_odontology_professional_validation.sql: função de validação com SECURITY INVOKER.
+- supabase/migrations/20261228172000_allow_odontologist_to_read_odontology_records.sql: leitura do histórico pelo perfil odontologista.
+### Verificações realizadas
+- Migrações aplicadas no projeto Supabase banco_cirurgias.
+- Confirmados 2 profissionais ativos com CBO 223288 no catálogo atual.
+- Conferidas as políticas RLS: INSERT/UPDATE restritos a administrador/odontologista; SELECT inclui odontologista e perfis de leitura existentes.
+- Trigger validado como SECURITY INVOKER (prosecdef=false).
+- Verificação sintática JavaScript concluída para odontologia.js, carregador principal e script inline da ficha.
+- A publicação Vercel desta rodada ainda precisa atingir READY; teste funcional visual autenticado de lista, seleção, idade e impressão ainda depende da conferência no navegador.
