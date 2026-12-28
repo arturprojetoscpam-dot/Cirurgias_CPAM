@@ -2868,3 +2868,14 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Mensagem:** editor antes de abrir a conversa; permite ajustar cada envio e salvar um modelo padrão neste navegador. Variáveis disponíveis: `{{nome}}`, `{{data}}`, `{{procedimento}}`, `{{turno}}`, `{{local}}` e `{{medico}}`.
 - **Limites:** o modelo padrão é armazenado no navegador/dispositivo atual (localStorage), não sincronizado entre usuários ou dispositivos. Não houve alteração no banco, nas permissões ou nos registros de contato.
 - **Validação:** alterações estáticas e revisão dos pontos de integração; teste autenticado de interface e abertura real do WhatsApp ainda pendentes.
+
+
+## 2026-12-28 — Regulação compacta: identificação ambulatorial, menu alinhado e acessibilidade
+
+- **Prontuário:** a identificação da tabela explicita `Prontuário ambulatorial`, usando o campo oficial já carregado `pacientes.numero_cadastro_ambulatorio`. Nenhum identificador foi inventado nem foi alterado o contrato de consulta.
+- **Ações:** o painel continua fora do contêiner de rolagem para não ser cortado, mas agora ancora sua borda esquerda ao botão da linha, ajusta a posição conforme o espaço disponível e fecha ao clicar fora, rolar ou redimensionar. Escape fecha o menu e devolve o foco ao acionador.
+- **Acessibilidade:** região rolável com nome e instruções, foco por teclado, foco visível, caption da tabela, cabeçalhos com `scope=col`, expansão do menu anunciada por `aria-expanded` e rótulos acessíveis nos botões.
+- **Responsividade:** rolagem horizontal por toque e teclado, larguras ajustadas para telas estreitas e menu com limites de viewport. Nenhuma coluna ou ação é removida.
+- **Escopo:** somente a visualização compacta da Regulação; filtros, paginação, dados, permissões e ações de negócio preservados.
+- **Arquivos:** `index.html`, `styles/regulados-compact-table.css` e este mapeamento.
+- **Validação pendente:** teste autenticado em desktop/mobile, zoom 200%, navegação por Tab/Shift+Tab, Escape, leitor de tela e menu com um único resultado. Não declarar acessibilidade certificada sem esses testes.
