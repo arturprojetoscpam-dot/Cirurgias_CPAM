@@ -154,3 +154,10 @@
 @media(prefers-reduced-motion:reduce){
  #secPacientesRegulados .regulados-compact-scroll{scroll-behavior:auto}
 }
+
+
+/* Data, turno e procedimento agrupados em uma única coluna da tabela compacta. */
+#secPacientesRegulados .regulados-compact-schedule{min-width:235px;max-width:310px;white-space:normal}
+#secPacientesRegulados .regulados-compact-schedule>strong{display:block;color:#243b2f;font-size:10px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+#secPacientesRegulados .regulados-compact-schedule>small{display:block;margin-top:3px;color:#53645b;font-size:9px;font-weight:700;line-height:1.35;white-space:normal}
+#secPacientesRegulados .regulados-compact-schedule>.regulados-compact-location{color:#758078;font-weight:600}
