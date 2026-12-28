@@ -2664,3 +2664,13 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - A fixture mobile continua indicando scrollWidth de 452px para viewport de 390px, igual ao comportamento anterior e associado à largura preexistente do campo CRM da equipe; não foi alterado por estar fora do escopo.
 - O projeto não declara scripts de lint ou testes automatizados; o único script disponível é build.
 - **Publicação:** os commits estão na branch main, mas a Vercel recusou uma nova criação de deployment por limite diário da API (100 deployments/dia). A implantação READY consultada ainda aponta para um commit anterior; portanto, esta correção ainda não está confirmada em produção. Requer nova tentativa de deploy após a janela de limite.
+
+
+## 2026-12-28 — Correção da visibilidade dos pacientes no calendário mensal desktop
+
+- **Causa:** o layout de altura integral do desktop definia cinco linhas minmax(0,1fr), altura 100%, min-height:0 e overflow:hidden nas células. A lista de pacientes era flexível com rolagem interna, ficando comprimida e escondendo os nomes. O CSS fixava cinco semanas mesmo quando o mês tinha seis.
+- **Visão mensal desktop:** semanas agora usam linhas naturais minmax(104px, auto); células e listas não cortam os chips; o calendário possui rolagem vertical própria, mantendo a barra de controles e o rodapé informativo visíveis. Até dois nomes ficam expostos por célula e o botão +N ver todos abre a lista completa do dia.
+- **Dados e impressão:** todos os chips permanecem no DOM; a contagem do topo continua derivada do total de registros daquele dia. A impressão remove o limite visual de dois e expõe todos os nomes, sem imprimir o botão de excedentes.
+- **Escopo:** somente visão mensal em desktop (>=1024px) e impressão da visão mensal. A visão semanal e os estilos mobile não foram redesenhados. Não foram alterados dados, permissões ou regras de negócio.
+- **Arquivos:** styles/gestao-uti-calendar.css, assets/app-main.20261216.v6.js, index.html (cache CSS) e este mapeamento. AGENTS.md foi consultado e suas regras de isolamento e validação foram seguidas.
+- **Validação pendente:** build, teste visual desktop em dezembro de 2026 com registros fictícios nos dias 21–25 e 28–30, teste do botão +N ver todos, conferência de totais e prévia A4.
