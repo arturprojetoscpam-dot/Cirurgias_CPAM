@@ -6,6 +6,11 @@
   --cir-form-label-input-gap:6px;
 }
 
+/* O cartão de segurança termina com a mesma distância visual do primeiro título. */
+#secCadastroCirurgia #formModalCirurgia > div:first-child{
+  margin-bottom:18px!important;
+}
+
 /* Todas as três seções seguem a mesma hierarquia: respiro + divisória superior + título + campos. */
 #secCadastroCirurgia #formModalCirurgia > section{
   margin-top:var(--cir-form-section-before)!important;
