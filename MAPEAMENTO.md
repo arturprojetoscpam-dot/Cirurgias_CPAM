@@ -2812,3 +2812,14 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Compartilhamento:** mantidos os metadados Open Graph com `LOGO-CIRURGIA-CPAM.webp`; a alteração da prévia de WhatsApp não foi desfeita.
 - **Escopo:** nenhuma alteração no menu, login, impressão ou módulos.
 - **Arquivo alterado nesta correção:** `index.html`. Commit direto na branch `main`; aguardar o deployment de produção ficar READY e conferir visualmente a topbar.
+
+
+
+## 2026-12-28 — Gestão de UTI: correção da visão semanal e semana iniciada no domingo
+
+- **Problema relatado:** na visão Semanal, os pacientes agendados não estavam aparecendo de forma confiável; o usuário também solicitou domingo como primeiro dia e sábado como último.
+- **Ordem dos dias:** calendário mensal e semanal passam a usar DOM, SEG, TER, QUA, QUI, SEX, SÁB. O cálculo do início das semanas usa o índice nativo de domingo do JavaScript, sem deslocamento para segunda-feira.
+- **Navegação semanal:** o índice da semana é calculado e validado como inteiro ao ir para Hoje e ao avançar/voltar semanas. A seleção da semana seguinte/anterior procura a data-alvo na nova grade e usa divisão inteira, evitando índices fracionários ou inválidos que poderiam selecionar uma semana vazia.
+- **Dados:** cada cartão continua filtrando os registros pela data ISO exata; não foram alterados consultas, dados, permissões, regras de reagendamento, inclusão de pacientes ou drag-and-drop.
+- **Arquivos:** `assets/app-main.20261216.v6.js` (cálculo e navegação), `index.html` (invalidação do cache do JS) e este mapeamento.
+- **Validação pendente:** conferir no navegador autenticado a visão semanal em desktop e celular, navegação entre semanas, pacientes em domingo e sábado e a alternância mensal/semanal. Não declarar teste visual concluído apenas pelo commit.
