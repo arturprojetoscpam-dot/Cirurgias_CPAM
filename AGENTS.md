@@ -1642,3 +1642,11 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - No arraste de pacientes (cirurgias e avulsos), permitir qualquer nova data posterior a hoje, inclusive anterior à data atualmente programada. Bloquear hoje e todas as datas passadas em interface e na RPC correspondente. Não alterar permissões nem as regras de bloqueio de cirurgia após resposta do Bloco.
 - Distinguir movimentação de paciente avulso da inclusão inicial: a inclusão inicial pode manter a regra atual; a movimentação por arraste exige data estritamente futura.
 - Antes de concluir ajustes no calendário, testar os sete dias, pacientes reais, navegação semanal cruzando mês/ano, alternância mensal/semanal e arraste de cirurgia/avulso em desktop e celular.
+
+
+## Regulação de Cirurgias — visualizações alternativas
+- Ao criar uma visualização alternativa para a lista de Pacientes Regulados, manter a visualização atual como padrão e disponível; a nova visualização deve ser selecionável e limitar mudanças à apresentação.
+- Reutilizar os mesmos dados já carregados, filtros, ordenação, paginação, permissões e handlers de ações da lista existente. Não duplicar consultas nem implementar regras de negócio paralelas.
+- Em tabela compacta, manter paciente/prontuário, procedimento, médico, data/turno/local, situação, ações e WhatsApp individual. Em telas estreitas, permitir rolagem horizontal em vez de remover ações ou informações.
+- CSS deve ser escopado a `#secPacientesRegulados`; não alterar estilos globais nem componentes compartilhados sem necessidade demonstrada.
+- Antes de adotar definitivamente a visualização compacta, validar em desktop e celular a alternância entre modos, filtros, paginação, WhatsApp, acompanhamento, impressão, reagendamento e permissões.
