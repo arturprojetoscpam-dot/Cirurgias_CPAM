@@ -2626,3 +2626,11 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Adicionado 10 px de respiro interno após a divisória superior, antes do título, para que o início do novo grupo fique visualmente separado do card anterior.
 - Mantidos o intervalo entre título e campos (14 px definidos na folha), os espaços entre campos, labels, textos auxiliares, conteúdo, ordem, validações, handlers e regras de negócio.
 - Escopo exclusivo de `styles/cirurgia-form-spacing.css`; nenhuma alteração no HTML, JavaScript, dados, permissões ou outros módulos.
+
+
+## 2026-12-28 — Separação superior de todos os grupos do registro/edição de cirurgia
+- A revisão do fluxo confirmou que registro e edição reutilizam o mesmo formulário `#formModalCirurgia`; portanto, uma única folha escopada atende aos dois caminhos.
+- A primeira seção (“1. Dados do Procedimento”) agora recebe 44 px de afastamento do cartão de confirmação de segurança do paciente.
+- As seções seguintes (“2. Equipe Cirúrgica” e “3. Parâmetros e Indicadores Clínicos”) mantêm 44 px de afastamento do conteúdo anterior e passam a ter 16 px de respiro interno após a divisória antes do título.
+- Preservado o espaçamento entre título e campos, entre campos, labels e controles. Nenhum conteúdo, campo, ordem, validação, evento, dado ou regra de negócio foi alterado.
+- Arquivos: `styles/cirurgia-form-spacing.css`, `index.html` (versão de cache) e este mapeamento.
