@@ -2844,3 +2844,15 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Cache:** versão do CSS atualizada no `index.html`.
 - **Preservação:** mantidos os sete dias, a montagem de datas ISO, os filtros de pacientes, drag-and-drop, regras de datas futuras e estilos da visão mensal.
 - **Validação:** aguardar deployment READY e conferir visualmente os sete cartões e pacientes em desktop e celular.
+
+
+## 2026-12-28 — Regulação de Cirurgias: visualização experimental em tabela compacta
+
+- **Objetivo:** oferecer uma alternativa de leitura mais densa à lista de Pacientes Regulados, sem remover nem substituir os cards atuais.
+- **Seletor:** incluídos os controles Cards (padrão) e Tabela compacta · teste no cabeçalho da tela. A escolha é apenas de apresentação e não altera filtros nem dados.
+- **Colunas:** número, paciente/prontuário, procedimento, médico, data/turno/local, situação, ações e WhatsApp individual.
+- **Ações preservadas:** a tabela reutiliza os mesmos handlers existentes para acompanhamento/timeline, resumo completo, WhatsApp, confirmação de contato, impressão de avisos/orientações e reagendamento quando elegível. A lista continua usando os mesmos registros, filtros, ordenação e paginação.
+- **Responsividade:** tabela com largura mínima e rolagem horizontal no celular para não ocultar colunas ou ações.
+- **Isolamento:** estilos novos limitados a `#secPacientesRegulados` em `styles/regulados-compact-table.css`; renderizador alternativo e seletor ficam no bloco `cpam-pacientes-regulados` de `index.html`. Nenhuma regra de negócio, RPC, banco, permissão ou outro módulo foi alterado.
+- **Arquivos:** `index.html`, `styles/regulados-compact-table.css` e este mapeamento.
+- **Validação:** confirmar após deployment READY em desktop e celular: alternância Cards/Tabela, filtros, paginação, ações, WhatsApp, impressão e reagendamento. O padrão inicial continua sendo Cards até avaliação do usuário.
