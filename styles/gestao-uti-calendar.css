@@ -322,7 +322,7 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
     padding-top:10px!important;
     padding-bottom:10px!important;
   }
-  #appShell #secUTI{
+  #appShell #secUTI:not(.hidden){
     display:flex!important;
     height:100%!important;
     max-height:100%!important;
@@ -432,9 +432,9 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
 
 
 /* Gestão de UTI — composição mobile compacta e calendário dimensionado pela viewport. */
-.uti-mobile-summary{display:none}
-.uti-header-actions{display:contents}
-.uti-more-mobile{display:none}
+#appShell #secUTI .uti-mobile-summary{display:none}
+#appShell #secUTI .uti-header-actions{display:contents}
+#appShell #secUTI .uti-more-mobile{display:none}
 @media(max-width:767px){
   #appShell main:has(#secUTI:not(.hidden)){padding:6px!important;gap:0!important;overflow:hidden;min-height:0}
   #appShell #secUTI:not(.hidden){
@@ -951,5 +951,169 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
   }
   body:has(#secUTI:not(.hidden)) #secUTI{
     page:uti-calendar-page;
+  }
+}
+
+
+/* Scroll pertence à página inteira; não criar painel vertical interno. */
+@media(min-width:1024px){
+  #appShell>div:has(>aside#menuLateral):has(main #secUTI:not(.hidden)){
+    height:auto!important;
+    min-height:calc(100dvh - 4.5rem)!important;
+  }
+  #appShell>div:has(>aside#menuLateral)>main:has(#secUTI:not(.hidden)){
+    height:auto!important;
+    min-height:calc(100dvh - 4.5rem)!important;
+    overflow:visible!important;
+  }
+  #appShell #secUTI:not(.hidden){
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+    gap:8px!important;
+  }
+  #appShell #secUTI .uti-kpi-grid{gap:8px!important}
+  #appShell #secUTI .uti-kpi{
+    padding:7px 10px 7px 12px!important;
+    min-height:56px!important;
+  }
+  #appShell #secUTI .uti-kpi>p{font-size:9px!important}
+  #appShell #secUTI .uti-kpi>strong{
+    margin-top:2px!important;
+    font-size:18px!important;
+    line-height:1.1!important;
+  }
+  #appShell #secUTI .uti-kpi-proximo>strong{font-size:11px!important}
+}
+#appShell #secUTI #utiCalendario.uti-month-view,
+#appShell #secUTI #utiCalendario.uti-week-view{
+  height:auto!important;
+  max-height:none!important;
+  overflow-y:visible!important;
+  overscroll-behavior:initial!important;
+}
+#appShell #secUTI #utiCalendario>.uti-calendar-grid{
+  height:auto!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+}
+@media(max-width:767px){
+  #appShell main:has(#secUTI:not(.hidden)){
+    overflow:visible!important;
+    height:auto!important;
+  }
+  #appShell #secUTI:not(.hidden){
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  #appShell #secUTI .uti-calendar-panel{
+    flex:0 0 auto!important;
+    overflow:visible!important;
+  }
+  #appShell #secUTI #utiCalendario{
+    overflow-x:auto!important;
+    overflow-y:visible!important;
+  }
+}
+
+/* Resumo mensal fora do seletor, apresentado como texto informativo simples. */
+#appShell #secUTI .uti-month-summary{
+  display:block!important;
+  width:100%!important;
+  margin:3px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  color:#475569!important;
+  font-size:11px!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+}
+
+/* Neutraliza também os limites do painel herdados da composição desktop anterior. */
+@media(min-width:1024px){
+  #appShell>div:has(>aside#menuLateral):has(>main #secUTI:not(.hidden)){
+    height:auto!important;
+    min-height:calc(100dvh - 4.5rem)!important;
+    align-items:stretch!important;
+  }
+  #appShell>div:has(>aside#menuLateral)>main:has(> #secUTI:not(.hidden)){
+    height:auto!important;
+    min-height:calc(100dvh - 4.5rem)!important;
+    overflow:visible!important;
+  }
+  #appShell #secUTI>.uti-calendar-panel{
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    flex:0 0 auto!important;
+    overflow:visible!important;
+  }
+  #appShell #secUTI>.uti-calendar-panel>#utiCalendario.uti-month-view,
+  #appShell #secUTI>.uti-calendar-panel>#utiCalendario.uti-week-view{
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    flex:0 0 auto!important;
+    overflow:visible!important;
+    overflow-y:visible!important;
+    overflow-x:visible!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-month-view>.uti-calendar-grid{
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    flex:0 0 auto!important;
+  }
+}
+@media(max-width:1023px){
+  #appShell #secUTI>.uti-calendar-panel{
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    flex:0 0 auto!important;
+    overflow:visible!important;
+  }
+  #appShell #secUTI>.uti-calendar-panel>#utiCalendario.uti-month-view,
+  #appShell #secUTI>.uti-calendar-panel>#utiCalendario.uti-week-view{
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    flex:0 0 auto!important;
+    overflow:visible!important;
+  }
+}
+
+/* O wrapper real do calendário também deixa de prender a rolagem no viewport. */
+#appShell #secUTI .uti-calendar-scroll{
+  height:auto!important;
+  max-height:none!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+  overflow:visible!important;
+  overscroll-behavior:initial!important;
+}
+#appShell #secUTI .uti-calendar-scroll>.uti-calendar-grid{
+  height:auto!important;
+  max-height:none!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+}
+@media(max-width:1023px){
+  #appShell #secUTI .uti-calendar-scroll>.uti-calendar-grid .uti-calendar-days{
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    flex:0 0 auto!important;
+    grid-template-rows:none!important;
+    grid-auto-rows:minmax(72px,auto)!important;
+    overflow:visible!important;
+  }
+  #appShell #secUTI .uti-calendar-scroll>.uti-calendar-grid .uti-day-card{
+    min-height:72px!important;
+    height:auto!important;
+    overflow:visible!important;
   }
 }
