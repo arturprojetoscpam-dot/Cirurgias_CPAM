@@ -2655,3 +2655,6 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 
 
 - **Refino de medição:** a distância de 32px foi definida como espaço efetivo entre o conteúdo anterior e o topo do título, e não apenas a margem da caixa da seção. Com 1px de divisória e 12px de padding interno, a margem externa fica em 18px, totalizando 31px até o título.
+
+
+- **Ajuste final da transição inicial:** o cartão de confirmação já possuía margem inferior própria de 24px, que prevalecia sobre a margem da primeira seção. A margem inferior do cartão foi alinhada a 18px, para que a distância efetiva entre seu conteúdo e o primeiro título também fique em aproximadamente 31px, igual às transições entre as seções 1→2 e 2→3.
