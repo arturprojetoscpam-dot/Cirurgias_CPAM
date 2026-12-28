@@ -2834,3 +2834,13 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Preservação:** não foram alterados dados existentes, consultas de carregamento, permissões, histórico de movimentações, vínculo com o Bloco, nem a trava que impede reagendar cirurgia após resposta do Bloco. A inclusão inicial de paciente avulso continua aceitando hoje; a regra estrita aplica-se à movimentação por arraste.
 - **Arquivos:** `assets/app-main.20261216.v6.js`, `index.html`, nova migração SQL, `AGENTS.md` e este mapeamento.
 - **Validação:** migração aplicada com sucesso no projeto Supabase `banco_cirurgias`. A validação final da renderização semanal e do fluxo de arraste depende do deployment READY e de teste autenticado em desktop e celular; não declarar a visão semanal visualmente resolvida antes dessa conferência.
+
+
+## 2026-12-28 — Gestão de UTI: altura da grade semanal
+
+- **Evidência visual:** após a primeira correção, a captura de produção mostrava os sete cabeçalhos (DOM a SÁB), mas nenhuma célula/data/paciente abaixo deles.
+- **Causa encontrada no CSS:** o calendário herdava o dimensionamento flexível da grade mensal em tela cheia. A visão semanal reduz a grade a uma única linha, mas essa linha não tinha altura mínima própria; o cálculo flexível podia colapsar a área de dias, deixando visíveis apenas os cabeçalhos.
+- **Correção isolada:** para `.uti-week-view`, a área dos dias agora usa uma linha explícita com altura mínima de 180px e cartões com a mesma altura mínima. A regra é limitada à visão semanal; a grade mensal não foi modificada.
+- **Cache:** versão do CSS atualizada no `index.html`.
+- **Preservação:** mantidos os sete dias, a montagem de datas ISO, os filtros de pacientes, drag-and-drop, regras de datas futuras e estilos da visão mensal.
+- **Validação:** aguardar deployment READY e conferir visualmente os sete cartões e pacientes em desktop e celular.
