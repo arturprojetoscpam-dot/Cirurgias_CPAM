@@ -2791,4 +2791,5 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Conferidas as políticas RLS: INSERT/UPDATE restritos a administrador/odontologista; SELECT inclui odontologista e perfis de leitura existentes.
 - Trigger validado como SECURITY INVOKER (prosecdef=false).
 - Verificação sintática JavaScript concluída para odontologia.js, carregador principal e script inline da ficha.
-- A publicação Vercel desta rodada ainda precisa atingir READY; teste funcional visual autenticado de lista, seleção, idade e impressão ainda depende da conferência no navegador.
+- Deployment de produção Vercel confirmado como READY (main, commit 7a71988). Edge Function cpam-admin-create-user confirmada ACTIVE, versão 7. Migrações aplicadas e políticas RLS consultadas no banco.
+- Teste funcional visual autenticado de lista, seleção automática/manual do profissional, idade na data e impressão ainda depende da conferência no navegador.
