@@ -2652,3 +2652,6 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Escopo: #secCadastroCirurgia #formModalCirurgia; o formulário é compartilhado pelos fluxos de registro e edição. Nenhum campo, texto, ordem, validação, handler, regra de negócio ou funcionalidade foi alterado.
 - Arquivos: index.html (somente classes dos três títulos e versão de cache), styles/cirurgia-form-spacing.css e este mapeamento. O AGENTS.md foi consultado; suas regras existentes de escopo, investigação e validação foram mantidas sem alteração.
 - Validação pendente: build e inspeção visual em desktop/mobile com dados fictícios, incluindo as três transições. A fixture anterior não será tratada como validação da tela real.
+
+
+- **Refino de medição:** a distância de 32px foi definida como espaço efetivo entre o conteúdo anterior e o topo do título, e não apenas a margem da caixa da seção. Com 1px de divisória e 12px de padding interno, a margem externa fica em 18px, totalizando 31px até o título.
