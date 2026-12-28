@@ -4177,7 +4177,7 @@ function dataLocalISOAgenda(data){return data.getFullYear()+'-'+String(data.getM
 /* Gestão de UTI — leitura exclusiva da programação eletiva já existente. */
 let utiRegistros=[],utiPacientes={},utiProfissionais={},utiAvulsos=[],utiBuscaToken=0,utiPermissoes={pode_incluir_avulso:false,pode_reagendar_cirurgia:false},utiAno=new Date().getFullYear(),utiMes=new Date().getMonth(),utiVisao='mensal',utiSemanaIndice=0,utiRequestToken=0;
 const utiMeses=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-const utiDias=['SEG','TER','QUA','QUI','SEX','SÁB','DOM'];
+const utiDias=['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
 function utiDataISO(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function utiFormatarData(v){if(!v)return 'Não informada';const p=String(v).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:String(v);}
 function utiEsc(v){return escaparHtml(v==null?'':String(v));}
@@ -4230,7 +4230,7 @@ function utiAtualizarIndicadores(){
  if(mobileNext&&prox){const data=prox.querySelector('.uti-next-date')?.textContent,nome=prox.querySelector('.uti-next-name')?.textContent;mobileNext.textContent=data&&nome?data+' · '+nome:prox.textContent;}
 }
 function utiMontarCelulas(){
- const primeiro=new Date(utiAno,utiMes,1),offset=(primeiro.getDay()+6)%7,diasMes=new Date(utiAno,utiMes+1,0).getDate(),inicio=new Date(utiAno,utiMes,1-offset),total=Math.ceil((offset+diasMes)/7)*7;
+ const primeiro=new Date(utiAno,utiMes,1),offset=primeiro.getDay(),diasMes=new Date(utiAno,utiMes+1,0).getDate(),inicio=new Date(utiAno,utiMes,1-offset),total=Math.ceil((offset+diasMes)/7)*7;
  return Array.from({length:total},(_,i)=>{const d=new Date(inicio);d.setDate(inicio.getDate()+i);return {data:utiDataISO(d),dia:d.getDate(),mes:d.getMonth(),noMes:d.getMonth()===utiMes};});
 }
 function utiNomeCurto(nome){const partes=String(nome||'Paciente').trim().split(/\s+/).filter(Boolean);return partes.length<=2?partes.join(' '):partes[0]+' '+partes[partes.length-1];}
@@ -4241,7 +4241,7 @@ function utiRenderizar(){
  cal.style.setProperty('--uti-week-count',String(utiVisao==='semanal'?1:totalSemanas));
  cal.classList.toggle('uti-month-view',utiVisao==='mensal');
  cal.classList.toggle('uti-week-view',utiVisao==='semanal');
- const celulas=utiMontarCelulas(),semanas=[];for(let i=0;i<celulas.length;i+=7)semanas.push(celulas.slice(i,i+7));if(utiSemanaIndice>=semanas.length)utiSemanaIndice=semanas.length-1;
+ const celulas=utiMontarCelulas(),semanas=[];for(let i=0;i<celulas.length;i+=7)semanas.push(celulas.slice(i,i+7));if(!Number.isInteger(utiSemanaIndice)||utiSemanaIndice<0||utiSemanaIndice>=semanas.length)utiSemanaIndice=0;
  const titulo=document.getElementById('utiMesTitulo'),resumo=document.getElementById('utiMesResumo'),stats=utiRegistros.filter(r=>String(r.data_prevista).slice(0,7)===utiDataISO(new Date(utiAno,utiMes,1)).slice(0,7));
  const totalCirurgias=stats.filter(r=>r.tipo==='cirurgia').length,totalAvulsos=stats.filter(r=>r.tipo==='avulso').length;
  if(utiVisao==='semanal'){
@@ -4284,15 +4284,21 @@ function utiPrepararAnimacaoNavegacao(delta){
 }
 function utiMudarMes(delta){const d=new Date(utiAno,utiMes+delta,1);utiAno=d.getFullYear();utiMes=d.getMonth();utiSemanaIndice=0;utiPrepararAnimacaoNavegacao(delta);utiRenderizar();}
 function utiMudarSemana(delta){
- const celulas=utiMontarCelulas(),indice=Math.max(0,Math.min(utiSemanaIndice,Math.ceil(celulas.length/7)-1));
+ const celulas=utiMontarCelulas(),totalSemanas=Math.ceil(celulas.length/7);
+ const indice=Number.isInteger(utiSemanaIndice)?Math.max(0,Math.min(utiSemanaIndice,totalSemanas-1)):0;
  const inicio=celulas[indice*7]?.data;if(!inicio)return;
  const partes=inicio.split('-'),data=new Date(Number(partes[0]),Number(partes[1])-1,Number(partes[2])+delta*7);
  utiAno=data.getFullYear();utiMes=data.getMonth();
- const alvo=utiDataISO(data),novas=utiMontarCelulas();
- utiSemanaIndice=Math.max(0,novas.findIndex(c=>c.data===alvo)/7);
+ const alvo=utiDataISO(data),novas=utiMontarCelulas(),indiceAlvo=novas.findIndex(c=>c.data===alvo);
+ utiSemanaIndice=indiceAlvo>=0?Math.floor(indiceAlvo/7):0;
  utiPrepararAnimacaoNavegacao(delta);utiRenderizar();
 }
-function utiIrHoje(){const d=new Date();utiAno=d.getFullYear();utiMes=d.getMonth();utiSemanaIndice=Math.floor((d.getDate()-1+(new Date(d.getFullYear(),d.getMonth(),1).getDay()+6)%7)/7);utiRenderizar();}
+function utiIrHoje(){
+ const d=new Date();utiAno=d.getFullYear();utiMes=d.getMonth();
+ const primeiro=new Date(utiAno,utiMes,1),offset=primeiro.getDay();
+ utiSemanaIndice=Math.floor((d.getDate()-1+offset)/7);
+ utiRenderizar();
+}
 function utiAbrirDia(data){
  const regs=utiRegistros.filter(r=>String(r.data_prevista).slice(0,10)===String(data)),partes=String(data).split('-');
  const titulo=document.getElementById('utiModalTitulo'),sub=document.getElementById('utiDrawerSubtitulo'),conteudo=document.getElementById('utiModalConteudo');if(!conteudo)return;
