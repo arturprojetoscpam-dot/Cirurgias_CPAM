@@ -43,7 +43,7 @@
         window.cpamApacGetProfile=()=>perfilAtual;
         const itensPorPagina=15;
         let acessoGastroAtual=false, profissionalGastroAtual=null, gastroAtendimentosCache=[], gastroProfissionaisCache=[], gastroLaudosAgendaCache={}, gastroPacienteSelecionado=null, gastroUsuariosCache=[], gastroVinculosCache=[], gastroDocumentosCache=[], gastroMedicosRegulacaoCache=null, gastroPacientesPesquisaCache=[], gastroPaginaPesquisa=1;
-        const ROTULOS_PERFIL={administrador:'Administrador',coordenacao:'Coordenação',cadastro:'Cadastro',consulta:'Consulta',regulacao:'Regulação',bloco:'Bloco Cirúrgico'};
+        const ROTULOS_PERFIL={administrador:'Administrador',odontologista:'Odontologista',coordenacao:'Coordenação',cadastro:'Cadastro',consulta:'Consulta',regulacao:'Regulação',bloco:'Bloco Cirúrgico'};
 
 
         // Controlador isolado da tela de carregamento. Sem polling e sem interferir nas tarefas.
