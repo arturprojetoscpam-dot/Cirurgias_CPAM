@@ -1622,3 +1622,15 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Em registros finalizado, manter a ficha somente para consulta e preservar a impressão; não reabilitar edição no carregamento do iframe.
 - Toda nova melhoria deve ser isolada em odontologia.js, odontologia.css, ficha-de-avaliacao-odontologica.html e odontologia-form.css, atualizando as versões de cache coordenadamente no carregador clínico.
 - Antes de declarar concluído: testar abertura da lista, ausência de registros, criação de nova avaliação, salvar rascunho, sair e reabrir rascunho, cancelar, imprimir registro existente, responsividade em celular/desktop e retorno ao prontuário. Verificar também que avaliações finalizadas permanecem somente leitura.
+
+
+## Odontologia — autoria, profissional e idade na avaliação (28/12/2026)
+- Criar e editar avaliações odontológicas somente para perfis efetivos administrador ou odontologista. A consulta e a impressão do histórico continuam disponíveis aos demais perfis autorizados pela política de leitura.
+- A restrição não pode depender apenas de ocultar botões: RLS de INSERT/UPDATE deve exigir administrador ou odontologista; a validação deve permanecer no banco.
+- O profissional responsável deve ser selecionado do cadastro public.profissionais, filtrado por ativo=true e CBO 223288 (cirurgião-dentista). Não aceitar nome digitado livremente.
+- Se o usuário odontologista estiver vinculado a um registro de profissional por user_profiles.profissional_id, pré-selecionar esse profissional ao criar avaliação. Administrador pode selecionar outro dentista ativo.
+- Validar no banco que o ID do profissional informado no JSON da avaliação existe, está ativo e tem CBO 223288; preencher profissional_nome e profissional_registro a partir do cadastro oficial.
+- Idade é calculada em anos completos na data da avaliação (data_documento/data), usando data_nascimento do paciente e considerando se o aniversário já ocorreu naquele ano. Recalcular quando a data da avaliação mudar. Não usar a idade atual do dia de hoje.
+- Na impressão, a identificação do paciente deve aparecer uma única vez. O cartão principal contém nome, prontuário, data, horário e idade na data da avaliação; remover esses mesmos campos da seção de identificação repetida no corpo.
+- Preservar a possibilidade de imprimir avaliações já salvas por perfis somente de leitura; não tentar salvar alterações não autorizadas como etapa da impressão.
+- Perfil odontologista deve existir no cadastro administrativo e ser exibido corretamente na identificação do usuário. Ao associar o usuário ao profissional, usar o vínculo já existente user_profiles.profissional_id; não criar associação paralela.
