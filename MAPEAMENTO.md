@@ -2634,3 +2634,11 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - As seções seguintes (“2. Equipe Cirúrgica” e “3. Parâmetros e Indicadores Clínicos”) mantêm 44 px de afastamento do conteúdo anterior e passam a ter 16 px de respiro interno após a divisória antes do título.
 - Preservado o espaçamento entre título e campos, entre campos, labels e controles. Nenhum conteúdo, campo, ordem, validação, evento, dado ou regra de negócio foi alterado.
 - Arquivos: `styles/cirurgia-form-spacing.css`, `index.html` (versão de cache) e este mapeamento.
+
+
+## 2026-12-28 — Correção da hierarquia vertical dos títulos do registro cirúrgico
+- Ajuste após feedback: o título estava visualmente próximo do conteúdo anterior e distante dos campos que introduz.
+- Aumentada a distância superior dos grupos para 52 px.
+- Removida a margem inferior adicional do cabeçalho da seção; padding inferior reduzido para 4 px e intervalo explícito entre título e conteúdo definido em 8 px. Isso evita a soma de margens com a classe Tailwind `space-y-4` presente no HTML.
+- Aplicado ao formulário único usado tanto em novo registro quanto em edição.
+- Mantidos campos, textos, sequência, validações, handlers e regras de negócio.
