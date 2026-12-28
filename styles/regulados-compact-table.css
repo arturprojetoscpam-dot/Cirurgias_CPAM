@@ -101,3 +101,25 @@
 @media(prefers-reduced-motion:reduce){
   #secPacientesRegulados .regulados-view-switch button{transition:none}
 }
+
+/* Refinamento experimental: WhatsApp junto ao paciente e ações em camada flutuante. */
+#secPacientesRegulados .regulados-compact-patient{min-width:245px}
+#secPacientesRegulados .regulados-compact-patient-line{display:flex;align-items:center;gap:8px;min-width:0}
+#secPacientesRegulados .regulados-compact-patient-line>button:first-child{min-width:0;flex:1 1 auto}
+#secPacientesRegulados .regulados-compact-patient-line .regulados-compact-whatsapp{flex:0 0 30px;width:30px}
+#secPacientesRegulados .regulados-compact-patient-line .regulados-compact-whatsapp button{width:29px;height:29px;border-radius:8px}
+#secPacientesRegulados .regulados-compact-actions{position:static}
+#secPacientesRegulados .regulados-compact-actions>summary{min-width:82px;min-height:34px;border-radius:8px;background:#f7faf8;font-size:10px}
+.regulados-compact-floating-panel{position:fixed!important;z-index:10080!important;display:block!important;min-width:230px!important;max-width:min(280px,calc(100vw - 20px))!important;max-height:min(340px,calc(100vh - 20px))!important;overflow:auto!important;padding:7px!important;border:1px solid #d5e2d9!important;border-radius:11px!important;background:#fff!important;box-shadow:0 14px 36px rgba(15,45,33,.24)!important}
+.regulados-compact-floating-panel .regulados-menu-action{display:flex!important;align-items:center!important;gap:9px!important;width:100%!important;min-height:38px!important;padding:8px 10px!important;border-radius:7px!important;background:#fff!important;color:#34483b!important;font-size:11px!important;font-weight:700!important;text-align:left!important}
+.regulados-compact-floating-panel .regulados-menu-action:hover{background:#eff6f1!important;color:#174a35!important}
+#secPacientesRegulados .regulados-card{border-radius:12px!important;box-shadow:0 1px 4px rgba(15,45,33,.06)!important}
+#secPacientesRegulados .regulados-card>.space-y-3{gap:9px!important;padding:11px 13px!important}
+#secPacientesRegulados .regulados-card .grid.grid-cols-3.rounded-lg{padding:9px 11px!important;gap:8px!important}
+#secPacientesRegulados .regulados-card .grid.grid-cols-3.rounded-lg strong{font-size:12px!important;line-height:1.25!important}
+#secPacientesRegulados .regulados-card .regulados-nome-paciente{font-size:14px!important;line-height:1.25!important}
+#secPacientesRegulados .regulados-card .regulados-card-actions{gap:7px!important}
+@media(max-width:760px){
+ #secPacientesRegulados .regulados-compact-patient{min-width:225px}
+ #secPacientesRegulados .regulados-card>.space-y-3{padding:10px!important}
+}
