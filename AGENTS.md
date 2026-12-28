@@ -1608,3 +1608,17 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - A existência de CSS, HTML ou funções legadas relacionadas a esses identificadores não significa que a funcionalidade esteja ativa.
 - Não reativar nem remover definitivamente código, rotas, dados ou dependências associados sem solicitação expressa. Uma eventual limpeza técnica exige primeiro mapear referências e dependências e apresentar o impacto.
 - Esta regra se limita aos identificadores legados citados. **Não se aplica à agenda/regulação ativa nem às demais telas atuais de programação cirúrgica.**
+
+
+## Odontologia — organização da lista, rascunhos e impressão (28/12/2026)
+- Ao abrir Odontologia a partir do prontuário de um paciente, exibir primeiro a lista/tabela das avaliações odontológicas daquele paciente. Não abrir automaticamente uma ficha vazia.
+- A lista deve identificar data, profissional, situação e última atualização; manter as ações de abrir e imprimir por registro. A consulta permanece vinculada ao paciente_id do prontuário atual, sem transformar essa tela em uma listagem global de pacientes.
+- A ação Nova avaliação abre a ficha somente após clique explícito. Na área da ficha, manter acessíveis as ações Salvar rascunho, Imprimir e Cancelar.
+- Salvar rascunho grava o estado completo (state e otherState) na tabela cpam_avaliacoes_odontologicas, com status='rascunho', permitindo reabrir e continuar o preenchimento. Não criar tabela paralela nem armazenamento local alternativo.
+- Cancelar retorna à lista e descarta apenas alterações ainda não salvas; confirmar a saída para evitar perda acidental.
+- Impressão deve manter o documento A4, logos institucionais e campos clínicos existentes. A identificação do paciente deve ter hierarquia própria: título do documento, nome do paciente em destaque e, abaixo, prontuário/data/horário em campos compactos. Não usar grandes espaços entre rótulo e valor.
+- A identidade visual da Evolução Médica serve como referência de linguagem visual (cartão de paciente, hierarquia, tipografia, tons verdes discretos), mas não compartilhar DOM, estado, funções, CSS global ou regras de negócio entre os módulos.
+- Preservar integralmente o contrato de iframe/postMessage da Odontologia, as rotas atuais, as políticas RLS, os campos da ficha, o cálculo da escala e a consulta por paciente.
+- Em registros finalizado, manter a ficha somente para consulta e preservar a impressão; não reabilitar edição no carregamento do iframe.
+- Toda nova melhoria deve ser isolada em odontologia.js, odontologia.css, ficha-de-avaliacao-odontologica.html e odontologia-form.css, atualizando as versões de cache coordenadamente no carregador clínico.
+- Antes de declarar concluído: testar abertura da lista, ausência de registros, criação de nova avaliação, salvar rascunho, sair e reabrir rascunho, cancelar, imprimir registro existente, responsividade em celular/desktop e retorno ao prontuário. Verificar também que avaliações finalizadas permanecem somente leitura.
