@@ -2658,3 +2658,9 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 
 
 - **Ajuste final da transição inicial:** o cartão de confirmação já possuía margem inferior própria de 24px, que prevalecia sobre a margem da primeira seção. A margem inferior do cartão foi alinhada a 18px, para que a distância efetiva entre seu conteúdo e o primeiro título também fique em aproximadamente 31px, igual às transições entre as seções 1→2 e 2→3.
+
+
+- **Validação executada após a correção:** fixture com dados fictícios no Chromium, em 1440px (desktop) e 390px (mobile). As três transições — cartão de segurança→seção 1, seção 1→2 e seção 2→3 — mediram 31px até o título; título→primeiro grupo de campos mediu 12px; label→controle mediu 6px. Divisória superior calculada em 1px e borda inferior do cabeçalho em 0px. Build Tailwind concluído.
+- A fixture mobile continua indicando scrollWidth de 452px para viewport de 390px, igual ao comportamento anterior e associado à largura preexistente do campo CRM da equipe; não foi alterado por estar fora do escopo.
+- O projeto não declara scripts de lint ou testes automatizados; o único script disponível é build.
+- **Publicação:** os commits estão na branch main, mas a Vercel recusou uma nova criação de deployment por limite diário da API (100 deployments/dia). A implantação READY consultada ainda aponta para um commit anterior; portanto, esta correção ainda não está confirmada em produção. Requer nova tentativa de deploy após a janela de limite.
