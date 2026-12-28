@@ -1,16 +1,22 @@
 /* Espaçamento visual exclusivo do formulário de registro de cirurgia. */
 #secCadastroCirurgia #formModalCirurgia{
+  --cir-form-first-section-before:44px;
   --cir-form-section-before:44px;
   --cir-form-title-fields-gap:14px;
   --cir-form-field-gap:16px;
   --cir-form-label-input-gap:6px;
 }
 
-/* As seções 2 e 3 são novos grupos dentro do mesmo card: a divisória marca o início. */
+/* A primeira seção também precisa de distância do cartão de confirmação do paciente. */
+#secCadastroCirurgia #formModalCirurgia > section:first-of-type{
+  margin-top:var(--cir-form-first-section-before)!important;
+}
+
+/* As seções 2 e 3 começam como grupos independentes, afastados do conteúdo anterior. */
 #secCadastroCirurgia #formModalCirurgia > section + section{
   margin-top:var(--cir-form-section-before)!important;
   border-top:1px solid #e2e8f0;
-  padding-top:10px!important;
+  padding-top:16px!important;
 }
 
 /* O cabeçalho pertence ao grupo seguinte; o primeiro campo fica mais perto dele. */
@@ -41,6 +47,7 @@
 
 @media(max-width:700px){
   #secCadastroCirurgia #formModalCirurgia{
+    --cir-form-first-section-before:44px;
     --cir-form-section-before:44px;
     --cir-form-title-fields-gap:14px;
     --cir-form-field-gap:16px;
