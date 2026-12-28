@@ -270,7 +270,7 @@ async function cpamCarregarModulosClinicos(){
   }
   if(cpamModulosClinicosPromise)return cpamModulosClinicosPromise;
   cpamModulosClinicosPromise=(async()=>{
-    const estilos=['/evolucao-medica.css?v=20261201-4','/laudo-internacao.css?v=20261208-03','/laudo-apac.css?v=20261222-nome-paciente-1','/odontologia.css?v=20261228-odonto-workspace-2'];
+    const estilos=['/evolucao-medica.css?v=20261201-4','/laudo-internacao.css?v=20261208-03','/laudo-apac.css?v=20261222-nome-paciente-1','/odontologia.css?v=20261228-odonto-permissions-3'];
     await Promise.all(estilos.map(href=>new Promise((resolve,reject)=>{
       if(document.querySelector('link[data-cpam-modulo-style="'+href+'"]'))return resolve();
       const link=document.createElement('link');
@@ -287,7 +287,7 @@ async function cpamCarregarModulosClinicos(){
       '/laudo-apac.js?v=20261222-nome-paciente-1',
       '/receituario-medico.js?v=20261204-03',
       '/controle-biopsias.js?v=20261220-01',
-      '/odontologia.js?v=20261228-odonto-workspace-2'
+      '/odontologia.js?v=20261228-odonto-permissions-3'
     ];
     for(const src of scripts){
       if(window.__cpamScriptsClinicos&&window.__cpamScriptsClinicos[src])continue;
@@ -321,7 +321,7 @@ window.cpamCarregarModulosClinicos=cpamCarregarModulosClinicos;
             }
             carregandoPerfil=true;
             try{
-                const {data:perfil,error}=await supabaseClient.from('user_profiles').select('user_id,email,full_name,nickname,role,active').eq('user_id',usuario.id).maybeSingle();
+                const {data:perfil,error}=await supabaseClient.from('user_profiles').select('user_id,email,full_name,nickname,role,active,profissional_id').eq('user_id',usuario.id).maybeSingle();
                 if(error)throw error;
                 if(!perfil)throw new Error('Seu cadastro de acesso existe, mas o perfil ainda não foi criado. Solicite ao administrador a sincronização do seu usuário.');
                 if(!perfil.nickname&&(usuario.app_metadata?.provider==='google'||usuario.identities?.some(function(identidade){return identidade.provider==='google';}))){mostrarConfiguracaoNicknameGoogle(usuario);return;}
