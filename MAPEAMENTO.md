@@ -2707,3 +2707,13 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Build Tailwind executado com sucesso após a primeira versão da alteração; será repetido após o último ajuste de especificidade. A fixture verifica geometria e CSS, não executa salvamento nem substitui teste funcional autenticado.
 
 - **Validação final após o ajuste mobile:** `npm run build` e `git diff --check` concluídos com sucesso no commit atual. Chromium confirmou as linhas horizontais em 1440px e 1024px, uma coluna em 700px e 390px e ausência de overflow horizontal em todos os quatro tamanhos. O aviso Browserslist sobre `caniuse-lite` desatualizado é não bloqueante.
+
+
+## 2026-12-28 — Aproximação dos rótulos aos campos no registro/edição de cirurgia
+
+- **Solicitação:** reduzir o espaço visual entre cada título/rótulo e sua respectiva caixa de entrada, conforme imagem enviada pelo usuário.
+- **Causa identificada:** a variável `--cir-form-label-input-gap` em `styles/cirurgia-form-spacing.css` estava definida em 6px tanto na regra principal quanto no breakpoint mobile. Esse valor controlava diretamente a margem inferior de `.label-cirurgia`.
+- **Alteração:** reduzida a distância de 6px para 3px nos dois pontos (desktop e mobile). A mudança é exclusivamente visual e limitada a `#secCadastroCirurgia #formModalCirurgia`, formulário compartilhado por registro e edição.
+- **Arquivos alterados:** `styles/cirurgia-form-spacing.css` e `index.html` (somente versão de cache da folha, de `sections-v7` para `label-gap-v8`). Este registro documenta a decisão.
+- **Preservação:** mantidos os 16px entre campos/linhas, os intervalos entre seções e títulos, a estrutura de grade, tamanhos dos controles, textos, IDs, validações, handlers, dados e regras de negócio. Nenhum CSS global ou outro módulo foi alterado.
+- **Validação:** conferida a alteração no CSS e a referência versionada no HTML. Não foi executado build nem inspeção visual autenticada nesta alteração; a conferência final em celular e desktop permanece pendente. Não declarar o ajuste visual como validado em produção até verificar o deployment e a tela real.
