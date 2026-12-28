@@ -2674,3 +2674,8 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - **Escopo:** somente visão mensal em desktop (>=1024px) e impressão da visão mensal. A visão semanal e os estilos mobile não foram redesenhados. Não foram alterados dados, permissões ou regras de negócio.
 - **Arquivos:** styles/gestao-uti-calendar.css, assets/app-main.20261216.v6.js, index.html (cache CSS) e este mapeamento. AGENTS.md foi consultado e suas regras de isolamento e validação foram seguidas.
 - **Validação pendente:** build, teste visual desktop em dezembro de 2026 com registros fictícios nos dias 21–25 e 28–30, teste do botão +N ver todos, conferência de totais e prévia A4.
+
+
+- **Validação concluída com fixture fictícia:** build Tailwind aprovado. Chromium desktop 1440×900 confirmou 6 linhas naturais (104–120px), rolagem vertical interna (547px disponíveis / 704px de conteúdo) e rodapé informativo visível. Nos dias 21, 22, 23, 24, 25, 28, 29 e 30, os contadores 4, 3, 5, 4, 3, 6, 4 e 5 corresponderam exatamente ao número de chips mantidos no DOM; dois nomes ficaram visíveis e o excedente foi apresentado como +N ver todos.
+- **Impressão:** emulação print no Chromium confirmou que todos os chips de cada dia ficam visíveis e sem overflow; foi definida página nomeada A4 paisagem, aplicada exclusivamente quando a Gestão de UTI está sendo impressa. A inspeção foi feita por emulação de mídia de impressão; a prévia física da impressora não foi executada.
+- **Interação +N:** o botão existente continua chamando utiAbrirDia(data), que abre o painel de programação completa daquele dia; nenhuma nova regra de negócio ou consulta foi introduzida.
