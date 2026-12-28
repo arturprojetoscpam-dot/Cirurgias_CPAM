@@ -1117,3 +1117,24 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
     overflow:visible!important;
   }
 }
+
+
+/* Visão semanal: uma única linha precisa ter altura própria. No layout de tela cheia,
+   a regra herdada da grade mensal deixava a linha semanal sem altura calculada. */
+#appShell #secUTI #utiCalendario.uti-week-view .uti-calendar-days{
+  display:grid!important;
+  flex:0 0 auto!important;
+  grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  grid-template-rows:minmax(180px,auto)!important;
+  grid-auto-rows:minmax(180px,auto)!important;
+  min-height:180px!important;
+  height:auto!important;
+  align-content:start!important;
+  overflow:visible!important;
+}
+#appShell #secUTI #utiCalendario.uti-week-view .uti-day-card{
+  min-height:180px!important;
+  height:auto!important;
+  align-self:stretch!important;
+  overflow:visible!important;
+}
