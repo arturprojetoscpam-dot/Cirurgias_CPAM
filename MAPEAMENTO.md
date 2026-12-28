@@ -2879,3 +2879,12 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Escopo:** somente a visualização compacta da Regulação; filtros, paginação, dados, permissões e ações de negócio preservados.
 - **Arquivos:** `index.html`, `styles/regulados-compact-table.css` e este mapeamento.
 - **Validação pendente:** teste autenticado em desktop/mobile, zoom 200%, navegação por Tab/Shift+Tab, Escape, leitor de tela e menu com um único resultado. Não declarar acessibilidade certificada sem esses testes.
+
+
+## Regulação de Cirurgias — agrupamento da coluna de agendamento (28/12/2026)
+- Na tabela compacta experimental, data, turno e procedimento passam a ocupar uma única coluna, com a data em destaque e turno/procedimento na linha secundária.
+- O local permanece como informação complementar na mesma célula, em uma terceira linha discreta.
+- A coluna independente de procedimento e a coluna independente de data/turno/local foram removidas; médico, paciente/prontuário, situação, WhatsApp e ações permanecem separados.
+- Arquivos: `index.html` (renderização/cabeçalho) e `styles/regulados-compact-table.css` (estilo local da nova célula).
+- Escopo: somente a visualização compacta; sem alteração de dados, regras de negócio, permissões ou ações.
+- Validação visual em desktop/mobile pendente após publicação.
