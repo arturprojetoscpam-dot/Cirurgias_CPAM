@@ -4,7 +4,7 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY") ?? Deno.env.get("SUPABASE_PUBLISHABLE_KEY") ?? "";
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Deno.env.get("SUPABASE_SECRET_KEY") ?? "";
 const APP_URL = "https://cirurgiascpam.vercel.app";
-const ALLOWED_ROLES = new Set(["administrador", "coordenacao", "cadastro", "consulta", "regulacao", "bloco"]);
+const ALLOWED_ROLES = new Set(["administrador", "odontologista", "coordenacao", "cadastro", "consulta", "regulacao", "bloco"]);
 const TOKEN_TTL_HOURS = 24;
 
 function normalize(value: unknown) { return String(value ?? "").trim().replace(/\s+/g, " "); }
