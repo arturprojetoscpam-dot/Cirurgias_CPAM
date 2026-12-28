@@ -42,7 +42,7 @@ function mostrarFormulario(titulo){
 function prepararFrame(){
  const host=document.getElementById('cpamOdontoFrameHost');if(!host)return;
  if(document.getElementById('cpamOdontoFrame'))return;
- host.innerHTML='<iframe id="cpamOdontoFrame" title="Ficha de avaliação odontológica" src="/ficha-de-avaliacao-odontologica.html?embedded=1&v=20261228-odonto-workspace-2"></iframe>';
+ host.innerHTML='<iframe id="cpamOdontoFrame" title="Ficha de avaliação odontológica" src="/ficha-de-avaliacao-odontologica.html?embedded=1&v=20261228-odonto-permissions-3"></iframe>';
  frame=document.getElementById('cpamOdontoFrame');frameReady=false;contextoPendente=null;
  alvoHandler();
 }
@@ -138,7 +138,7 @@ async function abrirImpressao(paciente,recordId){
  if(root.parentElement!==document.body)document.body.appendChild(root);root.className='cpam-odonto-print-route';root.classList.remove('hidden');
  const r=await supabaseClient.from(TABLE).select('*').eq('id',recordId).eq('paciente_id',paciente.id).single();
  if(location.pathname!==rotaEsperada||!rotaEsperada.includes('/odontologia/imprimir/'))return;if(r.error)throw r.error;registroAtual=r.data;
- root.innerHTML='<iframe id="cpamOdontoPrintFrame" title="Impressão da avaliação odontológica" src="/ficha-de-avaliacao-odontologica.html?embedded=1&print=1&v=20261228-odonto-workspace-2"></iframe>';
+ root.innerHTML='<iframe id="cpamOdontoPrintFrame" title="Impressão da avaliação odontológica" src="/ficha-de-avaliacao-odontologica.html?embedded=1&print=1&v=20261228-odonto-permissions-3"></iframe>';
  frame=document.getElementById('cpamOdontoPrintFrame');frameReady=false;contextoPendente=null;alvoHandler();
 }
 function abrir(paciente,recordId,printMode){
