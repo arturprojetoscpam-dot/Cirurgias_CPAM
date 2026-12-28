@@ -2803,3 +2803,12 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Preservação:** favicon, logos de impressão, tela de login, menu lateral, navegação, demais módulos e regras de negócio não foram alterados.
 - **Arquivos alterados:** `index.html` e este `MAPEAMENTO.md`. Nenhuma regra permanente nova foi adicionada ao `AGENTS.md`.
 - **Validação:** confirmado no GitHub que `LOGO-CIRURGIA-CPAM.webp` existe na raiz e contém a marca horizontal com letras brancas. Alteração registrada diretamente na branch `main`. Build e inspeção visual autenticada ainda não foram executados nesta etapa; confirmar o deployment READY e conferir topbar em desktop/mobile. O WhatsApp pode manter a miniatura antiga em cache por algum tempo, mesmo após a publicação.
+
+
+## 2026-12-28 — Restauração da logo original da topbar
+
+- **Solicitação:** a nova marca horizontal não ficou adequada na topbar; restaurar exatamente a imagem anterior.
+- **Topbar:** restaurado o arquivo `/logo-cpam.png` e removido o CSS específico criado para a tentativa anterior. Assim, voltam a valer os estilos e dimensões originais já existentes no projeto.
+- **Compartilhamento:** mantidos os metadados Open Graph com `LOGO-CIRURGIA-CPAM.webp`; a alteração da prévia de WhatsApp não foi desfeita.
+- **Escopo:** nenhuma alteração no menu, login, impressão ou módulos.
+- **Arquivo alterado nesta correção:** `index.html`. Commit direto na branch `main`; aguardar o deployment de produção ficar READY e conferir visualmente a topbar.
