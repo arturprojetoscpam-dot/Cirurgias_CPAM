@@ -841,7 +841,7 @@ function aplicarContexto(msg){
       profissionalSelect.innerHTML='<option value="">Selecione um(a) cirurgião(ã)-dentista</option>'+listaProf.map(function(p){return '<option value="'+esc(p.id)+'" data-nome="'+esc(p.nome)+'">'+esc(p.nome)+(p.crm?' · CRO '+esc(p.crm):'')+'</option>';}).join("");
       if(state.profissional_id&&listaProf.some(function(p){return p.id===state.profissional_id;}))profissionalSelect.value=state.profissional_id;
       else if(state.profissional){var match=listaProf.find(function(p){return p.nome===state.profissional;});if(match){state.profissional_id=match.id;profissionalSelect.value=match.id;}}
-      var selected=profissionalSelect.selectedOptions[0];if(selected&&selected.value)state.profissional=selected.dataset.nome||selected.textContent.split(" · ")[0];
+      var selected=profissionalSelect.selectedOptions[0];if(selected&&selected.value)state.profissional=selected.dataset.nome||selected.textContent.split(" · ")[0];else if(state.profissional){var legado=document.createElement("option");legado.value=state.profissional_id||"registro-anterior";legado.textContent=state.profissional;legado.selected=true;profissionalSelect.appendChild(legado);}
     }
     var idadeInput=$("in-idade");if(idadeInput)idadeInput.readOnly=true;
     var dataInput=$("in-data");if(dataInput&&!dataInput.dataset.ageBound){dataInput.addEventListener("change",function(){state.data=dataInput.value;atualizarIdadeOdonto();});dataInput.dataset.ageBound="1";}
