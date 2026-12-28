@@ -651,14 +651,19 @@ function sheetHtml(){
       '<div class="logo-slot right"><img src="' + assetBase + '/SESPB.png" alt="Logo Secretaria de Estado da Saúde da Paraíba" class="print-logo" onerror="this.style.display=\'none\'"></div>' +
     '</header>' +
     '<section class="print-document-heading">' +
-      '<div class="print-heading-row">' +
-        '<div class="print-heading-copy">' +
-          '<h1>FICHA DE AVALIAÇÃO ODONTOLÓGICA</h1>' +
-          '<p>' + (state.paciente ? 'Paciente: ' + esc(state.paciente) : 'Paciente pediátrico') +
-          (state.prontuario ? ' · Prontuário: ' + esc(state.prontuario) : '') +
-          (state.data ? ' · ' + esc(fmtDate(state.data)) : '') +
-          (state.hora ? ' às ' + esc(state.hora) : '') + '</p>' +
-        '</div>' +
+      '<div class="print-heading-row"><div class="print-heading-copy">' +
+        '<h1>FICHA DE AVALIAÇÃO ODONTOLÓGICA</h1>' +
+      '</div></div>' +
+    '</section>' +
+    '<section class="print-patient-card">' +
+      '<div class="print-patient-top"><div>' +
+        '<span class="print-patient-kicker">IDENTIFICAÇÃO DO PACIENTE</span>' +
+        '<h2 class="print-patient-name">' + (state.paciente ? esc(state.paciente) : 'Paciente pediátrico') + '</h2>' +
+      '</div></div>' +
+      '<div class="print-patient-grid">' +
+        (state.prontuario ? '<div class="print-patient-field principal"><span>Prontuário</span><strong>' + esc(state.prontuario) + '</strong></div>' : '') +
+        (state.data ? '<div class="print-patient-field"><span>Data da avaliação</span><strong>' + esc(fmtDate(state.data)) + '</strong></div>' : '') +
+        (state.hora ? '<div class="print-patient-field"><span>Horário</span><strong>' + esc(state.hora) + '</strong></div>' : '') +
       '</div>' +
     '</section>';
   if (!data.length)
