@@ -2793,3 +2793,13 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Verificação sintática JavaScript concluída para odontologia.js, carregador principal e script inline da ficha.
 - Deployment de produção Vercel confirmado como READY (main, commit 7a71988). Edge Function cpam-admin-create-user confirmada ACTIVE, versão 7. Migrações aplicadas e políticas RLS consultadas no banco.
 - Teste funcional visual autenticado de lista, seleção automática/manual do profissional, idade na data e impressão ainda depende da conferência no navegador.
+
+
+## 2026-12-28 — Logo do compartilhamento e identidade da topbar
+
+- **Solicitação:** usar a imagem `LOGO-CIRURGIA-CPAM.webp` na prévia dos links compartilhados (WhatsApp/Open Graph) e exibir a marca Cirurgias CPAM na topbar com as letras brancas originais.
+- **Compartilhamento:** atualizados `og:image`, `og:image:type`, `og:image:alt` e `twitter:image` no `index.html` para apontar ao arquivo WebP existente na raiz do projeto. Título e descrição do compartilhamento foram preservados.
+- **Topbar:** o `src` de `.header-brand-logo` passa a usar `/LOGO-CIRURGIA-CPAM.webp`. Foi adicionada uma regra CSS estritamente limitada à imagem da topbar para remover o filtro de inversão anterior, preservar as cores/letras brancas do próprio arquivo e ajustar dimensões em desktop e mobile.
+- **Preservação:** favicon, logos de impressão, tela de login, menu lateral, navegação, demais módulos e regras de negócio não foram alterados.
+- **Arquivos alterados:** `index.html` e este `MAPEAMENTO.md`. Nenhuma regra permanente nova foi adicionada ao `AGENTS.md`.
+- **Validação:** confirmado no GitHub que `LOGO-CIRURGIA-CPAM.webp` existe na raiz e contém a marca horizontal com letras brancas. Alteração registrada diretamente na branch `main`. Build e inspeção visual autenticada ainda não foram executados nesta etapa; confirmar o deployment READY e conferir topbar em desktop/mobile. O WhatsApp pode manter a miniatura antiga em cache por algum tempo, mesmo após a publicação.
