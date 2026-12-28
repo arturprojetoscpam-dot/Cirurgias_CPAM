@@ -2717,3 +2717,43 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - **Arquivos alterados:** `styles/cirurgia-form-spacing.css` e `index.html` (somente versão de cache da folha, de `sections-v7` para `label-gap-v8`). Este registro documenta a decisão.
 - **Preservação:** mantidos os 16px entre campos/linhas, os intervalos entre seções e títulos, a estrutura de grade, tamanhos dos controles, textos, IDs, validações, handlers, dados e regras de negócio. Nenhum CSS global ou outro módulo foi alterado.
 - **Validação:** conferida a alteração no CSS e a referência versionada no HTML. Não foi executado build nem inspeção visual autenticada nesta alteração; a conferência final em celular e desktop permanece pendente. Não declarar o ajuste visual como validado em produção até verificar o deployment e a tela real.
+
+
+## 2026-12-28 — Odontologia: lista inicial, fluxo de avaliação e identificação impressa
+
+### Objetivo
+Transformar a Odontologia em uma área de prontuário com entrada organizada, seguindo a linguagem visual da Evolução Médica, sem acoplar os módulos.
+
+### Comportamento implementado
+- Ao abrir a rota de Odontologia do paciente, a primeira tela passa a ser uma tabela das avaliações já registradas para o paciente atual.
+- A tabela apresenta data da avaliação, profissional responsável, situação (rascunho/finalizada), última atualização e ações para abrir ou imprimir.
+- A ficha deixa de ser aberta automaticamente. O usuário escolhe Nova avaliação ou abre um registro existente.
+- Na área da ficha, uma barra de ações mantém Salvar rascunho, Imprimir e Cancelar disponíveis. Em celular, os botões reorganizam-se em grade.
+- Salvar rascunho persiste state e otherState na tabela existente cpam_avaliacoes_odontologicas, com status='rascunho'; o registro pode ser reaberto posteriormente.
+- Imprimir um rascunho salva o estado atual antes de abrir a rota de impressão. A impressão de registro finalizado permanece disponível sem liberar edição.
+- Cancelar pede confirmação e retorna à tabela, descartando somente as alterações que ainda não foram salvas.
+
+### Hierarquia visual e impressão
+- O cartão de identificação do paciente foi aproximado do padrão da Evolução Médica: filete verde discreto, nome em destaque e metadados em cartões compactos.
+- Na impressão, o título Ficha de Avaliação Odontológica aparece primeiro; abaixo, um cartão destaca o nome do paciente e apresenta prontuário, data da avaliação e horário em campos próprios.
+- Mantidos o cabeçalho institucional, logos, conteúdo clínico, escala, campos, assinatura e configuração A4.
+
+### Arquivos alterados
+- odontologia.js: lista inicial, navegação entre lista/ficha, abertura e impressão de registros, salvar rascunho e cancelar.
+- odontologia.css: tabela, estados vazios, toolbar de ações, identificação do paciente e responsividade.
+- ficha-de-avaliacao-odontologica.html: estrutura semântica da identificação na impressão.
+- odontologia-form.css: apresentação compacta e destacada dos dados do paciente na impressão; atualização da versão do CSS.
+- assets/app-main.20261216.v6.js: versões de cache dos recursos CSS/JS da Odontologia.
+- index.html: invalidação do cache do carregador clínico.
+- AGENTS.md: regras permanentes para preservar o fluxo, dados, permissões e protocolo.
+
+### Preservação e limites
+- A listagem é intencionalmente restrita ao paciente cujo prontuário está aberto; não é uma pesquisa global de avaliações de todos os pacientes.
+- Não foi criada tabela nem migração nova. Mantidos o schema, a RLS e a política de atualização somente de rascunhos.
+- Preservado o protocolo postMessage entre o módulo hospedeiro e o iframe, incluindo tipos de mensagem, validação de origem e janela.
+- Não alterados campos clínicos, critérios da escala, rotas de impressão ou outras telas.
+
+### Validação
+- Verificação sintática concluída para odontologia.js, assets/app-main.20261216.v6.js e o script inline de ficha-de-avaliacao-odontologica.html.
+- Conferidas as referências de cache do carregador, CSS, JS e ficha incorporada.
+- Testes visuais e funcionais autenticados no navegador (lista real, salvamento, reabertura, impressão e celular/desktop) ainda precisam ser realizados após o deployment. Não considerar a alteração validada em produção antes dessa conferência.
