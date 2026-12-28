@@ -854,3 +854,90 @@ body #appShell #secUTI .uti-month-summary.hidden{display:none!important}
 @media(max-width:380px){
   body #appShell #secUTI:not(.hidden) .uti-page-header{grid-template-rows:8px 22px auto!important}
 }
+
+
+/* Desktop — visão mensal com semanas naturais e nomes legíveis. O painel mantém
+   rolagem vertical própria para preservar o cabeçalho e o rodapé informativo. */
+@media (min-width:1024px){
+  #appShell #secUTI #utiCalendario.uti-month-view{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    overscroll-behavior:contain;
+  }
+  #appShell #secUTI #utiCalendario.uti-month-view>.uti-calendar-grid{
+    display:flex!important;
+    height:auto!important;
+    min-height:0!important;
+    flex:0 0 auto!important;
+    flex-direction:column!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-calendar-days{
+    display:grid!important;
+    flex:0 0 auto!important;
+    min-height:0!important;
+    grid-template-columns:repeat(7,minmax(0,1fr))!important;
+    grid-template-rows:none!important;
+    grid-auto-rows:minmax(104px,auto)!important;
+    align-content:start!important;
+    overflow:visible!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-day-card{
+    box-sizing:border-box!important;
+    min-height:104px!important;
+    height:auto!important;
+    overflow:visible!important;
+    align-self:stretch!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-patient-list{
+    display:flex!important;
+    flex:0 0 auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-patient-link:nth-child(n+3){
+    display:none!important;
+  }
+  #appShell #secUTI #utiCalendario.uti-month-view .uti-more-desktop{
+    display:inline-flex!important;
+  }
+}
+
+/* A impressão expõe todos os nomes que permanecem no DOM, sem o limite visual de 2. */
+@media print{
+  body:has(#secUTI:not(.hidden)) #secUTI #utiCalendario.uti-month-view{
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  body:has(#secUTI:not(.hidden)) #secUTI #utiCalendario.uti-month-view>.uti-calendar-grid{
+    height:auto!important;
+    overflow:visible!important;
+  }
+  body:has(#secUTI:not(.hidden)) #secUTI #utiCalendario.uti-month-view .uti-calendar-days{
+    display:grid!important;
+    grid-template-rows:none!important;
+    grid-auto-rows:minmax(104px,auto)!important;
+    overflow:visible!important;
+  }
+  body:has(#secUTI:not(.hidden)) #secUTI #utiCalendario.uti-month-view .uti-day-card,
+  body:has(#secUTI:not(.hidden)) #secUTI #utiCalendario.uti-month-view .uti-patient-list{
+    height:auto!important;
+    max-height:none!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  body:has(#secUTI:not(.hidden)) #secUTI #utiCalendario.uti-month-view .uti-patient-link{
+    display:flex!important;
+    height:20px!important;
+    min-height:20px!important;
+    flex:0 0 20px!important;
+    break-inside:avoid!important;
+    page-break-inside:avoid!important;
+  }
+  body:has(#secUTI:not(.hidden)) #secUTI #utiCalendario.uti-month-view .uti-more-desktop,
+  body:has(#secUTI:not(.hidden)) #secUTI #utiCalendario.uti-month-view .uti-more-mobile{
+    display:none!important;
+  }
+}
