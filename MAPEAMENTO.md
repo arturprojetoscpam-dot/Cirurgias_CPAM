@@ -2823,3 +2823,14 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Dados:** cada cartão continua filtrando os registros pela data ISO exata; não foram alterados consultas, dados, permissões, regras de reagendamento, inclusão de pacientes ou drag-and-drop.
 - **Arquivos:** `assets/app-main.20261216.v6.js` (cálculo e navegação), `index.html` (invalidação do cache do JS) e este mapeamento.
 - **Validação pendente:** conferir no navegador autenticado a visão semanal em desktop e celular, navegação entre semanas, pacientes em domingo e sábado e a alternância mensal/semanal. Não declarar teste visual concluído apenas pelo commit.
+
+
+## 2026-12-28 — Gestão de UTI: semana por intervalo próprio e movimentação somente para datas futuras
+
+- **Correção da visão semanal:** a tentativa anterior ainda dependia do índice de uma semana dentro da grade mensal. A visão semanal passa a montar diretamente sete datas consecutivas a partir do domingo de referência, sem depender da posição da semana dentro do mês. Isso evita perder dias ao atravessar a virada do mês e mantém DOM–SÁB.
+- **Navegação:** o domingo de início é mantido como referência ISO; avançar/voltar soma ou subtrai sete dias. O título mostra o intervalo completo e os sete cartões são renderizados independentemente do mês exibido.
+- **Arrastar e soltar:** tanto cirurgias quanto pacientes avulsos aceitam nova data somente posterior à data local de hoje. É permitido mover para uma data anterior à atualmente programada, desde que continue sendo futura. Hoje e datas passadas são bloqueadas no drop, no campo de confirmação e na RPC de pacientes avulsos.
+- **Banco:** criada e aplicada a migração `20261228190000_uti_mover_avulso_somente_data_futura.sql`, que altera a validação da RPC `uti_mover_paciente_avulso` para rejeitar `p_nova_data <= hoje`. A RPC de cirurgia já possuía essa regra e foi preservada.
+- **Preservação:** não foram alterados dados existentes, consultas de carregamento, permissões, histórico de movimentações, vínculo com o Bloco, nem a trava que impede reagendar cirurgia após resposta do Bloco. A inclusão inicial de paciente avulso continua aceitando hoje; a regra estrita aplica-se à movimentação por arraste.
+- **Arquivos:** `assets/app-main.20261216.v6.js`, `index.html`, nova migração SQL, `AGENTS.md` e este mapeamento.
+- **Validação:** migração aplicada com sucesso no projeto Supabase `banco_cirurgias`. A validação final da renderização semanal e do fluxo de arraste depende do deployment READY e de teste autenticado em desktop e celular; não declarar a visão semanal visualmente resolvida antes dessa conferência.
