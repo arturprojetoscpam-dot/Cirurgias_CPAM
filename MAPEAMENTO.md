@@ -2888,3 +2888,13 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Arquivos: `index.html` (renderização/cabeçalho) e `styles/regulados-compact-table.css` (estilo local da nova célula).
 - Escopo: somente a visualização compacta; sem alteração de dados, regras de negócio, permissões ou ações.
 - Validação visual em desktop/mobile pendente após publicação.
+
+
+## Regulação de Cirurgias — densidade da tabela compacta para desktop (28/12/2026)
+- A tabela passa a ocupar 100% da largura disponível em desktop, com layout fixo e larguras proporcionais por coluna; removida a largura mínima forçada de 1.120 px nesse contexto.
+- Reduzidos padding das células, altura visual das linhas, tamanho dos cabeçalhos e espaçamentos internos.
+- Nome do paciente pode ocupar até duas linhas; prontuário, agendamento e médico podem quebrar linha sem aumentar a largura da tabela.
+- Situação e botão Ações tiveram dimensões ajustadas para a grade compacta.
+- Em telas estreitas (até 760 px), permanece a rolagem horizontal e a largura mínima para preservar legibilidade e acesso a todas as ações.
+- Somente CSS da tabela compacta foi alterado; dados, colunas, filtros, paginação e handlers permanecem iguais.
+- Arquivo alterado: `styles/regulados-compact-table.css`; validação visual em resoluções reais permanece pendente após deploy.
