@@ -92,3 +92,93 @@
   #secOdontologia .cpam-odonto-brand h1{font-size:20px}
   #secOdontologia .cpam-odonto-patient{gap:8px;margin:9px 0}
 }
+
+
+/* Odontologia — área inicial em lista, com ficha aberta somente por ação do usuário. */
+#secOdontologia .cpam-odonto-patient-card{
+  position:relative;overflow:hidden;margin:12px 0 16px;padding:16px 18px;
+  border:1px solid #d4e5d9;border-radius:16px;
+  background:linear-gradient(125deg,#f0f7f2 0%,#fff 62%);
+  box-shadow:0 4px 14px rgba(18,60,50,.045);
+}
+#secOdontologia .cpam-odonto-patient-card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:#28704e}
+#secOdontologia .cpam-odonto-patient-top{display:flex;align-items:center;gap:12px;min-width:0}
+#secOdontologia .cpam-odonto-patient-top>div{min-width:0;flex:1}
+#secOdontologia .cpam-odonto-patient-kicker,#secOdontologia .cpam-odonto-kicker{
+  display:block;color:#668071;font-size:9px;font-weight:850;letter-spacing:.13em
+}
+#secOdontologia .cpam-odonto-patient-name{
+  margin:3px 0 0;overflow-wrap:anywhere;color:#173b2b;font-size:20px;
+  font-weight:850;line-height:1.25;letter-spacing:-.025em
+}
+#secOdontologia .cpam-odonto-patient-badge{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid #cfe3d4;
+  border-radius:999px;background:#fff;padding:6px 9px;color:#326247;font-size:9px;font-weight:800
+}
+#secOdontologia .cpam-odonto-patient-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+#secOdontologia .cpam-odonto-patient-field{min-width:0;border:1px solid #e2ebe4;border-radius:9px;background:rgba(255,255,255,.86);padding:8px 10px}
+#secOdontologia .cpam-odonto-patient-field span{display:block;color:#718076;font-size:9px;font-weight:800;letter-spacing:.045em;text-transform:uppercase}
+#secOdontologia .cpam-odonto-patient-field strong{display:block;margin-top:4px;overflow-wrap:anywhere;color:#2d4435;font-size:12px;font-weight:750;line-height:1.35}
+#secOdontologia .cpam-odonto-patient-field.principal{background:#edf6ef;border-color:#d5e7d9}
+#secOdontologia .cpam-odonto-patient-field.principal strong{color:#174b30}
+#secOdontologia .cpam-odonto-list-card,#secOdontologia .cpam-odonto-form-workspace{
+  min-width:0;border:1px solid #dce8df;border-radius:14px;background:#fff;
+  box-shadow:0 2px 8px rgba(24,60,43,.04);overflow:hidden
+}
+#secOdontologia .cpam-odonto-list-heading,#secOdontologia .cpam-odonto-form-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 18px;border-bottom:1px solid #e5eee7;background:#fff
+}
+#secOdontologia .cpam-odonto-list-heading h2,#secOdontologia .cpam-odonto-form-toolbar h2{
+  margin:4px 0 0;color:#172b27;font-size:18px;font-weight:850;letter-spacing:-.02em
+}
+#secOdontologia .cpam-odonto-list-heading p,#secOdontologia .cpam-odonto-form-toolbar p{
+  margin:4px 0 0;color:#64756a;font-size:12px;line-height:1.5
+}
+#secOdontologia .cpam-odonto-count{flex:none;border:1px solid #dce8df;border-radius:9px;background:#f7faf8;padding:7px 10px;color:#456653;font-size:11px;font-weight:800}
+#secOdontologia .cpam-odonto-table-wrap{width:100%;overflow-x:auto}
+#secOdontologia .cpam-odonto-table{width:100%;border-collapse:collapse;text-align:left}
+#secOdontologia .cpam-odonto-table th{padding:11px 14px;background:#f5f9f6;color:#607568;font-size:9px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+#secOdontologia .cpam-odonto-table td{padding:12px 14px;border-top:1px solid #edf2ee;color:#304638;font-size:12px;vertical-align:middle}
+#secOdontologia .cpam-odonto-table td:first-child strong{color:#203d2d;font-weight:850}
+#secOdontologia .cpam-odonto-table-state{text-align:center!important;color:#64756a!important;padding:24px!important}
+#secOdontologia .cpam-odonto-status{display:inline-flex;align-items:center;border-radius:999px;padding:5px 9px;font-size:9px;font-weight:800}
+#secOdontologia .cpam-odonto-status.rascunho{background:#fff7e6;color:#946200;border:1px solid #f1d99c}
+#secOdontologia .cpam-odonto-status.finalizado{background:#e8f5ec;color:#23613b;border:1px solid #b9dec4}
+#secOdontologia .cpam-odonto-row-actions{display:flex;align-items:center;gap:6px}
+#secOdontologia .cpam-odonto-row-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:6px 11px;border:1px solid #cfe0d4;border-radius:8px;background:#edf6ef;color:#24563a;font-size:11px;font-weight:800}
+#secOdontologia .cpam-odonto-row-btn:hover{background:#e3f1e7}
+#secOdontologia .cpam-odonto-row-btn.secondary{width:34px;padding:6px;background:#fff;color:#52665a;border-color:#dce8df}
+#secOdontologia .cpam-odonto-empty{display:flex;min-height:150px;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:22px;text-align:center;color:#53645a}
+#secOdontologia .cpam-odonto-empty>i{font-size:24px;color:#8aa995}
+#secOdontologia .cpam-odonto-empty>strong{font-size:13px;color:#334b3b}
+#secOdontologia .cpam-odonto-empty>span{font-size:11px;color:#718076}
+#secOdontologia .cpam-odonto-form-toolbar{position:sticky;top:0;z-index:5;align-items:center}
+#secOdontologia .cpam-odonto-form-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+#secOdontologia .cpam-odonto-btn-cancel{background:#fff;color:#8a3a36;border-color:#e7c8c5}
+#secOdontologia .cpam-odonto-btn-cancel:hover{background:#fff6f5}
+#secOdontologia .cpam-odonto-form{border:0;border-radius:0;box-shadow:none}
+#secOdontologia .cpam-odonto-form iframe{height:calc(100vh - 260px);min-height:900px}
+#secOdontologia [hidden]{display:none!important}
+@media(max-width:900px){
+ #secOdontologia .cpam-odonto-form-toolbar{align-items:flex-start;flex-direction:column}
+ #secOdontologia .cpam-odonto-form-actions{justify-content:flex-start;width:100%}
+}
+@media(max-width:640px){
+ #secOdontologia .cpam-odonto-patient-card{padding:13px}
+ #secOdontologia .cpam-odonto-patient-name{font-size:17px}
+ #secOdontologia .cpam-odonto-patient-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #secOdontologia .cpam-odonto-patient-badge{display:none}
+ #secOdontologia .cpam-odonto-list-heading,#secOdontologia .cpam-odonto-form-toolbar{padding:13px;align-items:flex-start}
+ #secOdontologia .cpam-odonto-table thead{display:none}
+ #secOdontologia .cpam-odonto-table,#secOdontologia .cpam-odonto-table tbody,#secOdontologia .cpam-odonto-table tr,#secOdontologia .cpam-odonto-table td{display:block;width:100%}
+ #secOdontologia .cpam-odonto-table tr{padding:9px 12px;border-top:1px solid #edf2ee}
+ #secOdontologia .cpam-odonto-table td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:5px 0;border:0;text-align:right}
+ #secOdontologia .cpam-odonto-table td:before{content:attr(data-label);color:#718076;font-size:9px;font-weight:800;text-align:left}
+ #secOdontologia .cpam-odonto-table td:last-child{justify-content:flex-end}
+ #secOdontologia .cpam-odonto-table td:last-child:before{margin-right:auto}
+ #secOdontologia .cpam-odonto-form-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #secOdontologia .cpam-odonto-form-actions .cpam-odonto-btn{width:100%;min-height:42px}
+ #secOdontologia .cpam-odonto-form-actions #cpamOdontoCancelar{grid-column:1/-1}
+ #secOdontologia .cpam-odonto-form iframe{height:80vh;min-height:900px}
+}
