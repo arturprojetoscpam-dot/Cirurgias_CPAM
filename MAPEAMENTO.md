@@ -2681,3 +2681,14 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - **Interação +N:** o botão existente continua chamando utiAbrirDia(data), que abre o painel de programação completa daquele dia; nenhuma nova regra de negócio ou consulta foi introduzida.
 
 - **Publicação:** deployment de produção READY no commit `44b019c37f48b4c01f5b76f136c7ae9f9b7adc43`; CSS novo servido com HTTP 200 e bundle JavaScript confirmado no deployment.
+
+
+## 2026-12-28 — Isolamento e layout de rolagem da Gestão de UTI
+
+- Causa da exibição indevida em desktop: a regra `#appShell #secUTI` aplicava `display:flex!important` mesmo com a classe `hidden`; agora exige `#secUTI:not(.hidden)`, respeitando a navegação entre telas.
+- Classes auxiliares `.uti-mobile-summary`, `.uti-header-actions` e `.uti-more-mobile` foram limitadas à raiz `#appShell #secUTI`.
+- Removidos limites de altura/overflow que criavam rolagem vertical dentro do calendário; a página passa a rolar integralmente em desktop e mobile, com altura natural para as semanas.
+- `utiMesResumo` foi movido para fora do seletor, mantendo o mesmo ID para preservar atualização dinâmica. O card contém apenas o mês/ano; o resumo aparece logo abaixo como texto simples.
+- Indicadores desktop compactados com menor padding, altura mínima de 56px, tipografia e espaçamento menores. Valores e conteúdo permanecem inalterados.
+- Nenhuma regra de negócio, consulta, permissão ou dado foi alterado.
+- `npm run build` e `git diff --check` aprovados. Chromium em fixture isolada: desktop 1440×850 e mobile 390×500. A seção UTI começa oculta, abre quando ativada e volta a ficar oculta ao navegar; a rolagem vertical fica no documento, sem scroll vertical interno no calendário. Em desktop, os KPIs ficaram com 56px de altura mínima. A fixture não substitui teste autenticado com dados reais.
