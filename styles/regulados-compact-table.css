@@ -105,7 +105,7 @@
 /* Refinamento experimental: WhatsApp junto ao paciente e ações em camada flutuante. */
 #secPacientesRegulados .regulados-compact-patient{min-width:245px}
 #secPacientesRegulados .regulados-compact-patient-line{display:flex;align-items:center;gap:8px;min-width:0}
-#secPacientesRegulados .regulados-compact-patient-line>button:first-child{min-width:0;flex:1 1 auto}
+#secPacientesRegulados .regulados-compact-patient-line>button:first-child{display:block;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#173f32;font-size:11px;font-weight:900;text-align:left;text-transform:uppercase}
 #secPacientesRegulados .regulados-compact-patient-line .regulados-compact-whatsapp{flex:0 0 30px;width:30px}
 #secPacientesRegulados .regulados-compact-patient-line .regulados-compact-whatsapp button{width:29px;height:29px;border-radius:8px}
 #secPacientesRegulados .regulados-compact-actions{position:static}
