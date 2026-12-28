@@ -72,7 +72,7 @@ function alvoHandler(){
  mensagemHandler=async e=>{
   if(e.origin!==location.origin||e.source!==frame?.contentWindow||!e.data)return;
   if(e.data.type==='cpam-odontologia-ready'){
-   frameReady=true;const botaoSalvar=document.getElementById('cpamOdontoSalvar');if(botaoSalvar&&registroAtual?.status==='finalizado'){botaoSalvar.disabled=true;botaoSalvar.textContent='Avaliação finalizada';}else botaoSalvar?.removeAttribute('disabled');document.getElementById('cpamOdontoImprimir')?.removeAttribute('disabled');
+   frameReady=true;const botaoSalvar=document.getElementById('cpamOdontoSalvar');if(botaoSalvar&&(registroAtual?.status==='finalizado'||!podeCriar())){botaoSalvar.disabled=true;if(registroAtual?.status==='finalizado')botaoSalvar.textContent='Avaliação finalizada';}else botaoSalvar?.removeAttribute('disabled');document.getElementById('cpamOdontoImprimir')?.removeAttribute('disabled');
    if(contextoPendente){const pendente=contextoPendente;contextoPendente=null;frame.contentWindow.postMessage(pendente,location.origin);}
    else enviarContexto(registroAtual?.dados?.state||registroAtual?.dados||dadosIniciais(pacienteAtual),registroAtual?.dados?.otherState||{},modoImpressao);
   }
@@ -119,7 +119,7 @@ async function salvarAtual(){
 async function imprimirAtual(){
  const popup=window.open('about:blank','_blank');if(!popup){aviso('Permita a abertura de janelas para imprimir a avaliação.','error');return;}
  try{
-  if(!registroAtual||registroAtual.status!=='finalizado'){if(!podeCriar())throw new Error('Seu perfil não pode editar esta avaliação.');const salvo=await salvarAtual();if(!salvo){popup.close();return;}}
+  if(!registroAtual||registroAtual.status!=='finalizado'){if(podeCriar()){const salvo=await salvarAtual();if(!salvo){popup.close();return;}}else if(!registroAtual?.id){throw new Error('Não há avaliação salva para imprimir.');}}
   const url='/pacientes/id/'+encodeURIComponent(pacienteAtual.id)+'/odontologia/imprimir/'+encodeURIComponent(registroAtual.id);
   popup.opener=null;popup.location.href=url;
  }catch(e){try{popup.close();}catch(_){}aviso('Não foi possível preparar a impressão: '+(e.message||''),'error');}
