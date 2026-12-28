@@ -227,3 +227,30 @@
 @media(max-width:380px){
   #secPacientesRegulados .regulados-compact-table{min-width:990px}
 }
+
+
+/* Layout de duas colunas: agendamento à esquerda e cadastro completo à direita. */
+#secPacientesRegulados .regulados-compact-table{width:100%;min-width:0;table-layout:fixed}
+#secPacientesRegulados .regulados-compact-table th:first-child,
+#secPacientesRegulados .regulados-compact-table td:first-child{width:34%}
+#secPacientesRegulados .regulados-compact-table th:last-child,
+#secPacientesRegulados .regulados-compact-table td:last-child{width:66%}
+#secPacientesRegulados .regulados-compact-schedule{vertical-align:middle;padding:10px 12px!important}
+#secPacientesRegulados .regulados-compact-schedule>strong{font-size:12px;line-height:1.35;white-space:normal}
+#secPacientesRegulados .regulados-compact-schedule>small{font-size:10px;line-height:1.4;margin-top:5px}
+#secPacientesRegulados .regulados-compact-patient{padding:9px 12px!important;min-width:0}
+#secPacientesRegulados .regulados-compact-patient-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#secPacientesRegulados .regulados-patient-field-label{flex:0 0 100%;font-size:8px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#64746a}
+#secPacientesRegulados .regulados-compact-patient-line>button:first-of-type{font-size:11px;line-height:1.3;white-space:normal;display:block;max-width:none;flex:1 1 180px}
+#secPacientesRegulados .regulados-patient-details{display:flex;flex-wrap:wrap;column-gap:15px;row-gap:4px;margin-top:6px;font-size:9px;line-height:1.35;color:#44564a}
+#secPacientesRegulados .regulados-patient-details b{font-weight:800;color:#53645b}
+#secPacientesRegulados .regulados-patient-doctor{flex-basis:100%}
+#secPacientesRegulados .regulados-patient-controls{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:7px}
+#secPacientesRegulados .regulados-compact-actions>summary{min-height:28px}
+@media(max-width:760px){
+ #secPacientesRegulados .regulados-compact-table{min-width:760px}
+ #secPacientesRegulados .regulados-compact-table th:first-child,
+ #secPacientesRegulados .regulados-compact-table td:first-child{width:34%}
+ #secPacientesRegulados .regulados-compact-table th:last-child,
+ #secPacientesRegulados .regulados-compact-table td:last-child{width:66%}
+}
