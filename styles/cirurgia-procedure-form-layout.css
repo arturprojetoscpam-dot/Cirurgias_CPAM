@@ -25,7 +25,7 @@
     column-gap:0;
     row-gap:14px;
   }
-  #secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid > div{
+  #secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid > div[class*="cpam-cir-span-"]{
     grid-column:1 / -1;
   }
 }
