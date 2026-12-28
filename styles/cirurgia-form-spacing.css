@@ -1,6 +1,6 @@
 /* Agrupamento visual exclusivo do formulário de registro/edição de cirurgia. */
 #secCadastroCirurgia #formModalCirurgia{
-  --cir-form-section-before:32px;
+  --cir-form-section-before:18px;
   --cir-form-title-fields-gap:12px;
   --cir-form-field-gap:16px;
   --cir-form-label-input-gap:6px;
@@ -51,7 +51,7 @@
 
 @media(max-width:700px){
   #secCadastroCirurgia #formModalCirurgia{
-    --cir-form-section-before:32px;
+    --cir-form-section-before:18px;
     --cir-form-title-fields-gap:12px;
     --cir-form-field-gap:16px;
     --cir-form-label-input-gap:6px;
