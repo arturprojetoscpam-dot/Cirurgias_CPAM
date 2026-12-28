@@ -1,0 +1,31 @@
+/* Grade exclusiva dos campos da seção Dados do Procedimento.
+   O formulário é compartilhado pelos fluxos de registro, edição e resposta do Bloco. */
+#secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid{
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:16px;
+  row-gap:16px;
+  align-items:start;
+  min-width:0;
+}
+#secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid > div{
+  min-width:0;
+}
+#secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid .cpam-cir-span-3{grid-column:span 3}
+#secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid .cpam-cir-span-4{grid-column:span 4}
+#secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid .cpam-cir-span-5{grid-column:span 5}
+#secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid .cpam-cir-span-7{grid-column:span 7}
+#secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid .cpam-cir-span-9{grid-column:span 9}
+#secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid .cpam-cir-span-full{grid-column:1 / -1}
+#secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid .campo-cirurgia{width:100%;min-width:0;box-sizing:border-box}
+
+@media(max-width:700px){
+  #secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid{
+    grid-template-columns:minmax(0,1fr);
+    column-gap:0;
+    row-gap:14px;
+  }
+  #secCadastroCirurgia #formModalCirurgia .cpam-cir-procedure-grid > div{
+    grid-column:1 / -1;
+  }
+}
