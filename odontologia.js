@@ -69,7 +69,7 @@ function alvoHandler(){
  mensagemHandler=async e=>{
   if(e.origin!==location.origin||e.source!==frame?.contentWindow||!e.data)return;
   if(e.data.type==='cpam-odontologia-ready'){
-   frameReady=true;document.getElementById('cpamOdontoSalvar')?.removeAttribute('disabled');document.getElementById('cpamOdontoImprimir')?.removeAttribute('disabled');
+   frameReady=true;const botaoSalvar=document.getElementById('cpamOdontoSalvar');if(botaoSalvar&&registroAtual?.status==='finalizado'){botaoSalvar.disabled=true;botaoSalvar.textContent='Avaliação finalizada';}else botaoSalvar?.removeAttribute('disabled');document.getElementById('cpamOdontoImprimir')?.removeAttribute('disabled');
    if(contextoPendente){const pendente=contextoPendente;contextoPendente=null;frame.contentWindow.postMessage(pendente,location.origin);}
    else enviarContexto(registroAtual?.dados?.state||registroAtual?.dados||dadosIniciais(pacienteAtual),registroAtual?.dados?.otherState||{},modoImpressao);
   }
