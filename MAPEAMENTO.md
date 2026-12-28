@@ -2856,3 +2856,15 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Isolamento:** estilos novos limitados a `#secPacientesRegulados` em `styles/regulados-compact-table.css`; renderizador alternativo e seletor ficam no bloco `cpam-pacientes-regulados` de `index.html`. Nenhuma regra de negócio, RPC, banco, permissão ou outro módulo foi alterado.
 - **Arquivos:** `index.html`, `styles/regulados-compact-table.css` e este mapeamento.
 - **Validação:** confirmar após deployment READY em desktop e celular: alternância Cards/Tabela, filtros, paginação, ações, WhatsApp, impressão e reagendamento. O padrão inicial continua sendo Cards até avaliação do usuário.
+
+
+## 2026-12-28 — Refinamento experimental da Regulação compacta e mensagem de WhatsApp
+
+- **Escopo:** ajustes de usabilidade na visualização experimental da lista de Pacientes Regulados e configuração da mensagem de contato.
+- **Arquivos:** `index.html`, `styles/regulados-compact-table.css`.
+- **WhatsApp:** atalho movido para junto da identificação do paciente, evitando rolagem horizontal até a última coluna.
+- **Menu Ações:** painel passa a ser exibido em camada flutuante fora do contêiner com rolagem horizontal, evitando corte/ocultação inclusive quando há somente um resultado.
+- **Cards:** redução de espaçamentos e alturas, mantendo a hierarquia de informações inspirada nos cards de Controle de Biópsias.
+- **Mensagem:** editor antes de abrir a conversa; permite ajustar cada envio e salvar um modelo padrão neste navegador. Variáveis disponíveis: `{{nome}}`, `{{data}}`, `{{procedimento}}`, `{{turno}}`, `{{local}}` e `{{medico}}`.
+- **Limites:** o modelo padrão é armazenado no navegador/dispositivo atual (localStorage), não sincronizado entre usuários ou dispositivos. Não houve alteração no banco, nas permissões ou nos registros de contato.
+- **Validação:** alterações estáticas e revisão dos pontos de integração; teste autenticado de interface e abertura real do WhatsApp ainda pendentes.
