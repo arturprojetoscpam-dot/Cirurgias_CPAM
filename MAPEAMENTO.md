@@ -2642,3 +2642,13 @@ Reduzir a quantidade de botões simultaneamente destacados nos cards, principalm
 - Removida a margem inferior adicional do cabeçalho da seção; padding inferior reduzido para 4 px e intervalo explícito entre título e conteúdo definido em 8 px. Isso evita a soma de margens com a classe Tailwind `space-y-4` presente no HTML.
 - Aplicado ao formulário único usado tanto em novo registro quanto em edição.
 - Mantidos campos, textos, sequência, validações, handlers e regras de negócio.
+
+
+## 2026-12-27 — Correção do agrupamento visual das seções do formulário cirúrgico
+
+- Causa visual identificada: os três cabeçalhos mantinham a classe border-b, colocando a divisória abaixo do título e entre o título e seus próprios campos. As regras anteriores também tinham valores progressivamente aumentados, sem comprovação na tela real; a fixture isolada não era suficiente para encerrar a correção.
+- Padrão aplicado às três seções: 32px de afastamento antes de cada seção; divisória superior com 1px e 12px de respiro interno; título sem borda inferior; 12px entre título e primeiro grupo de campos.
+- Campos: 16px entre linhas/grupos, 6px entre label e controle e 5px antes de textos auxiliares.
+- Escopo: #secCadastroCirurgia #formModalCirurgia; o formulário é compartilhado pelos fluxos de registro e edição. Nenhum campo, texto, ordem, validação, handler, regra de negócio ou funcionalidade foi alterado.
+- Arquivos: index.html (somente classes dos três títulos e versão de cache), styles/cirurgia-form-spacing.css e este mapeamento. O AGENTS.md foi consultado; suas regras existentes de escopo, investigação e validação foram mantidas sem alteração.
+- Validação pendente: build e inspeção visual em desktop/mobile com dados fictícios, incluindo as três transições. A fixture anterior não será tratada como validação da tela real.
