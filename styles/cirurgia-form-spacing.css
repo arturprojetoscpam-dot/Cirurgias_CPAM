@@ -1,7 +1,7 @@
 /* Espaçamento visual exclusivo do formulário de registro de cirurgia. */
 #secCadastroCirurgia #formModalCirurgia{
-  --cir-form-first-section-before:44px;
-  --cir-form-section-before:44px;
+  --cir-form-first-section-before:52px;
+  --cir-form-section-before:52px;
   --cir-form-title-fields-gap:14px;
   --cir-form-field-gap:16px;
   --cir-form-label-input-gap:6px;
@@ -21,8 +21,15 @@
 
 /* O cabeçalho pertence ao grupo seguinte; o primeiro campo fica mais perto dele. */
 #secCadastroCirurgia #formModalCirurgia > section > .flex.items-center.gap-2.border-b{
-  margin-bottom:var(--cir-form-title-fields-gap)!important;
-  padding-bottom:8px;
+  margin-bottom:0!important;
+  padding-bottom:4px;
+
+}
+
+/* Controla explicitamente o intervalo entre o título e o conteúdo da seção.
+   Evita somar a margem do cabeçalho ao space-y-4 do HTML. */
+#secCadastroCirurgia #formModalCirurgia > section > * + *{
+  margin-top:8px!important;
 }
 
 /* Labels e seus controles formam um par visual compacto. */
@@ -47,8 +54,8 @@
 
 @media(max-width:700px){
   #secCadastroCirurgia #formModalCirurgia{
-    --cir-form-first-section-before:44px;
-    --cir-form-section-before:44px;
+    --cir-form-first-section-before:52px;
+    --cir-form-section-before:52px;
     --cir-form-title-fields-gap:14px;
     --cir-form-field-gap:16px;
     --cir-form-label-input-gap:6px;
