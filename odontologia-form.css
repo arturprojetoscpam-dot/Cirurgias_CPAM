@@ -216,6 +216,7 @@ footer.foot{max-width:1020px;margin:0 auto;padding:0 18px 40px;color:var(--muted
 
 /* Integração visual no iframe do prontuário CPAM. */
 html.cpam-odonto-embedded header.top{position:relative;top:auto;z-index:1;padding:10px 12px 2px}
+html.cpam-odonto-embedded header.top .actions{display:none!important}
 html.cpam-odonto-embedded .top-card{
   max-width:1020px;padding:12px 15px 11px;border-color:#e0e8e2;
   border-radius:13px;box-shadow:0 1px 4px rgba(20,50,32,.04);
