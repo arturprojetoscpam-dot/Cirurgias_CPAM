@@ -3005,3 +3005,14 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Escopo: cabeçalho, acesso à configuração e rodapé do modal de avisos. Nenhuma consulta, tabela, filtro, contador, regra de prazo, permissão, dado ou fluxo de registro de contato foi alterado.
 - Arquivos: `index.html`, `styles/pacientes-regulados-actions.css` e `MAPEAMENTO.md`.
 - Validação estática: substituições limitadas a um bloco único do cabeçalho, ao cabeçalho/rodapé do modal e à ligação do novo botão de configuração; validação visual autenticada em desktop e celular ainda pendente na prévia da Vercel. Nenhuma alteração em `main` ou produção.
+
+
+## Pacientes Regulados — ícone azul e alinhamento final das ações do cabeçalho (29/12/2026)
+- A imagem institucional foi substituída somente no cabeçalho de Pacientes Regulados por um ícone quadrado azul, com símbolo branco de lista/encaminhamento; o ícone fica à esquerda do texto e centralizado verticalmente.
+- No desktop, o cabeçalho mantém duas metades equivalentes: identificação à esquerda e ações na metade direita. O grupo de ações agora fica encostado à direita da sua área, sem esticar os dois botões por toda a largura.
+- “Regular Paciente” permanece verde institucional com faixa inferior amarela e estado pressionado; “Avisos no WhatsApp” permanece branco, com texto/ícone verde e faixa inferior verde. “Atualizar” continua menor e alinhado à direita abaixo.
+- Em telas estreitas, o cabeçalho passa a uma coluna, reduz o ícone proporcionalmente e permite quebra controlada dos botões.
+- A correção foi concentrada no HTML do cabeçalho e no bloco final de CSS específico de `#secPacientesRegulados`. Os handlers `navegarSistema('regularCirurgia')`, `reguladosAbrirPainelContatos()` e `reguladosCarregar()` foram preservados.
+- Atualizada a versão de cache da folha de estilo para garantir que o navegador solicite o CSS corrigido.
+- Nenhuma alteração em dados, consultas, filtros, permissões, cards, tabela, modal ou regras de negócio.
+- **Validação estática:** estrutura, classes, handlers e escopo dos seletores conferidos. **Validação visual autenticada desktop/mobile:** pendente de conferência na prévia da Vercel. Nenhuma alteração em `main` ou produção.
