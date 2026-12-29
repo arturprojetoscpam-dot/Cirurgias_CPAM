@@ -1083,3 +1083,79 @@
   outline:1px solid #111!important;
   outline-offset:-1px!important;
 }
+
+
+/* Pacientes Regulados — alinhamento e compactação do painel de filtros e indicadores. */
+#secPacientesRegulados .regulados-filter-panel{
+  padding:10px 12px!important;
+}
+#secPacientesRegulados .regulados-filter-grid{
+  align-items:end;
+  column-gap:10px;
+  row-gap:8px;
+}
+#secPacientesRegulados .regulados-filter-grid>div{
+  min-width:0;
+}
+#secPacientesRegulados .regulados-filter-grid label{
+  display:block;
+  margin-bottom:4px!important;
+  line-height:1.2;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca,
+#secPacientesRegulados .regulados-filter-panel select#reguladosSituacao,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroTurno,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroLocal{
+  height:44px!important;
+  min-height:44px!important;
+  box-sizing:border-box!important;
+}
+#secPacientesRegulados .regulados-metric-grid{
+  margin-top:8px!important;
+  gap:7px!important;
+}
+#secPacientesRegulados .regulados-metric{
+  min-height:52px!important;
+  gap:7px!important;
+  padding:6px 9px!important;
+}
+#secPacientesRegulados .regulados-metric::before{
+  top:7px!important;
+  bottom:7px!important;
+}
+#secPacientesRegulados .regulados-metric-icon{
+  width:24px!important;
+  height:24px!important;
+  flex-basis:24px!important;
+  font-size:11px!important;
+}
+#secPacientesRegulados .regulados-metric-label{
+  font-size:9px!important;
+  line-height:1.15!important;
+}
+#secPacientesRegulados .regulados-metric-value{
+  font-size:17px!important;
+  line-height:1.05!important;
+}
+#secPacientesRegulados .regulados-metric-caption{
+  font-size:8px!important;
+  line-height:1.1!important;
+}
+/* Nome do paciente: 2 px abaixo do título da página em cada faixa responsiva. */
+#secPacientesRegulados .regulados-card .regulados-nome-paciente{
+  font-size:20px!important;
+  line-height:1.2!important;
+}
+@media(max-width:420px){
+  #secPacientesRegulados .regulados-metric{
+    min-height:50px!important;
+    gap:3px!important;
+    padding:5px 6px 5px 8px!important;
+  }
+  #secPacientesRegulados .regulados-metric-label{font-size:8px!important}
+  #secPacientesRegulados .regulados-metric-value{font-size:16px!important}
+  #secPacientesRegulados .regulados-metric-caption{font-size:7px!important}
+  #secPacientesRegulados .regulados-card .regulados-nome-paciente{
+    font-size:17px!important;
+  }
+}
