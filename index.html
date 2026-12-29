@@ -3223,7 +3223,9 @@
         #appShell .header-brand-group{gap:11px!important}
         #appShell .header-menu-trigger{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;border:0;border-radius:10px;background:transparent;color:#64748b;font-size:17px;transition:background .15s,color .15s}
         #appShell .header-menu-trigger:hover{background:#f1f5f9;color:#166344}
-        #appShell .header-brand-logo{width:auto;height:38px;max-width:105px;object-fit:contain;display:block}
+        #appShell .header-brand-logo{width:auto;height:48px;max-width:190px;object-fit:contain;display:block;filter:brightness(0) invert(1)!important}
+        @media(max-width:640px){#appShell .header-brand-logo{height:40px;max-width:135px}}
+        @media(max-width:390px){#appShell .header-brand-logo{height:36px;max-width:105px}}
         #appShell .header-system-title{border-left:1px solid #e2e8f0;padding-left:12px}
         #appShell .header-system-title h1{color:#1e293b!important;font-size:14px!important;font-weight:750!important}
         #appShell .header-system-title p{color:#84918b!important;font-size:10px!important}
@@ -6918,7 +6920,7 @@
         <div class="header-inner w-full px-4 sm:px-6 lg:px-8 flex min-h-16 items-center justify-between gap-4">
             <div class="header-brand-group flex min-w-0 items-center gap-3">
                 <button type="button" class="header-menu-trigger" onclick="alternarSidebarPeloLogo()" title="Abrir menu principal" aria-label="Abrir menu principal"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
-                <img class="header-brand-logo" src="/LOGO-CIRURGIA-CPAM-branco.webp" alt="Logotipo branco do Cirurgias CPAM">
+                <img class="header-brand-logo" src="/logo-cpam.png" alt="Logotipo branco do Cirurgias CPAM">
                 <div class="header-quick-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="buscaRapidaGlobal" type="search" placeholder="Buscar paciente ou prontuário..." aria-label="Busca rápida de pacientes"><kbd>Ctrl K</kbd></div>
             </div>
             <div class="header-actions ml-auto flex items-center justify-end gap-2">
@@ -8286,7 +8288,7 @@ function cpamBotaoMostrarSucesso(botao,rotulo='Salvo',htmlOriginal=null){
 
     <!-- SCRIPT DE LÓGICA E INTEGRAÇÃO -->
 
-    <script src="/assets/app-main.20261216.v6.js?v=20261229-odontologia-actions-1"></script>
+    <script src="/assets/app-main.20261216.v6.js?v=20261229-odontologia-age-toolbar-logo-2"></script>
 
     <script>
       /* Expande o cabeçalho no topo e o compacta após iniciar a rolagem. */
