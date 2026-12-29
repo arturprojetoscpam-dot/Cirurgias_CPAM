@@ -1173,3 +1173,25 @@
     font-size:8px!important;
   }
 }
+
+
+/* Ajuste tipográfico final — nome dos pacientes e botão de avisos WhatsApp. */
+#secPacientesRegulados .regulados-card .regulados-nome-paciente{
+  font-size:22px!important;
+  line-height:1.2!important;
+}
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-whatsapp{
+  font-size:15px!important;
+  line-height:1.15!important;
+}
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-whatsapp>span:not(.regulados-header-count){
+  font-size:inherit!important;
+}
+@media(max-width:760px){
+  #secPacientesRegulados .regulados-card .regulados-nome-paciente{
+    font-size:19px!important;
+  }
+  #secPacientesRegulados .regulados-header-action-row>.regulados-header-whatsapp{
+    font-size:12px!important;
+  }
+}
