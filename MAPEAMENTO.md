@@ -3119,5 +3119,5 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - A barra de ações do formulário (Salvar rascunho, Imprimir e Cancelar) permanece sticky abaixo do topbar global, com camada própria e sem prender a rolagem do conteúdo.
 - Erros operacionais do módulo passam a abrir modal centralizado, acessível por botão, clique no fundo e tecla Escape. Mensagens informativas/sucesso permanecem no aviso discreto existente.
 - Preservados o protocolo iframe/postMessage, os campos clínicos, o catálogo de profissionais, permissões, salvamento de rascunhos, impressão, rotas e políticas RLS.
-- Arquivos: `odontologia.js`, `odontologia.css`, `ficha-de-avaliacao-odontologica.html`, `odontologia-form.css`, carregador `assets/app-main.20261216.v6.js` (cache coordenado) e este mapeamento.
+- Arquivos: `odontologia.js`, `odontologia.css`, `ficha-de-avaliacao-odontologica.html`, `odontologia-form.css`, `index.html` (cache do carregador) e carregador `assets/app-main.20261216.v6.js` (cache coordenado) e este mapeamento.
 - Validação estática: conferidos os pontos de comunicação de altura, o tratamento de erros, o cálculo de idade, as referências de cache e o escopo dos estilos. Testes visuais e funcionais autenticados em desktop/mobile (criar, salvar, reabrir, cancelar e imprimir) ainda dependem da prévia da Vercel.
