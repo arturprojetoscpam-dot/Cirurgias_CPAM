@@ -3016,3 +3016,13 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Atualizada a versão de cache da folha de estilo para garantir que o navegador solicite o CSS corrigido.
 - Nenhuma alteração em dados, consultas, filtros, permissões, cards, tabela, modal ou regras de negócio.
 - **Validação estática:** estrutura, classes, handlers e escopo dos seletores conferidos. **Validação visual autenticada desktop/mobile:** pendente de conferência na prévia da Vercel. Nenhuma alteração em `main` ou produção.
+
+
+## Pacientes Regulados — correção de quebra e hierarquia das ações do cabeçalho (29/12/2026)
+- Corrigido o conflito entre regras responsivas antigas e o cabeçalho atual: as regras anteriores permitiam que os botões crescessem, quebrassem linha e compartilhassem espaço com a ação secundária.
+- Desktop: “Regular Paciente” e “Avisos no WhatsApp” agora formam uma grade compacta de duas colunas, sem quebra de linha, alinhada à direita da metade de ações. “Atualizar” ocupa uma linha separada abaixo, também alinhada à direita.
+- Mobile: os dois botões principais ficam em duas colunas iguais quando há largura suficiente; em telas muito estreitas (até 380 px), empilham-se para preservar legibilidade e evitar corte. “Atualizar” permanece abaixo.
+- Reforçados os estilos explícitos de fundo, texto, borda, faixa inferior, dimensões e peso tipográfico para que regras responsivas antigas não descaracterizem os botões.
+- O contador de avisos permanece dentro do botão WhatsApp, em linha com o texto.
+- Escopo limitado ao CSS do cabeçalho e à versão de cache do CSS no HTML. Handlers, consultas, filtros, cards, modal, permissões e regras de negócio não foram alterados.
+- Validação estática das regras e dos seletores concluída; conferência visual autenticada em desktop/mobile ainda depende da prévia READY.
