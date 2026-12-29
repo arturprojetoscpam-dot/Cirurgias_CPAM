@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Ficha de Avaliação Odontológica</title>
-<link rel="stylesheet" href="/odontologia-form.css?v=20261228-odonto-permissions-3">
+<link rel="stylesheet" href="/odontologia-form.css?v=20261229-odonto-scroll-modal-1">
 </head>
 <body>
 
@@ -804,6 +804,19 @@ refresh();
   var embedded = new URLSearchParams(location.search).get("embedded") === "1";
   if (!embedded) return;
   document.documentElement.classList.add("cpam-odonto-embedded");
+  function cpamOdontoEnviarAltura(){
+    var altura=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);
+    window.parent.postMessage({type:"cpam-odontologia-resize",height:altura},location.origin);
+  }
+  var cpamOdontoResizeObserver=null;
+  if("ResizeObserver" in window){
+    cpamOdontoResizeObserver=new ResizeObserver(function(){requestAnimationFrame(cpamOdontoEnviarAltura);});
+    cpamOdontoResizeObserver.observe(document.documentElement);
+    if(document.body)cpamOdontoResizeObserver.observe(document.body);
+  }
+  window.addEventListener("load",function(){requestAnimationFrame(cpamOdontoEnviarAltura);setTimeout(cpamOdontoEnviarAltura,250);setTimeout(cpamOdontoEnviarAltura,900);});
+  window.addEventListener("resize",function(){requestAnimationFrame(cpamOdontoEnviarAltura);});
+  setTimeout(cpamOdontoEnviarAltura,80);
   var printButton = $("btnPrint"); if (printButton) printButton.style.display = "none";
   var clearButton = $("btnClear"); if (clearButton) clearButton.style.display = "none";
   var foot = document.querySelector("footer.foot");
@@ -865,12 +878,13 @@ function aplicarContexto(msg){
   }
   window.addEventListener("message", function(event){
     if (event.origin !== location.origin || event.source !== window.parent || !event.data) return;
-    if (event.data.type === "cpam-odontologia-context") aplicarContexto(event.data);
+    if (event.data.type === "cpam-odontologia-context") { aplicarContexto(event.data); requestAnimationFrame(cpamOdontoEnviarAltura); setTimeout(cpamOdontoEnviarAltura,120); }
     if (event.data.type === "cpam-odontologia-get-state") {
       window.parent.postMessage({type:"cpam-odontologia-state",payload:{state:state,otherState:otherState}}, location.origin);
     }
   });
   window.parent.postMessage({type:"cpam-odontologia-ready"}, location.origin);
+  requestAnimationFrame(cpamOdontoEnviarAltura);
 })(); 
 </script>
 </body>
