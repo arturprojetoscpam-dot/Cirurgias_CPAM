@@ -3039,3 +3039,13 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - No modal “Avisos no WhatsApp”, o controle de configuração foi retirado do cabeçalho e reposicionado no canto inferior esquerdo do rodapé, com ícone de engrenagem e texto “Configurações das mensagens”. O botão “Fechar” permanece no canto inferior direito.
 - Mantidos os seletores de eventos `data-painel-configurar` e `data-painel-fechar`, bem como as funções existentes. Nenhuma regra de mensagens, envio, registro de contato ou atualização foi alterada.
 - Validação estática: conferir unicidade dos controles, preservação dos listeners e escopo do CSS. Validação visual desktop/mobile pendente na prévia.
+
+
+## Pacientes Regulados — tipografia dos pacientes e compactação do painel de filtros (29/12/2026)
+- O nome do paciente nos cards passa a usar fonte de 20 px no desktop, 2 px abaixo do título da página (22 px); em telas estreitas, usa 17 px, 2 px abaixo do título responsivo (19 px).
+- O rótulo do campo de busca foi simplificado para “Pesquisar paciente ou procedimento”, sem alterar o ID, o evento `oninput`, o tipo de busca ou os dados pesquisados.
+- A grade de filtros alinha os quatro controles pela base (`align-items: end`), reduz o espaçamento entre rótulos e campos e mantém pesquisa/selects com altura idêntica de 44 px.
+- O painel principal recebeu padding interno menor; os três indicadores foram reduzidos em altura, padding, ícone e número, e o espaço vertical entre filtros e indicadores foi diminuído.
+- Cores, bordas, estados de foco, opções, handlers, filtros rápidos, contadores e regras de negócio foram preservados.
+- Arquivos: `index.html`, `styles/pacientes-regulados-actions.css` e este mapeamento.
+- Validação estática após atualização: conferir a presença única do novo rótulo, a versão de cache, o escopo de todos os seletores e a preservação dos handlers. Validação visual desktop/mobile permanece pendente na prévia da Vercel; nenhuma alteração em `main` ou produção.
