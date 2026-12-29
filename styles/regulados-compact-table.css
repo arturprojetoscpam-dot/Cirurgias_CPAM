@@ -427,3 +427,34 @@
  #secPacientesRegulados .regulados-compact-scroll{max-height:70vh;overflow:auto!important}
  #secPacientesRegulados .regulados-compact-table{min-width:1180px!important}
 }
+
+/* Padrão de tabela alinhado à listagem de pacientes da Gastroenterologia. */
+#secPacientesRegulados .regulados-compact-scroll{width:100%;max-width:100%;max-height:min(68vh,720px);overflow:auto;border:1px solid #e2e8f0;border-radius:10px;background:#fff;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#secPacientesRegulados .regulados-compact-table{width:100%;min-width:1060px;table-layout:fixed;border-collapse:separate;border-spacing:0;color:#334155;font-size:11px;line-height:1.35}
+#secPacientesRegulados .regulados-compact-table thead th{position:sticky;top:0;z-index:5;padding:10px 12px;border-bottom:1px solid #e2e8f0;background:#f1f5f9;color:#475569;font-size:10px;font-weight:800;letter-spacing:.045em;line-height:1.25;text-align:left;text-transform:uppercase;white-space:normal}
+#secPacientesRegulados .regulados-compact-table tbody td{height:auto;padding:9px 12px;border-bottom:1px solid #f1f5f9;background:#fff;color:#334155;font-size:11px;line-height:1.35;vertical-align:middle;overflow-wrap:anywhere}
+#secPacientesRegulados .regulados-compact-table tbody tr:last-child td{border-bottom:0}
+#secPacientesRegulados .regulados-compact-table tbody tr:hover td{background:#f8fafc}
+#secPacientesRegulados .regulados-compact-caption{padding:8px 12px;border-bottom:1px solid #e2e8f0;background:#fff;color:#64748b;font-size:10px;font-weight:700;text-align:left}
+#secPacientesRegulados .regulados-compact-number{width:auto;color:#64748b!important;font-size:10px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+#secPacientesRegulados .regulados-compact-patient{min-width:0}
+#secPacientesRegulados .regulados-compact-patient-line{gap:7px}
+#secPacientesRegulados .regulados-compact-patient-line>button:first-child{color:#173f32;font-size:11px;font-weight:800;line-height:1.3}
+#secPacientesRegulados .regulados-compact-patient small{margin-top:3px;color:#64748b;font-size:9px;font-weight:600;line-height:1.3}
+#secPacientesRegulados .regulados-compact-record{color:#64748b;font-size:9px}
+#secPacientesRegulados .regulados-compact-schedule{min-width:0;max-width:none}
+#secPacientesRegulados .regulados-schedule-meta>strong{color:#334155;font-size:10px;font-weight:800}
+#secPacientesRegulados .regulados-turn-badge{padding:2px 6px;border:1px solid #dbe7df;border-radius:999px;background:#f1f7f3;color:#315d43;font-size:9px;font-weight:700}
+#secPacientesRegulados .regulados-schedule-time,#secPacientesRegulados .regulados-compact-location{display:block;margin-top:3px;color:#64748b;font-size:9px;line-height:1.3}
+#secPacientesRegulados .regulados-procedure-title{display:block;color:#263b31;font-size:11px;font-weight:750;line-height:1.3}
+#secPacientesRegulados .regulados-doctor-meta{display:block;margin-top:3px;color:#64748b;font-size:9px;font-weight:600;line-height:1.3;white-space:normal}
+#secPacientesRegulados .regulados-compact-status{max-width:100%;padding:4px 8px;border-radius:999px;font-size:9px;font-weight:750;line-height:1.25;white-space:normal}
+#secPacientesRegulados .regulados-row-actions{display:flex;min-width:0;align-items:center;justify-content:flex-end;gap:6px}
+#secPacientesRegulados .regulados-row-primary{display:inline-flex;flex:0 0 32px;width:32px;height:32px;align-items:center;justify-content:center;border:1px solid #cfe0d4;border-radius:8px;background:#edf5ef;color:#176b43;font-size:13px;cursor:pointer}
+#secPacientesRegulados .regulados-row-primary:hover{background:#e1eee5}
+#secPacientesRegulados .regulados-row-primary.is-whatsapp{border-color:#b8dfc5;background:#eff9f2;color:#168344}
+#secPacientesRegulados .regulados-compact-actions{min-width:0}
+#secPacientesRegulados .regulados-compact-actions>summary{display:inline-flex;width:32px;min-width:32px;height:32px;min-height:32px;align-items:center;justify-content:center;padding:0;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:#475569;font-size:14px}
+#secPacientesRegulados .regulados-compact-actions>summary:hover{border-color:#cbd5e1;background:#f8fafc}
+#secPacientesRegulados .regulados-compact-scroll:focus-visible{outline:2px solid #28734b;outline-offset:2px}
+@media(max-width:760px){#secPacientesRegulados .regulados-compact-table{min-width:1060px}#secPacientesRegulados .regulados-compact-table thead th,#secPacientesRegulados .regulados-compact-table tbody td{padding-right:9px;padding-left:9px}}
