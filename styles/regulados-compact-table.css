@@ -258,3 +258,32 @@
  #secPacientesRegulados .regulados-compact-table{min-width:1040px}
  #secPacientesRegulados .regulados-compact-scroll{overflow-x:auto}
 }
+
+
+/* Refinamento UI/UX da tabela de Procedimentos Regulados — seis colunas preservadas. */
+#secPacientesRegulados .regulados-compact-table tbody tr{transition:background-color .14s ease}
+#secPacientesRegulados .regulados-compact-table tbody tr:hover{background:#f1f7f3}
+#secPacientesRegulados .regulados-compact-number{text-align:center;font-variant-numeric:tabular-nums}
+#secPacientesRegulados .regulados-compact-patient-line>button:first-child{font-weight:850}
+#secPacientesRegulados .regulados-compact-record{display:block;margin-top:3px;color:#64756b;font-size:8px;font-weight:600}
+#secPacientesRegulados .regulados-schedule-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+#secPacientesRegulados .regulados-schedule-meta>strong{font-size:9px;font-weight:900;color:#243b2f;white-space:nowrap}
+#secPacientesRegulados .regulados-turn-badge{display:inline-flex;align-items:center;padding:2px 5px;border:1px solid #d9e7dd;border-radius:5px;background:#f0f7f2;color:#28583e;font-size:7px;font-weight:800;line-height:1.2}
+#secPacientesRegulados .regulados-schedule-procedure{display:block;margin-top:3px;color:#34483b;font-size:8px;font-weight:750;line-height:1.2}
+#secPacientesRegulados .regulados-compact-location{display:block;margin-top:2px;color:#748178;font-size:7px;font-weight:600;line-height:1.2}
+#secPacientesRegulados .regulados-compact-doctor{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;line-height:1.25}
+#secPacientesRegulados .regulados-compact-status{display:inline-flex;align-items:center;gap:5px}
+#secPacientesRegulados .regulados-compact-status:before{content:"";display:inline-block;flex:0 0 6px;width:6px;height:6px;border-radius:50%;background:currentColor}
+#secPacientesRegulados .regulados-compact-status.is-pendente{border-color:#f2d28a;background:#fff7e4;color:#8a5a08}
+#secPacientesRegulados .regulados-compact-status.is-respondida{border-color:#bfdbfe;background:#eff6ff;color:#1d4f91}
+#secPacientesRegulados .regulados-compact-status.is-realizada{border-color:#b8e1c7;background:#eaf7ee;color:#17633a}
+#secPacientesRegulados .regulados-compact-status.is-cancelada{border-color:#f0c4c4;background:#fff0f0;color:#9c3434}
+#secPacientesRegulados .regulados-compact-actions>summary{align-self:center;min-height:30px;border-color:#dce5df;background:#fff;color:#405448;font-weight:750}
+#secPacientesRegulados .regulados-compact-patient-line .regulados-compact-whatsapp button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 25px;width:25px;height:25px;aspect-ratio:1;border-radius:7px;line-height:1}
+#secPacientesRegulados .regulados-compact-scroll{max-height:min(68vh,760px);overflow:auto;overscroll-behavior:contain}
+#secPacientesRegulados .regulados-compact-table thead th{position:sticky;top:0;z-index:3;background:#f3f7f4;box-shadow:0 1px 0 #dce6df}
+@media(max-width:760px){
+ #secPacientesRegulados .regulados-compact-scroll{max-height:70vh}
+ #secPacientesRegulados .regulados-compact-table{min-width:1040px}
+}
+@media(prefers-reduced-motion:reduce){#secPacientesRegulados .regulados-compact-table tbody tr{transition:none}}
