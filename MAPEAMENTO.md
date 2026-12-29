@@ -3121,3 +3121,13 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Preservados o protocolo iframe/postMessage, os campos clínicos, o catálogo de profissionais, permissões, salvamento de rascunhos, impressão, rotas e políticas RLS.
 - Arquivos: `odontologia.js`, `odontologia.css`, `ficha-de-avaliacao-odontologica.html`, `odontologia-form.css`, `index.html` (cache do carregador) e carregador `assets/app-main.20261216.v6.js` (cache coordenado) e este mapeamento.
 - Validação estática: conferidos os pontos de comunicação de altura, o tratamento de erros, o cálculo de idade, as referências de cache e o escopo dos estilos. Testes visuais e funcionais autenticados em desktop/mobile (criar, salvar, reabrir, cancelar e imprimir) ainda dependem da prévia da Vercel.
+
+
+## Odontologia — correção da idade, alinhamento das ações e logo monocromática (29/12/2026)
+- Corrigida a origem da idade: a data de nascimento passa explicitamente também no estado inicial da ficha (`data_nascimento`), além do contexto do paciente. O cálculo no iframe usa fallback entre os dois, aceita datas ISO e formato brasileiro, usa a data efetiva do campo Data e reaplica o valor após a atualização visual do formulário.
+- O campo Idade continua somente leitura; alterações da Data recalculam a idade. O valor calculado é mantido no estado para salvamento e impressão.
+- Barra de ações reposicionada para colar no início da área principal (top: 0, logo abaixo do topbar), com altura mais compacta. Os três botões agora compartilham altura de 40 px, alinhamento central, tipografia, espaçamento e geometria consistentes; cores institucionais discretas preservadas.
+- Topbar voltou a usar o asset horizontal original `/logo-cpam.png`, que mantém a aparência e proporção da logo anterior; o filtro CSS transforma toda a marca em branco monocromático sem editar o arquivo. Dimensões: desktop 48 px / largura máxima 190 px; até 640 px: 40 px / 135 px; até 390 px: 36 px / 105 px.
+- Cache atualizado de forma coordenada no carregador, no CSS e na ficha incorporada.
+- Arquivos: `odontologia.js`, `ficha-de-avaliacao-odontologica.html`, `odontologia.css`, `index.html` e este mapeamento.
+- Validação estática pendente de nova prévia; a cota diária de deployments da Vercel já foi atingida nesta conta.
