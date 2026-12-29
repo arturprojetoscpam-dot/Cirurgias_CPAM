@@ -31,7 +31,7 @@ const obterPerfil=()=>typeof window.cpamApacGetProfile==='function'?window.cpamA
 const podeCriar=()=>{const p=obterPerfil();return !!p&&['administrador','odontologista'].includes(String(p.role||'').trim().toLowerCase());};
 async function carregarProfissionaisOdonto(){const r=await supabaseClient.from('profissionais').select('id,nome,crm,cbo,ativo').eq('ativo',true).eq('cbo','223288').order('nome');if(r.error)throw r.error;return r.data||[];}
 function idade(nascimento,dataAvaliacao){if(!nascimento||!dataAvaliacao)return '';const n=new Date(String(nascimento).slice(0,10)+'T12:00:00'),d=new Date(String(dataAvaliacao).slice(0,10)+'T12:00:00');if(Number.isNaN(n.getTime())||Number.isNaN(d.getTime())||d<n)return '';let a=d.getFullYear()-n.getFullYear();if(d.getMonth()<n.getMonth()||(d.getMonth()===n.getMonth()&&d.getDate()<n.getDate()))a--;return a>=0?a+' anos':'';}
-function dadosIniciais(p){return {paciente:p.nome_paciente||'',prontuario:p.numero_cadastro_ambulatorio||String(p.codigo_paciente||''),idade:idade(p.data_nascimento,hoje()),data:hoje(),hora:new Date().toTimeString().slice(0,5),profissional_id:obterPerfil()?.profissional_id||''};}
+function dadosIniciais(p){return {paciente:p.nome_paciente||'',prontuario:p.numero_cadastro_ambulatorio||String(p.codigo_paciente||''),data_nascimento:p.data_nascimento||'',idade:idade(p.data_nascimento,hoje()),data:hoje(),hora:new Date().toTimeString().slice(0,5),profissional_id:obterPerfil()?.profissional_id||''};}
 function enviarContexto(dados,otherState,imprimir,professionals){if(!frame?.contentWindow)return;const payload={type:'cpam-odontologia-context',patient:pacienteResumo(pacienteAtual),state:dados||dadosIniciais(pacienteAtual),otherState:otherState||{},professionals:professionals||[],print:!!imprimir};if(!frameReady){contextoPendente=payload;return;}frame.contentWindow.postMessage(payload,location.origin);}
 function pedirEstado(){return new Promise((resolve,reject)=>{if(!frame?.contentWindow)return reject(new Error('Formulário odontológico ainda não foi carregado.'));clearTimeout(aguardandoEstado?.timer);aguardandoEstado={resolve,reject,timer:setTimeout(()=>{aguardandoEstado=null;reject(new Error('O formulário não respondeu. Atualize a página e tente novamente.'));},8000)};frame.contentWindow.postMessage({type:'cpam-odontologia-get-state'},location.origin);});}
 function statusLabel(s){return s==='finalizado'?'Finalizada':'Rascunho';}
@@ -62,7 +62,7 @@ function mostrarFormulario(titulo){
 function prepararFrame(){
  const host=document.getElementById('cpamOdontoFrameHost');if(!host)return;
  if(document.getElementById('cpamOdontoFrame'))return;
- host.innerHTML='<iframe id="cpamOdontoFrame" title="Ficha de avaliação odontológica" src="/ficha-de-avaliacao-odontologica.html?embedded=1&v=20261228-odonto-permissions-3"></iframe>';
+ host.innerHTML='<iframe id="cpamOdontoFrame" title="Ficha de avaliação odontológica" src="/ficha-de-avaliacao-odontologica.html?embedded=1&v=20261229-odonto-age-toolbar-2"></iframe>';
  frame=document.getElementById('cpamOdontoFrame');frameReady=false;contextoPendente=null;
  alvoHandler();
 }
