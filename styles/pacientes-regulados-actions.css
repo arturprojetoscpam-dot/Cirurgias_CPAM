@@ -1080,4 +1080,6 @@
   border-left-color:#111!important;
   border-right-color:#111!important;
   border-top-color:#111!important;
+  outline:1px solid #111!important;
+  outline-offset:-1px!important;
 }
