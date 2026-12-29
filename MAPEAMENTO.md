@@ -2962,3 +2962,15 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Escopo: apresentação de Pacientes Regulados. Sem alteração de consultas, banco, filtros, contadores, regras de reagendamento, permissões, avisos ou fluxos de impressão/WhatsApp.
 - Arquivos: index.html, styles/regulados-compact-table.css, styles/pacientes-regulados-actions.css e este mapeamento.
 - Validação estática de handlers/identificadores concluída; validação visual e funcional autenticada em desktop/mobile permanece pendente até conferência no navegador. Nenhum deploy foi realizado.
+
+
+## Pacientes Regulados — retorno definitivo à visualização em cards (29/12/2026)
+- A visualização oficial da tela permanece **somente em cards**. O seletor Cards/Tabela compacta foi retirado da interface para não oferecer alternância ao usuário.
+- A implementação da tabela compacta e seus estilos permanecem no código como referência técnica/histórica, mas não são exibidos nem selecionáveis na operação. Não apagar essa implementação sem nova autorização.
+- Cabeçalho reorganizado conforme hierarquia solicitada: identificação “CPAM · REGULAÇÃO” na primeira linha; título “Pacientes Regulados” em segunda linha, maior e em negrito; descrição curta em terceira linha.
+- Ações do cabeçalho distribuídas em duas fileiras à direita: primeira com “Regular novo procedimento” e “Avisos no WhatsApp” (incluindo contador); segunda com “Atualizar” e “Configurar WhatsApp”. Os botões usam rótulos visíveis, área de interação mínima de 42 px, foco de teclado evidente, contraste reforçado e estados de interação sem sombra pesada.
+- Painel de filtros mantido integralmente: pesquisa textual, situação do procedimento, turno e local. Reduzido o padding vertical dos campos e removidas sombras do painel e dos controles.
+- Indicadores de total, aguardando resposta e respondidas mantidos com seus filtros rápidos, porém menores, mais simples e sem sombra.
+- Escopo: apresentação da tela Pacientes Regulados. Sem alteração em dados, consultas, filtros, contadores, permissões, ações dos cards, regras de negócio, integração WhatsApp ou paginação.
+- Arquivos: index.html, styles/pacientes-regulados-actions.css e MAPEAMENTO.md. styles/regulados-compact-table.css e a função de renderização da tabela foram preservadas sem opção visível.
+- Validação estática e conferência visual autenticada em desktop/celular devem ser realizadas na prévia da Vercel antes de qualquer publicação em produção.
