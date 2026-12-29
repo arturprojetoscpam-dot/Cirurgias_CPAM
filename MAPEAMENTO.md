@@ -2940,3 +2940,13 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Situação, menu de ações, atalho de WhatsApp, filtros, paginação, regras de negócio e dados persistidos permanecem preservados.
 - Arquivos: `index.html` (ordem/cabeçalho e conteúdo das células) e `styles/regulados-compact-table.css` (estilo local e proporções das colunas).
 - Validação visual autenticada em desktop e celular permanece pendente após deployment READY; confirmar especialmente o conteúdo de `data_prevista` como data provável na operação.
+
+
+## Regulação — hierarquia da tabela e cabeçalho desktop (29/12/2026)
+- Reordenadas as colunas para colocar **Data provável / turno / horário antes de Procedimento / médico**, mantendo as seis colunas e todas as ações.
+- A coluna do procedimento foi reduzida em proporção e a tipografia do procedimento/médico secundarizada; nome do paciente ganhou destaque maior.
+- CPF e data de nascimento passaram a ser renderizados na célula Paciente/Dados. Os dois campos já eram carregados pela consulta de pacientes; a ausência era apenas de apresentação no HTML da tabela.
+- A área de rolagem da tabela mantém overflow horizontal habilitado e barra inferior estilizada/visível, inclusive no desktop quando a largura mínima da tabela exceder o espaço disponível.
+- Cabeçalho da seção: ações reorganizadas em grade de duas colunas no desktop, com alturas, larguras, bordas e alinhamentos uniformes; no mobile, os botões continuam quebrando linha sem sobreposição.
+- Alterações limitadas a `index.html` e `styles/regulados-compact-table.css`; nenhuma consulta, tabela do banco, regra de negócio, ação ou permissão foi modificada.
+- Validação visual em desktop e celular ainda precisa ser feita após o deployment.
