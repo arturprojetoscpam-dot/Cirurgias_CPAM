@@ -2900,10 +2900,9 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Arquivo alterado: `styles/regulados-compact-table.css`; validação visual em resoluções reais permanece pendente após deploy.
 
 
-## Regulação de Cirurgias — tabela compacta em duas colunas (28/12/2026)
-- A visualização compacta passa a apresentar duas colunas principais: agendamento (data, turno, procedimento e local) à esquerda; identificação do paciente e médico à direita.
-- No bloco do paciente são exibidos nome, prontuário ambulatorial, data de nascimento, CPF e CNS, usando os campos já carregados da tabela `pacientes`.
-- O médico responsável foi incorporado ao bloco de identificação do paciente, sem manter uma coluna independente.
-- Situação, atalho individual do WhatsApp e menu de ações permanecem disponíveis no bloco do paciente; handlers e regras de negócio não foram alterados.
-- Arquivos: `index.html` e `styles/regulados-compact-table.css`. Sem alteração de banco, consultas, permissões, filtros ou paginação.
-- Validação visual em desktop e celular permanece pendente após deployment READY.
+## Regulação de Cirurgias — retorno ao layout anterior e redução proporcional (28/12/2026)
+- Revertida a tentativa de reorganizar a tabela em duas colunas; restaurado o formato anterior de seis colunas, com médico, situação e ações separados.
+- O ajuste atual é exclusivamente de densidade visual: redução proporcional de larguras, fontes, padding, botões e espaçamentos para aproximar a ocupação da tabela à largura disponível em desktop.
+- Em telas estreitas, a rolagem horizontal permanece para não comprimir os campos a ponto de prejudicar a leitura.
+- Sem alteração de dados, consultas, filtros, paginação, permissões ou handlers.
+- Validação visual em produção ainda depende do deployment READY e da conferência do usuário.
