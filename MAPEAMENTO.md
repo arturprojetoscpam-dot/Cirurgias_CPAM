@@ -3095,3 +3095,10 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Ajustado o filtro da imagem oficial `/LOGO-CIRURGIA-CPAM.webp` para branco monocromático com `brightness(0) invert(1)`, recuperando a aparência branca da logo anterior.
 - Mantidas a imagem selecionada, proporção, dimensões responsivas, posicionamento e `object-fit: contain`. Nenhuma outra área ou funcionalidade foi alterada.
 - Alteração limitada ao estilo do logo no topbar; main e produção não foram alteradas.
+
+
+## Topbar — substituição pela imagem oficial branca (29/12/2026)
+- Substituído o arquivo do topbar por `/LOGO-CIRURGIA-CPAM-branco.webp`, conforme solicitado. O asset foi copiado da branch `main` para a branch de teste, pois ainda não existia nesta última.
+- A imagem já é branca e monocromática; o filtro foi removido (`filter:none`) para preservar o arquivo original sem distorcer contornos ou detalhes.
+- Mantidas as dimensões responsivas, proporção, alinhamento e `object-fit: contain` estabelecidos para reproduzir a apresentação da logo anterior.
+- Nenhuma funcionalidade, navegação, regra de negócio ou outra área visual foi alterada. Alteração limitada à branch de teste; produção/main não foram modificadas.
