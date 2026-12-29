@@ -3117,3 +3117,12 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Aplicado `filter: brightness(0) invert(1)` no seletor final da logo para garantir apresentação branca e monocromática, preservando transparência, proporção, dimensões responsivas e alinhamento do arquivo oficial.
 - Alteração restrita ao estilo da imagem do topbar; sem mudanças em navegação, altura do cabeçalho, botões ou regras de negócio.
 - Validação estática: conferida a referência do asset no HTML e atualizada a regra final que prevalece sobre os estilos anteriores. Conferência visual depende de nova prévia/deploy.
+
+
+## Odontologia — unificação da barra de ações e rolagem do formulário (29/12/2026)
+- **Arquivos:** `odontologia.js`, `odontologia.css`, `ficha-de-avaliacao-odontologica.html`, `odontologia-form.css`.
+- **Diagnóstico:** no modo incorporado, a barra interna do iframe escondia apenas os botões de impressão e limpeza, deixando `Copiar resumo` isolado no cabeçalho do iframe enquanto salvar/imprimir/cancelar ficavam na barra externa. O iframe também tinha altura mínima fixa, podendo criar rolagem interna além da rolagem da página. A barra externa sticky estava dentro de um ancestral com `overflow:hidden`, o que prejudicava o sticky.
+- **Correção:** mover `Copiar resumo` para a barra única do módulo e encaminhar o comando ao iframe por `postMessage`; ocultar toda a barra duplicada apenas no modo incorporado (a página independente mantém seus controles); o iframe reporta sua altura de conteúdo e o módulo ajusta sua altura, eliminando a altura mínima fixa; remover o recorte do ancestral da barra e posicionar a barra sticky abaixo da topbar global.
+- **Idade:** preservado o cálculo pela data de nascimento do paciente e pela data da avaliação; o campo permanece somente leitura e recalcula ao alterar a data da avaliação.
+- **Logo do topbar:** mantido o asset oficial `/LOGO-CIRURGIA-CPAM-branco.webp`; acrescentado cache-busting e filtro monocromático reforçado com `-webkit-filter`, escala de cinza, conversão para branco e blend normal. A imagem original é colorida (verde/branco); a regra CSS é que a converte visualmente para branco.
+- **Validação:** alterações revisadas estaticamente e contratos de mensagens conferidos nos dois lados do iframe. Não foi possível confirmar visualmente em navegador nesta execução; não houve deploy nem alteração da `main`.
