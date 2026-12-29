@@ -2930,3 +2930,13 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Arquivos:** `index.html` (renderização e filtros) e `styles/regulados-compact-table.css` (estilos escopados).
 - **Preservação funcional:** sem alterações em banco, consultas, permissões, regras de negócio, ações de linha, impressão, WhatsApp ou paginação.
 - **Validação pendente:** conferir filtros combinados com dados reais, menu Ações, rolagem/cabeçalho sticky e dimensões em desktop e celular após deployment READY.
+
+
+## Regulação de Cirurgias — tabela inspirada na Gastro (28/12/2026)
+- A visualização compacta passa a seguir a hierarquia de seis colunas da especificação visual baseada na Gastro: Nº; Paciente/Dados; Procedimento/Médico; Data provável/Turno/Horário; Situação; Ações.
+- Em Paciente/Dados, o número é identificado explicitamente como **Pront. ambulatorial**, utilizando o campo já consultado `pacientes.numero_cadastro_ambulatorio`; não houve alteração de banco ou de contrato de consulta.
+- Em Procedimento/Médico, o procedimento fica em destaque e o profissional/CRM aparece como linha secundária.
+- Em Data provável/Turno/Horário, a data já armazenada em `agendamentos_eletivos.data_prevista` é rotulada como data provável; turno, horário de atendimento (quando preenchido) e local permanecem visíveis na mesma célula. Quando não houver horário, a tabela informa “Horário não informado”.
+- Situação, menu de ações, atalho de WhatsApp, filtros, paginação, regras de negócio e dados persistidos permanecem preservados.
+- Arquivos: `index.html` (ordem/cabeçalho e conteúdo das células) e `styles/regulados-compact-table.css` (estilo local e proporções das colunas).
+- Validação visual autenticada em desktop e celular permanece pendente após deployment READY; confirmar especialmente o conteúdo de `data_prevista` como data provável na operação.
