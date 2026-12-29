@@ -2994,3 +2994,14 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Escopo restrito ao cabeçalho e alinhamento do rodapé do painel de avisos. Handlers, badge, consultas, filtros, regras de prazo, registro de contato e integração WhatsApp foram preservados.
 - Arquivos: `index.html`, `styles/pacientes-regulados-actions.css` e `MAPEAMENTO.md`.
 - Validação estática concluída; conferência visual desktop/mobile na prévia da Vercel ainda pendente. Nenhuma alteração foi feita na branch `main` ou no ambiente de produção.
+
+
+## Pacientes Regulados — cabeçalho, filtros e KPIs compactos (29/12/2026)
+- Cabeçalho reorganizado em coluna: logo institucional maior à esquerda, bloco textual com três linhas e ações logo abaixo, alinhadas à esquerda.
+- Ação principal renomeada para “Regular Paciente”, com destaque verde escuro; “Avisos no WhatsApp” passou a usar verde vibrante, ícone branco nítido e contador branco de alto contraste; “Atualizar” permanece como ação secundária ao lado.
+- Desktop mantém os três botões na mesma linha sem quebra; em telas estreitas o grupo pode envolver os botões para evitar corte e overflow horizontal.
+- Filtros mantêm os mesmos IDs, opções e handlers, com rótulos encurtados, grade de quatro colunas em desktop, altura uniforme de 40 px e ajuste responsivo para duas colunas/uma coluna.
+- KPIs preservam os filtros rápidos e valores dinâmicos, mas usam faixa de aproximadamente 52 px com rótulo, número e legenda em composição compacta. Os números continuam provenientes do carregamento existente; nenhum valor de exemplo foi fixado no HTML.
+- Reduzido o espaçamento vertical entre as áreas da tela. Não foram alteradas consultas, regras de negócio, permissões, ações de cards, integração WhatsApp ou paginação.
+- Arquivos: `index.html`, `styles/pacientes-regulados-actions.css` e `MAPEAMENTO.md`.
+- Validação estática de estrutura/handlers/CSS registrada; validação visual e funcional autenticada em desktop e celular permanece pendente. Nenhuma alteração na `main` ou produção.
