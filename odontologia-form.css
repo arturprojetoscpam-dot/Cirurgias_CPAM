@@ -317,3 +317,7 @@ html.cpam-odonto-embedded body{
 }
 html.cpam-odonto-embedded body{padding-bottom:16px}
 html.cpam-odonto-embedded header.top{position:relative;top:auto}
+
+/* O nome já aparece no cartão do paciente do prontuário; mantém o dado no estado,
+   mas evita repetir o campo somente na ficha incorporada. */
+html.cpam-odonto-embedded #wrap-paciente{display:none!important}
