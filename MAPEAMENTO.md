@@ -3056,3 +3056,12 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Texto do botão em 20 px no desktop (2 px abaixo do título de 22 px) e 17 px em telas de até 420 px (2 px abaixo do título responsivo de 19 px).
 - Mantidas altura, cores, contorno, ícone, ação de navegação e demais botões. Cache do CSS atualizado no HTML.
 - Validação visual ainda depende da conferência na prévia; produção e `main` não foram alteradas.
+
+
+## Pacientes Regulados — correção da hierarquia tipográfica (29/12/2026)
+- Corrigido o ajuste anterior: o nome do paciente nos cards agora fica maior, com 22 px no desktop e 19 px em telas de até 420 px.
+- O texto do botão Regular Paciente passa a 9 px no desktop e 8 px no mobile, exatamente 2 px abaixo dos tamanhos-base definidos para os botões (11 px e 10 px).
+- A alteração tipográfica do botão não modifica altura, padding, contorno, ícone, cores ou ação. O tamanho do nome é aplicado somente ao seletor do nome do paciente nos cards.
+- Mantidos os ajustes compactos dos filtros e indicadores e os demais estilos/funcionalidades.
+- Cache do CSS atualizado no HTML para evitar uso da versão anterior.
+- Validação realizada por inspeção estática dos seletores e dos tamanhos definidos. Validação visual desktop/mobile permanece pendente na prévia; main e produção não foram alteradas.
