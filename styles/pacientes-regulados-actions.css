@@ -1159,3 +1159,18 @@
     font-size:17px!important;
   }
 }
+
+
+/* Regular Paciente — fonte 2 px abaixo do título da página. */
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-primary{
+  font-size:20px!important;
+  line-height:1.05!important;
+}
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-primary>span{
+  font-size:inherit!important;
+}
+@media(max-width:420px){
+  #secPacientesRegulados .regulados-header-action-row>.regulados-header-primary{
+    font-size:17px!important;
+  }
+}
