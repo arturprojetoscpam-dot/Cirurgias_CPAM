@@ -2916,3 +2916,17 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Preservação:** validação do telefone, atualização do telefone no cadastro quando alterado, registro de tentativa, abertura do WhatsApp, edição manual do texto e configuração personalizada existente foram mantidos. Não houve alteração no banco, nas permissões ou nas regras de contato.
 - **Limites:** variar o texto pode reduzir repetição, mas não garante evitar bloqueios ou restrições do WhatsApp; devem ser respeitados consentimento, volume e políticas da plataforma.
 - **Verificação:** revisão estática das substituições e dos pontos de integração. Teste autenticado no navegador e envio real ainda pendentes.
+
+
+## UI/UX da tabela de Procedimentos Regulados — filtros e hierarquia visual (28/12/2026)
+
+- **Estrutura preservada:** seis colunas independentes (Nº, Paciente/prontuário, Data/turno/procedimento, Médico, Situação e Ações). Nenhuma reorganização em duas colunas.
+- **Barra de filtros:** a busca existente foi mantida e a barra recebeu filtros adicionais por turno e local, ao lado do filtro de situação. Os filtros são combináveis e atuam sobre os registros exibidos nas visualizações da lista.
+- **Paciente:** prontuário apresentado de forma curta como `Pront.: número`; ausência identificada como `Sem prontuário`. Atalho do WhatsApp continua junto ao nome e com dimensão quadrada.
+- **Agendamento:** data em destaque, turno em badge discreto, procedimento na linha seguinte e local em texto secundário.
+- **Médico:** nome em uma linha com reticências e tooltip nativo com o nome completo.
+- **Situação:** badge com ponto colorido; aguardando em âmbar, respondida pelo Bloco em azul, realizada em verde e cancelada em vermelho.
+- **Tabela:** número centralizado, hover suave, cabeçalho sticky dentro da área rolável e ações com aparência mais leve.
+- **Arquivos:** `index.html` (renderização e filtros) e `styles/regulados-compact-table.css` (estilos escopados).
+- **Preservação funcional:** sem alterações em banco, consultas, permissões, regras de negócio, ações de linha, impressão, WhatsApp ou paginação.
+- **Validação pendente:** conferir filtros combinados com dados reais, menu Ações, rolagem/cabeçalho sticky e dimensões em desktop e celular após deployment READY.
