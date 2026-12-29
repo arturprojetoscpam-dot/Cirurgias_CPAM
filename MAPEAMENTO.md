@@ -2983,3 +2983,14 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Escopo restrito aos quatro controles dentro de `#secPacientesRegulados .regulados-filter-panel`; IDs, eventos, opções, filtros, lógica e dados permanecem inalterados.
 - Arquivos: `styles/pacientes-regulados-actions.css` e este mapeamento.
 - Validação estática do CSS e conferência visual no preview da Vercel ainda pendentes.
+
+
+## Pacientes Regulados — cabeçalho compacto e acesso aos avisos (29/12/2026)
+- Cabeçalho reduzido em altura e reorganizado para exibir as ações operacionais em uma única fileira em telas largas: “Regular novo procedimento” como ação primária verde, “Avisos no WhatsApp” como botão branco com contorno preto e ícone verde à esquerda, e “Atualizar” como ação utilitária discreta.
+- “Configurar WhatsApp” saiu da fileira de ações e foi reposicionado como ícone de engrenagem junto à identificação “CPAM · REGULAÇÃO”. O botão continua chamando o handler existente `reguladosConfigurarMensagemWhatsApp()`.
+- Adicionada ao cabeçalho a imagem institucional existente `/LOGO-CIRURGIA-CPAM.webp`, com proporção preservada via `object-fit: contain`.
+- O painel de avisos mantém as faixas de prazo, identificação do paciente, procedimento/data, situação de contato, ações “Contatar pelo WhatsApp” e “Registrar envio”. O botão “Fechar” foi alinhado à esquerda no rodapé do modal.
+- Em telas estreitas, a fileira pode quebrar linha para evitar corte ou rolagem horizontal; no desktop, permanece em uma única linha.
+- Escopo restrito ao cabeçalho e alinhamento do rodapé do painel de avisos. Handlers, badge, consultas, filtros, regras de prazo, registro de contato e integração WhatsApp foram preservados.
+- Arquivos: `index.html`, `styles/pacientes-regulados-actions.css` e `MAPEAMENTO.md`.
+- Validação estática concluída; conferência visual desktop/mobile na prévia da Vercel ainda pendente. Nenhuma alteração foi feita na branch `main` ou no ambiente de produção.
