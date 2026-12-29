@@ -3113,7 +3113,7 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 
 
 ## Odontologia — identificação, rolagem única, ações fixas e erros em modal (29/12/2026)
-- Mantida a identificação clínica com os campos Prontuário, Idade, Setor / Leito, Data, Hora e Profissional responsável; os campos já existentes permanecem na seção Identificação e a ordem solicitada é preservada após o nome do paciente.
+- Mantida a identificação clínica com os campos Prontuário, Idade, Setor / Leito, Data, Hora e Profissional responsável, nesta ordem. O campo interno redundante de nome do paciente fica oculto apenas no formulário incorporado, pois o nome já está destacado no cartão do prontuário; o dado continua no estado e na impressão.
 - Idade continua sendo calculada automaticamente a partir de `data_nascimento`, em anos completos na data da avaliação (`state.data`); o campo permanece somente leitura e é recalculado quando a data da avaliação muda. Nenhuma idade é digitada manualmente.
 - Eliminada a altura fixa mínima do iframe como origem da segunda rolagem. O formulário incorporado informa sua altura real ao módulo hospedeiro por `postMessage` (mesma origem); o iframe acompanha o conteúdo e a rolagem vertical fica a cargo da página principal.
 - A barra de ações do formulário (Salvar rascunho, Imprimir e Cancelar) permanece sticky abaixo do topbar global, com camada própria e sem prender a rolagem do conteúdo.
