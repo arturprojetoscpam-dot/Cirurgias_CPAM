@@ -42,7 +42,7 @@ function mostrarFormulario(titulo){
 function prepararFrame(){
  const host=document.getElementById('cpamOdontoFrameHost');if(!host)return;
  if(document.getElementById('cpamOdontoFrame'))return;
- host.innerHTML='<iframe id="cpamOdontoFrame" title="Ficha de avaliação odontológica" src="/ficha-de-avaliacao-odontologica.html?embedded=1&v=20261228-odonto-permissions-3"></iframe>';
+ host.innerHTML='<iframe id="cpamOdontoFrame" title="Ficha de avaliação odontológica" src="/ficha-de-avaliacao-odontologica.html?embedded=1&v=20261229-odonto-toolbar-scroll-1"></iframe>';
  frame=document.getElementById('cpamOdontoFrame');frameReady=false;contextoPendente=null;
  alvoHandler();
 }
@@ -58,12 +58,13 @@ function montarPagina(){
  '<section class="cpam-odonto-patient-card"><div class="cpam-odonto-patient-top"><div><span class="cpam-odonto-patient-kicker">NOME DO PACIENTE</span><h2 class="cpam-odonto-patient-name">'+nome+'</h2></div><span class="cpam-odonto-patient-badge"><i class="fa-solid fa-shield-heart"></i> Prontuário CPAM</span></div><div class="cpam-odonto-patient-grid"><div class="cpam-odonto-patient-field principal"><span>Prontuário</span><strong>'+pront+'</strong></div><div class="cpam-odonto-patient-field"><span>Data de nascimento</span><strong>'+esc(dataBR(pacienteAtual.data_nascimento))+'</strong></div><div class="cpam-odonto-patient-field"><span>Idade</span><strong>'+esc(idade(pacienteAtual.data_nascimento)||'—')+'</strong></div></div></section>'+
  '<div id="cpamOdontoAviso" class="cpam-odonto-alert" hidden></div>'+
  '<section id="cpamOdontoListaView" class="cpam-odonto-list-card"><div class="cpam-odonto-list-heading"><div><span class="cpam-odonto-kicker">PRONTUÁRIO ODONTOLÓGICO</span><h2>Avaliações registradas</h2><p>Histórico de avaliações deste paciente.</p></div><span id="cpamOdontoTotal" class="cpam-odonto-count">—</span></div><div class="cpam-odonto-table-wrap"><table class="cpam-odonto-table"><thead><tr><th>Data</th><th>Profissional responsável</th><th>Situação</th><th>Última atualização</th><th>Ações</th></tr></thead><tbody id="cpamOdontoTabelaBody"><tr><td colspan="5" class="cpam-odonto-table-state">Carregando avaliações…</td></tr></tbody></table></div></section>'+
- '<section id="cpamOdontoFormView" class="cpam-odonto-form-workspace" hidden><div class="cpam-odonto-form-toolbar"><div><span class="cpam-odonto-kicker">FICHA CLÍNICA</span><h2 id="cpamOdontoFormTitle">Nova avaliação odontológica</h2><p>Preencha os dados e salve como rascunho para continuar depois.</p></div><div class="cpam-odonto-form-actions"><button type="button" class="cpam-odonto-btn cpam-odonto-btn-primary" id="cpamOdontoSalvar" disabled><i class="fa-solid fa-floppy-disk"></i> Salvar rascunho</button><button type="button" class="cpam-odonto-btn cpam-odonto-btn-light" id="cpamOdontoImprimir" disabled><i class="fa-solid fa-print"></i> Imprimir</button><button type="button" class="cpam-odonto-btn cpam-odonto-btn-cancel" id="cpamOdontoCancelar"><i class="fa-solid fa-xmark"></i> Cancelar</button></div></div><div class="cpam-odonto-form"><div id="cpamOdontoFrameHost"></div></div></section>'+
+ '<section id="cpamOdontoFormView" class="cpam-odonto-form-workspace" hidden><div class="cpam-odonto-form-toolbar"><div><span class="cpam-odonto-kicker">FICHA CLÍNICA</span><h2 id="cpamOdontoFormTitle">Nova avaliação odontológica</h2><p>Preencha os dados e salve como rascunho para continuar depois.</p></div><div class="cpam-odonto-form-actions"><button type="button" class="cpam-odonto-btn cpam-odonto-btn-primary" id="cpamOdontoSalvar" disabled><i class="fa-solid fa-floppy-disk"></i> Salvar rascunho</button><button type="button" class="cpam-odonto-btn cpam-odonto-btn-light" id="cpamOdontoCopiar" disabled><i class="fa-regular fa-copy"></i> Copiar resumo</button><button type="button" class="cpam-odonto-btn cpam-odonto-btn-light" id="cpamOdontoImprimir" disabled><i class="fa-solid fa-print"></i> Imprimir</button><button type="button" class="cpam-odonto-btn cpam-odonto-btn-cancel" id="cpamOdontoCancelar"><i class="fa-solid fa-xmark"></i> Cancelar</button></div></div><div class="cpam-odonto-form"><div id="cpamOdontoFrameHost"></div></div></section>'+
  '</div>';
  frame=null;frameReady=false;contextoPendente=null;registroAtual=null;
  document.getElementById('cpamOdontoVoltar').addEventListener('click',()=>window.cpamOdontologiaVoltar());
  const novoBtn=document.getElementById('cpamOdontoNovo');novoBtn.hidden=!podeCriar();novoBtn.addEventListener('click',iniciarNova);
  document.getElementById('cpamOdontoSalvar').addEventListener('click',()=>salvarAtual());
+ document.getElementById('cpamOdontoCopiar').addEventListener('click',()=>{if(frame?.contentWindow)frame.contentWindow.postMessage({type:'cpam-odontologia-copy-request'},location.origin);});
  document.getElementById('cpamOdontoImprimir').addEventListener('click',imprimirAtual);
  document.getElementById('cpamOdontoCancelar').addEventListener('click',cancelarEdicao);
  alvoHandler();
@@ -74,9 +75,11 @@ function alvoHandler(){
   if(e.origin!==location.origin||e.source!==frame?.contentWindow||!e.data)return;
   if(e.data.type==='cpam-odontologia-ready'){
    frameReady=true;const botaoSalvar=document.getElementById('cpamOdontoSalvar');if(botaoSalvar&&(registroAtual?.status==='finalizado'||!podeCriar())){botaoSalvar.disabled=true;if(registroAtual?.status==='finalizado')botaoSalvar.textContent='Avaliação finalizada';}else botaoSalvar?.removeAttribute('disabled');document.getElementById('cpamOdontoImprimir')?.removeAttribute('disabled');
+   document.getElementById('cpamOdontoCopiar')?.removeAttribute('disabled');
    if(contextoPendente){const pendente=contextoPendente;contextoPendente=null;frame.contentWindow.postMessage(pendente,location.origin);}
    else enviarContexto(registroAtual?.dados?.state||registroAtual?.dados||dadosIniciais(pacienteAtual),registroAtual?.dados?.otherState||{},modoImpressao);
   }
+  if(e.data.type==='cpam-odontologia-frame-height'&&frame){const h=Number(e.data.height);if(Number.isFinite(h)&&h>=300&&h<=16000)frame.style.height=Math.ceil(h)+'px';}
   if(e.data.type==='cpam-odontologia-state'&&aguardandoEstado){const a=aguardandoEstado;aguardandoEstado=null;clearTimeout(a.timer);a.resolve(e.data.payload||{});}
   if(e.data.type==='cpam-odontologia-print-request')imprimirAtual();
  };
