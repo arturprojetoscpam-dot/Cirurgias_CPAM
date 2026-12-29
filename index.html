@@ -9982,14 +9982,14 @@ function reguladosPrioridadeGrupo(grupo){return ({hoje:0,proximas:1,respondidas:
 function reguladosAplicarFiltros(){
  reguladosPagina=1;
  const termo=(document.getElementById('reguladosBusca')?.value||'').trim().toLocaleLowerCase('pt-BR'),situacao=document.getElementById('reguladosSituacao')?.value||'todas',turnoFiltro=document.getElementById('reguladosFiltroTurno')?.value||'todos',localFiltro=document.getElementById('reguladosFiltroLocal')?.value||'todos';
- const normalizarFiltro=v=>String(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase('pt-BR');
+ const normalizarFiltro=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
  reguladosFiltrados=reguladosRegistros.filter(r=>{
   const p=reguladosPacientes[r.paciente_id]||{},prof=reguladosProfissionais[r.profissional_responsavel_id]||{},cirurgia=r.cirurgia_vinculada||{};
   const campos=[p.nome_paciente,p.codigo_paciente,p.cpf,p.cns,p.numero_cadastro_ambulatorio,r.procedimento_nome,r.procedimento_codigo_origem,prof.nome,prof.nome_abreviado,prof.crm];
   const textoOk=!termo||campos.some(v=>String(v||'').toLocaleLowerCase('pt-BR').includes(termo));
   const turno=normalizarFiltro(cirurgia.turno_cirurgico||r.turno_cirurgico||r.turno_atend||''),local=normalizarFiltro(cirurgia.sala_cirurgica||r.local||'');
-  const turnoOk=turnoFiltro==='todos'||(turnoFiltro==='manha'&&turno.includes('manha'))||(turnoFiltro==='tarde'&&turno.includes('tarde'))||(turnoFiltro==='noite'&&turno.includes('noite'))||(turnoFiltro==='outros'&&!turno);
-  const localOk=localFiltro==='todos'||(localFiltro==='bloco'&&local.includes('bloco'))||(localFiltro==='pequenas'&&local.includes('pequenas'))||(localFiltro==='gastro'&&local.includes('gastro'))||(localFiltro==='outros'&&!local);
+  const turnoOk=turnoFiltro==='todos'||(turnoFiltro==='manha'&&(turno.includes('manha')||turno.includes('matutino')))||(turnoFiltro==='tarde'&&(turno.includes('tarde')||turno.includes('vespertino')))||(turnoFiltro==='noite'&&(turno.includes('noite')||turno.includes('noturno')))||(turnoFiltro==='outros'&&(!turno||turno.includes('nao definido')||turno.includes('indefinido')));
+  const localOk=localFiltro==='todos'||(localFiltro==='bloco'&&local.includes('bloco'))||(localFiltro==='pequenas'&&local.includes('pequenas'))||(localFiltro==='gastro'&&local.includes('gastro'))||(localFiltro==='outros'&&(!local||local.includes('nao definido')||local.includes('indefinido')));
   const grupo=reguladosGrupoOrdenacao(r);
   const situacaoOk=situacao==='todas'||
    (situacao==='aguardando'&&grupo==='pendencias')||
