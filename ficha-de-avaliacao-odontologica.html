@@ -726,7 +726,7 @@ function toast(msg){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 3200);
 }
-$("btnCopy").addEventListener("click", function(){
+function copiarResumoOdonto(){
   var txt = summaryText();
   if (!txt){ toast("Preencha ao menos um campo para copiar o resumo."); return; }
   function done(){ toast("Resumo copiado — é só colar no prontuário."); }
@@ -741,7 +741,8 @@ $("btnCopy").addEventListener("click", function(){
   if (navigator.clipboard && navigator.clipboard.writeText)
     navigator.clipboard.writeText(txt).then(done, fallback);
   else fallback();
-});
+}
+$("btnCopy").addEventListener("click", copiarResumoOdonto);
 $("btnPrint").addEventListener("click", function(){
   if (new URLSearchParams(location.search).get("embedded") === "1"){
     window.parent.postMessage({type:"cpam-odontologia-print-request"}, location.origin);
@@ -804,8 +805,7 @@ refresh();
   var embedded = new URLSearchParams(location.search).get("embedded") === "1";
   if (!embedded) return;
   document.documentElement.classList.add("cpam-odonto-embedded");
-  var printButton = $("btnPrint"); if (printButton) printButton.style.display = "none";
-  var clearButton = $("btnClear"); if (clearButton) clearButton.style.display = "none";
+  var actionBar = document.querySelector("header.top .actions"); if (actionBar) actionBar.style.display = "none";
   var foot = document.querySelector("footer.foot");
   if (foot) foot.textContent = "Esta avaliação é vinculada ao prontuário do paciente e deve ser salva pelo botão do módulo Odontologia.";
   function calcularIdadeOdonto(nascimento,dataAvaliacao){
@@ -816,6 +816,10 @@ refresh();
   return a>=0?a+" anos":"";
 }
 var patientContext=null;
+function reportHeightOdonto(){var h=Math.max(document.body?document.body.scrollHeight:0,document.documentElement.scrollHeight);window.parent.postMessage({type:"cpam-odontologia-frame-height",height:h},location.origin);}
+function scheduleHeightOdonto(){requestAnimationFrame(function(){setTimeout(reportHeightOdonto,60);});}
+if(window.ResizeObserver){var odontoResizeObserver=new ResizeObserver(scheduleHeightOdonto);odontoResizeObserver.observe(document.documentElement);if(document.body)odontoResizeObserver.observe(document.body);}
+else window.addEventListener("resize",scheduleHeightOdonto);
 function atualizarIdadeOdonto(){var el=$("in-idade");if(!el)return;state.idade=calcularIdadeOdonto(patientContext?.data_nascimento,state.data);el.value=state.idade;}
 function aplicarContexto(msg){
     patientContext=msg.patient||patientContext;
@@ -866,11 +870,13 @@ function aplicarContexto(msg){
   window.addEventListener("message", function(event){
     if (event.origin !== location.origin || event.source !== window.parent || !event.data) return;
     if (event.data.type === "cpam-odontologia-context") aplicarContexto(event.data);
+    if (event.data.type === "cpam-odontologia-copy-request") copiarResumoOdonto();
     if (event.data.type === "cpam-odontologia-get-state") {
       window.parent.postMessage({type:"cpam-odontologia-state",payload:{state:state,otherState:otherState}}, location.origin);
     }
   });
   window.parent.postMessage({type:"cpam-odontologia-ready"}, location.origin);
+  scheduleHeightOdonto();
 })(); 
 </script>
 </body>
