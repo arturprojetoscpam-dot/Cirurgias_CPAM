@@ -3089,3 +3089,9 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - O topbar passa a utilizar o arquivo oficial existente `/LOGO-CIRURGIA-CPAM.webp`, em vez de `/logo-cpam.png`. A proporção é preservada com `object-fit: contain`, sem filtro que altere as cores da marca; largura máxima responsiva.
 - Nenhuma regra de negócio, conteúdo dos cards, navegação, permissões, handlers ou dados foi alterada.
 - Validação estática: confirmado que o asset WebP existe na branch, que o seletor corresponde ao botão de nome gerado dentro de `#reguladosLista`, que a regra fica no CSS carregado por último entre as folhas específicas de tipografia e que o HTML aponta para o asset oficial. Conferência visual ainda depende da prévia da Vercel.
+
+
+## Topbar — logo branco no padrão anterior (29/12/2026)
+- Ajustado o filtro da imagem oficial `/LOGO-CIRURGIA-CPAM.webp` para branco monocromático com `brightness(0) invert(1)`, recuperando a aparência branca da logo anterior.
+- Mantidas a imagem selecionada, proporção, dimensões responsivas, posicionamento e `object-fit: contain`. Nenhuma outra área ou funcionalidade foi alterada.
+- Alteração limitada ao estilo do logo no topbar; main e produção não foram alteradas.
