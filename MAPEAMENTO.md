@@ -3110,3 +3110,14 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Preservados `object-fit: contain`, alinhamento à esquerda e proporção original. Removido o filtro redundante para exibir diretamente o asset branco oficial.
 - Alteração restrita ao seletor da logo no topbar; botões, busca, navegação, altura do cabeçalho e regras de negócio não foram modificados. Main e produção permanecem intactas.
 - Validação estática: o bloco de estilo específico foi atualizado. Conferência visual depende da prévia da Vercel.
+
+
+## Odontologia — identificação, rolagem única, ações fixas e erros em modal (29/12/2026)
+- Mantida a identificação clínica com os campos Prontuário, Idade, Setor / Leito, Data, Hora e Profissional responsável; os campos já existentes permanecem na seção Identificação e a ordem solicitada é preservada após o nome do paciente.
+- Idade continua sendo calculada automaticamente a partir de `data_nascimento`, em anos completos na data da avaliação (`state.data`); o campo permanece somente leitura e é recalculado quando a data da avaliação muda. Nenhuma idade é digitada manualmente.
+- Eliminada a altura fixa mínima do iframe como origem da segunda rolagem. O formulário incorporado informa sua altura real ao módulo hospedeiro por `postMessage` (mesma origem); o iframe acompanha o conteúdo e a rolagem vertical fica a cargo da página principal.
+- A barra de ações do formulário (Salvar rascunho, Imprimir e Cancelar) permanece sticky abaixo do topbar global, com camada própria e sem prender a rolagem do conteúdo.
+- Erros operacionais do módulo passam a abrir modal centralizado, acessível por botão, clique no fundo e tecla Escape. Mensagens informativas/sucesso permanecem no aviso discreto existente.
+- Preservados o protocolo iframe/postMessage, os campos clínicos, o catálogo de profissionais, permissões, salvamento de rascunhos, impressão, rotas e políticas RLS.
+- Arquivos: `odontologia.js`, `odontologia.css`, `ficha-de-avaliacao-odontologica.html`, `odontologia-form.css`, carregador `assets/app-main.20261216.v6.js` (cache coordenado) e este mapeamento.
+- Validação estática: conferidos os pontos de comunicação de altura, o tratamento de erros, o cálculo de idade, as referências de cache e o escopo dos estilos. Testes visuais e funcionais autenticados em desktop/mobile (criar, salvar, reabrir, cancelar e imprimir) ainda dependem da prévia da Vercel.
