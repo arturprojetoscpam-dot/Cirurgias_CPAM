@@ -9850,6 +9850,7 @@ const REGULADOS_WHATSAPP_MODELOS=[
  'Bom dia/boa tarde, {{nome}}}! Estamos entrando em contato para confirmar as orientações sobre seu procedimento no CPAM, agendado para {{data}} ({{turno}}). Se precisar de ajuda, estamos à disposição.',
  'Olá, {{nome}}! A equipe do CPAM gostaria de confirmar seu comparecimento para o procedimento de {{procedimento}}, previsto para {{data}}. Por favor, responda a esta mensagem confirmando o recebimento.'
 ];
+const REGULADOS_WHATSAPP_MODELO_PADRAO=REGULADOS_WHATSAPP_MODELOS[0];
 function reguladosWhatsAppIndiceModelo(){try{return Math.abs(parseInt(localStorage.getItem(REGULADOS_WHATSAPP_ROTACAO_KEY)||'0',10)||0)%REGULADOS_WHATSAPP_MODELOS.length;}catch(_){return 0;}}
 function reguladosWhatsAppAvancarModelo(){try{localStorage.setItem(REGULADOS_WHATSAPP_ROTACAO_KEY,String(reguladosWhatsAppIndiceModelo()+1));}catch(error){console.warn('Não foi possível salvar a rotação dos modelos neste navegador:',error);}}
 function reguladosWhatsAppLerModelo(){try{return localStorage.getItem(REGULADOS_WHATSAPP_MODELO_KEY)||REGULADOS_WHATSAPP_MODELO_PADRAO;}catch(_){return REGULADOS_WHATSAPP_MODELO_PADRAO;}}
