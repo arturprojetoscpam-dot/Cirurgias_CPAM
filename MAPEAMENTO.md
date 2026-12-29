@@ -2906,3 +2906,13 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Em telas estreitas, a rolagem horizontal permanece para não comprimir os campos a ponto de prejudicar a leitura.
 - Sem alteração de dados, consultas, filtros, paginação, permissões ou handlers.
 - Validação visual em produção ainda depende do deployment READY e da conferência do usuário.
+
+
+## Ajuste do editor de WhatsApp da Regulação — três modelos alternados (28/12/2026)
+
+- **Arquivo funcional:** `index.html`, função `reguladosWhatsAppAbrirEditor` e helpers de composição da mensagem.
+- **Interface:** removidas as duas observações auxiliares sob telefone e mensagem (aviso de atualização do telefone e explicação das variáveis). Permanecem os campos, o seletor de modelo, o editor e os botões Cancelar/Abrir WhatsApp.
+- **Mensagens:** criados três textos distintos com preenchimento automático dos dados já disponíveis. O seletor permite escolher manualmente; por padrão, a seleção avança em rotação a cada envio concluído, com índice salvo no navegador atual.
+- **Preservação:** validação do telefone, atualização do telefone no cadastro quando alterado, registro de tentativa, abertura do WhatsApp, edição manual do texto e configuração personalizada existente foram mantidos. Não houve alteração no banco, nas permissões ou nas regras de contato.
+- **Limites:** variar o texto pode reduzir repetição, mas não garante evitar bloqueios ou restrições do WhatsApp; devem ser respeitados consentimento, volume e políticas da plataforma.
+- **Verificação:** revisão estática das substituições e dos pontos de integração. Teste autenticado no navegador e envio real ainda pendentes.
