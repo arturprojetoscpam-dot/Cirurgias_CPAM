@@ -1072,3 +1072,12 @@
     justify-content:center!important;
   }
 }
+
+
+/* Acabamento solicitado: contorno preto nos dois botões principais da Regulação. */
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-primary,
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-whatsapp{
+  border-left-color:#111!important;
+  border-right-color:#111!important;
+  border-top-color:#111!important;
+}
