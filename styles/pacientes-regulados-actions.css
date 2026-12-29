@@ -498,3 +498,79 @@
  #secPacientesRegulados .regulados-header-button{padding:8px 9px;font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){#secPacientesRegulados .regulados-header-button{transition:none}}
+
+
+/* Pacientes Regulados — campos de filtro com aparência uniforme de caixa de pesquisa. */
+#secPacientesRegulados .regulados-filter-panel{
+  box-shadow:none!important;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca,
+#secPacientesRegulados .regulados-filter-panel select#reguladosSituacao,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroTurno,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroLocal{
+  box-sizing:border-box!important;
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  height:44px;
+  border:1px solid #cbd5e1!important;
+  border-radius:9px!important;
+  padding:0 12px!important;
+  color:#334155!important;
+  background-color:#fff!important;
+  box-shadow:none!important;
+  outline:none;
+  font:500 12px/1.3 inherit;
+  -webkit-appearance:none;
+  appearance:none;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca{
+  padding-left:39px!important;
+  padding-right:12px!important;
+  -webkit-appearance:none;
+  appearance:none;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca::-webkit-search-decoration,
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca::-webkit-search-cancel-button{
+  -webkit-appearance:none;
+}
+#secPacientesRegulados .regulados-filter-panel select#reguladosSituacao,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroTurno,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroLocal{
+  padding-right:34px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b6b61' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:right 11px center!important;
+  background-size:14px!important;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca:hover,
+#secPacientesRegulados .regulados-filter-panel select#reguladosSituacao:hover,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroTurno:hover,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroLocal:hover{
+  border-color:#9fb5a7!important;
+  box-shadow:none!important;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca:focus,
+#secPacientesRegulados .regulados-filter-panel select#reguladosSituacao:focus,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroTurno:focus,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroLocal:focus{
+  border-color:#176b43!important;
+  outline:2px solid rgba(23,107,67,.18)!important;
+  outline-offset:1px;
+  box-shadow:none!important;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca::placeholder{
+  color:#94a3b8!important;
+  opacity:1;
+}
+@media(max-width:640px){
+  #secPacientesRegulados .regulados-filter-panel input#reguladosBusca,
+  #secPacientesRegulados .regulados-filter-panel select#reguladosSituacao,
+  #secPacientesRegulados .regulados-filter-panel select#reguladosFiltroTurno,
+  #secPacientesRegulados .regulados-filter-panel select#reguladosFiltroLocal{
+    min-height:44px;
+    height:44px;
+    font-size:12px!important;
+  }
+}
