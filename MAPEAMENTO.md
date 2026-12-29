@@ -3131,3 +3131,11 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Cache atualizado de forma coordenada no carregador, no CSS e na ficha incorporada.
 - Arquivos: `odontologia.js`, `ficha-de-avaliacao-odontologica.html`, `odontologia.css`, `index.html` e este mapeamento.
 - Validação estática pendente de nova prévia; a cota diária de deployments da Vercel já foi atingida nesta conta.
+
+
+## Topbar — restauração da logo branca oficial na tela de Odontologia (29/12/2026)
+- Corrigida a referência do elemento `.header-brand-logo` para `/LOGO-CIRURGIA-CPAM-branco.webp`, conforme arquivo oficial indicado pelo responsável e já presente na branch.
+- Não utilizar `logo-cpam.png` nesse elemento e não aplicar filtro de conversão de cor: o asset escolhido já é branco e monocromático.
+- Preservadas as dimensões responsivas e o tratamento final `object-fit: contain` / `object-position: left center` do topbar aprovado.
+- Escopo restrito à origem da imagem no topbar; demais logos do sistema e regras funcionais não foram alteradas.
+- Validação estática: asset confirmado na branch; referência HTML atualizada. Conferência visual em navegador permanece pendente.
