@@ -1141,9 +1141,9 @@
   font-size:8px!important;
   line-height:1.1!important;
 }
-/* Nome do paciente: 2 px abaixo do título da página em cada faixa responsiva. */
+/* Pacientes Regulados — nome do paciente em destaque, sem alterar os demais textos. */
 #secPacientesRegulados .regulados-card .regulados-nome-paciente{
-  font-size:20px!important;
+  font-size:22px!important;
   line-height:1.2!important;
 }
 @media(max-width:420px){
@@ -1156,21 +1156,20 @@
   #secPacientesRegulados .regulados-metric-value{font-size:16px!important}
   #secPacientesRegulados .regulados-metric-caption{font-size:7px!important}
   #secPacientesRegulados .regulados-card .regulados-nome-paciente{
-    font-size:17px!important;
+    font-size:19px!important;
   }
 }
 
-
-/* Regular Paciente — fonte 2 px abaixo do título da página. */
+/* Regular Paciente — fonte 2 px menor que o padrão do botão (11 px desktop / 10 px mobile). */
 #secPacientesRegulados .regulados-header-action-row>.regulados-header-primary{
-  font-size:20px!important;
-  line-height:1.05!important;
+  font-size:9px!important;
+  line-height:1.15!important;
 }
 #secPacientesRegulados .regulados-header-action-row>.regulados-header-primary>span{
   font-size:inherit!important;
 }
 @media(max-width:420px){
   #secPacientesRegulados .regulados-header-action-row>.regulados-header-primary{
-    font-size:17px!important;
+    font-size:8px!important;
   }
 }
