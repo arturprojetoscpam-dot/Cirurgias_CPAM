@@ -3065,3 +3065,12 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Mantidos os ajustes compactos dos filtros e indicadores e os demais estilos/funcionalidades.
 - Cache do CSS atualizado no HTML para evitar uso da versão anterior.
 - Validação realizada por inspeção estática dos seletores e dos tamanhos definidos. Validação visual desktop/mobile permanece pendente na prévia; main e produção não foram alteradas.
+
+
+## Pacientes Regulados — tamanhos tipográficos desktop (29/12/2026)
+- Atendido novo ajuste: nome do paciente nos cards em 25 px no desktop.
+- Texto do botão “Regular Paciente” em 15 px no desktop.
+- No mobile foram preservados os tamanhos responsivos já definidos: nome em 19 px e botão em 8 px.
+- Nenhuma dimensão, padding, cor, borda, ícone ou ação do botão foi alterada.
+- Cache do CSS atualizado no HTML. Alteração restrita à folha de estilos da tela e ao registro neste mapeamento.
+- Validação estática dos seletores e valores realizada; conferência visual depende da prévia Vercel. Sem alterações em main ou produção.
