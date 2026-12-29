@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Ficha de Avaliação Odontológica</title>
-<link rel="stylesheet" href="/odontologia-form.css?v=20261229-odonto-scroll-modal-1">
+<link rel="stylesheet" href="/odontologia-form.css?v=20261229-odonto-age-toolbar-2">
 </head>
 <body>
 
@@ -821,15 +821,30 @@ refresh();
   var clearButton = $("btnClear"); if (clearButton) clearButton.style.display = "none";
   var foot = document.querySelector("footer.foot");
   if (foot) foot.textContent = "Esta avaliação é vinculada ao prontuário do paciente e deve ser salva pelo botão do módulo Odontologia.";
+  function dataOdonto(valor){
+    if(!valor)return null;
+    var s=String(valor).trim(),m;
+    if((m=s.match(/^(\d{4})-(\d{2})-(\d{2})/)))return new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),12);
+    if((m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/)))return new Date(Number(m[3]),Number(m[2])-1,Number(m[1]),12);
+    var d=new Date(s);return isNaN(d.getTime())?null:new Date(d.getFullYear(),d.getMonth(),d.getDate(),12);
+  }
   function calcularIdadeOdonto(nascimento,dataAvaliacao){
-  if(!nascimento||!dataAvaliacao)return "";
-  var n=new Date(String(nascimento).slice(0,10)+"T12:00:00"),d=new Date(String(dataAvaliacao).slice(0,10)+"T12:00:00");
-  if(isNaN(n.getTime())||isNaN(d.getTime())||d<n)return "";
-  var a=d.getFullYear()-n.getFullYear();if(d.getMonth()<n.getMonth()||(d.getMonth()===n.getMonth()&&d.getDate()<n.getDate()))a--;
-  return a>=0?a+" anos":"";
-}
-var patientContext=null;
-function atualizarIdadeOdonto(){var el=$("in-idade");if(!el)return;state.idade=calcularIdadeOdonto(patientContext?.data_nascimento,state.data);el.value=state.idade;}
+    var n=dataOdonto(nascimento),d=dataOdonto(dataAvaliacao);
+    if(!n||!d||d<n)return "";
+    var a=d.getFullYear()-n.getFullYear();
+    if(d.getMonth()<n.getMonth()||(d.getMonth()===n.getMonth()&&d.getDate()<n.getDate()))a--;
+    return a>=0?a+" anos":"";
+  }
+  var patientContext=null;
+  function atualizarIdadeOdonto(){
+    var el=$("in-idade");if(!el)return;
+    var nascimento=patientContext?.data_nascimento||state.data_nascimento||"";
+    var dataAvaliacao=$("in-data")?.value||state.data||"";
+    var calculada=calcularIdadeOdonto(nascimento,dataAvaliacao);
+    if(calculada)state.idade=calculada;
+    el.value=state.idade||"";
+    el.readOnly=true;
+  }
 function aplicarContexto(msg){
     patientContext=msg.patient||patientContext;
     state = Object.assign({}, msg.state || {});
@@ -857,9 +872,11 @@ function aplicarContexto(msg){
       var selected=profissionalSelect.selectedOptions[0];if(selected&&selected.value)state.profissional=selected.dataset.nome||selected.textContent.split(" · ")[0];else if(state.profissional){var legado=document.createElement("option");legado.value=state.profissional_id||"registro-anterior";legado.textContent=state.profissional;legado.selected=true;profissionalSelect.appendChild(legado);}
     }
     var idadeInput=$("in-idade");if(idadeInput)idadeInput.readOnly=true;
-    var dataInput=$("in-data");if(dataInput&&!dataInput.dataset.ageBound){dataInput.addEventListener("change",function(){state.data=dataInput.value;atualizarIdadeOdonto();});dataInput.dataset.ageBound="1";}
+    var dataInput=$("in-data");if(dataInput&&!dataInput.dataset.ageBound){["input","change"].forEach(function(evt){dataInput.addEventListener(evt,function(){state.data=dataInput.value;atualizarIdadeOdonto();});});dataInput.dataset.ageBound="1";}
     atualizarIdadeOdonto();
     refresh();
+    atualizarIdadeOdonto();
+    requestAnimationFrame(atualizarIdadeOdonto);
     if (msg.print) {
       $("printArea").innerHTML = sheetHtml();
       var imagens = Array.prototype.slice.call(document.querySelectorAll("#printArea img"));
