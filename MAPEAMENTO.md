@@ -3026,3 +3026,10 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - O contador de avisos permanece dentro do botão WhatsApp, em linha com o texto.
 - Escopo limitado ao CSS do cabeçalho e à versão de cache do CSS no HTML. Handlers, consultas, filtros, cards, modal, permissões e regras de negócio não foram alterados.
 - Validação estática das regras e dos seletores concluída; conferência visual autenticada em desktop/mobile ainda depende da prévia READY.
+
+## Pacientes Regulados — remoção do conflito entre CSS da tabela e cabeçalho (29/12/2026)
+- Causa identificada: `styles/regulados-compact-table.css` era carregado depois de `styles/pacientes-regulados-actions.css` e continha regras antigas para `#secPacientesRegulados>header`, incluindo `display:grid!important`, largura/flex próprios, cores e dimensões de botões, além de regras mobile que voltavam a permitir quebra e expansão.
+- Essas regras tinham especificidade superior à folha do cabeçalho e algumas usavam `!important`, anulando a composição visual aprovada mesmo após a correção no CSS específico.
+- Removido exclusivamente o bloco legado de cabeçalho do arquivo da tabela. A folha `pacientes-regulados-actions.css` permanece como proprietária dos estilos do cabeçalho; estilos de tabela foram preservados.
+- Nenhuma alteração em HTML funcional, handlers, consultas, filtros, dados, permissões, cards ou integração WhatsApp.
+- Validação estática pendente após commit: confirmar que o bloco conflitante não existe mais e que as regras de tabela continuam presentes. Validação visual autenticada desktop/mobile ainda depende de conferência na prévia READY.
