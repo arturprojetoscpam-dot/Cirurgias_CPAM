@@ -7578,7 +7578,7 @@
 
         
 <section id="secPacientesRegulados" class="hidden w-full space-y-4">
-<header class="regulados-page-header flex flex-col gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-4">
+<header class="regulados-page-header flex min-w-0 flex-col items-start gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 sm:px-4">
 <div class="regulados-page-heading min-w-0 flex-1">
 <div class="regulados-heading-identity">
 <img src="/LOGO-CIRURGIA-CPAM.webp" alt="Logo Cirurgias CPAM" class="regulados-heading-logo">
@@ -7594,7 +7594,7 @@
 </div>
 <div class="regulados-header-actions" aria-label="Ações da regulação">
 <div class="regulados-header-action-row">
-<button type="button" onclick="navegarSistema('regularCirurgia')" class="regulados-header-button regulados-header-primary"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Regular novo procedimento</span></button>
+<button type="button" onclick="navegarSistema('regularCirurgia')" class="regulados-header-button regulados-header-primary"><i class="fa-solid fa-plus" aria-hidden="true"></i><span>Regular Paciente</span></button>
 <button type="button" onclick="reguladosAbrirPainelContatos()" class="regulados-header-button regulados-header-whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Avisos no WhatsApp</span><span id="reguladosContatosBadge" class="regulados-header-count" aria-label="Avisos pendentes">0</span></button>
 <button type="button" onclick="reguladosCarregar()" class="regulados-header-button regulados-header-secondary" title="Atualizar lista"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Atualizar</span></button>
 </div>
@@ -7602,23 +7602,23 @@
 </header>
 <section class="regulados-filter-panel rounded-xl border border-slate-200 bg-white p-3 sm:p-4">
 <div class="regulados-filter-grid grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
-<div><label for="reguladosBusca" class="mb-1.5 block text-[11px] font-bold text-slate-700">Pesquisar paciente, prontuário, médico ou procedimento</label><div class="relative"><i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"></i><input id="reguladosBusca" type="search" oninput="reguladosAplicarFiltros()" class="w-full rounded-xl border border-slate-300 py-2.5 pl-11 pr-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" placeholder="Digite para pesquisar..."></div></div>
-<div><label for="reguladosSituacao" class="mb-1.5 block text-[11px] font-bold text-slate-700">Situação do procedimento no Bloco</label><select id="reguladosSituacao" onchange="reguladosAplicarFiltros()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-600"><option value="todas">Todos os procedimentos</option><option value="hoje">Procedimentos do dia</option><option value="proximas">Procedimentos futuros</option><option value="respondidas">Respondidas pelo Bloco</option><option value="realizadas">Somente realizadas</option><option value="canceladas">Somente canceladas</option><option value="historico">Histórico · Realizadas e canceladas</option><option value="pendencias">Pendências do Bloco</option></select></div>
-<div><label for="reguladosFiltroTurno" class="mb-1.5 block text-[11px] font-bold text-slate-700">Turno</label><select id="reguladosFiltroTurno" onchange="reguladosAplicarFiltros()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-600"><option value="todos">Todos os turnos</option><option value="manha">Manhã</option><option value="tarde">Tarde</option><option value="noite">Noite</option><option value="outros">Não definido / outros</option></select></div>
-<div><label for="reguladosFiltroLocal" class="mb-1.5 block text-[11px] font-bold text-slate-700">Local</label><select id="reguladosFiltroLocal" onchange="reguladosAplicarFiltros()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-600"><option value="todos">Todos os locais</option><option value="bloco">Bloco Cirúrgico</option><option value="pequenas">Pequenas Cirurgias</option><option value="gastro">Hospital Gastro</option><option value="outros">Outros / não definido</option></select></div>
+<div><label for="reguladosBusca" class="mb-1 block whitespace-nowrap text-[11px] font-bold text-slate-700">Pesquisar</label><div class="relative"><i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true"></i><input id="reguladosBusca" type="search" oninput="reguladosAplicarFiltros()" class="w-full rounded-xl border border-slate-300 py-2.5 pl-11 pr-3 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100" placeholder="Digite para pesquisar..."></div></div>
+<div><label for="reguladosSituacao" class="mb-1 block whitespace-nowrap text-[11px] font-bold text-slate-700">Situação no Bloco</label><select id="reguladosSituacao" onchange="reguladosAplicarFiltros()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-600"><option value="todas">Todos os procedimentos</option><option value="hoje">Procedimentos do dia</option><option value="proximas">Procedimentos futuros</option><option value="respondidas">Respondidas pelo Bloco</option><option value="realizadas">Somente realizadas</option><option value="canceladas">Somente canceladas</option><option value="historico">Histórico · Realizadas e canceladas</option><option value="pendencias">Pendências do Bloco</option></select></div>
+<div><label for="reguladosFiltroTurno" class="mb-1 block whitespace-nowrap text-[11px] font-bold text-slate-700">Turno</label><select id="reguladosFiltroTurno" onchange="reguladosAplicarFiltros()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-600"><option value="todos">Todos os turnos</option><option value="manha">Manhã</option><option value="tarde">Tarde</option><option value="noite">Noite</option><option value="outros">Não definido / outros</option></select></div>
+<div><label for="reguladosFiltroLocal" class="mb-1 block whitespace-nowrap text-[11px] font-bold text-slate-700">Local</label><select id="reguladosFiltroLocal" onchange="reguladosAplicarFiltros()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-emerald-600"><option value="todos">Todos os locais</option><option value="bloco">Bloco Cirúrgico</option><option value="pequenas">Pequenas Cirurgias</option><option value="gastro">Hospital Gastro</option><option value="outros">Outros / não definido</option></select></div>
 </div>
 <div class="regulados-metric-grid mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
 <button type="button" id="reguladosTotal" onclick="reguladosFiltroRapido('todas')" aria-pressed="true" class="regulados-metric regulados-metric-total" aria-label="Filtrar todos os procedimentos regulados">
 <span class="regulados-metric-icon"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></span>
-<span class="regulados-metric-copy"><span class="regulados-metric-label">Total de Procedimentos</span><strong id="reguladosTotalValor" class="regulados-metric-value">—</strong><span class="regulados-metric-caption">Reguladas</span></span>
+<span class="regulados-metric-copy"><span class="regulados-metric-label">Total</span><strong id="reguladosTotalValor" class="regulados-metric-value">—</strong><span class="regulados-metric-caption">Procedimentos</span></span>
 </button>
 <button type="button" id="reguladosPendentes" onclick="reguladosFiltroRapido('aguardando')" aria-pressed="false" class="regulados-metric regulados-metric-pending" aria-label="Filtrar procedimentos aguardando resposta">
 <span class="regulados-metric-icon"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i></span>
-<span class="regulados-metric-copy"><span class="regulados-metric-label">Aguardando Resposta</span><strong id="reguladosPendentesValor" class="regulados-metric-value">—</strong><span class="regulados-metric-caption">Em análise</span></span>
+<span class="regulados-metric-copy"><span class="regulados-metric-label">Aguardando</span><strong id="reguladosPendentesValor" class="regulados-metric-value">—</strong><span class="regulados-metric-caption">Em análise</span></span>
 </button>
 <button type="button" id="reguladosRespondidas" onclick="reguladosFiltroRapido('respondidas')" aria-pressed="false" class="regulados-metric regulados-metric-answered" aria-label="Filtrar procedimentos respondidos">
 <span class="regulados-metric-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
-<span class="regulados-metric-copy"><span class="regulados-metric-label">Respondidas</span><strong id="reguladosRespondidasValor" class="regulados-metric-value">—</strong><span class="regulados-metric-caption">Concluída</span></span>
+<span class="regulados-metric-copy"><span class="regulados-metric-label">Respondidas</span><strong id="reguladosRespondidasValor" class="regulados-metric-value">—</strong><span class="regulados-metric-caption">Concluídas</span></span>
 </button>
 </div>
 </section>
