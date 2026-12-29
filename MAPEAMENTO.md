@@ -3049,3 +3049,10 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Cores, bordas, estados de foco, opções, handlers, filtros rápidos, contadores e regras de negócio foram preservados.
 - Arquivos: `index.html`, `styles/pacientes-regulados-actions.css` e este mapeamento.
 - Validação estática após atualização: conferir a presença única do novo rótulo, a versão de cache, o escopo de todos os seletores e a preservação dos handlers. Validação visual desktop/mobile permanece pendente na prévia da Vercel; nenhuma alteração em `main` ou produção.
+
+
+## Pacientes Regulados — fonte do botão Regular Paciente (29/12/2026)
+- Corrigida a tipografia especificamente do botão `Regular Paciente`, não dos nomes dos pacientes nos cards.
+- Texto do botão em 20 px no desktop (2 px abaixo do título de 22 px) e 17 px em telas de até 420 px (2 px abaixo do título responsivo de 19 px).
+- Mantidas altura, cores, contorno, ícone, ação de navegação e demais botões. Cache do CSS atualizado no HTML.
+- Validação visual ainda depende da conferência na prévia; produção e `main` não foram alteradas.
