@@ -3033,3 +3033,9 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Removido exclusivamente o bloco legado de cabeçalho do arquivo da tabela. A folha `pacientes-regulados-actions.css` permanece como proprietária dos estilos do cabeçalho; estilos de tabela foram preservados.
 - Nenhuma alteração em HTML funcional, handlers, consultas, filtros, dados, permissões, cards ou integração WhatsApp.
 - Validação estática pendente após commit: confirmar que o bloco conflitante não existe mais e que as regras de tabela continuam presentes. Validação visual autenticada desktop/mobile ainda depende de conferência na prévia READY.
+
+## Pacientes Regulados — contorno dos botões e rodapé do modal WhatsApp (29/12/2026)
+- Adicionado contorno preto nas laterais e na borda superior dos botões principais “Regular Paciente” e “Avisos no WhatsApp”, preservando as bordas inferiores de destaque (amarela e verde), dimensões, cores, alinhamento e estados.
+- No modal “Avisos no WhatsApp”, o controle de configuração foi retirado do cabeçalho e reposicionado no canto inferior esquerdo do rodapé, com ícone de engrenagem e texto “Configurações das mensagens”. O botão “Fechar” permanece no canto inferior direito.
+- Mantidos os seletores de eventos `data-painel-configurar` e `data-painel-fechar`, bem como as funções existentes. Nenhuma regra de mensagens, envio, registro de contato ou atualização foi alterada.
+- Validação estática: conferir unicidade dos controles, preservação dos listeners e escopo do CSS. Validação visual desktop/mobile pendente na prévia.
