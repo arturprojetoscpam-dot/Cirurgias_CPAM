@@ -3074,3 +3074,11 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Nenhuma dimensão, padding, cor, borda, ícone ou ação do botão foi alterada.
 - Cache do CSS atualizado no HTML. Alteração restrita à folha de estilos da tela e ao registro neste mapeamento.
 - Validação estática dos seletores e valores realizada; conferência visual depende da prévia Vercel. Sem alterações em main ou produção.
+
+
+## Pacientes Regulados — nome dos pacientes e botão Avisos no WhatsApp (29/12/2026)
+- Nome dos pacientes nos cards: 22 px no desktop, igual ao título “Pacientes Regulados”; 19 px em telas de até 760 px, acompanhando a escala mobile do título.
+- Botão “Avisos no WhatsApp”: 15 px no desktop e 12 px em telas de até 760 px. O contador numérico mantém seu tamanho próprio e não herda a fonte do texto do botão.
+- A auditoria identificou regras anteriores com prioridade elevada para a tipografia geral dos botões (11 px desktop / 10 px mobile) e uma regra anterior do nome do paciente em 25 px desktop / 19 px mobile. Foram acrescentadas regras específicas ao final da folha da tela para prevalecerem sobre os estilos anteriores, sem alterar geometria, handlers, filtros ou dados.
+- Confirmado que os cards usam a estrutura `.regulados-card` e que o nome é renderizado com `.regulados-nome-paciente`; o seletor corresponde ao HTML atual.
+- Cache da folha de estilo atualizado. Validação estática concluída; validação visual autenticada desktop/mobile permanece pendente na prévia. Nenhuma alteração em `main` ou produção.
