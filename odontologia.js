@@ -5,7 +5,27 @@ let pacienteAtual=null,registroAtual=null,frame=null,modoImpressao=false,mensage
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const dataBR=v=>{if(!v)return '—';const p=String(v).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:v;};
-function aviso(msg,tipo){const el=document.getElementById('cpamOdontoAviso');if(!el)return;el.textContent=msg;el.className='cpam-odonto-alert '+(tipo||'');el.hidden=false;window.clearTimeout(el._timer);el._timer=setTimeout(()=>{el.hidden=true;},6500);}
+function mostrarErroModal(msg){
+ let ov=document.getElementById('cpamOdontoErroModal');
+ if(!ov){
+  ov=document.createElement('div');ov.id='cpamOdontoErroModal';ov.className='cpam-odonto-error-overlay';
+  ov.innerHTML='<section class="cpam-odonto-error-dialog" role="dialog" aria-modal="true" aria-labelledby="cpamOdontoErroTitulo"><div class="cpam-odonto-error-icon" aria-hidden="true"><i class="fa-solid fa-circle-exclamation"></i></div><h2 id="cpamOdontoErroTitulo">Não foi possível concluir</h2><p id="cpamOdontoErroTexto"></p><div class="cpam-odonto-error-actions"><button type="button" id="cpamOdontoErroFechar" class="cpam-odonto-btn cpam-odonto-btn-primary">Entendi</button></div></section>';
+  document.body.appendChild(ov);
+  const fechar=()=>{ov.hidden=true;ov.classList.remove('is-open');};
+  ov.querySelector('#cpamOdontoErroFechar').addEventListener('click',fechar);
+  ov.addEventListener('click',e=>{if(e.target===ov)fechar();});
+  ov._fechar=fechar;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('is-open'))fechar();});
+ }
+ ov.querySelector('#cpamOdontoErroTexto').textContent=String(msg||'Ocorreu um erro inesperado.');
+ ov.hidden=false;ov.classList.add('is-open');ov.querySelector('#cpamOdontoErroFechar').focus({preventScroll:true});
+}
+function aviso(msg,tipo){
+ if(tipo==='error'){mostrarErroModal(msg);return;}
+ const el=document.getElementById('cpamOdontoAviso');if(!el)return;
+ el.textContent=msg;el.className='cpam-odonto-alert '+(tipo||'');el.hidden=false;
+ window.clearTimeout(el._timer);el._timer=setTimeout(()=>{el.hidden=true;},6500);
+}
 function pacienteResumo(p){return {id:p.id,nome_paciente:p.nome_paciente||'',codigo_paciente:p.codigo_paciente||null,numero_cadastro_ambulatorio:p.numero_cadastro_ambulatorio||'',data_nascimento:p.data_nascimento||'',cns:p.cns||'',cpf:p.cpf||''};}
 const obterPerfil=()=>typeof window.cpamApacGetProfile==='function'?window.cpamApacGetProfile():null;
 const podeCriar=()=>{const p=obterPerfil();return !!p&&['administrador','odontologista'].includes(String(p.role||'').trim().toLowerCase());};
@@ -72,6 +92,7 @@ function alvoHandler(){
  if(mensagemHandler)window.removeEventListener('message',mensagemHandler);
  mensagemHandler=async e=>{
   if(e.origin!==location.origin||e.source!==frame?.contentWindow||!e.data)return;
+  if(e.data.type==='cpam-odontologia-resize'){if(!modoImpressao&&frame){const h=Math.max(420,Math.min(30000,Number(e.data.height)||0));if(h)frame.style.height=h+'px';}return;}
   if(e.data.type==='cpam-odontologia-ready'){
    frameReady=true;const botaoSalvar=document.getElementById('cpamOdontoSalvar');if(botaoSalvar&&(registroAtual?.status==='finalizado'||!podeCriar())){botaoSalvar.disabled=true;if(registroAtual?.status==='finalizado')botaoSalvar.textContent='Avaliação finalizada';}else botaoSalvar?.removeAttribute('disabled');document.getElementById('cpamOdontoImprimir')?.removeAttribute('disabled');
    if(contextoPendente){const pendente=contextoPendente;contextoPendente=null;frame.contentWindow.postMessage(pendente,location.origin);}
