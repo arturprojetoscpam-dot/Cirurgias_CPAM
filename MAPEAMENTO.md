@@ -3102,3 +3102,11 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - A imagem já é branca e monocromática; o filtro foi removido (`filter:none`) para preservar o arquivo original sem distorcer contornos ou detalhes.
 - Mantidas as dimensões responsivas, proporção, alinhamento e `object-fit: contain` estabelecidos para reproduzir a apresentação da logo anterior.
 - Nenhuma funcionalidade, navegação, regra de negócio ou outra área visual foi alterada. Alteração limitada à branch de teste; produção/main não foram modificadas.
+
+
+## Topbar — aumento da logo branca (29/12/2026)
+- Aumentada a logo branca do topbar sem alterar o arquivo de imagem nem a estrutura do cabeçalho.
+- Dimensões máximas: desktop 48 px de altura / 190 px de largura; telas até 640 px: 40 px / 135 px; telas até 390 px: 36 px / 105 px.
+- Preservados `object-fit: contain`, alinhamento à esquerda e proporção original. Removido o filtro redundante para exibir diretamente o asset branco oficial.
+- Alteração restrita ao seletor da logo no topbar; botões, busca, navegação, altura do cabeçalho e regras de negócio não foram modificados. Main e produção permanecem intactas.
+- Validação estática: o bloco de estilo específico foi atualizado. Conferência visual depende da prévia da Vercel.
