@@ -2994,3 +2994,14 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Escopo restrito ao cabeçalho e alinhamento do rodapé do painel de avisos. Handlers, badge, consultas, filtros, regras de prazo, registro de contato e integração WhatsApp foram preservados.
 - Arquivos: `index.html`, `styles/pacientes-regulados-actions.css` e `MAPEAMENTO.md`.
 - Validação estática concluída; conferência visual desktop/mobile na prévia da Vercel ainda pendente. Nenhuma alteração foi feita na branch `main` ou no ambiente de produção.
+
+
+## Pacientes Regulados — ações e configuração no modal de avisos (29/12/2026)
+- A configuração da mensagem WhatsApp foi retirada do cabeçalho da página. O acesso à configuração agora aparece como botão de engrenagem no canto superior direito do modal “Avisos no WhatsApp” e mantém o handler existente `reguladosConfigurarMensagemWhatsApp()`.
+- O cabeçalho foi organizado em duas áreas de largura equivalente no desktop: à esquerda, logo institucional ampliada proporcionalmente e três linhas de texto (“CPAM · REGULAÇÃO”, “Pacientes Regulados” e a descrição); à direita, os botões “Regular Paciente” e “Avisos no WhatsApp” na mesma linha, com “Atualizar” menor abaixo, alinhado à direita.
+- “Regular Paciente” mantém a navegação original para `regularCirurgia`, recebe fundo verde escuro e barra inferior amarela, com resposta visual de pressão no estado ativo. “Avisos no WhatsApp” mantém a abertura original do painel, com fundo branco e barra inferior verde.
+- O botão “Fechar” do modal permanece no rodapé à esquerda e passa a usar fundo vermelho. O fechamento por clique no fundo do modal e os handlers de contato permanecem preservados.
+- Em telas estreitas, o cabeçalho passa a uma coluna e os dois botões principais continuam lado a lado quando houver espaço, sem alterar o conteúdo abaixo do cabeçalho.
+- Escopo: cabeçalho, acesso à configuração e rodapé do modal de avisos. Nenhuma consulta, tabela, filtro, contador, regra de prazo, permissão, dado ou fluxo de registro de contato foi alterado.
+- Arquivos: `index.html`, `styles/pacientes-regulados-actions.css` e `MAPEAMENTO.md`.
+- Validação estática: substituições limitadas a um bloco único do cabeçalho, ao cabeçalho/rodapé do modal e à ligação do novo botão de configuração; validação visual autenticada em desktop e celular ainda pendente na prévia da Vercel. Nenhuma alteração em `main` ou produção.
