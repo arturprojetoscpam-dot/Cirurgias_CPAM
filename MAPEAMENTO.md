@@ -2974,3 +2974,12 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Escopo: apresentação da tela Pacientes Regulados. Sem alteração em dados, consultas, filtros, contadores, permissões, ações dos cards, regras de negócio, integração WhatsApp ou paginação.
 - Arquivos: index.html, styles/pacientes-regulados-actions.css e MAPEAMENTO.md. styles/regulados-compact-table.css e a função de renderização da tabela foram preservadas sem opção visível.
 - Validação estática e conferência visual autenticada em desktop/celular devem ser realizadas na prévia da Vercel antes de qualquer publicação em produção.
+
+
+## Pacientes Regulados — uniformização visual dos quatro filtros (29/12/2026)
+- Os quatro controles — pesquisa textual, situação do procedimento, turno e local — passam a compartilhar a mesma geometria de caixa: altura de 44 px, borda cinza discreta, cantos arredondados, fundo branco e tipografia uniforme.
+- Os três seletores mantêm suas opções e comportamento, com indicador de abertura discreto; visualmente ficam alinhados à caixa de pesquisa textual.
+- Removidas sombras dos quatro campos em repouso, hover e foco. O foco por teclado permanece perceptível por contorno verde suave, sem sombra.
+- Escopo restrito aos quatro controles dentro de `#secPacientesRegulados .regulados-filter-panel`; IDs, eventos, opções, filtros, lógica e dados permanecem inalterados.
+- Arquivos: `styles/pacientes-regulados-actions.css` e este mapeamento.
+- Validação estática do CSS e conferência visual no preview da Vercel ainda pendentes.
