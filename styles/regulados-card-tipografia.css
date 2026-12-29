@@ -20,3 +20,16 @@
 @media print {
   .regulados-card .regulados-nome-paciente { font-size:25pt !important; color:#111827 !important; }
 }
+
+/* Pacientes Regulados — regra final no arquivo que é carregado depois dos estilos gerais.
+   O seletor acompanha o DOM real: #secPacientesRegulados > #reguladosLista > .regulados-card. */
+#secPacientesRegulados #reguladosLista .regulados-card button.regulados-nome-paciente{
+  font-size:22px!important;
+  line-height:1.2!important;
+}
+@media(max-width:640px){
+  #secPacientesRegulados #reguladosLista .regulados-card button.regulados-nome-paciente{
+    font-size:19px!important;
+    line-height:1.15!important;
+  }
+}

@@ -2950,3 +2950,163 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Cabeçalho da seção: ações reorganizadas em grade de duas colunas no desktop, com alturas, larguras, bordas e alinhamentos uniformes; no mobile, os botões continuam quebrando linha sem sobreposição.
 - Alterações limitadas a `index.html` e `styles/regulados-compact-table.css`; nenhuma consulta, tabela do banco, regra de negócio, ação ou permissão foi modificada.
 - Validação visual em desktop e celular ainda precisa ser feita após o deployment.
+
+
+## Pacientes Regulados — cabeçalho compacto e tabela alinhada à Gastro (29/12/2026)
+- O cabeçalho foi consolidado em um único card compacto: identificação CPAM e título na mesma hierarquia, descrição curta e controles alinhados em uma faixa de ações com menor altura.
+- A alternância Cards/Tabela permanece disponível; o rótulo experimental foi removido sem alterar o identificador ou o handler.
+- A configuração de Mensagem WhatsApp foi movida para um botão utilitário somente com ícone e rótulo acessível, preservando a função reguladosConfigurarMensagemWhatsApp().
+- A tabela compacta reproduz a estrutura visual da tabela de pesquisa da Gastro: cabeçalho cinza-claro, tipografia pequena, linhas com divisórias finas, fundo branco, proporções definidas por coluna e alinhamento das ações à direita.
+- A coluna de ações mantém um atalho principal (WhatsApp quando há contato pendente; acompanhamento nos demais casos) e o menu de ações adicionais com reticências; todos os handlers de negócio existentes foram mantidos.
+- A rolagem horizontal e vertical fica contida no próprio quadro da tabela, com altura máxima e cabeçalho fixo. Em telas estreitas, a tabela mantém largura mínima para preservar leitura e acesso a todas as colunas.
+- Escopo: apresentação de Pacientes Regulados. Sem alteração de consultas, banco, filtros, contadores, regras de reagendamento, permissões, avisos ou fluxos de impressão/WhatsApp.
+- Arquivos: index.html, styles/regulados-compact-table.css, styles/pacientes-regulados-actions.css e este mapeamento.
+- Validação estática de handlers/identificadores concluída; validação visual e funcional autenticada em desktop/mobile permanece pendente até conferência no navegador. Nenhum deploy foi realizado.
+
+
+## Pacientes Regulados — retorno definitivo à visualização em cards (29/12/2026)
+- A visualização oficial da tela permanece **somente em cards**. O seletor Cards/Tabela compacta foi retirado da interface para não oferecer alternância ao usuário.
+- A implementação da tabela compacta e seus estilos permanecem no código como referência técnica/histórica, mas não são exibidos nem selecionáveis na operação. Não apagar essa implementação sem nova autorização.
+- Cabeçalho reorganizado conforme hierarquia solicitada: identificação “CPAM · REGULAÇÃO” na primeira linha; título “Pacientes Regulados” em segunda linha, maior e em negrito; descrição curta em terceira linha.
+- Ações do cabeçalho distribuídas em duas fileiras à direita: primeira com “Regular novo procedimento” e “Avisos no WhatsApp” (incluindo contador); segunda com “Atualizar” e “Configurar WhatsApp”. Os botões usam rótulos visíveis, área de interação mínima de 42 px, foco de teclado evidente, contraste reforçado e estados de interação sem sombra pesada.
+- Painel de filtros mantido integralmente: pesquisa textual, situação do procedimento, turno e local. Reduzido o padding vertical dos campos e removidas sombras do painel e dos controles.
+- Indicadores de total, aguardando resposta e respondidas mantidos com seus filtros rápidos, porém menores, mais simples e sem sombra.
+- Escopo: apresentação da tela Pacientes Regulados. Sem alteração em dados, consultas, filtros, contadores, permissões, ações dos cards, regras de negócio, integração WhatsApp ou paginação.
+- Arquivos: index.html, styles/pacientes-regulados-actions.css e MAPEAMENTO.md. styles/regulados-compact-table.css e a função de renderização da tabela foram preservadas sem opção visível.
+- Validação estática e conferência visual autenticada em desktop/celular devem ser realizadas na prévia da Vercel antes de qualquer publicação em produção.
+
+
+## Pacientes Regulados — uniformização visual dos quatro filtros (29/12/2026)
+- Os quatro controles — pesquisa textual, situação do procedimento, turno e local — passam a compartilhar a mesma geometria de caixa: altura de 44 px, borda cinza discreta, cantos arredondados, fundo branco e tipografia uniforme.
+- Os três seletores mantêm suas opções e comportamento, com indicador de abertura discreto; visualmente ficam alinhados à caixa de pesquisa textual.
+- Removidas sombras dos quatro campos em repouso, hover e foco. O foco por teclado permanece perceptível por contorno verde suave, sem sombra.
+- Escopo restrito aos quatro controles dentro de `#secPacientesRegulados .regulados-filter-panel`; IDs, eventos, opções, filtros, lógica e dados permanecem inalterados.
+- Arquivos: `styles/pacientes-regulados-actions.css` e este mapeamento.
+- Validação estática do CSS e conferência visual no preview da Vercel ainda pendentes.
+
+
+## Pacientes Regulados — cabeçalho compacto e acesso aos avisos (29/12/2026)
+- Cabeçalho reduzido em altura e reorganizado para exibir as ações operacionais em uma única fileira em telas largas: “Regular novo procedimento” como ação primária verde, “Avisos no WhatsApp” como botão branco com contorno preto e ícone verde à esquerda, e “Atualizar” como ação utilitária discreta.
+- “Configurar WhatsApp” saiu da fileira de ações e foi reposicionado como ícone de engrenagem junto à identificação “CPAM · REGULAÇÃO”. O botão continua chamando o handler existente `reguladosConfigurarMensagemWhatsApp()`.
+- Adicionada ao cabeçalho a imagem institucional existente `/LOGO-CIRURGIA-CPAM.webp`, com proporção preservada via `object-fit: contain`.
+- O painel de avisos mantém as faixas de prazo, identificação do paciente, procedimento/data, situação de contato, ações “Contatar pelo WhatsApp” e “Registrar envio”. O botão “Fechar” foi alinhado à esquerda no rodapé do modal.
+- Em telas estreitas, a fileira pode quebrar linha para evitar corte ou rolagem horizontal; no desktop, permanece em uma única linha.
+- Escopo restrito ao cabeçalho e alinhamento do rodapé do painel de avisos. Handlers, badge, consultas, filtros, regras de prazo, registro de contato e integração WhatsApp foram preservados.
+- Arquivos: `index.html`, `styles/pacientes-regulados-actions.css` e `MAPEAMENTO.md`.
+- Validação estática concluída; conferência visual desktop/mobile na prévia da Vercel ainda pendente. Nenhuma alteração foi feita na branch `main` ou no ambiente de produção.
+
+
+## Pacientes Regulados — ações e configuração no modal de avisos (29/12/2026)
+- A configuração da mensagem WhatsApp foi retirada do cabeçalho da página. O acesso à configuração agora aparece como botão de engrenagem no canto superior direito do modal “Avisos no WhatsApp” e mantém o handler existente `reguladosConfigurarMensagemWhatsApp()`.
+- O cabeçalho foi organizado em duas áreas de largura equivalente no desktop: à esquerda, logo institucional ampliada proporcionalmente e três linhas de texto (“CPAM · REGULAÇÃO”, “Pacientes Regulados” e a descrição); à direita, os botões “Regular Paciente” e “Avisos no WhatsApp” na mesma linha, com “Atualizar” menor abaixo, alinhado à direita.
+- “Regular Paciente” mantém a navegação original para `regularCirurgia`, recebe fundo verde escuro e barra inferior amarela, com resposta visual de pressão no estado ativo. “Avisos no WhatsApp” mantém a abertura original do painel, com fundo branco e barra inferior verde.
+- O botão “Fechar” do modal permanece no rodapé à esquerda e passa a usar fundo vermelho. O fechamento por clique no fundo do modal e os handlers de contato permanecem preservados.
+- Em telas estreitas, o cabeçalho passa a uma coluna e os dois botões principais continuam lado a lado quando houver espaço, sem alterar o conteúdo abaixo do cabeçalho.
+- Escopo: cabeçalho, acesso à configuração e rodapé do modal de avisos. Nenhuma consulta, tabela, filtro, contador, regra de prazo, permissão, dado ou fluxo de registro de contato foi alterado.
+- Arquivos: `index.html`, `styles/pacientes-regulados-actions.css` e `MAPEAMENTO.md`.
+- Validação estática: substituições limitadas a um bloco único do cabeçalho, ao cabeçalho/rodapé do modal e à ligação do novo botão de configuração; validação visual autenticada em desktop e celular ainda pendente na prévia da Vercel. Nenhuma alteração em `main` ou produção.
+
+
+## Pacientes Regulados — ícone azul e alinhamento final das ações do cabeçalho (29/12/2026)
+- A imagem institucional foi substituída somente no cabeçalho de Pacientes Regulados por um ícone quadrado azul, com símbolo branco de lista/encaminhamento; o ícone fica à esquerda do texto e centralizado verticalmente.
+- No desktop, o cabeçalho mantém duas metades equivalentes: identificação à esquerda e ações na metade direita. O grupo de ações agora fica encostado à direita da sua área, sem esticar os dois botões por toda a largura.
+- “Regular Paciente” permanece verde institucional com faixa inferior amarela e estado pressionado; “Avisos no WhatsApp” permanece branco, com texto/ícone verde e faixa inferior verde. “Atualizar” continua menor e alinhado à direita abaixo.
+- Em telas estreitas, o cabeçalho passa a uma coluna, reduz o ícone proporcionalmente e permite quebra controlada dos botões.
+- A correção foi concentrada no HTML do cabeçalho e no bloco final de CSS específico de `#secPacientesRegulados`. Os handlers `navegarSistema('regularCirurgia')`, `reguladosAbrirPainelContatos()` e `reguladosCarregar()` foram preservados.
+- Atualizada a versão de cache da folha de estilo para garantir que o navegador solicite o CSS corrigido.
+- Nenhuma alteração em dados, consultas, filtros, permissões, cards, tabela, modal ou regras de negócio.
+- **Validação estática:** estrutura, classes, handlers e escopo dos seletores conferidos. **Validação visual autenticada desktop/mobile:** pendente de conferência na prévia da Vercel. Nenhuma alteração em `main` ou produção.
+
+
+## Pacientes Regulados — correção de quebra e hierarquia das ações do cabeçalho (29/12/2026)
+- Corrigido o conflito entre regras responsivas antigas e o cabeçalho atual: as regras anteriores permitiam que os botões crescessem, quebrassem linha e compartilhassem espaço com a ação secundária.
+- Desktop: “Regular Paciente” e “Avisos no WhatsApp” agora formam uma grade compacta de duas colunas, sem quebra de linha, alinhada à direita da metade de ações. “Atualizar” ocupa uma linha separada abaixo, também alinhada à direita.
+- Mobile: os dois botões principais ficam em duas colunas iguais quando há largura suficiente; em telas muito estreitas (até 380 px), empilham-se para preservar legibilidade e evitar corte. “Atualizar” permanece abaixo.
+- Reforçados os estilos explícitos de fundo, texto, borda, faixa inferior, dimensões e peso tipográfico para que regras responsivas antigas não descaracterizem os botões.
+- O contador de avisos permanece dentro do botão WhatsApp, em linha com o texto.
+- Escopo limitado ao CSS do cabeçalho e à versão de cache do CSS no HTML. Handlers, consultas, filtros, cards, modal, permissões e regras de negócio não foram alterados.
+- Validação estática das regras e dos seletores concluída; conferência visual autenticada em desktop/mobile ainda depende da prévia READY.
+
+## Pacientes Regulados — remoção do conflito entre CSS da tabela e cabeçalho (29/12/2026)
+- Causa identificada: `styles/regulados-compact-table.css` era carregado depois de `styles/pacientes-regulados-actions.css` e continha regras antigas para `#secPacientesRegulados>header`, incluindo `display:grid!important`, largura/flex próprios, cores e dimensões de botões, além de regras mobile que voltavam a permitir quebra e expansão.
+- Essas regras tinham especificidade superior à folha do cabeçalho e algumas usavam `!important`, anulando a composição visual aprovada mesmo após a correção no CSS específico.
+- Removido exclusivamente o bloco legado de cabeçalho do arquivo da tabela. A folha `pacientes-regulados-actions.css` permanece como proprietária dos estilos do cabeçalho; estilos de tabela foram preservados.
+- Nenhuma alteração em HTML funcional, handlers, consultas, filtros, dados, permissões, cards ou integração WhatsApp.
+- Validação estática pendente após commit: confirmar que o bloco conflitante não existe mais e que as regras de tabela continuam presentes. Validação visual autenticada desktop/mobile ainda depende de conferência na prévia READY.
+
+## Pacientes Regulados — contorno dos botões e rodapé do modal WhatsApp (29/12/2026)
+- Adicionado contorno preto nas laterais e na borda superior dos botões principais “Regular Paciente” e “Avisos no WhatsApp”, preservando as bordas inferiores de destaque (amarela e verde), dimensões, cores, alinhamento e estados.
+- No modal “Avisos no WhatsApp”, o controle de configuração foi retirado do cabeçalho e reposicionado no canto inferior esquerdo do rodapé, com ícone de engrenagem e texto “Configurações das mensagens”. O botão “Fechar” permanece no canto inferior direito.
+- Mantidos os seletores de eventos `data-painel-configurar` e `data-painel-fechar`, bem como as funções existentes. Nenhuma regra de mensagens, envio, registro de contato ou atualização foi alterada.
+- Validação estática: conferir unicidade dos controles, preservação dos listeners e escopo do CSS. Validação visual desktop/mobile pendente na prévia.
+
+
+## Pacientes Regulados — tipografia dos pacientes e compactação do painel de filtros (29/12/2026)
+- O nome do paciente nos cards passa a usar fonte de 20 px no desktop, 2 px abaixo do título da página (22 px); em telas estreitas, usa 17 px, 2 px abaixo do título responsivo (19 px).
+- O rótulo do campo de busca foi simplificado para “Pesquisar paciente ou procedimento”, sem alterar o ID, o evento `oninput`, o tipo de busca ou os dados pesquisados.
+- A grade de filtros alinha os quatro controles pela base (`align-items: end`), reduz o espaçamento entre rótulos e campos e mantém pesquisa/selects com altura idêntica de 44 px.
+- O painel principal recebeu padding interno menor; os três indicadores foram reduzidos em altura, padding, ícone e número, e o espaço vertical entre filtros e indicadores foi diminuído.
+- Cores, bordas, estados de foco, opções, handlers, filtros rápidos, contadores e regras de negócio foram preservados.
+- Arquivos: `index.html`, `styles/pacientes-regulados-actions.css` e este mapeamento.
+- Validação estática após atualização: conferir a presença única do novo rótulo, a versão de cache, o escopo de todos os seletores e a preservação dos handlers. Validação visual desktop/mobile permanece pendente na prévia da Vercel; nenhuma alteração em `main` ou produção.
+
+
+## Pacientes Regulados — fonte do botão Regular Paciente (29/12/2026)
+- Corrigida a tipografia especificamente do botão `Regular Paciente`, não dos nomes dos pacientes nos cards.
+- Texto do botão em 20 px no desktop (2 px abaixo do título de 22 px) e 17 px em telas de até 420 px (2 px abaixo do título responsivo de 19 px).
+- Mantidas altura, cores, contorno, ícone, ação de navegação e demais botões. Cache do CSS atualizado no HTML.
+- Validação visual ainda depende da conferência na prévia; produção e `main` não foram alteradas.
+
+
+## Pacientes Regulados — correção da hierarquia tipográfica (29/12/2026)
+- Corrigido o ajuste anterior: o nome do paciente nos cards agora fica maior, com 22 px no desktop e 19 px em telas de até 420 px.
+- O texto do botão Regular Paciente passa a 9 px no desktop e 8 px no mobile, exatamente 2 px abaixo dos tamanhos-base definidos para os botões (11 px e 10 px).
+- A alteração tipográfica do botão não modifica altura, padding, contorno, ícone, cores ou ação. O tamanho do nome é aplicado somente ao seletor do nome do paciente nos cards.
+- Mantidos os ajustes compactos dos filtros e indicadores e os demais estilos/funcionalidades.
+- Cache do CSS atualizado no HTML para evitar uso da versão anterior.
+- Validação realizada por inspeção estática dos seletores e dos tamanhos definidos. Validação visual desktop/mobile permanece pendente na prévia; main e produção não foram alteradas.
+
+
+## Pacientes Regulados — tamanhos tipográficos desktop (29/12/2026)
+- Atendido novo ajuste: nome do paciente nos cards em 25 px no desktop.
+- Texto do botão “Regular Paciente” em 15 px no desktop.
+- No mobile foram preservados os tamanhos responsivos já definidos: nome em 19 px e botão em 8 px.
+- Nenhuma dimensão, padding, cor, borda, ícone ou ação do botão foi alterada.
+- Cache do CSS atualizado no HTML. Alteração restrita à folha de estilos da tela e ao registro neste mapeamento.
+- Validação estática dos seletores e valores realizada; conferência visual depende da prévia Vercel. Sem alterações em main ou produção.
+
+
+## Pacientes Regulados — nome dos pacientes e botão Avisos no WhatsApp (29/12/2026)
+- Nome dos pacientes nos cards: 22 px no desktop, igual ao título “Pacientes Regulados”; 19 px em telas de até 760 px, acompanhando a escala mobile do título.
+- Botão “Avisos no WhatsApp”: 15 px no desktop e 12 px em telas de até 760 px. O contador numérico mantém seu tamanho próprio e não herda a fonte do texto do botão.
+- A auditoria identificou regras anteriores com prioridade elevada para a tipografia geral dos botões (11 px desktop / 10 px mobile) e uma regra anterior do nome do paciente em 25 px desktop / 19 px mobile. Foram acrescentadas regras específicas ao final da folha da tela para prevalecerem sobre os estilos anteriores, sem alterar geometria, handlers, filtros ou dados.
+- Confirmado que os cards usam a estrutura `.regulados-card` e que o nome é renderizado com `.regulados-nome-paciente`; o seletor corresponde ao HTML atual.
+- Cache da folha de estilo atualizado. Validação estática concluída; validação visual autenticada desktop/mobile permanece pendente na prévia. Nenhuma alteração em `main` ou produção.
+
+## Pacientes Regulados — correção definitiva da fonte dos nomes e logo no topbar (29/12/2026)
+- A auditoria encontrou uma segunda folha de estilos, `styles/regulados-card-tipografia.css`, carregada depois de `pacientes-regulados-actions.css`. Ela aplicava uma regra própria com `font-size: clamp(...)` e `!important` aos nomes dos pacientes. O ajuste anterior estava no arquivo que não é o proprietário final dessa tipografia; por isso a aparência não acompanhou a alteração esperada.
+- A regra definitiva foi aplicada no arquivo de tipografia dos cards, com seletor limitado ao DOM real `#secPacientesRegulados #reguladosLista .regulados-card button.regulados-nome-paciente`: 22 px no desktop e 19 px até 640 px.
+- O topbar passa a utilizar o arquivo oficial existente `/LOGO-CIRURGIA-CPAM.webp`, em vez de `/logo-cpam.png`. A proporção é preservada com `object-fit: contain`, sem filtro que altere as cores da marca; largura máxima responsiva.
+- Nenhuma regra de negócio, conteúdo dos cards, navegação, permissões, handlers ou dados foi alterada.
+- Validação estática: confirmado que o asset WebP existe na branch, que o seletor corresponde ao botão de nome gerado dentro de `#reguladosLista`, que a regra fica no CSS carregado por último entre as folhas específicas de tipografia e que o HTML aponta para o asset oficial. Conferência visual ainda depende da prévia da Vercel.
+
+
+## Topbar — logo branco no padrão anterior (29/12/2026)
+- Ajustado o filtro da imagem oficial `/LOGO-CIRURGIA-CPAM.webp` para branco monocromático com `brightness(0) invert(1)`, recuperando a aparência branca da logo anterior.
+- Mantidas a imagem selecionada, proporção, dimensões responsivas, posicionamento e `object-fit: contain`. Nenhuma outra área ou funcionalidade foi alterada.
+- Alteração limitada ao estilo do logo no topbar; main e produção não foram alteradas.
+
+
+## Topbar — substituição pela imagem oficial branca (29/12/2026)
+- Substituído o arquivo do topbar por `/LOGO-CIRURGIA-CPAM-branco.webp`, conforme solicitado. O asset foi copiado da branch `main` para a branch de teste, pois ainda não existia nesta última.
+- A imagem já é branca e monocromática; o filtro foi removido (`filter:none`) para preservar o arquivo original sem distorcer contornos ou detalhes.
+- Mantidas as dimensões responsivas, proporção, alinhamento e `object-fit: contain` estabelecidos para reproduzir a apresentação da logo anterior.
+- Nenhuma funcionalidade, navegação, regra de negócio ou outra área visual foi alterada. Alteração limitada à branch de teste; produção/main não foram modificadas.
+
+
+## Topbar — aumento da logo branca (29/12/2026)
+- Aumentada a logo branca do topbar sem alterar o arquivo de imagem nem a estrutura do cabeçalho.
+- Dimensões máximas: desktop 48 px de altura / 190 px de largura; telas até 640 px: 40 px / 135 px; telas até 390 px: 36 px / 105 px.
+- Preservados `object-fit: contain`, alinhamento à esquerda e proporção original. Removido o filtro redundante para exibir diretamente o asset branco oficial.
+- Alteração restrita ao seletor da logo no topbar; botões, busca, navegação, altura do cabeçalho e regras de negócio não foram modificados. Main e produção permanecem intactas.
+- Validação estática: o bloco de estilo específico foi atualizado. Conferência visual depende da prévia da Vercel.

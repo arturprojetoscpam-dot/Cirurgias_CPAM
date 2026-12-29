@@ -438,3 +438,760 @@
     justify-content:flex-end;
   }
 }
+
+/* Cabeçalho único e compacto de Pacientes Regulados. */
+#secPacientesRegulados .regulados-page-header{gap:8px;padding:9px 12px;border-radius:12px;box-shadow:0 1px 3px rgba(15,45,33,.045)}
+#secPacientesRegulados .regulados-page-heading{min-width:220px}
+#secPacientesRegulados .regulados-page-heading h2{margin:0}
+#secPacientesRegulados .regulados-page-heading p{margin-top:2px}
+#secPacientesRegulados .regulados-header-actions{display:flex;width:auto;min-width:0;flex:0 1 auto;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px}
+#secPacientesRegulados .regulados-view-switch{gap:2px;padding:2px;border-radius:8px}
+#secPacientesRegulados .regulados-view-switch button{min-height:32px;padding:0 8px;gap:5px;border-radius:6px;font-size:10px}
+#secPacientesRegulados .regulados-header-button{min-height:38px;height:38px;gap:6px;padding:7px 11px;border-radius:8px;font-size:11px;box-shadow:0 2px 0 var(--regulados-button-shadow, #dbe5df)}
+#secPacientesRegulados .regulados-header-primary,#secPacientesRegulados .regulados-header-whatsapp{--regulados-button-shadow:#d3e5d8}
+#secPacientesRegulados .regulados-header-count{min-width:18px;min-height:18px;padding:2px 5px;border-radius:999px}
+#secPacientesRegulados .regulados-header-icon{display:inline-flex;flex:0 0 36px;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid #dbe3df;border-radius:8px;background:#fff;color:#52645a;font-size:13px;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+#secPacientesRegulados .regulados-header-icon:hover{border-color:#b9cfc0;background:#f5f9f6;color:#176b43}
+#secPacientesRegulados .regulados-header-icon:focus-visible{outline:2px solid #28734b;outline-offset:2px}
+@media(max-width:760px){#secPacientesRegulados .regulados-page-header{align-items:flex-start}#secPacientesRegulados .regulados-page-heading{min-width:0;width:100%}#secPacientesRegulados .regulados-header-actions{width:100%;justify-content:flex-start;gap:6px}#secPacientesRegulados .regulados-view-switch{width:auto}#secPacientesRegulados .regulados-view-switch button{flex:0 0 auto}#secPacientesRegulados .regulados-header-primary{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){#secPacientesRegulados .regulados-header-icon{transition:none}}
+
+
+/* Refinamento solicitado — cabeçalho em três linhas, ações em duas fileiras e filtros sem sombra. */
+#secPacientesRegulados .regulados-page-header{gap:12px;padding:12px 14px;border-radius:12px;box-shadow:none}
+#secPacientesRegulados .regulados-page-heading{min-width:0}
+#secPacientesRegulados .regulados-page-heading>p:first-child{margin:0;font-size:10px;line-height:1.2}
+#secPacientesRegulados .regulados-page-heading h2{margin:4px 0 0;font-size:22px;font-weight:850;line-height:1.15;letter-spacing:-.025em}
+#secPacientesRegulados .regulados-page-heading>p:last-child{margin:4px 0 0;color:#64748b;font-size:11px;line-height:1.35}
+#secPacientesRegulados .regulados-header-actions{display:flex;width:auto;min-width:0;flex:0 0 auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px}
+#secPacientesRegulados .regulados-header-action-row{display:flex;min-width:0;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:7px}
+#secPacientesRegulados .regulados-header-button{min-height:42px;height:42px;gap:8px;padding:8px 13px;border:1px solid #cbd8d0;border-radius:9px;font-size:11px;font-weight:750;line-height:1.2;box-shadow:none;transition:background-color .15s,border-color .15s,color .15s}
+#secPacientesRegulados .regulados-header-primary{border-color:#176b43;color:#fff;background:#176b43}
+#secPacientesRegulados .regulados-header-primary:hover{border-color:#125936;color:#fff;background:#125936;box-shadow:none}
+#secPacientesRegulados .regulados-header-whatsapp{border-color:#a9cbb4;color:#176b43;background:#f5faf6}
+#secPacientesRegulados .regulados-header-whatsapp:hover{border-color:#176b43;color:#145b39;background:#eaf4ed;box-shadow:none}
+#secPacientesRegulados .regulados-header-secondary{border-color:#d5ded8;color:#40564a;background:#fff}
+#secPacientesRegulados .regulados-header-secondary:hover{border-color:#9db8a6;color:#176b43;background:#f5f9f6;box-shadow:none}
+#secPacientesRegulados .regulados-header-count{min-width:20px;min-height:20px;padding:2px 6px;border-radius:999px;color:#145b39;background:#e4f0e7;font-size:10px;font-weight:850}
+#secPacientesRegulados .regulados-header-button:focus-visible{outline:3px solid #176b43;outline-offset:3px}
+#secPacientesRegulados .regulados-header-button:active{transform:translateY(1px);box-shadow:none}
+#secPacientesRegulados .regulados-filter-panel{padding:12px;border-radius:11px;box-shadow:none}
+#secPacientesRegulados .regulados-filter-panel input,#secPacientesRegulados .regulados-filter-panel select{min-height:42px;box-shadow:none}
+#secPacientesRegulados .regulados-filter-panel input:focus-visible,#secPacientesRegulados .regulados-filter-panel select:focus-visible{outline:2px solid #176b43;outline-offset:2px;border-color:#176b43}
+#secPacientesRegulados .regulados-metric-grid{gap:8px}
+#secPacientesRegulados .regulados-metric{min-height:58px;gap:8px;padding:7px 10px;border-radius:9px;box-shadow:none;transition:background-color .15s,border-color .15s}
+#secPacientesRegulados .regulados-metric::before{top:8px;bottom:8px;width:3px}
+#secPacientesRegulados .regulados-metric-icon{width:27px;height:27px;flex-basis:27px;border-radius:7px;font-size:12px}
+#secPacientesRegulados .regulados-metric-label{font-size:9px;line-height:1.2}
+#secPacientesRegulados .regulados-metric-value{font-size:18px;line-height:1.1}
+#secPacientesRegulados .regulados-metric-caption{font-size:8px;line-height:1.15}
+#secPacientesRegulados .regulados-metric:hover{box-shadow:none}
+@media(max-width:760px){
+ #secPacientesRegulados .regulados-header-actions{width:100%;align-items:stretch}
+ #secPacientesRegulados .regulados-header-action-row{justify-content:flex-start}
+ #secPacientesRegulados .regulados-header-button{flex:1 1 auto}
+ #secPacientesRegulados .regulados-header-secondary-row .regulados-header-button{flex:1 1 140px}
+}
+@media(max-width:420px){
+ #secPacientesRegulados .regulados-page-heading h2{font-size:20px}
+ #secPacientesRegulados .regulados-header-action-row{gap:6px}
+ #secPacientesRegulados .regulados-header-button{padding:8px 9px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){#secPacientesRegulados .regulados-header-button{transition:none}}
+
+
+/* Pacientes Regulados — campos de filtro com aparência uniforme de caixa de pesquisa. */
+#secPacientesRegulados .regulados-filter-panel{
+  box-shadow:none!important;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca,
+#secPacientesRegulados .regulados-filter-panel select#reguladosSituacao,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroTurno,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroLocal{
+  box-sizing:border-box!important;
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:44px;
+  height:44px;
+  border:1px solid #cbd5e1!important;
+  border-radius:9px!important;
+  padding:0 12px!important;
+  color:#334155!important;
+  background-color:#fff!important;
+  box-shadow:none!important;
+  outline:none;
+  font-family:inherit;
+  font-size:12px!important;
+  font-weight:500;
+  line-height:1.3;
+  -webkit-appearance:none;
+  appearance:none;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca{
+  padding-left:39px!important;
+  padding-right:12px!important;
+  -webkit-appearance:none;
+  appearance:none;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca::-webkit-search-decoration,
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca::-webkit-search-cancel-button{
+  -webkit-appearance:none;
+}
+#secPacientesRegulados .regulados-filter-panel select#reguladosSituacao,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroTurno,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroLocal{
+  padding-right:34px!important;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b6b61' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;
+  background-position:right 11px center!important;
+  background-size:14px!important;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca:hover,
+#secPacientesRegulados .regulados-filter-panel select#reguladosSituacao:hover,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroTurno:hover,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroLocal:hover{
+  border-color:#9fb5a7!important;
+  box-shadow:none!important;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca:focus,
+#secPacientesRegulados .regulados-filter-panel select#reguladosSituacao:focus,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroTurno:focus,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroLocal:focus{
+  border-color:#176b43!important;
+  outline:2px solid rgba(23,107,67,.18)!important;
+  outline-offset:1px;
+  box-shadow:none!important;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca::placeholder{
+  color:#94a3b8!important;
+  opacity:1;
+}
+@media(max-width:640px){
+  #secPacientesRegulados .regulados-filter-panel input#reguladosBusca,
+  #secPacientesRegulados .regulados-filter-panel select#reguladosSituacao,
+  #secPacientesRegulados .regulados-filter-panel select#reguladosFiltroTurno,
+  #secPacientesRegulados .regulados-filter-panel select#reguladosFiltroLocal{
+    min-height:44px;
+    height:44px;
+    font-size:12px!important;
+  }
+}
+
+
+/* Cabeçalho compacto — ação principal, WhatsApp clássico e utilitários discretos. */
+#secPacientesRegulados .regulados-page-header{
+  min-height:0;
+  gap:8px;
+  padding:8px 12px;
+  box-shadow:none!important;
+}
+#secPacientesRegulados .regulados-heading-identity{
+  display:flex;
+  min-width:0;
+  align-items:center;
+  gap:10px;
+}
+#secPacientesRegulados .regulados-heading-logo{
+  display:block;
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  object-fit:contain;
+}
+#secPacientesRegulados .regulados-context-line{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+#secPacientesRegulados .regulados-context-line p{
+  margin:0!important;
+}
+#secPacientesRegulados .regulados-page-heading h2{
+  margin:2px 0 0!important;
+  font-size:21px;
+  line-height:1.12;
+}
+#secPacientesRegulados .regulados-page-heading>div p:last-child{
+  margin:3px 0 0!important;
+  font-size:10px;
+  line-height:1.25;
+}
+#secPacientesRegulados .regulados-header-config{
+  display:inline-flex;
+  width:23px;
+  height:23px;
+  flex:0 0 23px;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #d5dfd8;
+  border-radius:6px;
+  color:#52645a;
+  background:#fff;
+  font-size:11px;
+  cursor:pointer;
+  transition:background-color .15s,border-color .15s,color .15s;
+}
+#secPacientesRegulados .regulados-header-config:hover{
+  border-color:#9bb9a5;
+  color:#145c3a;
+  background:#f2f7f3;
+}
+#secPacientesRegulados .regulados-header-config:focus-visible{
+  outline:2px solid #176b43;
+  outline-offset:2px;
+}
+#secPacientesRegulados .regulados-header-actions{
+  display:flex;
+  width:auto;
+  min-width:0;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:flex-end;
+}
+#secPacientesRegulados .regulados-header-action-row{
+  display:flex;
+  min-width:0;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:7px;
+}
+#secPacientesRegulados .regulados-header-button{
+  height:38px;
+  min-height:38px;
+  gap:7px;
+  padding:7px 12px;
+  border-radius:8px;
+  font-size:11px;
+  font-weight:750;
+  line-height:1;
+  box-shadow:none!important;
+  transform:none;
+}
+#secPacientesRegulados .regulados-header-button:active{
+  transform:translateY(1px);
+  box-shadow:none!important;
+}
+#secPacientesRegulados .regulados-header-primary{
+  border:1px solid #14532d;
+  color:#fff;
+  background:#176b43;
+}
+#secPacientesRegulados .regulados-header-primary:hover{
+  border-color:#104329;
+  color:#fff;
+  background:#145c3a;
+}
+#secPacientesRegulados .regulados-header-whatsapp{
+  border:1.5px solid #171717;
+  color:#171717;
+  background:#fff;
+}
+#secPacientesRegulados .regulados-header-whatsapp>i{
+  color:#168447!important;
+  font-size:15px;
+}
+#secPacientesRegulados .regulados-header-whatsapp:hover{
+  border-color:#171717;
+  color:#111;
+  background:#f7f7f7;
+}
+#secPacientesRegulados .regulados-header-count{
+  min-width:18px;
+  min-height:18px;
+  padding:2px 5px;
+  border:1px solid #d1d5db;
+  border-radius:999px;
+  color:#262626;
+  background:#f3f4f6;
+  font-size:10px;
+}
+#secPacientesRegulados .regulados-header-secondary{
+  border:1px solid #cbd5e1;
+  color:#475569;
+  background:#fff;
+}
+#secPacientesRegulados .regulados-header-secondary:hover{
+  border-color:#94a3b8;
+  color:#334155;
+  background:#f8fafc;
+}
+#secPacientesRegulados .regulados-header-button:focus-visible{
+  outline:2px solid #176b43;
+  outline-offset:2px;
+}
+@media(max-width:900px){
+  #secPacientesRegulados .regulados-page-header{
+    align-items:flex-start;
+  }
+  #secPacientesRegulados .regulados-header-actions{
+    width:100%;
+    justify-content:flex-start;
+  }
+  #secPacientesRegulados .regulados-header-action-row{
+    width:100%;
+    justify-content:flex-start;
+    flex-wrap:wrap;
+  }
+}
+@media(max-width:480px){
+  #secPacientesRegulados .regulados-page-header{
+    padding:8px 10px;
+  }
+  #secPacientesRegulados .regulados-heading-logo{
+    width:34px;
+    height:34px;
+    flex-basis:34px;
+  }
+  #secPacientesRegulados .regulados-page-heading h2{
+    font-size:19px;
+  }
+  #secPacientesRegulados .regulados-header-action-row{
+    gap:6px;
+  }
+  #secPacientesRegulados .regulados-header-button{
+    min-height:38px;
+    height:38px;
+    padding:7px 9px;
+    font-size:10px;
+  }
+}
+
+
+/* Pacientes Regulados — cabeçalho em duas metades, ícone azul e ações alinhadas à direita. */
+#secPacientesRegulados .regulados-page-header{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:16px;
+  min-height:108px;
+  padding:12px 16px;
+}
+#secPacientesRegulados .regulados-page-heading{width:100%;min-width:0}
+#secPacientesRegulados .regulados-heading-identity{
+  display:flex;
+  min-width:0;
+  align-items:center;
+  gap:14px;
+}
+#secPacientesRegulados .regulados-heading-icon{
+  display:inline-flex;
+  width:72px;
+  height:72px;
+  flex:0 0 72px;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #1d4f75;
+  border-radius:12px;
+  color:#fff;
+  background:#285f89;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  font-size:29px;
+}
+#secPacientesRegulados .regulados-heading-copy{min-width:0}
+#secPacientesRegulados .regulados-heading-copy .regulados-context-line{
+  margin:0;
+  font-size:10px;
+  line-height:1.2;
+}
+#secPacientesRegulados .regulados-heading-copy h2{
+  margin:3px 0 0!important;
+  font-size:22px;
+  line-height:1.12;
+}
+#secPacientesRegulados .regulados-heading-copy>p:last-child{
+  margin:4px 0 0!important;
+  font-size:11px;
+  line-height:1.25;
+}
+#secPacientesRegulados .regulados-header-actions{
+  display:flex;
+  width:100%;
+  min-width:0;
+  flex-direction:column;
+  align-items:flex-end;
+  justify-content:center;
+  gap:7px;
+}
+#secPacientesRegulados .regulados-header-action-row{
+  display:flex;
+  width:100%;
+  min-width:0;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:8px;
+}
+#secPacientesRegulados .regulados-header-button{
+  box-sizing:border-box;
+  display:inline-flex;
+  flex:0 0 auto;
+  width:auto;
+  min-width:0;
+  height:42px;
+  min-height:42px;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  padding:7px 13px;
+  font-size:11px;
+  white-space:nowrap;
+}
+#secPacientesRegulados .regulados-header-primary{
+  border:1px solid #123f2a;
+  border-bottom:4px solid #e0b52b;
+  color:#fff;
+  background:#176b43;
+  box-shadow:0 1px 0 rgba(10,45,28,.18);
+  transition:transform .12s,background-color .12s,border-color .12s,box-shadow .12s;
+}
+#secPacientesRegulados .regulados-header-primary:hover{
+  border-color:#123f2a;
+  border-bottom-color:#c99e1d;
+  color:#fff;
+  background:#145c3a;
+  box-shadow:0 2px 4px rgba(15,45,30,.16);
+}
+#secPacientesRegulados .regulados-header-primary:active{
+  transform:translateY(2px);
+  border-bottom-width:2px;
+  box-shadow:none;
+}
+#secPacientesRegulados .regulados-header-whatsapp{
+  border:1px solid #cbd8d0;
+  border-bottom:4px solid #176b43;
+  color:#176b43;
+  background:#fff;
+  box-shadow:0 1px 0 rgba(15,45,30,.08);
+}
+#secPacientesRegulados .regulados-header-whatsapp:hover{
+  border-color:#9db8a6;
+  border-bottom-color:#145c3a;
+  color:#145c3a;
+  background:#f8fbf8;
+}
+#secPacientesRegulados .regulados-header-whatsapp>i{color:#176b43!important}
+#secPacientesRegulados .regulados-header-secondary-row{
+  display:flex;
+  width:100%;
+  justify-content:flex-end;
+}
+#secPacientesRegulados .regulados-header-secondary-row .regulados-header-button{
+  width:auto;
+  min-width:112px;
+  height:28px;
+  min-height:28px;
+  padding:3px 10px;
+  border-color:#e1e7e3;
+  border-radius:7px;
+  color:#64748b;
+  background:#fff;
+  font-size:10px;
+  font-weight:650;
+  box-shadow:none;
+}
+#secPacientesRegulados .regulados-header-secondary-row .regulados-header-button:hover{
+  border-color:#b9cfc0;
+  color:#176b43;
+  background:#f7faf8;
+}
+#secPacientesRegulados .regulados-header-button:focus-visible{
+  outline:2px solid #176b43;
+  outline-offset:3px;
+}
+@media(max-width:760px){
+  #secPacientesRegulados .regulados-page-header{
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+    min-height:0;
+    padding:12px;
+  }
+  #secPacientesRegulados .regulados-heading-icon{
+    width:58px;
+    height:58px;
+    flex-basis:58px;
+    border-radius:10px;
+    font-size:24px;
+  }
+  #secPacientesRegulados .regulados-header-actions{width:100%}
+  #secPacientesRegulados .regulados-header-action-row{width:100%}
+}
+@media(max-width:420px){
+  #secPacientesRegulados .regulados-heading-identity{gap:9px}
+  #secPacientesRegulados .regulados-heading-icon{
+    width:50px;
+    height:50px;
+    flex-basis:50px;
+    font-size:21px;
+  }
+  #secPacientesRegulados .regulados-heading-copy h2{font-size:19px}
+  #secPacientesRegulados .regulados-heading-copy>p:last-child{font-size:10px}
+  #secPacientesRegulados .regulados-header-action-row{gap:6px}
+  #secPacientesRegulados .regulados-header-button{gap:5px;padding:6px 9px;font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  #secPacientesRegulados .regulados-header-primary{transition:none}
+}
+
+
+/* Correção final — manter as duas ações principais juntas e Atualizar em linha própria. */
+#secPacientesRegulados .regulados-header-actions{
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  align-items:flex-end!important;
+  justify-content:center!important;
+  gap:7px!important;
+}
+#secPacientesRegulados .regulados-header-action-row{
+  display:grid!important;
+  width:max-content!important;
+  max-width:100%!important;
+  min-width:0!important;
+  grid-template-columns:max-content max-content!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:end!important;
+  gap:8px!important;
+}
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-button{
+  display:inline-flex!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:42px!important;
+  min-height:42px!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  white-space:nowrap!important;
+  padding:8px 12px!important;
+  border-radius:9px!important;
+  font-size:11px!important;
+  font-weight:750!important;
+  line-height:1.15!important;
+}
+#secPacientesRegulados .regulados-header-primary{
+  border:1px solid #123f2a!important;
+  border-bottom:4px solid #e0b52b!important;
+  color:#fff!important;
+  background:#176b43!important;
+  box-shadow:0 1px 0 rgba(10,45,28,.18)!important;
+}
+#secPacientesRegulados .regulados-header-primary:hover{
+  border-color:#123f2a!important;
+  border-bottom-color:#c99e1d!important;
+  color:#fff!important;
+  background:#145c3a!important;
+}
+#secPacientesRegulados .regulados-header-primary:active{
+  transform:translateY(2px)!important;
+  border-bottom-width:2px!important;
+  box-shadow:none!important;
+}
+#secPacientesRegulados .regulados-header-whatsapp{
+  border:1px solid #cbd8d0!important;
+  border-bottom:4px solid #176b43!important;
+  color:#176b43!important;
+  background:#fff!important;
+  box-shadow:0 1px 0 rgba(15,45,30,.08)!important;
+}
+#secPacientesRegulados .regulados-header-whatsapp:hover{
+  border-color:#9db8a6!important;
+  border-bottom-color:#145c3a!important;
+  color:#145c3a!important;
+  background:#f8fbf8!important;
+}
+#secPacientesRegulados .regulados-header-whatsapp>i{
+  color:#176b43!important;
+}
+#secPacientesRegulados .regulados-header-count{
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin-left:2px!important;
+  white-space:nowrap!important;
+}
+#secPacientesRegulados .regulados-header-secondary-row{
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  justify-content:flex-end!important;
+}
+#secPacientesRegulados .regulados-header-secondary-row>.regulados-header-button{
+  display:inline-flex!important;
+  width:auto!important;
+  min-width:112px!important;
+  height:28px!important;
+  min-height:28px!important;
+  flex:0 0 auto!important;
+  padding:3px 10px!important;
+  border:1px solid #e1e7e3!important;
+  border-radius:7px!important;
+  color:#64748b!important;
+  background:#fff!important;
+  font-size:10px!important;
+  font-weight:650!important;
+  box-shadow:none!important;
+}
+@media(max-width:760px){
+  #secPacientesRegulados .regulados-header-actions{
+    width:100%!important;
+    align-items:stretch!important;
+  }
+  #secPacientesRegulados .regulados-header-action-row{
+    display:grid!important;
+    width:100%!important;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+    justify-content:stretch!important;
+    gap:7px!important;
+  }
+  #secPacientesRegulados .regulados-header-action-row>.regulados-header-button{
+    width:100%!important;
+    min-width:0!important;
+    padding:7px 8px!important;
+    font-size:10px!important;
+    white-space:nowrap!important;
+  }
+  #secPacientesRegulados .regulados-header-secondary-row{
+    justify-content:flex-end!important;
+  }
+  #secPacientesRegulados .regulados-header-secondary-row>.regulados-header-button{
+    flex:0 0 auto!important;
+  }
+}
+@media(max-width:380px){
+  #secPacientesRegulados .regulados-header-action-row{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #secPacientesRegulados .regulados-header-action-row>.regulados-header-button{
+    justify-content:center!important;
+  }
+}
+
+
+/* Acabamento solicitado: contorno preto nos dois botões principais da Regulação. */
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-primary,
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-whatsapp{
+  border-left-color:#111!important;
+  border-right-color:#111!important;
+  border-top-color:#111!important;
+  outline:1px solid #111!important;
+  outline-offset:-1px!important;
+}
+
+
+/* Pacientes Regulados — alinhamento e compactação do painel de filtros e indicadores. */
+#secPacientesRegulados .regulados-filter-panel{
+  padding:10px 12px!important;
+}
+#secPacientesRegulados .regulados-filter-grid{
+  align-items:end;
+  column-gap:10px;
+  row-gap:8px;
+}
+#secPacientesRegulados .regulados-filter-grid>div{
+  min-width:0;
+}
+#secPacientesRegulados .regulados-filter-grid label{
+  display:block;
+  margin-bottom:4px!important;
+  line-height:1.2;
+}
+#secPacientesRegulados .regulados-filter-panel input#reguladosBusca,
+#secPacientesRegulados .regulados-filter-panel select#reguladosSituacao,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroTurno,
+#secPacientesRegulados .regulados-filter-panel select#reguladosFiltroLocal{
+  height:44px!important;
+  min-height:44px!important;
+  box-sizing:border-box!important;
+}
+#secPacientesRegulados .regulados-metric-grid{
+  margin-top:8px!important;
+  gap:7px!important;
+}
+#secPacientesRegulados .regulados-metric{
+  min-height:52px!important;
+  gap:7px!important;
+  padding:6px 9px!important;
+}
+#secPacientesRegulados .regulados-metric::before{
+  top:7px!important;
+  bottom:7px!important;
+}
+#secPacientesRegulados .regulados-metric-icon{
+  width:24px!important;
+  height:24px!important;
+  flex-basis:24px!important;
+  font-size:11px!important;
+}
+#secPacientesRegulados .regulados-metric-label{
+  font-size:9px!important;
+  line-height:1.15!important;
+}
+#secPacientesRegulados .regulados-metric-value{
+  font-size:17px!important;
+  line-height:1.05!important;
+}
+#secPacientesRegulados .regulados-metric-caption{
+  font-size:8px!important;
+  line-height:1.1!important;
+}
+/* Pacientes Regulados — nome do paciente em destaque, sem alterar os demais textos. */
+#secPacientesRegulados .regulados-card .regulados-nome-paciente{
+  font-size:25px!important;
+  line-height:1.2!important;
+}
+@media(max-width:420px){
+  #secPacientesRegulados .regulados-metric{
+    min-height:50px!important;
+    gap:3px!important;
+    padding:5px 6px 5px 8px!important;
+  }
+  #secPacientesRegulados .regulados-metric-label{font-size:8px!important}
+  #secPacientesRegulados .regulados-metric-value{font-size:16px!important}
+  #secPacientesRegulados .regulados-metric-caption{font-size:7px!important}
+  #secPacientesRegulados .regulados-card .regulados-nome-paciente{
+    font-size:19px!important;
+  }
+}
+
+/* Regular Paciente — fonte 2 px menor que o padrão do botão (11 px desktop / 10 px mobile). */
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-primary{
+  font-size:15px!important;
+  line-height:1.15!important;
+}
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-primary>span{
+  font-size:inherit!important;
+}
+@media(max-width:420px){
+  #secPacientesRegulados .regulados-header-action-row>.regulados-header-primary{
+    font-size:8px!important;
+  }
+}
+
+
+/* Ajuste tipográfico final — nome dos pacientes e botão de avisos WhatsApp. */
+#secPacientesRegulados .regulados-card .regulados-nome-paciente{
+  font-size:22px!important;
+  line-height:1.2!important;
+}
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-whatsapp{
+  font-size:15px!important;
+  line-height:1.15!important;
+}
+#secPacientesRegulados .regulados-header-action-row>.regulados-header-whatsapp>span:not(.regulados-header-count){
+  font-size:inherit!important;
+}
+@media(max-width:760px){
+  #secPacientesRegulados .regulados-card .regulados-nome-paciente{
+    font-size:19px!important;
+  }
+  #secPacientesRegulados .regulados-header-action-row>.regulados-header-whatsapp{
+    font-size:12px!important;
+  }
+}
