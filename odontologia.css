@@ -218,3 +218,36 @@
   #secOdontologia .cpam-odonto-form-actions .cpam-odonto-btn{flex:1 1 auto}
   .cpam-odonto-error-dialog{padding:20px}
 }
+
+/* Refinamento da barra de ações — alinhada ao início da área principal, sem deslocamento. */
+#secOdontologia .cpam-odonto-form-toolbar{
+  position:sticky!important;top:0!important;z-index:40!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:18px!important;padding:10px 16px!important;min-height:76px!important;
+  border-bottom:1px solid #e4ece6!important;background:#fff!important;
+  box-shadow:0 3px 9px rgba(20,50,32,.055)!important;
+}
+#secOdontologia .cpam-odonto-form-toolbar>div:first-child{min-width:0;flex:1 1 auto}
+#secOdontologia .cpam-odonto-form-toolbar h2{margin:2px 0 0!important;font-size:16px!important;line-height:1.25!important}
+#secOdontologia .cpam-odonto-form-toolbar p{margin:3px 0 0!important;font-size:11px!important}
+#secOdontologia .cpam-odonto-form-actions{
+  display:flex!important;flex:0 0 auto;align-items:center!important;justify-content:flex-end!important;
+  gap:8px!important;flex-wrap:nowrap!important;white-space:nowrap;
+}
+#secOdontologia .cpam-odonto-form-actions .cpam-odonto-btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;height:40px!important;min-height:40px!important;
+  padding:0 13px!important;border-width:1px!important;border-style:solid!important;
+  border-radius:9px!important;font-size:12px!important;font-weight:750!important;
+  line-height:1!important;white-space:nowrap!important;box-shadow:none!important;
+  transform:none!important;
+}
+#secOdontologia .cpam-odonto-form-actions .cpam-odonto-btn i{font-size:12px!important;line-height:1!important}
+#secOdontologia .cpam-odonto-form-actions #cpamOdontoSalvar{background:#124b38!important;border-color:#124b38!important;color:#fff!important}
+#secOdontologia .cpam-odonto-form-actions #cpamOdontoImprimir{background:#fff!important;border-color:#d5e1d8!important;color:#315744!important}
+#secOdontologia .cpam-odonto-form-actions #cpamOdontoCancelar{background:#fff!important;border-color:#e2d2d0!important;color:#8a3a36!important}
+@media(max-width:760px){
+  #secOdontologia .cpam-odonto-form-toolbar{top:0!important;align-items:flex-start!important;flex-direction:column!important;gap:10px!important;padding:12px!important}
+  #secOdontologia .cpam-odonto-form-actions{display:grid!important;grid-template-columns:1.2fr 1fr 1fr!important;width:100%!important;gap:7px!important}
+  #secOdontologia .cpam-odonto-form-actions .cpam-odonto-btn{width:100%!important;padding:0 8px!important;font-size:11px!important}
+}
