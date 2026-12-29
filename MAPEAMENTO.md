@@ -2950,3 +2950,15 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Cabeçalho da seção: ações reorganizadas em grade de duas colunas no desktop, com alturas, larguras, bordas e alinhamentos uniformes; no mobile, os botões continuam quebrando linha sem sobreposição.
 - Alterações limitadas a `index.html` e `styles/regulados-compact-table.css`; nenhuma consulta, tabela do banco, regra de negócio, ação ou permissão foi modificada.
 - Validação visual em desktop e celular ainda precisa ser feita após o deployment.
+
+
+## Pacientes Regulados — cabeçalho compacto e tabela alinhada à Gastro (29/12/2026)
+- O cabeçalho foi consolidado em um único card compacto: identificação CPAM e título na mesma hierarquia, descrição curta e controles alinhados em uma faixa de ações com menor altura.
+- A alternância Cards/Tabela permanece disponível; o rótulo experimental foi removido sem alterar o identificador ou o handler.
+- A configuração de Mensagem WhatsApp foi movida para um botão utilitário somente com ícone e rótulo acessível, preservando a função reguladosConfigurarMensagemWhatsApp().
+- A tabela compacta reproduz a estrutura visual da tabela de pesquisa da Gastro: cabeçalho cinza-claro, tipografia pequena, linhas com divisórias finas, fundo branco, proporções definidas por coluna e alinhamento das ações à direita.
+- A coluna de ações mantém um atalho principal (WhatsApp quando há contato pendente; acompanhamento nos demais casos) e o menu de ações adicionais com reticências; todos os handlers de negócio existentes foram mantidos.
+- A rolagem horizontal e vertical fica contida no próprio quadro da tabela, com altura máxima e cabeçalho fixo. Em telas estreitas, a tabela mantém largura mínima para preservar leitura e acesso a todas as colunas.
+- Escopo: apresentação de Pacientes Regulados. Sem alteração de consultas, banco, filtros, contadores, regras de reagendamento, permissões, avisos ou fluxos de impressão/WhatsApp.
+- Arquivos: index.html, styles/regulados-compact-table.css, styles/pacientes-regulados-actions.css e este mapeamento.
+- Validação estática de handlers/identificadores concluída; validação visual e funcional autenticada em desktop/mobile permanece pendente até conferência no navegador. Nenhum deploy foi realizado.
