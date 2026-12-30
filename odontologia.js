@@ -67,6 +67,7 @@ function montarPagina(){
  document.getElementById('cpamOdontoCopiar').addEventListener('click',()=>{if(frame?.contentWindow)frame.contentWindow.postMessage({type:'cpam-odontologia-copy-request'},location.origin);});
  document.getElementById('cpamOdontoImprimir').addEventListener('click',imprimirAtual);
  document.getElementById('cpamOdontoCancelar').addEventListener('click',cancelarEdicao);\n document.getElementById('cpamOdontoErroFechar').addEventListener('click',()=>document.getElementById('cpamOdontoErroDialog')?.close());\n document.getElementById('cpamOdontoErroIrCampo').addEventListener('click',e=>{const campo=e.currentTarget.dataset.field;document.getElementById('cpamOdontoErroDialog')?.close();focarCampoOdonto(campo);});
+ document.getElementById('cpamOdontoErroDialog').addEventListener('close',e=>{const campo=e.currentTarget.dataset.field;if(campo)focarCampoOdonto(campo);});
  alvoHandler();
 }
 function alvoHandler(){
@@ -152,10 +153,9 @@ function abrirModalErroSalvar(mensagem,campo){
  const texto=document.getElementById('cpamOdontoErroTexto');
  const ir=document.getElementById('cpamOdontoErroIrCampo');
  if(texto)texto.textContent=mensagem;
- if(ir){ir.hidden=!campo;ir.dataset.field=campo||'';}
+ if(ir){ir.hidden=!campo;ir.dataset.field=campo||'';}if(dlg)dlg.dataset.field=campo||'';
  if(dlg&&typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal();}
  else{aviso(mensagem,'error');if(campo)focarCampoOdonto(campo);}
- if(campo)focarCampoOdonto(campo);
 }
 function focarCampoOdonto(campo){
  if(!campo||!frame?.contentWindow)return;
