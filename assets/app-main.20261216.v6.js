@@ -3301,8 +3301,8 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                 if(!cpamTemModulo('pesquisa')){definirRota('/inicio',true);navegarSistema('inicio',false);return;}
                 const rota=obterRotaPaciente();
                 if(!rota){navegarSistema('pesquisa',false);return;}
-                if(rota.tipo==='novo'){void abrirCadastroPaciente(null,false);return;}
-                if(rota.legado){void abrirCadastroPaciente(rota.id,true);return;}
+                if(rota.tipo==='novo'){const telaCadastro=document.getElementById('secCadastroPaciente');if(telaCadastro){telaCadastro.classList.remove('hidden');telaCadastro.style.removeProperty('display');}void abrirCadastroPaciente(null,false);return;}
+                if(rota.legado){const telaCadastro=document.getElementById('secCadastroPaciente');if(telaCadastro){telaCadastro.classList.remove('hidden');telaCadastro.style.removeProperty('display');}void abrirCadastroPaciente(rota.id,true);return;}
                 // A rota do paciente deve ser restaurada isoladamente: nenhuma outra tela,
                 // inclusive o Acesso Rápido, pode permanecer visível após um F5.
                 ['secInicio','secVinculosProfissionais','secFormulario','secProfissionais','secCadastroProfissional','secCadastroCirurgia','secConfirmacaoCirurgia','secDetalhesCirurgia','secLaudoApac','secPacientes','secHistoricoCirurgias','secCadastroPaciente','secAdmin','secAdminCriarUsuario','secAuditoria','secCancelamentos','secDashboards','secAgendamentosEletivos','secAgendaProcedimentos','secRegularCirurgia','secPacientesRegulados','secPacientesAgendadosHoje','secPendenciasBloco','secMapaCirurgico','secUTI','secGastro','secControleBiopsias'].forEach(id=>{
@@ -3331,8 +3331,8 @@ async function abrirRegistroCirurgiaDoAgendamentoInterno(id){
                         }
                         if(caminhoAtual()!==caminho)return;
                         if(!pacienteEncontrado)throw erroBusca||new Error('Paciente não encontrado para a identificação informada na URL.');
-                        if(rota.tipo==='editar')await abrirCadastroPaciente(pacienteEncontrado.id,false);
-                        else await abrirHistoricoPaciente(pacienteEncontrado.id,false);
+                        if(rota.tipo==='editar'){const telaCadastro=document.getElementById('secCadastroPaciente');if(telaCadastro){telaCadastro.classList.remove('hidden');telaCadastro.style.removeProperty('display');}await abrirCadastroPaciente(pacienteEncontrado.id,false);}
+                        else{const telaProntuario=document.getElementById('secHistoricoCirurgias');if(telaProntuario){telaProntuario.classList.remove('hidden');telaProntuario.style.removeProperty('display');}await abrirHistoricoPaciente(pacienteEncontrado.id,false);}
                     }catch(error){if(caminhoAtual()!==caminho)return;console.error('Falha ao restaurar a rota do prontuário:',error);exibirToast(mensagemErroAmigavel(error,'Não foi possível restaurar o prontuário deste paciente. Tente novamente.'),'erro');definirRota('/pacientes',true);navegarSistema('pesquisa',false);}
                 })();
                 return;
@@ -5796,7 +5796,7 @@ function renderizarPacientesAgendadosHoje(){
             else if(destino==='registro'){document.getElementById('secFormulario').classList.remove('hidden');}
             else if(destino==='medicos'){document.getElementById('secProfissionais').classList.remove('hidden');cpamAcompanharTarefa(()=>carregarProfissionais());}
             else if(destino==='pesquisa'){(function(el){if(el){el.classList.remove('hidden');el.style.removeProperty('display');}})(document.getElementById('secPacientes'));cpamExecutarComLoading(()=>carregarPacientes(),1000).catch(erro=>console.error('Erro ao carregar a pesquisa de pacientes:',erro));}
-            else if(destino==='novoPaciente'){cpamTelasExecutarUmaVez('novoPaciente',()=>{pacienteHistoricoAtual=null;return abrirCadastroPaciente();},0);}
+            else if(destino==='novoPaciente'){const telaCadastro=document.getElementById('secCadastroPaciente');if(telaCadastro){telaCadastro.classList.remove('hidden');telaCadastro.style.removeProperty('display');}cpamTelasExecutarUmaVez('novoPaciente',()=>{pacienteHistoricoAtual=null;return abrirCadastroPaciente();},0);}
             else if(destino==='cancelamentos'){(function(el){if(el){el.classList.remove('hidden');el.style.removeProperty('display');}})(document.getElementById('secCancelamentos'));cpamAcompanharTarefa(()=>carregarCancelamentos());}
             else if(destino==='dashboards'){(function(el){if(el){el.classList.remove('hidden');el.style.removeProperty('display');}})(document.getElementById('secDashboards'));cpamAcompanharTarefa(()=>carregarDashboard());}
             else if(destino==='auditoria'){(function(el){if(el){el.classList.remove('hidden');el.style.removeProperty('display');}})(document.getElementById('secAuditoria'));cpamAcompanharTarefa(()=>carregarAuditoria());}
