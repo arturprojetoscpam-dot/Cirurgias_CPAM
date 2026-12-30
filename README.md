@@ -12,7 +12,7 @@ Sistema de registro e acompanhamento das atividades do Bloco Cirúrgico do Compl
 Todos os relatórios, fichas, comprovantes, agendamentos e demais documentos destinados à impressão devem seguir o padrão definido em [AGENTS.md](./AGENTS.md):
 
 - Formato A4 como padrão.
-- Logo CPAM no canto superior esquerdo (`logo-cpam.png`).
+- Logo CPAM no canto superior esquerdo (`LOGO-CPAM.svg`).
 - Identificação institucional centralizada: **COMPLEXO PEDIÁTRICO ARLINDA MARQUES** e **CPAM · BLOCO CIRÚRGICO**.
 - Logo SESPB no canto superior direito (`SESPB.png`).
 - Título e subtítulo abaixo da linha divisória.
