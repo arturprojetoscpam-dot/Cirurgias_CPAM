@@ -808,11 +808,11 @@ refresh();
   var actionBar = document.querySelector("header.top .actions"); if (actionBar) actionBar.style.display = "none";
   var foot = document.querySelector("footer.foot");
   if (foot) foot.textContent = "Esta avaliação é vinculada ao prontuário do paciente e deve ser salva pelo botão do módulo Odontologia.";
-  function dataOdontoLocal(valor){if(!valor)return null;var s=String(valor).trim(),m=s.match(/^(\\d{2})\\/(\\d{2})\\/(\\d{4})$/);if(m)s=m[3]+'-'+m[2]+'-'+m[1];var iso=s.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);if(!iso)return null;var d=new Date(Number(iso[1]),Number(iso[2])-1,Number(iso[3]),12);return Number.isNaN(d.getTime())?null:d;}
+  function dataOdontoLocal(valor){if(!valor)return null;var s=String(valor).trim(),m=s.match(/^(\d{2})\\/(\d{2})\\/(\d{4})$/);if(m)s=m[3]+'-'+m[2]+'-'+m[1];var iso=s.match(/^(\d{4})-(\d{2})-(\d{2})/);if(!iso)return null;var d=new Date(Number(iso[1]),Number(iso[2])-1,Number(iso[3]),12);return Number.isNaN(d.getTime())?null:d;}
   function calcularIdadeOdonto(nascimento,dataAvaliacao){
   if(!nascimento||!dataAvaliacao)return "";
   var n=dataOdontoLocal(nascimento),d=dataOdontoLocal(dataAvaliacao);
-  if(isNaN(n.getTime())||isNaN(d.getTime())||d<n)return "";
+  if(!n||!d||isNaN(n.getTime())||isNaN(d.getTime())||d<n)return "";
   var a=d.getFullYear()-n.getFullYear();if(d.getMonth()<n.getMonth()||(d.getMonth()===n.getMonth()&&d.getDate()<n.getDate()))a--;
   return a>=0?a+" anos":"";
 }
