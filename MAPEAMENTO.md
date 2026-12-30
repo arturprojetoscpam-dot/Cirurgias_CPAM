@@ -3120,3 +3120,10 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Metadados:** a imagem Open Graph e a imagem do Twitter foram atualizadas para o novo SVG; o tipo Open Graph passou para `image/svg+xml`.
 - **Documentação:** `AGENTS.md` e `README.md` passaram a indicar `LOGO-CPAM.svg` como arquivo institucional principal.
 - **Validação:** referências antigas foram verificadas como ausentes nos sete arquivos atualizados. O deployment de produção da Vercel para o commit `7799e70` foi concluído com status **READY**. A conferência visual de topbar, carregamento, orientações de Ortopedia/Cirurgia Geral e documentos impressos em desktop e mobile ainda depende de teste no navegador. A compatibilidade da prévia SVG em plataformas externas de compartilhamento também não foi validada.
+
+
+## 2026-12-30 — Logo Cirurgias CPAM em branco
+- **Correção:** a arte vetorial `LOGO-CIRURGIA-CPAM.SVG` ainda continha preenchimentos verde escuro (`#014A25`) e verde claro (`#7EB31F`), por isso o filtro branco anterior não estava presente no cabeçalho ativo.
+- Os 33 preenchimentos da própria arte foram alterados para branco (`#FFFFFF`), preservando caminhos, viewBox, proporções e dimensões. O cabeçalho continua usando o mesmo arquivo e as mesmas regras de tamanho/alinhamento; nenhum CSS ou funcionalidade foi alterado.
+- A logo é usada no cabeçalho principal. A correção foi limitada ao SVG dedicado ao “Cirurgias CPAM”.
+- **Commit:** `0912572`. A validação visual final deve ser feita após o deployment, com atualização forçada do navegador.
