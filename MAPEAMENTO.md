@@ -3148,3 +3148,12 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 
 **Commits de código:** `e4a203cb5a11475d9da24a8c80f134b39a4f600b` e `1de09ef2d4bd2730accae70d21d386f4bf349e17`.
 **Verificação executada:** o bundle completo passou pela validação de sintaxe JavaScript após cada alteração. Ainda é necessária validação funcional no navegador, em especial navegação APAC → Pesquisa de Pacientes, APAC → outros módulos e troca entre módulos comuns, além de retorno pelo histórico.
+
+
+## 2026-12-30 — Restauração da visibilidade do prontuário e do cadastro de paciente
+- **Sintoma:** após a navegação central passar a aplicar `display:none!important` nas seções raiz, as telas de Prontuário e Novo Paciente podiam permanecer ocultas ao serem abertas.
+- **Causa:** alguns fluxos ativavam a seção removendo somente a classe `hidden`, sem limpar a propriedade inline `display:none!important` deixada pela navegação anterior.
+- **Correção em `assets/app-main.20261216.v6.js`:** antes de abrir Novo Paciente, remover `hidden` e limpar `display` de `secCadastroPaciente`, tanto pela navegação do menu quanto pela rota direta/legada. Antes de restaurar um prontuário, fazer o mesmo em `secHistoricoCirurgias`; na edição, restaurar `secCadastroPaciente`.
+- **Preservação:** nenhuma consulta, formulário, campo, dado, permissão ou regra de negócio foi alterada. A mudança atua somente na visibilidade da seção de destino.
+- **Validação pendente:** após o deployment, testar Novo Paciente pelo menu e pela URL `/pacientes/novo`; abrir prontuário a partir da Pesquisa de Pacientes; atualizar diretamente uma rota `/pacientes/id/:id`; alternar entre prontuário, Novo Paciente e Pesquisa; testar Voltar/Avançar do navegador.
+- **Commit de código:** `15ad82959a21639aa25e4640c0b2955945b5d722`.
