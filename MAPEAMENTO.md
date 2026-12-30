@@ -3110,3 +3110,13 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Preservados `object-fit: contain`, alinhamento à esquerda e proporção original. Removido o filtro redundante para exibir diretamente o asset branco oficial.
 - Alteração restrita ao seletor da logo no topbar; botões, busca, navegação, altura do cabeçalho e regras de negócio não foram modificados. Main e produção permanecem intactas.
 - Validação estática: o bloco de estilo específico foi atualizado. Conferência visual depende da prévia da Vercel.
+
+## 2026-12-30 — Migração controlada de logotipos PNG/WebP para SVG
+
+- **Solicitação:** atualizar as referências dos logotipos após a substituição dos arquivos rasterizados pelos novos arquivos SVG na raiz do repositório.
+- **Arquivos oficiais confirmados:** `LOGO-CPAM.svg`, `logo-cpam-peb.svg`, `ORTOPEDIA-LOGO.svg` e `LOGO-CIRURGIA-CPAM.SVG`. Também foi aproveitado o arquivo vetorial já existente `cirurgiaologo.svg` para a orientação de Cirurgia Geral.
+- **Referências atualizadas:** `index.html`, bundle ativo `assets/app-main.20261216.v6.js`, `receituario-medico.js`, `evolucao-medica.js` e `checklist-cirurgia-segura.js`. As referências institucionais antigas `logo-cpam.png`, `logo-cpam-peb.png`, `ORTOPEDIA-LOGO.png`, `cirurgiaologo.png` e `LOGO-CIRURGIA-CPAM-branco.webp` foram direcionadas aos respectivos arquivos SVG existentes.
+- **Topbar:** a marca passou a apontar para `/LOGO-CIRURGIA-CPAM.SVG`; foi preservado o filtro CSS já existente que apresenta a marca em branco. Nenhuma regra CSS, dimensão ou posicionamento foi alterado.
+- **Metadados:** a imagem Open Graph e a imagem do Twitter foram atualizadas para o novo SVG; o tipo Open Graph passou para `image/svg+xml`.
+- **Documentação:** `AGENTS.md` e `README.md` passaram a indicar `LOGO-CPAM.svg` como arquivo institucional principal.
+- **Validação:** referências antigas foram verificadas como ausentes nos sete arquivos atualizados. Ainda é necessário confirmar o deployment da Vercel e conferir visualmente topbar, carregamento, orientações de Ortopedia/Cirurgia Geral e documentos impressos em desktop e mobile. A compatibilidade da prévia SVG em plataformas externas de compartilhamento também não foi validada.
