@@ -130,7 +130,7 @@ Regras obrigatórias:
 - Não usar “ORIENTAÇÕES”, “ORIENTAÇÕES PARA A CIRURGIA” ou “Cirurgia Geral | Complexo Pediátrico Arlinda Marques” como identificação institucional.
 - Não variar esses dois textos entre documentos.
 - Manter as logomarcas oficiais dentro do card, quando previstas no modelo institucional: logo CPAM à esquerda e logo SESPB à direita.
-- Usar os arquivos oficiais existentes `logo-cpam.png` e `SESPB.png`, respeitando seus caminhos reais no projeto.
+- Usar os arquivos oficiais existentes `LOGO-CPAM.svg` e `SESPB.png`, respeitando seus caminhos reais no projeto.
 - Não substituir as marcas por imagens encontradas na internet, imagens aproximadas ou versões redesenhadas.
 - Preservar integralmente proporção, nitidez e transparência das imagens; usar dimensões proporcionais e `object-fit: contain`.
 - Manter a composição horizontal: logo CPAM à esquerda, identificação institucional imediatamente à direita e logo SESPB à direita.
@@ -252,7 +252,7 @@ Usar a estrutura abaixo como referência conceitual. Adaptar nomes de classes e 
 ```html
 <header class="print-document-header">
   <div class="print-institution-card">
-    <img src="logo-cpam.png" alt="Logo CPAM"
+    <img src="LOGO-CPAM.svg" alt="Logo CPAM"
          class="print-logo print-logo-cpam" />
 
     <div class="print-institution-name">
