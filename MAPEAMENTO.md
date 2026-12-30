@@ -3127,3 +3127,10 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - Os 33 preenchimentos da própria arte foram alterados para branco (`#FFFFFF`), preservando caminhos, viewBox, proporções e dimensões. O cabeçalho continua usando o mesmo arquivo e as mesmas regras de tamanho/alinhamento; nenhum CSS ou funcionalidade foi alterado.
 - A logo é usada no cabeçalho principal. A correção foi limitada ao SVG dedicado ao “Cirurgias CPAM”.
 - **Commit:** `0912572`. A validação visual final deve ser feita após o deployment, com atualização forçada do navegador.
+
+
+## 2026-12-30 — Correção das logos do cabeçalho e autenticação
+- **Cabeçalho Cirurgias CPAM:** mantido o asset `/LOGO-CIRURGIA-CPAM.SVG`; reforçada a conversão monocromática branca com regra CSS final, específica de `#appShell>header.cpam-main-header .header-brand-logo`. A arte vetorial original permanece intacta; o filtro atua na renderização da imagem.
+- **Tela de login:** as duas ocorrências do logotipo horizontal (desktop e card mobile) passaram de `/logo-cpam-w.webp` para `/LOGO-CPAM.svg`. Aplicado filtro branco apenas nos elementos de marca sobre fundo verde da autenticação.
+- Não foram alteradas dimensões, posicionamento, estrutura do cabeçalho, formulários, navegação ou regras de negócio. O logotipo vertical separado da área de autenticação foi preservado.
+- **Commit de código:** `2e3f470`. Validar visualmente em desktop e mobile após o deployment, com atualização forçada do navegador.
