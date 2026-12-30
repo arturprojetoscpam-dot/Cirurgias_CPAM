@@ -3126,3 +3126,12 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Idade:** preservado o cálculo pela data de nascimento do paciente e pela data da avaliação; o campo permanece somente leitura e recalcula ao alterar a data da avaliação.
 - **Logo do topbar:** mantido o asset oficial `/LOGO-CIRURGIA-CPAM-branco.webp`; acrescentado cache-busting e filtro monocromático reforçado com `-webkit-filter`, escala de cinza, conversão para branco e blend normal. A imagem original é colorida (verde/branco); a regra CSS é que a converte visualmente para branco.
 - **Validação:** alterações revisadas estaticamente e contratos de mensagens conferidos nos dois lados do iframe. Não foi possível confirmar visualmente em navegador nesta execução; não houve deploy nem alteração da `main`.
+
+
+## Odontologia — logo, idade, erro de salvamento e foco no campo (29/12/2026)
+- **Arquivos:** `odontologia.js`, `odontologia.css`, `ficha-de-avaliacao-odontologica.html`, `odontologia-form.css`.
+- **Logo do cabeçalho:** `ODONTO.webp` ampliada para 104×104 px (78×78 px em telas estreitas), com `object-fit:contain`, sem fundo, borda, padding ou moldura. O card do cabeçalho e seu texto/ações permanecem preservados.
+- **Idade:** normalização de datas ISO e DD/MM/AAAA, leitura de nomes alternativos para a data de nascimento e recálculo com a data da avaliação ao aplicar contexto ou alterar a data.
+- **Falha ao salvar:** modal nativo `dialog` no nível do módulo, fora do iframe; botão protegido contra cliques repetidos; estado de carregamento e rótulo restaurados em `finally`, tanto em sucesso quanto em falha. Falha na atualização da lista após gravação não será apresentada como se o INSERT/UPDATE tivesse falhado.
+- **Foco:** erros identificáveis direcionam a mensagem ao campo correspondente no iframe, expandem a seção se necessário, rolam até o campo e aplicam destaque temporário; o modal também oferece ação para ir ao campo.
+- **Validação:** revisão estática das mensagens `postMessage`, IDs e seletores; não houve execução de navegador nem deploy nesta etapa. A confirmação visual e a validação de gravação no Supabase permanecem pendentes.
