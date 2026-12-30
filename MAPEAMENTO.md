@@ -3134,3 +3134,17 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Tela de login:** as duas ocorrências do logotipo horizontal (desktop e card mobile) passaram de `/logo-cpam-w.webp` para `/LOGO-CPAM.svg`. Aplicado filtro branco apenas nos elementos de marca sobre fundo verde da autenticação.
 - Não foram alteradas dimensões, posicionamento, estrutura do cabeçalho, formulários, navegação ou regras de negócio. O logotipo vertical separado da área de autenticação foi preservado.
 - **Commit de código:** `2e3f470`. Validar visualmente em desktop e mobile após o deployment, com atualização forçada do navegador.
+
+
+### 8.8. Correção transversal — isolamento de visibilidade na navegação (30/12/2026)
+
+**Problema observado:** ao sair de uma tela, seu conteúdo podia continuar visível junto da tela de destino. A navegação central aplicava apenas a classe `hidden`, mas rotas clínicas específicas (notadamente a rota própria do Laudo APAC) também aplicavam `display:block!important` inline. A classe, sozinha, não prevalecia sobre esse estilo inline.
+
+**Alteração aplicada em `assets/app-main.20261216.v6.js`:**
+- Na navegação central, todas as seções raiz são ocultadas com `hidden` e `display:none!important`.
+- Ao ativar o destino, a seção recebe a remoção de `hidden` e a limpeza da propriedade inline `display`, permitindo que o estilo normal do módulo seja aplicado.
+- Os loops de ocultação usados nas rotas clínicas diretas também foram alinhados ao mesmo comportamento, evitando que uma rota especial deixe seções anteriores visíveis.
+- Nenhum conteúdo clínico, formulário, dado persistido, permissão, URL ou regra de negócio foi alterado intencionalmente.
+
+**Commits de código:** `e4a203cb5a11475d9da24a8c80f134b39a4f600b` e `1de09ef2d4bd2730accae70d21d386f4bf349e17`.
+**Verificação executada:** o bundle completo passou pela validação de sintaxe JavaScript após cada alteração. Ainda é necessária validação funcional no navegador, em especial navegação APAC → Pesquisa de Pacientes, APAC → outros módulos e troca entre módulos comuns, além de retorno pelo histórico.
