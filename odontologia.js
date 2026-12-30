@@ -6,7 +6,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const dataBR=v=>{if(!v)return '—';const p=String(v).slice(0,10).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:v;};
 function aviso(msg,tipo){const el=document.getElementById('cpamOdontoAviso');if(!el)return;el.textContent=msg;el.className='cpam-odonto-alert '+(tipo||'');el.hidden=false;window.clearTimeout(el._timer);el._timer=setTimeout(()=>{el.hidden=true;},6500);}
-function pacienteResumo(p){return {id:p.id,nome_paciente:p.nome_paciente||'',codigo_paciente:p.codigo_paciente||null,numero_cadastro_ambulatorio:p.numero_cadastro_ambulatorio||'',data_nascimento:p.data_nascimento||'',cns:p.cns||'',cpf:p.cpf||''};}
+function pacienteResumo(p){return {id:p.id,nome_paciente:p.nome_paciente||'',codigo_paciente:p.codigo_paciente||null,numero_cadastro_ambulatorio:p.numero_cadastro_ambulatorio||'',data_nascimento:p.data_nascimento||p.dt_nascimento||p.nascimento||p.dataNascimento||p.birth_date||p.data_nasc||'',cns:p.cns||'',cpf:p.cpf||''};}
 const obterPerfil=()=>typeof window.cpamApacGetProfile==='function'?window.cpamApacGetProfile():null;
 const podeCriar=()=>{const p=obterPerfil();return !!p&&['administrador','odontologista'].includes(String(p.role||'').trim().toLowerCase());};
 async function carregarProfissionaisOdonto(){const r=await supabaseClient.from('profissionais').select('id,nome,crm,cbo,ativo').eq('ativo',true).eq('cbo','223288').order('nome');if(r.error)throw r.error;return r.data||[];}
@@ -56,7 +56,7 @@ function montarPagina(){
  root.innerHTML='<div class="cpam-odonto-shell">'+
  '<header class="cpam-odonto-header"><div class="cpam-odonto-brand"><img src="/ODONTO.webp" alt="Identidade visual do Serviço de Odontologia" onerror="this.style.display=\'none\'"><div><p>CPAM · Assistência especializada</p><h1>Odontologia</h1><span>Avaliações e acompanhamento odontológico</span></div></div><div class="cpam-odonto-actions"><button type="button" class="cpam-odonto-btn cpam-odonto-btn-light" id="cpamOdontoVoltar"><i class="fa-solid fa-arrow-left"></i> Voltar ao prontuário</button><button type="button" class="cpam-odonto-btn cpam-odonto-btn-primary" id="cpamOdontoNovo"><i class="fa-solid fa-plus"></i> Nova avaliação</button></div></header>'+
  '<section class="cpam-odonto-patient-card"><div class="cpam-odonto-patient-top"><div><span class="cpam-odonto-patient-kicker">NOME DO PACIENTE</span><h2 class="cpam-odonto-patient-name">'+nome+'</h2></div><span class="cpam-odonto-patient-badge"><i class="fa-solid fa-shield-heart"></i> Prontuário CPAM</span></div><div class="cpam-odonto-patient-grid"><div class="cpam-odonto-patient-field principal"><span>Prontuário</span><strong>'+pront+'</strong></div><div class="cpam-odonto-patient-field"><span>Data de nascimento</span><strong>'+esc(dataBR(pacienteAtual.data_nascimento))+'</strong></div><div class="cpam-odonto-patient-field"><span>Idade</span><strong>'+esc(idade(pacienteAtual.data_nascimento)||'—')+'</strong></div></div></section>'+
- '<div id="cpamOdontoAviso" class="cpam-odonto-alert" hidden></div>'+
+ '<div id="cpamOdontoAviso" class="cpam-odonto-alert" hidden></div>'+\n '<dialog id="cpamOdontoErroDialog" class="cpam-odonto-error-dialog" aria-labelledby="cpamOdontoErroTitulo" aria-describedby="cpamOdontoErroTexto"><div class="cpam-odonto-error-content"><span class="cpam-odonto-error-icon"><i class="fa-solid fa-circle-exclamation"></i></span><h2 id="cpamOdontoErroTitulo">Não foi possível salvar</h2><p id="cpamOdontoErroTexto"></p><div class="cpam-odonto-error-actions"><button type="button" class="cpam-odonto-btn cpam-odonto-btn-light" id="cpamOdontoErroFechar">Fechar</button><button type="button" class="cpam-odonto-btn cpam-odonto-btn-primary" id="cpamOdontoErroIrCampo" hidden>Ir para o campo</button></div></div></dialog>'+
  '<section id="cpamOdontoListaView" class="cpam-odonto-list-card"><div class="cpam-odonto-list-heading"><div><span class="cpam-odonto-kicker">PRONTUÁRIO ODONTOLÓGICO</span><h2>Avaliações registradas</h2><p>Histórico de avaliações deste paciente.</p></div><span id="cpamOdontoTotal" class="cpam-odonto-count">—</span></div><div class="cpam-odonto-table-wrap"><table class="cpam-odonto-table"><thead><tr><th>Data</th><th>Profissional responsável</th><th>Situação</th><th>Última atualização</th><th>Ações</th></tr></thead><tbody id="cpamOdontoTabelaBody"><tr><td colspan="5" class="cpam-odonto-table-state">Carregando avaliações…</td></tr></tbody></table></div></section>'+
  '<section id="cpamOdontoFormView" class="cpam-odonto-form-workspace" hidden><div class="cpam-odonto-form-toolbar"><div><span class="cpam-odonto-kicker">FICHA CLÍNICA</span><h2 id="cpamOdontoFormTitle">Nova avaliação odontológica</h2><p>Preencha os dados e salve como rascunho para continuar depois.</p></div><div class="cpam-odonto-form-actions"><button type="button" class="cpam-odonto-btn cpam-odonto-btn-primary" id="cpamOdontoSalvar" disabled><i class="fa-solid fa-floppy-disk"></i> Salvar rascunho</button><button type="button" class="cpam-odonto-btn cpam-odonto-btn-light" id="cpamOdontoCopiar" disabled><i class="fa-regular fa-copy"></i> Copiar resumo</button><button type="button" class="cpam-odonto-btn cpam-odonto-btn-light" id="cpamOdontoImprimir" disabled><i class="fa-solid fa-print"></i> Imprimir</button><button type="button" class="cpam-odonto-btn cpam-odonto-btn-cancel" id="cpamOdontoCancelar"><i class="fa-solid fa-xmark"></i> Cancelar</button></div></div><div class="cpam-odonto-form"><div id="cpamOdontoFrameHost"></div></div></section>'+
  '</div>';
@@ -66,7 +66,7 @@ function montarPagina(){
  document.getElementById('cpamOdontoSalvar').addEventListener('click',()=>salvarAtual());
  document.getElementById('cpamOdontoCopiar').addEventListener('click',()=>{if(frame?.contentWindow)frame.contentWindow.postMessage({type:'cpam-odontologia-copy-request'},location.origin);});
  document.getElementById('cpamOdontoImprimir').addEventListener('click',imprimirAtual);
- document.getElementById('cpamOdontoCancelar').addEventListener('click',cancelarEdicao);
+ document.getElementById('cpamOdontoCancelar').addEventListener('click',cancelarEdicao);\n document.getElementById('cpamOdontoErroFechar').addEventListener('click',()=>document.getElementById('cpamOdontoErroDialog')?.close());\n document.getElementById('cpamOdontoErroIrCampo').addEventListener('click',e=>{const campo=e.currentTarget.dataset.field;document.getElementById('cpamOdontoErroDialog')?.close();focarCampoOdonto(campo);});
  alvoHandler();
 }
 function alvoHandler(){
@@ -80,6 +80,7 @@ function alvoHandler(){
    else enviarContexto(registroAtual?.dados?.state||registroAtual?.dados||dadosIniciais(pacienteAtual),registroAtual?.dados?.otherState||{},modoImpressao);
   }
   if(e.data.type==='cpam-odontologia-frame-height'&&frame){const h=Number(e.data.height);if(Number.isFinite(h)&&h>=300&&h<=16000)frame.style.height=Math.ceil(h)+'px';}
+  if(e.data.type==='cpam-odontologia-focus-field'&&e.data.fieldId)focarCampoOdonto(e.data.fieldId);
   if(e.data.type==='cpam-odontologia-state'&&aguardandoEstado){const a=aguardandoEstado;aguardandoEstado=null;clearTimeout(a.timer);a.resolve(e.data.payload||{});}
   if(e.data.type==='cpam-odontologia-print-request')imprimirAtual();
  };
@@ -105,20 +106,61 @@ async function abrirRegistro(id){
  }catch(e){console.error(e);aviso('Não foi possível abrir esta avaliação: '+(e.message||''),'error');}
 }
 async function salvarAtual(){
- const b=document.getElementById('cpamOdontoSalvar');if(b){b.disabled=true;b.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Salvando…';}
+ const b=document.getElementById('cpamOdontoSalvar');
+ if(b?.dataset.saving==='1')return null;
+ if(b){b.dataset.saving='1';b.disabled=true;b.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Salvando…';}
+ let campoErro=null;
  try{
   const payload=await pedirEstado();const state=payload.state||{};const data=state.data||hoje();
-  if(!podeCriar())throw new Error('Somente odontologistas e administradores podem criar ou salvar avaliações.');
-  if(!state.profissional_id||!String(state.profissional||'').trim())throw new Error('Selecione o profissional responsável na lista de cirurgiões-dentistas.');
+  if(!podeCriar()){campoErro=null;throw new Error('Somente odontologistas e administradores podem criar ou salvar avaliações.');}
+  if(!state.profissional_id||!String(state.profissional||'').trim()){campoErro='profissional';throw new Error('Selecione o profissional responsável na lista de cirurgiões-dentistas.');}
   const user=await supabaseClient.auth.getUser();const uid=user.data?.user?.id;if(!uid)throw new Error('Sessão não identificada. Entre novamente no sistema.');
   const dados={state,otherState:payload.otherState||{}};
   const base={paciente_id:pacienteAtual.id,data_documento:data,dados,snapshot_paciente:pacienteResumo(pacienteAtual),profissional_nome:String(state.profissional||'').trim(),profissional_registro:String(state.profissional_id||''),atualizado_por:uid,atualizado_em:new Date().toISOString(),status:'rascunho'};
   let r;if(registroAtual?.id){r=await supabaseClient.from(TABLE).update(base).eq('id',registroAtual.id).eq('paciente_id',pacienteAtual.id).select('*').single();}
   else{r=await supabaseClient.from(TABLE).insert({...base,criado_por:uid}).select('*').single();}
-  if(r.error)throw r.error;registroAtual=r.data;aviso('Rascunho salvo no prontuário do paciente. Você poderá continuar depois.','success');
-  await carregarHistorico();if(b)b.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Salvar rascunho';return registroAtual;
- }catch(e){console.error(e);aviso('Não foi possível salvar. '+(e.message||'Verifique sua permissão de acesso.'),'error');return null;}
- finally{if(b&&registroAtual?.status!=='finalizado')b.disabled=false;}
+  if(r.error){campoErro=identificarCampoErro(r.error);throw r.error;}
+  registroAtual=r.data;
+  if(b)b.innerHTML='<i class="fa-solid fa-check"></i> Salvo';
+  aviso('Rascunho salvo no prontuário do paciente. Você poderá continuar depois.','success');
+  try{await carregarHistorico();}catch(historyError){console.error('Rascunho salvo, mas o histórico não atualizou:',historyError);}
+  return registroAtual;
+ }catch(e){
+  console.error(e);
+  if(!campoErro)campoErro=identificarCampoErro(e);
+  abrirModalErroSalvar('Não foi possível salvar a avaliação. '+(e?.message||'Verifique sua conexão e suas permissões.'),campoErro);
+  return null;
+ }finally{
+  if(b){
+   delete b.dataset.saving;
+   if(registroAtual?.status==='finalizado'){b.disabled=true;b.innerHTML='<i class="fa-solid fa-lock"></i> Avaliação finalizada';}
+   else{b.disabled=false;b.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Salvar rascunho';}
+  }
+ }
+}
+function identificarCampoErro(error){
+ const msg=String(error?.message||error?.details||error?.hint||'').toLowerCase();
+ if(/profissional|cirurgião|dentista|cro/.test(msg))return 'profissional';
+ if(/data_documento|data da avaliação/.test(msg))return 'data';
+ if(/data_nascimento|idade/.test(msg))return 'idade';
+ if(/prontuario|prontuário/.test(msg))return 'prontuario';
+ if(/paciente_id|paciente/.test(msg))return 'paciente';
+ return null;
+}
+function abrirModalErroSalvar(mensagem,campo){
+ const dlg=document.getElementById('cpamOdontoErroDialog');
+ const texto=document.getElementById('cpamOdontoErroTexto');
+ const ir=document.getElementById('cpamOdontoErroIrCampo');
+ if(texto)texto.textContent=mensagem;
+ if(ir){ir.hidden=!campo;ir.dataset.field=campo||'';}
+ if(dlg&&typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal();}
+ else{aviso(mensagem,'error');if(campo)focarCampoOdonto(campo);}
+ if(campo)focarCampoOdonto(campo);
+}
+function focarCampoOdonto(campo){
+ if(!campo||!frame?.contentWindow)return;
+ frame.scrollIntoView({behavior:'smooth',block:'center'});
+ frame.contentWindow.postMessage({type:'cpam-odontologia-focus-field',fieldId:campo},location.origin);
 }
 async function imprimirAtual(){
  const popup=window.open('about:blank','_blank');if(!popup){aviso('Permita a abertura de janelas para imprimir a avaliação.','error');return;}
