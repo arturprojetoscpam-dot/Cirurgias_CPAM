@@ -3135,3 +3135,10 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Falha ao salvar:** modal nativo `dialog` no nível do módulo, fora do iframe; botão protegido contra cliques repetidos; estado de carregamento e rótulo restaurados em `finally`, tanto em sucesso quanto em falha. Falha na atualização da lista após gravação não será apresentada como se o INSERT/UPDATE tivesse falhado.
 - **Foco:** erros identificáveis direcionam a mensagem ao campo correspondente no iframe, expandem a seção se necessário, rolam até o campo e aplicam destaque temporário; o modal também oferece ação para ir ao campo.
 - **Validação:** revisão estática das mensagens `postMessage`, IDs e seletores; corrigidos escapes de linha no HTML gerado e a validação de datas ausentes. Não houve execução de navegador nem deploy nesta etapa. A confirmação visual e a validação de gravação no Supabase permanecem pendentes.
+
+
+#### Correção adicional de execução da Odontologia — 29/12/2026
+
+- Identificado que a folha da ficha incorporada ainda era solicitada com identificador de cache anterior (`20261228-odonto-permissions-3`). Atualizado o cache-buster do HTML e do iframe para forçar a leitura conjunta das versões atuais do formulário e de seus estilos.
+- Reforçada a regra da logo do cabeçalho da Odontologia no escopo `#secOdontologia`: 104 px no desktop e 78 px no mobile, sem fundo, borda, raio, padding ou sombra, com especificidade e `!important` para vencer regras herdadas.
+- Aguardar validação real no navegador: resposta do iframe ao pedido de estado, exibição do modal em falha, preenchimento da idade a partir da data de nascimento recebida e gravação no Supabase. A correção de cache não substitui esse teste.
