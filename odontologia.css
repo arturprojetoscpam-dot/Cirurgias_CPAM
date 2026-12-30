@@ -183,3 +183,27 @@
  #secOdontologia .cpam-odonto-form-actions #cpamOdontoCancelar{grid-column:1/-1}
  #secOdontologia .cpam-odonto-form iframe{height:1100px;min-height:0}
 }
+
+/* Odontologia — marca sem moldura e modal de falha ao salvar. */
+#secOdontologia .cpam-odonto-brand img{
+  display:block;width:104px;height:104px;max-width:none;flex:none;
+  object-fit:contain;border:0;border-radius:0;background:transparent;padding:0;
+  box-shadow:none;
+}
+#secOdontologia .cpam-odonto-error-dialog{
+  width:min(520px,calc(100vw - 32px));max-width:520px;margin:auto;padding:0;
+  border:1px solid #dce8df;border-radius:16px;background:#fff;color:#20382b;
+  box-shadow:0 20px 60px rgba(15,35,24,.24);
+}
+#secOdontologia .cpam-odonto-error-dialog::backdrop{background:rgba(12,28,19,.56)}
+#secOdontologia .cpam-odonto-error-content{padding:24px}
+#secOdontologia .cpam-odonto-error-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#fff0ee;color:#a63d35;font-size:20px}
+#secOdontologia .cpam-odonto-error-content h2{margin:14px 0 7px;color:#173b2d;font-size:19px;font-weight:850}
+#secOdontologia .cpam-odonto-error-content p{margin:0;color:#52645a;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+#secOdontologia .cpam-odonto-error-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:22px}
+#secOdontologia .cpam-odonto-error-actions [hidden]{display:none!important}
+#secOdontologia .cpam-odonto-btn.is-error-focus{outline:3px solid #c75b4f;outline-offset:3px}
+@media(max-width:640px){
+ #secOdontologia .cpam-odonto-brand img{width:78px;height:78px}
+ #secOdontologia .cpam-odonto-error-content{padding:19px}
+}
