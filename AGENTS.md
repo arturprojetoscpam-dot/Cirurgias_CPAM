@@ -1650,3 +1650,10 @@ Dentro de `#authScreen`, a estrutura observada em `index.html` é:
 - Em tabela compacta, manter paciente/prontuário, procedimento, médico, data/turno/local, situação, ações e WhatsApp individual. Em telas estreitas, permitir rolagem horizontal em vez de remover ações ou informações.
 - CSS deve ser escopado a `#secPacientesRegulados`; não alterar estilos globais nem componentes compartilhados sem necessidade demonstrada.
 - Antes de adotar definitivamente a visualização compacta, validar em desktop e celular a alternância entre modos, filtros, paginação, WhatsApp, acompanhamento, impressão, reagendamento e permissões.
+
+
+## Regra de isolamento visual entre telas (30/12/2026)
+- A navegação entre módulos deve ocultar cada seção raiz com a classe `hidden` e também `display:none!important`, pois algumas rotas atribuem `display:block!important` diretamente ao elemento.
+- Ao ativar uma seção de destino, remover a classe `hidden` e limpar somente a propriedade inline `display` para que o CSS próprio da tela volte a controlar sua apresentação.
+- Aplicar o mesmo contrato nos fluxos de rota direta (incluindo APAC e Odontologia), não apenas nos cliques do menu.
+- Não remover conteúdo, estado clínico ou dados ao trocar de tela; esta regra controla somente visibilidade. Ao adicionar uma nova seção raiz, incluí-la na lista central de navegação e nos fluxos de rotas que precisam ocultá-la.
