@@ -3157,3 +3157,12 @@ Transformar a Odontologia em uma área de prontuário com entrada organizada, se
 - **Preservação:** nenhuma consulta, formulário, campo, dado, permissão ou regra de negócio foi alterada. A mudança atua somente na visibilidade da seção de destino.
 - **Validação pendente:** após o deployment, testar Novo Paciente pelo menu e pela URL `/pacientes/novo`; abrir prontuário a partir da Pesquisa de Pacientes; atualizar diretamente uma rota `/pacientes/id/:id`; alternar entre prontuário, Novo Paciente e Pesquisa; testar Voltar/Avançar do navegador.
 - **Commit de código:** `15ad82959a21639aa25e4640c0b2955945b5d722`.
+
+
+## 2026-12-30 — Correção complementar: reabertura sem F5
+- **Causa confirmada do Novo Paciente:** a navegação usava `cpamTelasExecutarUmaVez('novoPaciente', ...)`. Esse cache guardava a Promise concluída e, nos cliques seguintes, não executava novamente `abrirCadastroPaciente()`; por isso atualizar a página parecia resolver.
+- **Correção:** remover o cache de inicialização única desse fluxo. Cada entrada em Novo Paciente executa a abertura do formulário novamente. A inicialização/consulta de dados não é alterada.
+- **Causa complementar do prontuário:** o fluxo comum de abertura removia a classe `hidden`, mas podia manter um `display:none!important` inline aplicado por navegação anterior.
+- **Correção:** limpar a propriedade inline `display` na própria função de abertura do cadastro e do prontuário, tanto antes da preparação quanto ao exibir o prontuário carregado. Assim a correção vale para menu, links internos e rotas, não apenas para F5.
+- **Commit:** `ea362848692f0b7b14f22c8bde84b5bded2e6c4b`.
+- **Validação:** deployment de produção e teste funcional de reentrada sem atualizar a página.
